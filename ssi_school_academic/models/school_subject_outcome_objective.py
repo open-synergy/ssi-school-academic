@@ -90,7 +90,6 @@ class SchoolSubjectOutcomeObjective(models.Model):
         compute="_compute_is_my_teaching",
         search="_search_is_my_teaching",
         store=False,
-        compute_sudo=True,
         help="Ticked when the logged in user is the main teacher of the "
         "subject, grade and academic term of this objective. The "
         "academic term must be on progress, and the teaching "
@@ -128,7 +127,10 @@ class SchoolSubjectOutcomeObjective(models.Model):
 
         The objective is matched with the main lines of the user on
         subject, grade and academic term. The result depends on the
-        logged in user, so the field is not stored.
+        logged in user, so the field is not stored and the compute does
+        not run as superuser: the value is cached under the key of the
+        user that reads it. The scope of each record is read as
+        superuser.
         """
         lines = self._get_my_teaching_lines()
         scopes = {
@@ -136,10 +138,11 @@ class SchoolSubjectOutcomeObjective(models.Model):
             for line in lines
         }
         for record in self:
+            scoped = record.sudo()
             result = (
-                record.subject_id.id,
-                record.grade_id.id,
-                record.academic_term_id.id,
+                scoped.subject_id.id,
+                scoped.grade_id.id,
+                scoped.academic_term_id.id,
             ) in scopes
             record.is_my_teaching = result
 
