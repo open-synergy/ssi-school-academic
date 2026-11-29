@@ -48,6 +48,13 @@ done, for the same homeroom and the term type of the report card. A user in
 the data ownership group *Homeroom Teacher* reaches only the assessments of the
 homeroom led by the teacher linked to that user; the *Company* group implies
 it and keeps its reach.
+The same group exists for the report card: a user in the data ownership group
+*Homeroom Teacher* of the report card reaches only the report cards of the
+homeroom led by the teacher linked to that user, together with the workflow
+group of the report card for the buttons; the *Company* group implies it and
+keeps its reach. The enrollment of the homeroom is reached through the group
+*Homeroom Teacher* of the enrollment, which the module ``ssi_school``
+provides.
 
 
 Work Instruction
