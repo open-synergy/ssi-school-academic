@@ -1,0 +1,38 @@
+# Create Learning Objective
+
+> **Module:** `ssi_school_academic`\
+> **Model:** `school_subject_outcome_objective`\
+> **Menu:** School > Configuration > Subject & Scoring > Learning Objectives\
+> **Actor:** teacher, user in group `User` of the Score Sheet
+
+## Pre-Condition
+
+- **Record:** The **Subject Outcome** (CP) the objective belongs to already exists.
+- **Data:** The teacher has a teaching assignment line with the role **Main**, in an
+  active **Teaching Assignment**, for the Subject, the Grade and the Academic Term of
+  the Subject Outcome, and the Academic Term is **On progress**.
+- **Access:** User is in group `User` of the Score Sheet, or in group
+  `Learning Objective`. A user in group `Learning Objective` is not limited to a
+  teaching assignment.
+
+## Flow
+
+1. Open the **School > Configuration > Subject & Scoring > Learning Objectives** menu.
+2. Click the **New** button. **(14.0: "Create")**
+3. Fill in the required fields:
+   - **Learning Outcome** _(required)_: Select the Subject Outcome the objective belongs
+     to.
+   - **Code** _(required)_: Enter the short code of the objective, for example "TP 1".
+   - **Description** _(required)_: Enter the sentence printed on the report card.
+   - **Sequence**: Enter the order of the objective.
+4. Click **Save**.
+
+## Post-Condition
+
+- A new Learning Objective is created under the chosen Subject Outcome. Its Subject,
+  Grade and Academic Term are the ones of the Subject Outcome.
+- If the Subject, the Grade and the Academic Term of the Subject Outcome do not match a
+  main line of the teacher, the save is refused with an access error and nothing is
+  created. The objectives of every other Subject Outcome stay readable.
+- The **Score Sheet Components** of the objective stay empty until a teacher chooses the
+  objective on a score sheet.

@@ -1,0 +1,824 @@
+# T-01 (odoo-development-unit-test/test-traps.md): the `setup:` block replays
+# before every scenario inside one un-rolled-back transaction, so every
+# unique-constrained code it creates is generated per replay from a count of
+# the existing records, and the teacher login too. Every replay builds its own
+# subjects, so the searches of the scenarios are narrowed to a subject or to
+# the academic year of the replay and never count the records of an earlier
+# replay. No option auto_refresh: the steps read the records as the user of
+# the step, and the assertions are plain reads.
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSOA Grade Type"
+        code: "EVAL: 'SSOAGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSOA School"
+        code: "EVAL: 'SSOASC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSOA Academic Year"
+        code: "EVAL: 'SSOAAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the first term, on progress"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "SSOA Term 1"
+        code: "EVAL: 'SSOATA%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-09-30
+        year_id: "REC: academic_year.id"
+        state: "open"
+
+    - step: "Create the second term, not started"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "SSOA Term 2"
+        code: "EVAL: 'SSOATB%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-10-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+
+    - step: "Create the third term, on progress"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_3"
+      values:
+        name: "SSOA Term 3"
+        code: "EVAL: 'SSOATC%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: academic_year.id"
+        state: "open"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSOA Grade"
+        code: "EVAL: 'SSOAGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "SSOA Class"
+        code: "EVAL: 'SSOACL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create subject A, taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "SSOA Subject A"
+        code: "EVAL: 'SSOASA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create subject B, taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "SSOA Subject B"
+        code: "EVAL: 'SSOASB%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create subject C, taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_c"
+      values:
+        name: "SSOA Subject C"
+        code: "EVAL: 'SSOASC%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create the homeroom of the class in term 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+
+    - step: "Create the homeroom of the class in term 2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term_2.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+
+    - step: "Create the homeroom of the class in term 3"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_3"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term_3.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+
+    - step: "Create the home address partner of the teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner"
+      values:
+        name: "SSOA Teacher Home Address"
+
+    - step: "Create the user of the teacher, in the score sheet user group"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user"
+      values:
+        name: "SSOA Teacher User"
+        login: "EVAL: 'ssoa_teacher_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
+
+    - step: "Create the employee of the teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "SSOA Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+        user_id: "REC: teacher_user.id"
+
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "SSOA Teacher"
+        code: "EVAL: 'SSOATC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+
+    - step: "Create the user of the learning outcome manager"
+      action: "create"
+      model: "res.users"
+      save_as: "outcome_user"
+      values:
+        name: "SSOA Outcome User"
+        login: "EVAL: 'ssoa_outcome_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_subject_outcome_group"
+
+    - step: "Create the assignment of the teacher in term 1"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_1"
+      values:
+        name: "SSOA Assignment 1"
+        code: "/"
+        teacher_id: "REC: teacher.id"
+        academic_term_id: "REC: term_1.id"
+
+    - step: "Create the main line of subject A in term 1"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "line_main"
+      values:
+        assignment_id: "REC: assignment_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        subject_id: "REC: subject_a.id"
+        role: "main"
+        weekly_hours: 2
+
+    - step: "Create the assistant line of subject C in term 1"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "line_assistant"
+      values:
+        assignment_id: "REC: assignment_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        subject_id: "REC: subject_c.id"
+        role: "assistant"
+        weekly_hours: 2
+
+    - step: "Create the assignment of the teacher in term 2"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_2"
+      values:
+        name: "SSOA Assignment 2"
+        code: "/"
+        teacher_id: "REC: teacher.id"
+        academic_term_id: "REC: term_2.id"
+
+    - step: "Create the main line of subject A in term 2"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "line_draft"
+      values:
+        assignment_id: "REC: assignment_2.id"
+        homeroom_id: "REC: homeroom_2.id"
+        subject_id: "REC: subject_a.id"
+        role: "main"
+        weekly_hours: 2
+
+    - step: "Create the assignment of the teacher in term 3"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_3"
+      values:
+        name: "SSOA Assignment 3"
+        code: "/"
+        teacher_id: "REC: teacher.id"
+        academic_term_id: "REC: term_3.id"
+
+    - step: "Create the main line of subject A in term 3"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "line_archived"
+      values:
+        assignment_id: "REC: assignment_3.id"
+        homeroom_id: "REC: homeroom_3.id"
+        subject_id: "REC: subject_a.id"
+        role: "main"
+        weekly_hours: 2
+
+    - step: "Archive the assignment of term 3"
+      action: "write"
+      target: "assignment_3"
+      values:
+        active: false
+
+    - step: "Create the learning outcome with the own main line"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp_ok"
+      values:
+        name: "SSOA Outcome ok"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: term_1.id"
+
+    - step: "Create the objective of the outcome with the own main line"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_ok"
+      values:
+        outcome_id: "REC: cp_ok.id"
+        code: "SSOA TP ok"
+        description: "Objective of the outcome with the own main line"
+
+    - step: "Create the learning outcome with the no line"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp_other"
+      values:
+        name: "SSOA Outcome other"
+        code: "/"
+        subject_id: "REC: subject_b.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: term_1.id"
+
+    - step: "Create the objective of the outcome with the no line"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_other"
+      values:
+        outcome_id: "REC: cp_other.id"
+        code: "SSOA TP other"
+        description: "Objective of the outcome with the no line"
+
+    - step: "Create the learning outcome with the assistant line"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp_asst"
+      values:
+        name: "SSOA Outcome asst"
+        code: "/"
+        subject_id: "REC: subject_c.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: term_1.id"
+
+    - step: "Create the objective of the outcome with the assistant line"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_asst"
+      values:
+        outcome_id: "REC: cp_asst.id"
+        code: "SSOA TP asst"
+        description: "Objective of the outcome with the assistant line"
+
+    - step: "Create the learning outcome with the term not started"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp_draft"
+      values:
+        name: "SSOA Outcome draft"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: term_2.id"
+
+    - step: "Create the objective of the outcome with the term not started"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_draft"
+      values:
+        outcome_id: "REC: cp_draft.id"
+        code: "SSOA TP draft"
+        description: "Objective of the outcome with the term not started"
+
+    - step: "Create the learning outcome with the archived assignment"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp_arch"
+      values:
+        name: "SSOA Outcome arch"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: term_3.id"
+
+    - step: "Create the objective of the outcome with the archived assignment"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_arch"
+      values:
+        outcome_id: "REC: cp_arch.id"
+        code: "SSOA TP arch"
+        description: "Objective of the outcome with the archived assignment"
+
+scenarios:
+  - name: "Teacher - Manages the objectives of an own main line"
+    steps:
+      - step: "The teacher creates an objective under the own outcome"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        save_as: "tp_new"
+        values:
+          outcome_id: "REC: cp_ok.id"
+          code: "SSOA TP NEW"
+          description: "Describe the new objective"
+
+      - step: "The objective takes the scope of the outcome and belongs to the teacher"
+        action: "assert"
+        target: "tp_new"
+        as_user: "teacher_user"
+        asserts:
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject_a"
+          is_my_teaching:
+            type: "value"
+            expected: true
+
+      - step: "The teacher changes the description"
+        action: "write"
+        target: "tp_new"
+        as_user: "teacher_user"
+        values:
+          description: "Describe the objective again"
+
+      - step: "The description is changed"
+        action: "assert"
+        target: "tp_new"
+        as_user: "teacher_user"
+        asserts:
+          description:
+            type: "value"
+            expected: "Describe the objective again"
+
+      - step: "The teacher changes an objective made by someone else of the own scope"
+        action: "write"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        values:
+          description: "Changed by the teacher"
+
+      - step: "The teacher deletes the objective"
+        action: "unlink"
+        target: "tp_new"
+        as_user: "teacher_user"
+
+      - step: "The objective is gone"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        domain:
+          - ["outcome_id", "=", "REC: cp_ok.id"]
+          - ["code", "=", "SSOA TP NEW"]
+        save_as: "gone"
+        expect_count: 0
+
+  - name: "Teacher - Cannot create an objective out of the own main lines"
+    steps:
+      - step: "No line for subject B"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to create"
+        values:
+          outcome_id: "REC: cp_other.id"
+          code: "SSOA TP REFUSED"
+          description: "Refused objective"
+
+      - step: "Assistant line only for subject C"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to create"
+        values:
+          outcome_id: "REC: cp_asst.id"
+          code: "SSOA TP REFUSED"
+          description: "Refused objective"
+
+      - step: "Term 2 is not on progress"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to create"
+        values:
+          outcome_id: "REC: cp_draft.id"
+          code: "SSOA TP REFUSED"
+          description: "Refused objective"
+
+      - step: "The assignment of term 3 is archived"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to create"
+        values:
+          outcome_id: "REC: cp_arch.id"
+          code: "SSOA TP REFUSED"
+          description: "Refused objective"
+
+  - name: "Teacher - Reads but cannot change the other objectives"
+    steps:
+      - step: "The teacher reads the objective without a line"
+        action: "assert"
+        target: "tp_other"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP other"
+
+      - step: "The teacher cannot change the objective without a line"
+        action: "write"
+        target: "tp_other"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          description: "Changed by the user"
+
+      - step: "The teacher cannot delete the objective without a line"
+        action: "unlink"
+        target: "tp_other"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to delete"
+
+      - step: "The teacher reads the objective of the assistant line"
+        action: "assert"
+        target: "tp_asst"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP asst"
+
+      - step: "The teacher cannot change the objective of the assistant line"
+        action: "write"
+        target: "tp_asst"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          description: "Changed by the user"
+
+      - step: "The teacher cannot delete the objective of the assistant line"
+        action: "unlink"
+        target: "tp_asst"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to delete"
+
+      - step: "The teacher reads the objective of the term not started"
+        action: "assert"
+        target: "tp_draft"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP draft"
+
+      - step: "The teacher cannot change the objective of the term not started"
+        action: "write"
+        target: "tp_draft"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          description: "Changed by the user"
+
+      - step: "The teacher cannot delete the objective of the term not started"
+        action: "unlink"
+        target: "tp_draft"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to delete"
+
+      - step: "The teacher reads the objective of the archived assignment"
+        action: "assert"
+        target: "tp_arch"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP arch"
+
+      - step: "The teacher cannot change the objective of the archived assignment"
+        action: "write"
+        target: "tp_arch"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          description: "Changed by the user"
+
+      - step: "The teacher cannot delete the objective of the archived assignment"
+        action: "unlink"
+        target: "tp_arch"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to delete"
+
+  - name: "Teacher - Cannot move an objective out of the own main lines"
+    steps:
+      - step: "Move to the outcome of subject B"
+        action: "write"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          outcome_id: "REC: cp_other.id"
+
+      - step: "Move to the outcome of the term not started"
+        action: "write"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          outcome_id: "REC: cp_draft.id"
+
+      - step: "The objective stays under the own outcome"
+        action: "assert"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        asserts:
+          outcome_id:
+            type: "m2o"
+            expected: "REC: cp_ok"
+
+  - name: "Teacher - Cannot manage the learning outcomes"
+    steps:
+      - step: "The teacher cannot create an outcome"
+        action: "create"
+        model: "school_subject_outcome"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "You are not allowed to create"
+        values:
+          name: "SSOA Refused Outcome"
+          code: "/"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: term_3.id"
+
+      - step: "The teacher cannot change the own outcome"
+        action: "write"
+        target: "cp_ok"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "You are not allowed to modify"
+        values:
+          name: "SSOA Changed Outcome"
+
+  - name: "Learning Objective group - Manages every objective"
+    steps:
+      - step: "The manager creates an objective under the outcome without a line"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "base.user_admin"
+        save_as: "tp_admin"
+        values:
+          outcome_id: "REC: cp_other.id"
+          code: "SSOA TP ADMIN"
+          description: "Created by the manager"
+
+      - step: "The manager changes an objective of the archived assignment"
+        action: "write"
+        target: "tp_arch"
+        as_user: "base.user_admin"
+        values:
+          description: "Changed by the manager"
+
+      - step: "The manager deletes the objective of the term not started"
+        action: "unlink"
+        target: "tp_draft"
+        as_user: "base.user_admin"
+
+      - step: "The objective of the manager is kept"
+        action: "assert"
+        target: "tp_admin"
+        as_user: "base.user_admin"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP ADMIN"
+
+  - name: "Subject Outcome group - Manages the outcomes and only reads the objectives"
+    steps:
+      - step: "The outcome manager changes the outcome"
+        action: "write"
+        target: "cp_ok"
+        as_user: "outcome_user"
+        values:
+          name: "SSOA Outcome Renamed"
+
+      - step: "The outcome is renamed"
+        action: "assert"
+        target: "cp_ok"
+        as_user: "outcome_user"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSOA Outcome Renamed"
+
+      - step: "The outcome manager reads the objective"
+        action: "assert"
+        target: "tp_ok"
+        as_user: "outcome_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP ok"
+
+      - step: "The outcome manager cannot create an objective"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "outcome_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "You are not allowed to create"
+        values:
+          outcome_id: "REC: cp_ok.id"
+          code: "SSOA TP REFUSED"
+          description: "Refused objective"
+
+      - step: "The outcome manager cannot change an objective"
+        action: "write"
+        target: "tp_ok"
+        as_user: "outcome_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "You are not allowed to modify"
+        values:
+          description: "Changed by the user"
+
+      - step: "The outcome manager cannot delete an objective"
+        action: "unlink"
+        target: "tp_ok"
+        as_user: "outcome_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "You are not allowed to delete"
+
+  - name: "My Teaching - Search finds the objectives of the own main lines"
+    steps:
+      - step: "Only the objective of the own main line is found"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "=", true]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "mine"
+        expect_count: 1
+
+      - step: "The negated search finds the same objective"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "!=", false]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "mine_negated"
+        expect_count: 1
+
+      - step: "The other objectives of the year are not found"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "=", false]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "not_mine"
+        expect_count: 4
+
+      - step: "The other objectives are found by the negated operator too"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "!=", true]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "not_mine_negated"
+        expect_count: 4
+
+      - step: "A user without a line finds no objective of the year"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "outcome_user"
+        domain:
+          - ["is_my_teaching", "=", true]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "none_mine"
+        expect_count: 0
+
+      - step: "An operator that is not supported is refused"
+        action: "call"
+        target: "tp_ok"
+        method: "search"
+        as_user: "teacher_user"
+        args:
+          - - ["is_my_teaching", "in", [true]]
+        expect_error:
+          type: "UserError"
+          message_contains: "is not supported on My Teaching"

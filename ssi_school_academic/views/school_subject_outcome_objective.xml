@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_subject_outcome_objective_view_search" model="ir.ui.view">
+    <field name="name">school_subject_outcome_objective - search</field>
+    <field name="model">school_subject_outcome_objective</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="code" />
+            <field name="description" />
+            <field name="outcome_id" />
+            <field name="subject_id" />
+            <field name="grade_id" />
+            <field name="academic_term_id" />
+            <filter
+                    name="my_teaching"
+                    string="My Teaching"
+                    domain="[('is_my_teaching', '=', True)]"
+                />
+            <group expand="0" string="Group By">
+                <filter
+                        name="group_by_outcome_id"
+                        string="Learning Outcome"
+                        context="{'group_by': 'outcome_id'}"
+                    />
+                <filter
+                        name="group_by_subject_id"
+                        string="Subject"
+                        context="{'group_by': 'subject_id'}"
+                    />
+                <filter
+                        name="group_by_grade_id"
+                        string="Grade"
+                        context="{'group_by': 'grade_id'}"
+                    />
+                <filter
+                        name="group_by_academic_term_id"
+                        string="Academic Term"
+                        context="{'group_by': 'academic_term_id'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="school_subject_outcome_objective_view_tree" model="ir.ui.view">
+    <field name="name">school_subject_outcome_objective - tree</field>
+    <field name="model">school_subject_outcome_objective</field>
+    <field name="arch" type="xml">
+        <tree>
+            <field name="outcome_id" />
+            <field name="code" />
+            <field name="description" />
+            <field name="subject_id" />
+            <field name="grade_id" />
+            <field name="academic_term_id" />
+        </tree>
+    </field>
+</record>
+
+<record id="school_subject_outcome_objective_view_form" model="ir.ui.view">
+    <field name="name">school_subject_outcome_objective - form</field>
+    <field name="model">school_subject_outcome_objective</field>
+    <field name="arch" type="xml">
+        <form>
+            <sheet>
+                <group name="objective_group_1" colspan="4" col="2">
+                    <field name="outcome_id" />
+                    <field name="sequence" />
+                    <field name="code" />
+                    <field name="description" />
+                    <field name="subject_id" />
+                    <field name="grade_id" />
+                    <field name="academic_term_id" />
+                </group>
+                <notebook>
+                    <page name="component" string="Score Sheet Components">
+                        <field name="score_sheet_component_ids" nolabel="1" />
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+<record id="school_subject_outcome_objective_action" model="ir.actions.act_window">
+    <field name="name">Learning Objectives</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_subject_outcome_objective</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_subject_outcome_objective_menu"
+        name="Learning Objectives"
+        parent="ssi_school.menu_subject_configuration"
+        action="school_subject_outcome_objective_action"
+        groups="school_subject_outcome_objective_group,school_score_sheet_user_group"
+        sequence="16"
+    />
+
+</odoo>
