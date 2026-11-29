@@ -12,6 +12,7 @@ from . import (  # noqa: F401
     test_school_grade,
     test_school_report_card,
     test_school_report_card_co_curricular,
+    test_school_report_card_homeroom_teacher_access,
     test_school_report_card_main_subject,
     test_school_report_card_print,
     test_school_report_card_type,
