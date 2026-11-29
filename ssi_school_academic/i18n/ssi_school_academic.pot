@@ -2291,6 +2291,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group
+#: model:res.groups,name:ssi_school_academic.school_report_card_homeroom_teacher_group
 #, python-format
 msgid "Homeroom Teacher"
 msgstr ""
