@@ -1,0 +1,351 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+from datetime import date as datetime_date
+
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+from odoo.addons.ssi_decorator import ssi_decorator
+
+
+class SchoolCoCurricularAssessment(models.Model):
+    """Represents the co-curricular assessment of one homeroom.
+
+    The homeroom teacher fills one assessment per homeroom, report
+    type and co-curricular module. It lists the dimensions that are
+    graded with a description for each of them, and the predicate of
+    every student in every dimension. It is made in draft, confirmed
+    and approved, and thereby done. Only an assessment that is done is
+    read when the report card is computed. A homeroom has at most one
+    assessment that is not cancelled per report type and module. The
+    header and the lines can only be changed while the assessment is in
+    draft.
+    """
+
+    _name = "school_co_curricular_assessment"
+    _inherit = [
+        "mixin.transaction_cancel",
+        "mixin.transaction_done",
+        "mixin.transaction_confirm",
+    ]
+    _description = "School Co-Curricular Assessment"
+    _order = "date desc, id desc"
+
+    # Multiple approval attribute
+    _approval_from_state = "draft"
+    _approval_to_state = "done"
+    _approval_state = "confirm"
+    _after_approved_method = "action_done"
+
+    # Attributes related to add element on view automatically
+    _automatically_insert_view_element = True
+    _automatically_insert_done_policy_fields = False
+    _automatically_insert_done_button = False
+
+    _statusbar_visible_label = "draft,confirm,done"
+    _policy_field_order = [
+        "confirm_ok",
+        "approve_ok",
+        "reject_ok",
+        "restart_approval_ok",
+        "cancel_ok",
+        "restart_ok",
+        "done_ok",
+        "manual_number_ok",
+    ]
+    _header_button_order = [
+        "action_confirm",
+        "action_approve_approval",
+        "action_reject_approval",
+        "%(ssi_transaction_cancel_mixin.base_select_cancel_reason_action)d",
+        "action_restart",
+    ]
+
+    # Attributes related to add element on search view automatically
+    _state_filter_order = [
+        "dom_draft",
+        "dom_confirm",
+        "dom_reject",
+        "dom_done",
+        "dom_cancel",
+    ]
+
+    # Sequence attribute
+    _create_sequence_state = "done"
+
+    # Fields that can only be written while the assessment is draft.
+    _draft_only_fields = [
+        "date",
+        "homeroom_id",
+        "term_type",
+        "co_curricular_id",
+        "dimension_ids",
+        "score_ids",
+    ]
+
+    # Redeclare the state selection so that the translation entries of
+    # the state values belong to this module. The values and labels are
+    # identical with the mixins, only the module is recorded.
+    state = fields.Selection(
+        selection_add=[
+            ("draft", "Draft"),
+            ("confirm", "Waiting for Approval"),
+            ("reject", "Rejected"),
+            ("done", "Done"),
+            ("cancel", "Cancelled"),
+        ],
+        ondelete={
+            "confirm": "set default",
+            "reject": "set default",
+            "done": "set default",
+            "cancel": "set default",
+        },
+    )
+
+    date = fields.Date(
+        string="Date",
+        default=lambda r: datetime_date.today(),
+        required=True,
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Date of the assessment. It is also the date the document "
+        "number is generated from.",
+    )
+    homeroom_id = fields.Many2one(
+        string="Homeroom",
+        comodel_name="school_homeroom",
+        required=True,
+        ondelete="restrict",
+        domain="[('state', '=', 'open')]",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Open homeroom that is assessed. The students are the "
+        "open enrollments of this homeroom.",
+    )
+    academic_year_id = fields.Many2one(
+        string="Academic Year",
+        comodel_name="school_academic_year",
+        related="homeroom_id.academic_year_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Academic year of the selected Homeroom.",
+    )
+    academic_term_id = fields.Many2one(
+        string="Academic Term",
+        comodel_name="school_academic_term",
+        related="homeroom_id.academic_term_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Academic term of the selected Homeroom.",
+    )
+    grade_id = fields.Many2one(
+        string="Grade",
+        comodel_name="school_grade",
+        related="homeroom_id.grade_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Grade of the selected Homeroom.",
+    )
+    grade_class_id = fields.Many2one(
+        string="Grade Class",
+        comodel_name="school_grade_class",
+        related="homeroom_id.grade_class_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Grade class of the selected Homeroom.",
+    )
+    term_type = fields.Selection(
+        string="Term Type",
+        selection=[
+            ("mid_term", "Mid-Term"),
+            ("final", "Final"),
+        ],
+        required=True,
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Kind of report card the assessment is read by: Mid-Term "
+        "= mid-term report card, Final = end-of-term report card.",
+    )
+    co_curricular_id = fields.Many2one(
+        string="Co-Curricular",
+        comodel_name="school_co_curricular",
+        required=True,
+        ondelete="restrict",
+        domain="[('grade_id', '=', grade_id),"
+        " ('academic_term_id', '=', academic_term_id),"
+        " ('term_type', '=', term_type)]",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Co-curricular module that is assessed. It must be a "
+        "module of the grade, the term and the term type.",
+    )
+    dimension_ids = fields.One2many(
+        string="Dimensions",
+        comodel_name="school_co_curricular_assessment_dimension",
+        inverse_name="assessment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="Dimensions that are graded, with the description the "
+        "homeroom teacher writes for each of them.",
+    )
+    score_ids = fields.One2many(
+        string="Scores",
+        comodel_name="school_co_curricular_assessment_score",
+        inverse_name="assessment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="Predicate of every student in every dimension.",
+    )
+    generate_lines_ok = fields.Boolean(
+        string="Can Generate Lines",
+        compute="_compute_policy",
+        store=False,
+        compute_sudo=True,
+        help="Policy that determines whether the Generate Lines button " "is visible.",
+    )
+
+    @ssi_decorator.insert_on_form_view()
+    def _insert_form_element(self, view_arch):
+        if self._automatically_insert_view_element:
+            view_arch = self._reconfigure_statusbar_visible(view_arch)
+        return view_arch
+
+    @api.model
+    def _get_policy_field(self):
+        res = super()._get_policy_field()
+        policy_field = [
+            "confirm_ok",
+            "approve_ok",
+            "reject_ok",
+            "restart_approval_ok",
+            "done_ok",
+            "cancel_ok",
+            "restart_ok",
+            "manual_number_ok",
+            "generate_lines_ok",
+        ]
+        res += policy_field
+        return res
+
+    def write(self, vals):
+        """Write the assessment and refuse changes outside draft.
+
+        :param dict vals: values to write.
+        :return: True
+        :rtype: bool
+        :raises ValidationError: when a field that is only editable in
+            draft is written on an assessment that is not draft.
+        """
+        if any(field in vals for field in self._draft_only_fields):
+            for record in self.filtered(lambda r: r.state != "draft"):
+                record._raise_not_draft()
+        return super().write(vals)
+
+    def _raise_not_draft(self):
+        """Raise the error of a change outside draft.
+
+        :raises ValidationError: always.
+        """
+        self.ensure_one()
+        error_message = (
+            _(
+                """
+Document: School Co-Curricular Assessment
+Context: Change assessment
+Database ID: %s
+Problem: The assessment can only be changed in draft state.
+Solution: Restart the document before changing it
+"""
+            )
+            % (self.id,)
+        )
+        raise ValidationError(error_message)
+
+    def action_generate_lines(self):
+        """Fill the dimension lines and the score lines.
+
+        Replaces every dimension line with one line per active
+        dimension, and every score line with one line per open
+        enrollment of the homeroom and per dimension. The button is
+        shown according to the ``generate_lines_ok`` policy.
+
+        :return: nothing
+        """
+        for record in self.sudo():
+            record._generate_lines()
+
+    def _generate_lines(self):
+        """Replace the dimension lines and the score lines.
+
+        :raises ValidationError: when the assessment is not draft.
+        :return: nothing
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            self._raise_not_draft()
+        dimensions = self.env["school_co_curricular_dimension"].search([])
+        enrollments = self.homeroom_id.enrollment_ids.filtered(
+            lambda r: r.state == "open"
+        )
+        self.dimension_ids.unlink()
+        self.score_ids.unlink()
+        self.env["school_co_curricular_assessment_dimension"].create(
+            [
+                {"assessment_id": self.id, "dimension_id": dimension.id}
+                for dimension in dimensions
+            ]
+        )
+        self.env["school_co_curricular_assessment_score"].create(
+            [
+                {
+                    "assessment_id": self.id,
+                    "enrollment_id": enrollment.id,
+                    "dimension_id": dimension.id,
+                }
+                for enrollment in enrollments
+                for dimension in dimensions
+            ]
+        )
+
+    @api.constrains("homeroom_id", "term_type", "co_curricular_id", "state")
+    def _check_unique_assessment(self):
+        """Check that an assessment is made once per homeroom.
+
+        Cancelled assessments are not counted. The search ignores the
+        record rules, so an assessment of another user is counted too.
+
+        :raises ValidationError: when another assessment that is not
+            cancelled exists for the same homeroom, term type and
+            co-curricular module.
+        """
+        for record in self.filtered(lambda r: r.state != "cancel"):
+            domain = [
+                ("id", "!=", record.id),
+                ("homeroom_id", "=", record.homeroom_id.id),
+                ("term_type", "=", record.term_type),
+                ("co_curricular_id", "=", record.co_curricular_id.id),
+                ("state", "!=", "cancel"),
+            ]
+            if self.sudo().search_count(domain):
+                error_message = (
+                    _(
+                        """
+Document: School Co-Curricular Assessment
+Context: Save assessment
+Database ID: %s
+Problem: The homeroom already has an assessment for this term type \
+and co-curricular.
+Solution: Cancel the other assessment or choose another co-curricular
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)

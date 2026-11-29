@@ -13,6 +13,9 @@
 - **Data:** The score sheets of the subjects for the same Academic Term have their
   columns locked (`10-lock-column` of the score sheet). A sheet does not need to be
   **Done**, and a **Cancelled** sheet is not read.
+- **Data:** Optional: the co-curricular assessments of the homeroom for the term type of
+  the report card are **Done** (`04-approve` of the school co-curricular assessment).
+  Only an assessment that is **Done** is read; one in any other status is ignored.
 - **Config:** An active `policy.template` for this model grants `compute_scores_ok` for
   state `draft` to the actor's group.
 - **Access:** User is in group `User`.
@@ -24,6 +27,7 @@
 3. Click the **Compute Scores** button.
 4. Click **OK** on the confirmation dialog.
 5. Open the **Subjects** tab.
+6. Open the **Co-Curricular** tab.
 
 ## Post-Condition
 
@@ -44,3 +48,19 @@
   typed by hand or filled before, is kept; use `09-refill-learning-objective` to
   overwrite it.
 - Status stays **Draft**.
+- The **Co-Curricular** tab is filled only when it is empty; a tab that already has a
+  line is kept, so a text corrected by hand stays. Delete the lines of the tab to fill
+  it again.
+- One line is written for each co-curricular assessment of the homeroom that is **Done**
+  and has the term type of the Report Card Type. The **Theme** is _theme: title_ of the
+  co-curricular module, and the **Description** is one sentence about the student, built
+  from the predicates the student got: the dimensions are grouped by predicate in the
+  order **Very Good**, **Good**, **Fair**, **Poor**, and each dimension is written with
+  the description of the assessment (or its name when there is no description), for
+  example _Student Ana is very good at A, is good at B and is fairly capable at C._ A
+  student without any predicate in the assessment gets _Student Ana has not received a
+  co-curricular assessment yet._
+- An assessment of the **Mid-Term** term type is not read by a **Final** report card and
+  the other way around.
+- Without any assessment that fits, the tab gets one line with the **Theme** **-** and
+  the sentence _Student Ana has not received a co-curricular assessment yet._

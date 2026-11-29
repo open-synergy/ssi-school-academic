@@ -1,0 +1,687 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SCA Grade Type"
+        code: "EVAL: 'SCAGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SCA School"
+        code: "EVAL: 'SCASC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SCA Academic Year"
+        code: "EVAL: 'SCAAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "SCA Term"
+        code: "EVAL: 'SCATM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SCA Grade"
+        code: "EVAL: 'SCAGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the first grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_1"
+      values:
+        name: "SCA Class 1"
+        code: "EVAL: 'SCACA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the second grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_2"
+      values:
+        name: "SCA Class 2"
+        code: "EVAL: 'SCACB%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the mid co-curricular module"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_mid"
+      values:
+        name: "SCA Mid Module"
+        code: "EVAL: 'SCACM%d' % env['school_co_curricular'].search_count([])"
+        theme: "SCA Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "mid_term"
+    - step: "Create the final co-curricular module"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_final"
+      values:
+        name: "SCA Final Module"
+        code: "EVAL: 'SCACM%d' % env['school_co_curricular'].search_count([])"
+        theme: "SCA Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "final"
+    - step: "Create the home address partner of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner_1"
+      values:
+        name: "SCA Teacher 1 Home Address"
+    - step:
+        "Create the user of teacher 1, in the assessment user and homeroom teacher
+        groups"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user_1"
+      values:
+        name: "SCA Teacher User 1"
+        login: "EVAL: 'sca_teacher_1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_co_curricular_assessment_user_group"
+              - "REF:
+                ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group"
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "SCA Teacher Employee 1"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner_1.id"
+        user_id: "REC: teacher_user_1.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "SCA Teacher 1"
+        code: "EVAL: 'SCATC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address partner of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner_2"
+      values:
+        name: "SCA Teacher 2 Home Address"
+    - step:
+        "Create the user of teacher 2, in the assessment user and homeroom teacher
+        groups"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user_2"
+      values:
+        name: "SCA Teacher User 2"
+        login: "EVAL: 'sca_teacher_2_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_co_curricular_assessment_user_group"
+              - "REF:
+                ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group"
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "SCA Teacher Employee 2"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner_2.id"
+        user_id: "REC: teacher_user_2.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "SCA Teacher 2"
+        code: "EVAL: 'SCATC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create homeroom 1 led by teacher 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        teacher_id: "REC: teacher_1.id"
+    - step: "Create homeroom 2 led by teacher 2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_2.id"
+        teacher_id: "REC: teacher_2.id"
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "SCA Student Contact 1"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "SCA Student 1"
+        code: "EVAL: 'SCAST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 1 in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 1, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "SCA Student Contact 2"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "SCA Student 2"
+        code: "EVAL: 'SCAST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 2 in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 2, which opens it"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+scenarios:
+  - name: "Co-Curricular Assessment - Generate lines"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "The scope is taken from the homeroom"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+          grade_id:
+            type: "m2o"
+            expected: "REC: grade"
+          grade_class_id:
+            type: "m2o"
+            expected: "REC: grade_class_1"
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "assessment"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step:
+          "One dimension line per dimension and one score line per student and dimension"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          dimension_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 8
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 16
+
+      - step: "Generate the lines again"
+        action: "call"
+        target: "assessment"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "The lines are replaced, not added"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          dimension_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 8
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 16
+
+      - step: "Only the students of homeroom 1 get score lines"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "scores_student_1"
+        expect_count: 8
+
+  - name: "Co-Curricular Assessment - One assessment per homeroom, term type and module"
+    steps:
+      - step: "Create the first assessment"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step:
+          "A second assessment of the same homeroom, term type and module is rejected"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-11
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already has an assessment"
+
+      - step: "An assessment of the final term type and module is allowed"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment_final"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_final.id"
+          date: 2026-12-12
+          user_id: "REF: base.user_admin"
+
+      - step: "An assessment of the other homeroom is allowed"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment_other"
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-12
+          user_id: "REF: base.user_admin"
+
+      - step: "Both assessments are draft"
+        action: "assert"
+        target: "assessment_final"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "A dimension is listed once per assessment"
+        action: "create"
+        model: "school_co_curricular_assessment_dimension"
+        save_as: "line_dimension"
+        values:
+          assessment_id: "REC: assessment.id"
+          dimension_id:
+            "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+          description: "Praying together"
+
+      - step: "The same dimension again is rejected"
+        action: "create"
+        model: "school_co_curricular_assessment_dimension"
+        values:
+          assessment_id: "REC: assessment.id"
+          dimension_id:
+            "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already listed"
+
+      - step: "A student is graded once per dimension"
+        action: "create"
+        model: "school_co_curricular_assessment_score"
+        values:
+          assessment_id: "REC: assessment.id"
+          enrollment_id: "REC: enrollment_1.id"
+          dimension_id:
+            "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+          predicate: "good"
+        save_as: "line_score"
+
+      - step: "The same student and dimension again is rejected"
+        action: "create"
+        model: "school_co_curricular_assessment_score"
+        values:
+          assessment_id: "REC: assessment.id"
+          enrollment_id: "REC: enrollment_1.id"
+          dimension_id:
+            "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already graded"
+
+  - name: "Co-Curricular Assessment - Confirm, approve and lock"
+    steps:
+      - step: "Create the assessment with one graded dimension"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+          dimension_ids:
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                description: "praying together"
+          score_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate: "very_good"
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The header cannot be changed while the assessment waits for approval"
+        action: "write"
+        target: "assessment"
+        values:
+          term_type: "final"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "Approve the assessment, which finishes it"
+        action: "call"
+        target: "assessment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          name:
+            type: "not_equals"
+            expected: "/"
+
+      - step: "Get the score line"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "score_line"
+        expect_count: 1
+
+      - step: "A predicate cannot be changed once the assessment is done"
+        action: "write"
+        target: "score_line"
+        values:
+          predicate: "poor"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be added once the assessment is done"
+        action: "create"
+        model: "school_co_curricular_assessment_dimension"
+        values:
+          assessment_id: "REC: assessment.id"
+          dimension_id: "REF: ssi_school_academic.school_co_curricular_dimension_health"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "The predicate is unchanged"
+        action: "assert"
+        target: "score_line"
+        asserts:
+          predicate:
+            type: "value"
+            expected: "very_good"
+
+  - name: "Co-Curricular Assessment - A homeroom teacher reaches only the own homeroom"
+    steps:
+      - step: "Create the assessment of homeroom 1, owned by the administrator"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment_own"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the assessment of homeroom 2, owned by the administrator"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment_other"
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "Teacher 1 finds the assessment of the own homeroom"
+        action: "search"
+        model: "school_co_curricular_assessment"
+        as_user: "teacher_user_1"
+        domain:
+          - ["id", "=", "REC: assessment_own.id"]
+        save_as: "found_own"
+        expect_count: 1
+
+      - step: "Teacher 1 does not find the assessment of the other homeroom"
+        action: "search"
+        model: "school_co_curricular_assessment"
+        as_user: "teacher_user_1"
+        domain:
+          - ["id", "=", "REC: assessment_other.id"]
+        save_as: "found_other"
+        expect_count: 0
+
+      - step: "Teacher 1 generates the lines of the own assessment"
+        action: "call"
+        target: "assessment_own"
+        method: "action_generate_lines"
+        as_user: "teacher_user_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Teacher 1 grades a student"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: assessment_own.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+          - [
+              "dimension_id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_academic.school_co_curricular_dimension_health').id",
+            ]
+        save_as: "score_health"
+        expect_count: 1
+
+      - step: "Teacher 1 fills the predicate"
+        action: "write"
+        target: "score_health"
+        as_user: "teacher_user_1"
+        values:
+          predicate: "good"
+
+      - step: "The predicate is filled"
+        action: "assert"
+        target: "score_health"
+        asserts:
+          predicate:
+            type: "value"
+            expected: "good"
+
+      - step: "Teacher 1 changes the assessment of the other homeroom"
+        action: "write"
+        target: "assessment_other"
+        as_user: "teacher_user_1"
+        values:
+          date: 2026-12-20
+        expect_error:
+          type: "AccessError"
+
+      - step: "Teacher 1 creates an assessment of the other homeroom"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        as_user: "teacher_user_1"
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_final.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "AccessError"
+
+      - step: "Teacher 1 creates the final assessment of the own homeroom"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        as_user: "teacher_user_1"
+        save_as: "assessment_created"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_final.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "The assessment is draft and kept"
+        action: "assert"
+        target: "assessment_created"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"

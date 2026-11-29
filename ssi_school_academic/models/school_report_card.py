@@ -511,6 +511,125 @@ Solution: Restart the document before running this action
                     }
                 )
         self.line_ids._refill_learning_objective(False)
+        self._fill_co_curricular()
+
+    def _fill_co_curricular(self):
+        """Fill the co-curricular tab from the assessments that are done.
+
+        Nothing is done when the tab already has a line, so a text
+        corrected by hand is kept; empty the tab to fill it again. One
+        line is written per assessment of the homeroom that is done
+        and has the term type of the report card type. When no
+        assessment matches, one line without a theme tells that the
+        student has no assessment yet.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        if self.co_curricular_ids:
+            return
+        assessments = self.env["school_co_curricular_assessment"]
+        if self.homeroom_id:
+            assessments = assessments.search(
+                [
+                    ("state", "=", "done"),
+                    ("homeroom_id", "=", self.homeroom_id.id),
+                    ("term_type", "=", self.type_id.term_type),
+                ],
+                order="id",
+            )
+        values = [self._prepare_co_curricular_values(a) for a in assessments]
+        if not values:
+            values = [
+                {
+                    "report_card_id": self.id,
+                    "theme": "-",
+                    "description": self._get_co_curricular_fallback(),
+                }
+            ]
+        self.env["school_report_card_co_curricular"].create(values)
+
+    def _prepare_co_curricular_values(self, assessment):
+        """Prepare the co-curricular line of one assessment.
+
+        :param assessment: assessment that is done.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :return: values of the line.
+        :rtype: dict
+        """
+        self.ensure_one()
+        module = assessment.co_curricular_id
+        return {
+            "report_card_id": self.id,
+            "theme": "%s: %s" % (module.theme, module.name),
+            "description": self._get_co_curricular_description(assessment),
+        }
+
+    def _get_co_curricular_fallback(self):
+        """Return the sentence of a student without an assessment.
+
+        :return: the sentence.
+        :rtype: str
+        """
+        self.ensure_one()
+        return _("Student %s has not received a co-curricular assessment yet.") % (
+            self.student_id.name,
+        )
+
+    def _get_co_curricular_description(self, assessment):
+        """Build the sentence of the student for one assessment.
+
+        The dimensions are grouped by the predicate of the student in
+        the order Very Good, Good, Fair and Poor. Inside a group they
+        follow the sequence of the dimension, and the description of
+        the dimension is used, or its name when there is none. A
+        student without any predicate gets the fallback sentence.
+
+        :param assessment: assessment that is done.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :return: the sentence.
+        :rtype: str
+        """
+        self.ensure_one()
+        phrases = [
+            ("very_good", _("is very good at %s")),
+            ("good", _("is good at %s")),
+            ("fair", _("is fairly capable at %s")),
+            ("poor", _("needs guidance in %s")),
+        ]
+        scores = assessment.score_ids.filtered(
+            lambda r: r.enrollment_id == self.enrollment_id and r.predicate
+        )
+        descriptions = {
+            line.dimension_id: line.description or line.dimension_id.name
+            for line in assessment.dimension_ids
+        }
+        clauses = []
+        for predicate, phrase in phrases:
+            dimensions = scores.filtered(lambda r: r.predicate == predicate)
+            dimensions = dimensions.mapped("dimension_id").sorted(
+                key=lambda r: (r.sequence, r.id)
+            )
+            texts = [descriptions.get(d) or d.name for d in dimensions]
+            if texts:
+                clauses.append(phrase % self._join_texts(texts))
+        if not clauses:
+            return self._get_co_curricular_fallback()
+        return "%s %s." % (
+            _("Student %s") % (self.student_id.name,),
+            self._join_texts(clauses),
+        )
+
+    def _join_texts(self, texts):
+        """Join texts with a comma and the word and before the last.
+
+        :param list texts: texts to join.
+        :return: the joined text.
+        :rtype: str
+        """
+        if len(texts) == 1:
+            return texts[0]
+        return _(" and ").join([", ".join(texts[:-1]), texts[-1]])
 
     def _refill_learning_objective(self):
         """Overwrite the learning objective of every line.

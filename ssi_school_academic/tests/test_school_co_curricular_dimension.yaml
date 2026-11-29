@@ -1,0 +1,239 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Co-Curricular Dimension - The eight dimensions shipped with the module"
+    steps:
+      - step: "Get the dimension faith_piety"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_faith_piety"
+        save_as: "dim_faith_piety"
+
+      - step: "The dimension faith_piety has its name, code and sequence"
+        action: "assert"
+        target: "dim_faith_piety"
+        asserts:
+          name:
+            type: "value"
+            expected: "Faith and Piety"
+          code:
+            type: "value"
+            expected: "FAITH"
+          sequence:
+            type: "value"
+            expected: 10
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension citizenship"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_citizenship"
+        save_as: "dim_citizenship"
+
+      - step: "The dimension citizenship has its name, code and sequence"
+        action: "assert"
+        target: "dim_citizenship"
+        asserts:
+          name:
+            type: "value"
+            expected: "Citizenship"
+          code:
+            type: "value"
+            expected: "CITIZEN"
+          sequence:
+            type: "value"
+            expected: 20
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension critical_reasoning"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+        save_as: "dim_critical_reasoning"
+
+      - step: "The dimension critical_reasoning has its name, code and sequence"
+        action: "assert"
+        target: "dim_critical_reasoning"
+        asserts:
+          name:
+            type: "value"
+            expected: "Critical Reasoning"
+          code:
+            type: "value"
+            expected: "CRITICAL"
+          sequence:
+            type: "value"
+            expected: 30
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension creativity"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_creativity"
+        save_as: "dim_creativity"
+
+      - step: "The dimension creativity has its name, code and sequence"
+        action: "assert"
+        target: "dim_creativity"
+        asserts:
+          name:
+            type: "value"
+            expected: "Creativity"
+          code:
+            type: "value"
+            expected: "CREATIVE"
+          sequence:
+            type: "value"
+            expected: 40
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension collaboration"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_collaboration"
+        save_as: "dim_collaboration"
+
+      - step: "The dimension collaboration has its name, code and sequence"
+        action: "assert"
+        target: "dim_collaboration"
+        asserts:
+          name:
+            type: "value"
+            expected: "Collaboration"
+          code:
+            type: "value"
+            expected: "COLLAB"
+          sequence:
+            type: "value"
+            expected: 50
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension independence"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_independence"
+        save_as: "dim_independence"
+
+      - step: "The dimension independence has its name, code and sequence"
+        action: "assert"
+        target: "dim_independence"
+        asserts:
+          name:
+            type: "value"
+            expected: "Independence"
+          code:
+            type: "value"
+            expected: "INDEP"
+          sequence:
+            type: "value"
+            expected: 60
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension health"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_health"
+        save_as: "dim_health"
+
+      - step: "The dimension health has its name, code and sequence"
+        action: "assert"
+        target: "dim_health"
+        asserts:
+          name:
+            type: "value"
+            expected: "Health"
+          code:
+            type: "value"
+            expected: "HEALTH"
+          sequence:
+            type: "value"
+            expected: 70
+          active:
+            type: "value"
+            expected: true
+      - step: "Get the dimension communication"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_co_curricular_dimension_communication"
+        save_as: "dim_communication"
+
+      - step: "The dimension communication has its name, code and sequence"
+        action: "assert"
+        target: "dim_communication"
+        asserts:
+          name:
+            type: "value"
+            expected: "Communication"
+          code:
+            type: "value"
+            expected: "COMM"
+          sequence:
+            type: "value"
+            expected: 80
+          active:
+            type: "value"
+            expected: true
+      - step: "Exactly the eight dimensions are listed in the order of the sequence"
+        action: "search"
+        model: "school_co_curricular_dimension"
+        domain:
+          - [
+              "code",
+              "in",
+              [
+                "FAITH",
+                "CITIZEN",
+                "CRITICAL",
+                "CREATIVE",
+                "COLLAB",
+                "INDEP",
+                "HEALTH",
+                "COMM",
+              ],
+            ]
+        order: "sequence, id"
+        save_as: "shipped"
+        expect_count: 8
+
+  - name: "Co-Curricular Dimension - A school adds and archives its own dimension"
+    steps:
+      - step: "Create a dimension without a sequence"
+        action: "create"
+        model: "school_co_curricular_dimension"
+        save_as: "own"
+        values:
+          name: "SCD Own Dimension"
+          code: "SCD OWN"
+
+      - step: "The sequence defaults to 10 and the dimension is active"
+        action: "assert"
+        target: "own"
+        asserts:
+          sequence:
+            type: "value"
+            expected: 10
+          active:
+            type: "value"
+            expected: true
+
+      - step: "A second dimension with the same code is rejected"
+        action: "create"
+        model: "school_co_curricular_dimension"
+        values:
+          name: "SCD Duplicate"
+          code: "SCD OWN"
+        expect_error:
+          type: "ValidationError"
+
+      - step: "Archive the dimension"
+        action: "write"
+        target: "own"
+        values:
+          active: false
+
+      - step: "The dimension is archived"
+        action: "assert"
+        target: "own"
+        asserts:
+          active:
+            type: "value"
+            expected: false
