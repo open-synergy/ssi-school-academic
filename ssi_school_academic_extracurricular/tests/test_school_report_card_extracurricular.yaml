@@ -1,0 +1,773 @@
+# T-01 (odoo-development-unit-test/test-traps.md): the `setup:` block replays
+# before every scenario inside one un-rolled-back transaction, so every
+# unique-constrained code it creates is generated per replay from a count of
+# the existing records, and documents keep the default name `/`. Aliases do
+# not survive from a scenario to the next, so each scenario creates its own
+# participations and report card after the replay.
+#
+# The participations are created directly in the state a scenario needs
+# (open, done, cancel, draft): their own workflow is covered in
+# ssi_school_extracurricular, and this module only reads the result.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "ACE Grade Type"
+        code: "EVAL: 'ACEGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "ACE School"
+        code: "EVAL: 'ACESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "ACE Academic Year"
+        code: "EVAL: 'ACEAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the first academic term, open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "ACE Term 1"
+        code: "EVAL: 'ACETM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the second academic term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "other_term"
+      values:
+        name: "ACE Term 2"
+        code: "EVAL: 'ACETM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: academic_year.id"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "ACE Grade"
+        code: "EVAL: 'ACEGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "ACE Class"
+        code: "EVAL: 'ACECL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create the score component of the report card type"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "ACE UH 1"
+        code: "EVAL: 'ACEC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "card_type"
+      values:
+        name: "ACE Mid-Term"
+        code: "EVAL: 'ACERT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 100.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "ACE Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "ACE Student"
+        code: "EVAL: 'ACEST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of the student"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create the enrollment of the student in the second term, left in draft"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "other_enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: other_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Create the extracurricular category"
+      action: "create"
+      model: "school_extracurricular_category"
+      save_as: "category"
+      values:
+        name: "ACE Category"
+        code:
+          "EVAL: 'ACECA%d' % env['school_extracurricular_category'].search_count([])"
+
+    - step: "Create the employee of the coach"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "ACE Coach Employee"
+
+    - step: "Create the coach"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "ACE Coach"
+        code: "EVAL: 'ACETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+
+    - step: "Create the product of the fee"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "ACE Fee"
+
+    - step: "Create the Pramuka activity"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_pramuka"
+      values:
+        name: "Pramuka"
+        code: "EVAL: 'ACEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Pramuka activity in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_pramuka"
+      values:
+        extracurricular_id: "REC: ext_pramuka.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+    - step: "Create the Futsal activity"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_futsal"
+      values:
+        name: "Futsal"
+        code: "EVAL: 'ACEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Futsal activity in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_futsal"
+      values:
+        extracurricular_id: "REC: ext_futsal.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+    - step: "Create the Chess activity"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_chess"
+      values:
+        name: "Chess"
+        code: "EVAL: 'ACEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Chess activity in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_chess"
+      values:
+        extracurricular_id: "REC: ext_chess.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+    - step: "Create the Choir activity"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_choir"
+      values:
+        name: "Choir"
+        code: "EVAL: 'ACEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Choir activity in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_choir"
+      values:
+        extracurricular_id: "REC: ext_choir.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+    - step: "Create the Archery activity"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_archery"
+      values:
+        name: "Archery"
+        code: "EVAL: 'ACEEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Archery activity in the second term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_archery"
+      values:
+        extracurricular_id: "REC: ext_archery.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: other_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+scenarios:
+  - name: "Report Card Extracurricular - Predicate sentence without a note"
+    steps:
+      - step: "Create an open participation with the top predicate and no note"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_pramuka.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "very_good"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab has one line"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Find the line of the activity"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["name", "=", "Pramuka"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "Assert the description of the activity"
+        action: "assert"
+        target: "l1"
+        asserts:
+          name:
+            type: "value"
+            expected: "Pramuka"
+          description:
+            type: "value"
+            expected: "Very good in joining the Pramuka activity"
+
+  - name:
+      "Report Card Extracurricular - Every predicate, the coach note and done
+      participation"
+    steps:
+      - step: "Create an open participation with a coach note"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_pramuka.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "good"
+          note: "Active"
+
+      - step: "Create a done participation with no note"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p2"
+        values:
+          offering_id: "REC: offering_futsal.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "done"
+          predicate: "fair"
+
+      - step: "Create an open participation whose note is only blanks"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p3"
+        values:
+          offering_id: "REC: offering_chess.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "poor"
+          note: "   "
+
+      - step: "Create an open participation with the top predicate and a note"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p4"
+        values:
+          offering_id: "REC: offering_choir.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "very_good"
+          note: "Leads the group"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab has one line per participation"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 4
+
+      - step: "Find the line of the note case"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["name", "=", "Pramuka"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "Assert the description of the note case"
+        action: "assert"
+        target: "l1"
+        asserts:
+          name:
+            type: "value"
+            expected: "Pramuka"
+          description:
+            type: "value"
+            expected: "Good in joining the Pramuka activity. Active"
+
+      - step: "Find the line of the done participation"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["name", "=", "Futsal"]
+        save_as: "l2"
+        expect_count: 1
+
+      - step: "Assert the description of the done participation"
+        action: "assert"
+        target: "l2"
+        asserts:
+          name:
+            type: "value"
+            expected: "Futsal"
+          description:
+            type: "value"
+            expected: "Fair in joining the Futsal activity"
+
+      - step: "Find the line of the blank note"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["name", "=", "Chess"]
+        save_as: "l3"
+        expect_count: 1
+
+      - step: "Assert the description of the blank note"
+        action: "assert"
+        target: "l3"
+        asserts:
+          name:
+            type: "value"
+            expected: "Chess"
+          description:
+            type: "value"
+            expected: "Poor in joining the Chess activity"
+
+      - step: "Find the line of the top predicate with a note"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["name", "=", "Choir"]
+        save_as: "l4"
+        expect_count: 1
+
+      - step: "Assert the description of the top predicate with a note"
+        action: "assert"
+        target: "l4"
+        asserts:
+          name:
+            type: "value"
+            expected: "Choir"
+          description:
+            type: "value"
+            expected: "Very good in joining the Choir activity. Leads the group"
+
+  - name: "Report Card Extracurricular - Computing again does not duplicate the lines"
+    steps:
+      - step: "Create an open participation"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_pramuka.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "very_good"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab has one line"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Compute the scores a second time"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab still has one line"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Report Card Extracurricular - A line typed by hand is kept"
+    steps:
+      - step: "Create an open participation"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_pramuka.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "very_good"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Type an extracurricular line by hand"
+        action: "create"
+        model: "school_report_card_extracurricular"
+        save_as: "manual_line"
+        values:
+          report_card_id: "REC: card.id"
+          name: "Manual Club"
+          description: "Typed by the homeroom teacher"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "No line is added next to the line typed by hand"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "The line typed by hand is unchanged"
+        action: "assert"
+        target: "manual_line"
+        asserts:
+          name:
+            type: "value"
+            expected: "Manual Club"
+          description:
+            type: "value"
+            expected: "Typed by the homeroom teacher"
+
+  - name: "Report Card Extracurricular - Participations that are not read"
+    steps:
+      - step: "Create an open participation of another term"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_archery.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: other_enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate: "very_good"
+
+      - step: "Create an open participation without a predicate"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p2"
+        values:
+          offering_id: "REC: offering_chess.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "Create a cancelled participation"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p3"
+        values:
+          offering_id: "REC: offering_futsal.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "cancel"
+          predicate: "very_good"
+
+      - step: "Create a draft participation"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p4"
+        values:
+          offering_id: "REC: offering_choir.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "draft"
+          predicate: "very_good"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab stays empty"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
