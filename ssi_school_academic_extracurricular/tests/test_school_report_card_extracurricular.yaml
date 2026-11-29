@@ -156,6 +156,19 @@ setup:
           type: "value"
           expected: "open"
 
+    - step: "Create the enrollment of the student in the second term, left in draft"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "other_enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: other_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
     - step: "Create the extracurricular category"
       action: "create"
       model: "school_extracurricular_category"
@@ -318,6 +331,7 @@ scenarios:
         values:
           offering_id: "REC: offering_pramuka.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -383,6 +397,7 @@ scenarios:
         values:
           offering_id: "REC: offering_pramuka.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -398,6 +413,7 @@ scenarios:
         values:
           offering_id: "REC: offering_futsal.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -412,6 +428,7 @@ scenarios:
         values:
           offering_id: "REC: offering_chess.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -427,6 +444,7 @@ scenarios:
         values:
           offering_id: "REC: offering_choir.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -551,6 +569,7 @@ scenarios:
         values:
           offering_id: "REC: offering_pramuka.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -610,6 +629,7 @@ scenarios:
         values:
           offering_id: "REC: offering_pramuka.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -673,6 +693,7 @@ scenarios:
         values:
           offering_id: "REC: offering_archery.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: other_enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -687,6 +708,7 @@ scenarios:
         values:
           offering_id: "REC: offering_chess.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -700,6 +722,7 @@ scenarios:
         values:
           offering_id: "REC: offering_futsal.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0
@@ -714,6 +737,7 @@ scenarios:
         values:
           offering_id: "REC: offering_choir.id"
           student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
           billing_mode: "free"
           product_id: "REC: product.id"
           uom_quantity: 1.0

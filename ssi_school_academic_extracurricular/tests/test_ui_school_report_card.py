@@ -112,16 +112,17 @@ class TestUiSchoolReportCardExtracurricular(HttpSavepointCase):
                 "user_id": cls.admin.id,
             }
         )
-        cls._create_participation(school, year, term, student)
+        cls._create_participation(school, year, term, student, enrollment)
 
     @classmethod
-    def _create_participation(cls, school, year, term, student):
+    def _create_participation(cls, school, year, term, student, enrollment):
         """Create an open, assessed participation of the student.
 
         :param school: the ``school`` record
         :param year: the ``school_academic_year`` of the offering
         :param term: the ``school_academic_term`` of the offering
         :param student: the ``school_student`` joining the activity
+        :param enrollment: the opened ``school_enrollment`` of the student
         :return: nothing
         """
         category = cls.env["school_extracurricular_category"].create(
@@ -156,6 +157,7 @@ class TestUiSchoolReportCardExtracurricular(HttpSavepointCase):
             {
                 "offering_id": offering.id,
                 "student_id": student.id,
+                "enrollment_id": enrollment.id,
                 "billing_mode": "free",
                 "product_id": product.id,
                 "uom_quantity": 1.0,
