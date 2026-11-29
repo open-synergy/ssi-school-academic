@@ -608,6 +608,18 @@ msgid "# Subject"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#, python-format
+msgid "%(first)s and %(last)s"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#, python-format
+msgid "%(items)s, and %(last)s"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.actions.report,print_report_name:ssi_school_academic.report_school_report_card
 msgid "'Report Card - %s' % (object.student_id.name or '')"
 msgstr ""
@@ -1507,17 +1519,10 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__description
 msgid ""
-"Description of the learning objective. It is printed as the learning "
-"objective achievement of the report card."
-msgstr ""
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__learning_objective
-msgid ""
-"Description of the learning objectives the student achieved. It is filled "
-"from the learning objectives of the daily tests and assignments that were "
-"scored, and it can still be edited by hand. Computing the scores only fills "
-"an empty text; the Refill Learning Objective button overwrites it."
+"Description of the learning objective. The learning objective achievement of"
+" the report card names the objective with it, after the spaces at both ends "
+"and one dot at the end are removed, so write it as a phrase that fits in a "
+"sentence."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2576,6 +2581,11 @@ msgid "Need Validation"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__needs_improvement
+msgid "Needs Improvement"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_date_deadline
@@ -3507,6 +3517,18 @@ msgid "Semester"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__learning_objective
+msgid ""
+"Sentences about the learning objectives of the student. It is filled from "
+"the learning objectives of the daily tests and assignments that were scored:"
+" the average score of each objective earns a predicate, and one sentence is "
+"written per predicate, from the highest. The predicates marked as needing "
+"improvement share one last sentence. The text can still be edited by hand. "
+"Computing the scores only fills an empty text; the Refill Learning Objective"
+" button overwrites it."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type_print_column__sequence
@@ -3921,6 +3943,18 @@ msgid "Term Type"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#, python-format
+msgid "The student is already %(predicate)s in %(objectives)s."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#, python-format
+msgid "The student still needs improvement in %(objectives)s."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__theme
 msgid "Theme"
 msgstr ""
@@ -3956,6 +3990,15 @@ msgstr ""
 msgid ""
 "This replaces every line with one line per subject of the grade and computes"
 " the scores. Continue?"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate_line__needs_improvement
+msgid ""
+"Tick it when this predicate means the student still needs improvement. On "
+"the report card, the learning objectives that earn such a predicate are "
+"written together in one last sentence, instead of one sentence per "
+"predicate."
 msgstr ""
 
 #. module: ssi_school_academic
