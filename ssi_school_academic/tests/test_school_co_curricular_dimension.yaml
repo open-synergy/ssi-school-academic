@@ -222,7 +222,8 @@ scenarios:
           name: "SCD Duplicate"
           code: "SCD OWN"
         expect_error:
-          type: "ValidationError"
+          type: "UserError"
+          message_contains: "Dupilicate code"
 
       - step: "Archive the dimension"
         action: "write"

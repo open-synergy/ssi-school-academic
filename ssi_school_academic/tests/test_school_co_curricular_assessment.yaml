@@ -519,12 +519,14 @@ scenarios:
         target: "assessment"
         method: "action_approve_approval"
         as_user: "base.user_admin"
+        refresh: true
         asserts:
           state:
             type: "value"
             expected: "done"
           name:
-            type: "not_equals"
+            type: "value"
+            operator: "not_equals"
             expected: "/"
 
       - step: "Get the score line"
