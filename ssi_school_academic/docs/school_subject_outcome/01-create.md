@@ -3,13 +3,16 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_subject_outcome`\
 > **Menu:** School > Configuration > Subject & Scoring > Subject Outcomes\
-> **Actor:** user in group `Subject Outcome`
+> **Actor:** user in groups `Subject Outcome` and `Learning Objective`
 
 ## Pre-Condition
 
 - **Data:** The **Subject**, the **Grade** and the **Academic Term** the outcome is for
   already exist.
-- **Access:** User is in group `Subject Outcome`.
+- **Access:** User is in group `Subject Outcome` to manage the Subject Outcome, and in
+  group `Learning Objective` to add or change the learning objectives on the **Learning
+  Objectives** tab. A user in group `Subject Outcome` only reads the learning
+  objectives.
 
 ## Flow
 

@@ -25,7 +25,9 @@ The learning outcomes (CP) of a subject, grade and academic term, with their
 learning objectives (TP), are kept as master data. Teachers choose the
 objectives each daily test and assignment of a score sheet measures, and the
 Learning Objective Achievement of the report card lines is filled from the
-objectives of the components the student was scored for.
+objectives of the components the student was scored for. A teacher manages
+the objectives of the subject, grade and academic term of the own main
+teaching lines only, and reads the others.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. The score sheets of the main teachers are generated from it, the
@@ -46,6 +48,9 @@ Work Instruction
 * `Archive Score Component <docs/school_score_component/03-archive.html>`_
 * `Create Subject Outcome <docs/school_subject_outcome/01-create.html>`_
 * `Edit Subject Outcome <docs/school_subject_outcome/02-edit.html>`_
+* `Create Learning Objective <docs/school_subject_outcome_objective/01-create.html>`_
+* `Edit Learning Objective <docs/school_subject_outcome_objective/02-edit.html>`_
+* `Delete Learning Objective <docs/school_subject_outcome_objective/03-delete.html>`_
 * `Create Teaching Assignment <docs/school_teaching_assignment/01-create.html>`_
 * `Edit Teaching Assignment <docs/school_teaching_assignment/02-edit.html>`_
 * `Generate Score Sheets from Teaching Assignment <docs/school_teaching_assignment/03-generate-score-sheets.html>`_

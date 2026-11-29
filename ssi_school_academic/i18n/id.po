@@ -3324,6 +3324,8 @@ msgstr "Periode akademik berlakunya capaian pembelajaran. Satu periode akademik 
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__objective_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_view_form
+#: model:ir.actions.act_window,name:ssi_school_academic.school_subject_outcome_objective_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_subject_outcome_objective_menu
 msgid "Learning Objectives"
 msgstr "Tujuan Pembelajaran"
 
@@ -3339,6 +3341,9 @@ msgstr "Tujuan Pembelajaran Capaian Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__outcome_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_tree
 msgid "Learning Outcome"
 msgstr "Capaian Pembelajaran"
 
@@ -3379,6 +3384,7 @@ msgstr "Periode akademik dari Capaian Pembelajaran yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__score_sheet_component_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_form
 msgid "Score Sheet Components"
 msgstr "Komponen Lembar Nilai"
 
@@ -4347,3 +4353,35 @@ msgstr "Murid sudah %(predicate)s dalam %(objectives)s."
 #, python-format
 msgid "The student still needs improvement in %(objectives)s."
 msgstr "Murid masih perlu peningkatan dalam %(objectives)s."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__is_my_teaching
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
+msgid "My Teaching"
+msgstr "Pengajaran Saya"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__is_my_teaching
+msgid "Ticked when the logged in user is the main teacher of the subject, grade and academic term of this objective. The academic term must be on progress, and the teaching assignment must be active. A teacher manages only the objectives that are ticked."
+msgstr "Tercentang bila pengguna yang masuk adalah guru utama dari mata pelajaran, tingkat, dan periode akademik tujuan pembelajaran ini. Periode akademik harus sedang berjalan, dan penugasan mengajar harus aktif. Guru hanya mengelola tujuan pembelajaran yang tercentang."
+
+#. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_subject_outcome_objective_group
+msgid "Learning Objective"
+msgstr "Tujuan Pembelajaran"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Search objective by my teaching\n"
+"Database ID: -\n"
+"Problem: The operator %s with the value %s is not supported on My Teaching.\n"
+"Solution: Search with = or != and the value True or False\n"
+msgstr ""
+"\n"
+"Konteks: Cari tujuan pembelajaran berdasarkan pengajaran saya\n"
+"ID Basis Data: -\n"
+"Masalah: Operator %s dengan nilai %s tidak didukung pada Pengajaran Saya.\n"
+"Solusi: Cari dengan = atau != dan nilai True atau False\n"

@@ -2,7 +2,9 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import _, api, fields, models
+from odoo.exceptions import UserError
+from odoo.osv import expression
 
 
 class SchoolSubjectOutcomeObjective(models.Model):
@@ -11,7 +13,8 @@ class SchoolSubjectOutcomeObjective(models.Model):
     A learning objective has a code and a description. The teacher
     links it to the daily tests and assignments of a score sheet, and
     the description is printed as the learning objective achievement of
-    the report card.
+    the report card. A teacher manages the objectives of the subject,
+    grade and academic term of an own teaching assignment line only.
     """
 
     _name = "school_subject_outcome_objective"
@@ -82,3 +85,131 @@ class SchoolSubjectOutcomeObjective(models.Model):
         help="Daily tests and assignments of the score sheets that "
         "measure this objective. They are chosen on the score sheet.",
     )
+    is_my_teaching = fields.Boolean(
+        string="My Teaching",
+        compute="_compute_is_my_teaching",
+        search="_search_is_my_teaching",
+        store=False,
+        help="Ticked when the logged in user is the main teacher of the "
+        "subject, grade and academic term of this objective. The "
+        "academic term must be on progress, and the teaching "
+        "assignment must be active. A teacher manages only the "
+        "objectives that are ticked.",
+    )
+
+    @api.model
+    def _get_my_teaching_lines(self):
+        """Return the teaching lines that give the user the objectives.
+
+        A line counts when the user is the teacher of its assignment,
+        the role is main, the assignment is active and the academic
+        term is on progress.
+
+        :return: a ``school_teaching_assignment_line`` recordset
+        """
+        return (
+            self.env["school_teaching_assignment_line"]
+            .sudo()
+            .search(
+                [
+                    ("role", "=", "main"),
+                    ("assignment_id.active", "=", True),
+                    ("academic_term_id.state", "=", "open"),
+                    ("teacher_id.employee_id.user_id", "=", self.env.uid),
+                ]
+            )
+        )
+
+    @api.depends("subject_id", "grade_id", "academic_term_id")
+    @api.depends_context("uid")
+    def _compute_is_my_teaching(self):
+        """Compute whether the logged in user teaches the objective.
+
+        The objective is matched with the main lines of the user on
+        subject, grade and academic term. The result depends on the
+        logged in user, so the field is not stored and the compute does
+        not run as superuser: the value is cached under the key of the
+        user that reads it. The scope of each record is read as
+        superuser.
+        """
+        lines = self._get_my_teaching_lines()
+        scopes = {
+            (line.subject_id.id, line.grade_id.id, line.academic_term_id.id)
+            for line in lines
+        }
+        for record in self:
+            scoped = record.sudo()
+            result = (
+                scoped.subject_id.id,
+                scoped.grade_id.id,
+                scoped.academic_term_id.id,
+            ) in scopes
+            record.is_my_teaching = result
+
+    @api.model
+    def _search_is_my_teaching(self, operator, value):
+        """Search the objectives the logged in user may manage.
+
+        Used by the record rule of the teachers. The objectives are
+        found from the main lines of the user, matched on subject,
+        grade and academic term. Only ``=`` and ``!=`` with a boolean
+        value are supported.
+
+        :param operator: search operator on ``is_my_teaching``
+        :param value: ``True`` or ``False``
+        :return: domain on the subject, grade and term, or on ``id``
+        :raises UserError: when the operator or the value is not
+            supported.
+        """
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            error_message = (
+                _(
+                    """
+Context: Search objective by my teaching
+Database ID: -
+Problem: The operator %s with the value %s is not supported on My Teaching.
+Solution: Search with = or != and the value True or False
+"""
+                )
+                % (operator, value)
+            )
+            raise UserError(error_message)
+        positive = (operator == "=") == value
+        lines = self._get_my_teaching_lines()
+        scopes = {
+            (line.subject_id.id, line.grade_id.id, line.academic_term_id.id)
+            for line in lines
+        }
+        domains = [
+            [
+                ("subject_id", "=", subject_id),
+                ("grade_id", "=", grade_id),
+                ("academic_term_id", "=", term_id),
+            ]
+            for subject_id, grade_id, term_id in sorted(scopes)
+        ]
+        if positive:
+            result = expression.OR(domains) if domains else [("id", "=", 0)]
+        else:
+            matched = self.browse()
+            if domains:
+                matched = self.sudo().search(expression.OR(domains))
+            result = [("id", "not in", matched.ids)]
+        return result
+
+    def write(self, vals):
+        """Write the objectives, then check the write access again.
+
+        The record rule is checked before the write only, so moving an
+        objective to a learning outcome of another scope would pass.
+        The rule is checked once more after the write.
+
+        :param vals: values to write
+        :return: ``True``
+        :raises AccessError: when the objective is out of the scope of
+            the user after the write.
+        """
+        result = super().write(vals)
+        self.invalidate_cache(["is_my_teaching"])
+        self.check_access_rule("write")
+        return result

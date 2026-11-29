@@ -19,6 +19,7 @@ from . import (  # noqa: F401
     test_school_score_sheet_component_access,
     test_school_subject,
     test_school_subject_outcome,
+    test_school_subject_outcome_objective_access,
     test_school_teaching_assignment,
     test_school_teaching_assignment_access,
     test_school_teaching_assignment_group,
@@ -35,5 +36,6 @@ from . import (  # noqa: F401
     test_ui_school_score_sheet,
     test_ui_school_subject,
     test_ui_school_subject_outcome,
+    test_ui_school_subject_outcome_objective,
     test_ui_school_teaching_assignment,
 )
