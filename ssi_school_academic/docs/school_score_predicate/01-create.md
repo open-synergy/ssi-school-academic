@@ -27,13 +27,17 @@
    - **Description**: Enter the meaning of the predicate (e.g. "Very Good").
    - **Minimum Score** _(required)_: Enter the lowest score, from 0 to 100, that earns
      the predicate.
+   - **Needs Improvement**: Tick it when the predicate means the student still needs
+     improvement (e.g. "C", or "C" and "D" on a scale that goes down to "D").
 6. Click **Save**.
 
 ## Post-Condition
 
 - A new Score Predicate record is created and active.
-- Each Predicate Line is saved with the table. A Minimum Score can appear on only one
-  line of a table and must be between 0 and 100, otherwise saving is rejected with an
-  error message.
+- Each Predicate Line is saved with the table, together with its **Needs Improvement**
+  mark. The mark decides how the learning objectives that earn the predicate are written
+  on the report card (see `docs/school_report_card/09-refill-learning-objective.md`). A
+  Minimum Score can appear on only one line of a table and must be between 0 and 100,
+  otherwise saving is rejected with an error message.
 - A Grade can belong to only one active Score Predicate table, otherwise saving is
   rejected with an error message.

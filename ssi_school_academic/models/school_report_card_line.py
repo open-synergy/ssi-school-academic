@@ -90,10 +90,13 @@ class SchoolReportCardLine(models.Model):
     )
     learning_objective = fields.Text(
         string="Learning Objective Achievement",
-        help="Description of the learning objectives the student "
-        "achieved. It is filled from the learning objectives of the "
-        "daily tests and assignments that were scored, and it can still "
-        "be edited by hand. Computing the scores only fills an empty "
+        help="Sentences about the learning objectives of the student. "
+        "It is filled from the learning objectives of the daily tests "
+        "and assignments that were scored: the average score of each "
+        "objective earns a predicate, and one sentence is written per "
+        "predicate, from the highest. The predicates marked as needing "
+        "improvement share one last sentence. The text can still be "
+        "edited by hand. Computing the scores only fills an empty "
         "text; the Refill Learning Objective button overwrites it.",
     )
 
@@ -241,18 +244,18 @@ Solution: Remove the duplicate line
             )
         return commands
 
-    def _get_learning_objective_text(self):
-        """Build the learning objective text from the scored cells.
+    def _get_objective_scores(self):
+        """Collect the score of the student for each learning objective.
 
-        Takes the learning objectives chosen on the daily test and
-        assignment components that the student was scored for, in the
-        locked columns of the score sheets. Each objective appears once, in the
-        order of the objectives, one description per line. A subject
-        without such a cell gives an empty text.
+        Reads the scored cells of the daily test and assignment columns
+        that are locked, on the score sheets that are not cancelled. The
+        score of an objective is the average of the scores of the cells
+        whose column carries that objective. An objective without such a
+        cell is not in the result.
 
-        :return: the descriptions separated by new lines, or an empty
-            string.
-        :rtype: str
+        :return: average score per objective,
+            ``{objective_record: score}``.
+        :rtype: dict
         """
         self.ensure_one()
         sheet_lines = (
@@ -263,17 +266,119 @@ Solution: Remove the duplicate line
                 + [("component_id.category", "in", ["daily_test", "assignment"])]
             )
         )
-        cells = {(sl.sheet_id.id, sl.component_id.id) for sl in sheet_lines}
-        components = (
+        cell_scores = {}
+        for sheet_line in sheet_lines:
+            key = (sheet_line.sheet_id.id, sheet_line.component_id.id)
+            cell_scores.setdefault(key, []).append(sheet_line.score)
+        columns = (
             self.env["school_score_sheet_component"]
             .sudo()
             .search([("sheet_id", "in", sheet_lines.mapped("sheet_id").ids)])
         )
-        objectives = components.filtered(
-            lambda c: (c.sheet_id.id, c.component_id.id) in cells
-        ).mapped("objective_ids")
-        objectives = objectives.sorted(key=lambda o: (o.sequence, o.id))
-        return "\n".join(objectives.mapped("description"))
+        objective_scores = {}
+        for column in columns:
+            scores = cell_scores.get((column.sheet_id.id, column.component_id.id))
+            if not scores:
+                continue
+            for objective in column.objective_ids:
+                objective_scores.setdefault(objective, []).extend(scores)
+        return {
+            objective: sum(scores) / len(scores)
+            for objective, scores in objective_scores.items()
+        }
+
+    def _join_objective_descriptions(self, objectives):
+        """Join the descriptions of learning objectives into one phrase.
+
+        Each description is cut of the spaces at its edges and of one
+        dot at its end. One description stays as it is, two are joined
+        by "and", and three or more by commas with "and" before the
+        last. The words follow the language of the user.
+
+        :param objectives: objectives to describe, in the order to print.
+        :type objectives: list of ``school_subject_outcome_objective``
+            records
+        :return: the phrase, or an empty string when nothing is left.
+        :rtype: str
+        """
+        self.ensure_one()
+        descriptions = []
+        for objective in objectives:
+            description = (objective.description or "").strip()
+            if description.endswith("."):
+                description = description[:-1].rstrip()
+            if description:
+                descriptions.append(description)
+        if not descriptions:
+            return ""
+        if len(descriptions) == 1:
+            return descriptions[0]
+        if len(descriptions) == 2:
+            return _("%(first)s and %(last)s") % {
+                "first": descriptions[0],
+                "last": descriptions[1],
+            }
+        return _("%(items)s, and %(last)s") % {
+            "items": ", ".join(descriptions[:-1]),
+            "last": descriptions[-1],
+        }
+
+    def _get_learning_objective_text(self):
+        """Build the learning objective sentences from the scored cells.
+
+        The score of each objective comes from
+        ``_get_objective_scores`` and earns a predicate line of the
+        active predicate table of the grade. The objectives are grouped
+        by predicate line, from the highest minimum score. A group whose
+        line is not marked as needing improvement gives one sentence;
+        the groups that are marked give one last sentence together.
+        An objective without a matching predicate line is left out. A
+        subject without a scored objective gives an empty text.
+
+        :return: the sentences separated by one space, or an empty
+            string.
+        :rtype: str
+        """
+        self.ensure_one()
+        objective_scores = self._get_objective_scores()
+        table = (
+            self.env["school_score_predicate"]
+            .sudo()
+            ._get_predicate_for_grade(self.report_card_id.grade_id)
+        )
+        if not objective_scores or not table:
+            return ""
+        grouped = {}
+        for objective in sorted(
+            objective_scores, key=lambda record: (record.sequence, record.id)
+        ):
+            line = table.get_predicate_line(objective_scores[objective])
+            if line:
+                grouped.setdefault(line, []).append(objective)
+        sentences = []
+        improving = []
+        for line in table.line_ids.sorted("min_score", reverse=True):
+            objectives = grouped.get(line)
+            if not objectives:
+                continue
+            if line.needs_improvement:
+                improving.extend(objectives)
+                continue
+            predicate = (line.description or "").strip().lower() or line.name
+            phrase = self._join_objective_descriptions(objectives)
+            if phrase:
+                sentences.append(
+                    _("The student is already %(predicate)s in %(objectives)s.")
+                    % {"predicate": predicate, "objectives": phrase}
+                )
+        improving.sort(key=lambda record: (record.sequence, record.id))
+        phrase = self._join_objective_descriptions(improving)
+        if phrase:
+            sentences.append(
+                _("The student still needs improvement in %(objectives)s.")
+                % {"objectives": phrase}
+            )
+        return " ".join(sentences)
 
     def _refill_learning_objective(self, overwrite):
         """Fill the learning objective text of the lines.

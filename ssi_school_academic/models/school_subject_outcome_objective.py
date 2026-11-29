@@ -40,8 +40,10 @@ class SchoolSubjectOutcomeObjective(models.Model):
     description = fields.Text(
         string="Description",
         required=True,
-        help="Description of the learning objective. It is printed as "
-        "the learning objective achievement of the report card.",
+        help="Description of the learning objective. The learning "
+        "objective achievement of the report card names the objective "
+        "with it, after the spaces at both ends and one dot at the end "
+        "are removed, so write it as a phrase that fits in a sentence.",
     )
     subject_id = fields.Many2one(
         string="Subject",
