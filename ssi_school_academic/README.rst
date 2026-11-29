@@ -35,6 +35,19 @@ assignments of a term can be copied to the next term, a new score sheet of a
 teacher is filled with the teacher and the classes and subjects of the main
 lines, and an assistant teacher may read, but never change, the score sheet of
 the homeroom and subject assisted.
+The co-curricular part of the report card is assessed on eight dimensions
+that the module ships (Faith and Piety, Citizenship, Critical Reasoning,
+Creativity, Collaboration, Independence, Health and Communication). A school
+keeps the co-curricular modules of a grade, an academic term and a term type
+as master data. The homeroom teacher fills one co-curricular assessment per
+homeroom, term type and module: the description of each dimension and the
+predicate (Very Good, Good, Fair, Poor) of every student in every dimension,
+finished through approval. When the scores of a report card are computed, an
+empty Co-Curricular tab is filled with one sentence per assessment that is
+done, for the same homeroom and the term type of the report card. A user in
+the data ownership group *Homeroom Teacher* reaches only the assessments of the
+homeroom led by the teacher linked to that user; the *Company* group implies
+it and keeps its reach.
 
 
 Work Instruction
@@ -82,6 +95,18 @@ Work Instruction
 * `Cancel School Report Card <docs/school_report_card/07-cancel.html>`_
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
+* `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
+* `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
+* `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_
+* `Create Co-Curricular <docs/school_co_curricular/01-create.html>`_
+* `Edit Co-Curricular <docs/school_co_curricular/02-edit.html>`_
+* `Archive Co-Curricular <docs/school_co_curricular/03-archive.html>`_
+* `Create School Co-Curricular Assessment <docs/school_co_curricular_assessment/01-create.html>`_
+* `Generate Lines of School Co-Curricular Assessment <docs/school_co_curricular_assessment/02-generate-lines.html>`_
+* `Confirm School Co-Curricular Assessment <docs/school_co_curricular_assessment/03-confirm.html>`_
+* `Approve School Co-Curricular Assessment <docs/school_co_curricular_assessment/04-approve.html>`_
+* `Reject School Co-Curricular Assessment <docs/school_co_curricular_assessment/05-reject.html>`_
+* `Cancel School Co-Curricular Assessment <docs/school_co_curricular_assessment/06-cancel.html>`_
 
 
 Installation

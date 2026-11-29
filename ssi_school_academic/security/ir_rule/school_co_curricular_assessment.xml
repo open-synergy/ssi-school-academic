@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_co_curricular_assessment_internal_user_rule" model="ir.rule">
+    <field name="name">School Co-Curricular Assessment - Internal Users</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[
+      ('user_id','=',user.id),
+    ]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_co_curricular_assessment_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Co-Curricular Assessment - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_co_curricular_assessment_homeroom_teacher_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_co_curricular_assessment_company_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Co-Curricular Assessment - Responsible to company data</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_co_curricular_assessment_company_group'))]"
+        />
+    <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_co_curricular_assessment_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Co-Curricular Assessment - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_co_curricular_assessment_company_child_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_co_curricular_assessment_all_rule" model="ir.rule">
+    <field name="name">School Co-Curricular Assessment - All</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_co_curricular_assessment_all_group'))]"
+        />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+</odoo>

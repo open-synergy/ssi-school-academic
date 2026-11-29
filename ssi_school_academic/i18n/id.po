@@ -403,6 +403,7 @@ msgstr ""
 "Solusi: Minta administrator menambahkan Anda ke grup Penampil raport\n"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__name
@@ -471,9 +472,13 @@ msgstr "Hari Tidak Hadir"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__academic_term_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__academic_term_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__academic_term_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__academic_term_id
@@ -487,6 +492,7 @@ msgstr "Periode Akademik"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__academic_year_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__academic_year_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__academic_year_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__academic_year_id
@@ -529,6 +535,9 @@ msgid "Academic year of the selected Enrollment."
 msgstr "Tahun pelajaran dari pendaftaran yang dipilih."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_needaction
@@ -541,6 +550,8 @@ msgid "Action Needed"
 msgstr "Perlu Tindakan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__active
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__active
@@ -550,6 +561,7 @@ msgid "Active"
 msgstr "Aktif"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__active_approval_ids
@@ -557,6 +569,7 @@ msgid "Active Approvals"
 msgstr "Persetujuan Aktif"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__active_approver_partner_ids
@@ -564,6 +577,7 @@ msgid "Active Partners"
 msgstr "Mitra Aktif"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__active_approver_user_ids
@@ -571,6 +585,9 @@ msgid "Active Users"
 msgstr "Pengguna Aktif"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_ids
@@ -590,6 +607,9 @@ msgid "Activity"
 msgstr "Kegiatan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_exception_decoration
@@ -602,6 +622,9 @@ msgid "Activity Exception Decoration"
 msgstr "Dekorasi Pengecualian Aktivitas"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_state
@@ -614,6 +637,9 @@ msgid "Activity State"
 msgstr "Status Aktivitas"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_type_icon
@@ -632,6 +658,7 @@ msgid "Address"
 msgstr "Alamat"
 
 #. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_all_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_all_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_all_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_all_group
@@ -639,6 +666,7 @@ msgid "All"
 msgstr "Semua"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__allowed_policy_template_ids
@@ -658,6 +686,7 @@ msgid "Applicable Grades"
 msgstr "Tingkat yang Berlaku"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__approval_template_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__approval_template_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__approval_template_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__approval_template_id
@@ -665,6 +694,7 @@ msgid "Approval Configuration"
 msgstr "Konfigurasi Persetujuan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__approval_template_id
@@ -672,6 +702,7 @@ msgid "Approval Template"
 msgstr "Templat Persetujuan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__approval_ids
@@ -679,6 +710,7 @@ msgid "Approvals"
 msgstr "Persetujuan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__approve_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__approve_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__approve_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__approve_ok
@@ -691,6 +723,7 @@ msgstr ""
 "mengeksekusi tombol 'Setujui'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__approved
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approved
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approved
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__approved
@@ -709,6 +742,9 @@ msgid "At least one main subject is required."
 msgstr "Setidaknya satu mata pelajaran utama wajib diisi."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_attachment_count
@@ -777,6 +813,7 @@ msgid "Calculation"
 msgstr "Perhitungan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__approve_ok
@@ -784,6 +821,7 @@ msgid "Can Approve"
 msgstr "Dapat Menyetujui"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__cancel_ok
@@ -796,6 +834,7 @@ msgid "Can Compute Scores"
 msgstr "Dapat Menghitung Nilai"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__confirm_ok
@@ -803,6 +842,7 @@ msgid "Can Confirm"
 msgstr "Dapat Mengonfirmasi"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__done_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__done_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__done_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__done_ok
@@ -810,12 +850,14 @@ msgid "Can Finished"
 msgstr "Dapat Diselesaikan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__generate_lines_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__generate_lines_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__generate_lines_ok
 msgid "Can Generate Lines"
 msgstr "Dapat Membuat Baris"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__manual_number_ok
@@ -823,6 +865,7 @@ msgid "Can Input Manual Document Number"
 msgstr "Dapat Memasukkan Nomor Dokumen Manual"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__reject_ok
@@ -830,6 +873,7 @@ msgid "Can Reject"
 msgstr "Dapat Menolak"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__restart_ok
@@ -837,6 +881,7 @@ msgid "Can Restart"
 msgstr "Dapat Memulai Ulang"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__restart_approval_ok
@@ -849,6 +894,7 @@ msgid "Cancel"
 msgstr "Batal"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__cancel_reason_id
@@ -856,6 +902,7 @@ msgid "Cancel Reason"
 msgstr "Alasan Pembatalan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__cancel_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__cancel_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__cancel_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__cancel_ok
@@ -868,6 +915,7 @@ msgstr ""
 "'Batal'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__cancel
@@ -947,13 +995,17 @@ msgstr "Klasifikasi"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__co_curricular_id
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_group
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 #, python-format
 msgid "Co-Curricular"
 msgstr "Kokurikuler"
 
 #. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_action
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__co_curricular_ids
+#: model:ir.ui.menu,name:ssi_school_academic.school_co_curricular_menu
 msgid "Co-Curriculars"
 msgstr "Kokurikuler"
 
@@ -968,6 +1020,8 @@ msgid "Co-curricular themes written by hand."
 msgstr "Tema kokurikuler yang ditulis manual."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__code
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__code
@@ -983,8 +1037,10 @@ msgid "Columns"
 msgstr "Kolom"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__company_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__company_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__company_id
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_company_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_group
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__company_id
@@ -994,6 +1050,7 @@ msgid "Company"
 msgstr "Perusahaan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__company_partner_id
@@ -1001,6 +1058,7 @@ msgid "Company Partner"
 msgstr "Mitra Perusahaan"
 
 #. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_company_child_group
@@ -1008,6 +1066,7 @@ msgid "Company and All Child Companies"
 msgstr "Perusahaan dan Semua Anak Perusahaan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__company_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__company_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__company_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__company_id
@@ -1042,6 +1101,7 @@ msgid "Compute Scores"
 msgstr "Hitung Nilai"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__confirm_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__confirm_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__confirm_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__confirm_ok
@@ -1058,6 +1118,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__create_uid
@@ -1081,6 +1144,9 @@ msgstr "Dibuat oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__create_date
@@ -1114,6 +1180,7 @@ msgid "Daily Test"
 msgstr "Ulangan Harian"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__date
 msgid "Date"
 msgstr "Tanggal"
@@ -1146,6 +1213,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__description
@@ -1169,6 +1237,9 @@ msgstr "Tampilan"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__display_name
@@ -1194,6 +1265,7 @@ msgid "Displayed Columns"
 msgstr "Kolom yang Ditampilkan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__done
@@ -1201,6 +1273,7 @@ msgid "Done"
 msgstr "Selesai"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__done_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__done_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__done_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__done_ok
@@ -1213,6 +1286,7 @@ msgstr ""
 "tombol 'Selesai'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__draft
@@ -1221,6 +1295,7 @@ msgstr "Draf"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__enrollment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__enrollment_id
 msgid "Enrollment"
@@ -1279,6 +1354,8 @@ msgid "Extracurriculars"
 msgstr "Ekstrakurikuler"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular__term_type__final
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__term_type__final
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card_type__term_type__final
 msgid "Final"
 msgstr "Akhir"
@@ -1316,6 +1393,9 @@ msgstr ""
 "tidak diketik manual."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_follower_ids
@@ -1328,6 +1408,9 @@ msgid "Followers"
 msgstr "Pengikut"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_channel_ids
@@ -1340,6 +1423,9 @@ msgid "Followers (Channels)"
 msgstr "Pengikut (Saluran)"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_partner_ids
@@ -1352,6 +1438,9 @@ msgid "Followers (Partners)"
 msgstr "Pengikut (Mitra)"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__activity_type_icon
@@ -1364,6 +1453,7 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome mis. fa-tasks"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__note
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__note
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__note
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__note
@@ -1386,16 +1476,20 @@ msgid "General Subjects"
 msgstr "Kelompok Mata Pelajaran Umum"
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid "Generate Lines"
 msgstr "Buat Baris"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__grade_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__grade_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_main_subject_view_search
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__grade_id
@@ -1407,8 +1501,10 @@ msgstr "Tingkat"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__grade_class_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__grade_class_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__grade_class_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__grade_class_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__grade_class_id
@@ -1473,6 +1569,8 @@ msgstr ""
 "untuk salah satu tingkat ini."
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_main_subject_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_search
@@ -1509,12 +1607,14 @@ msgid "Has Score"
 msgstr "Memiliki Nilai"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__homeroom_id
 msgid "Homeroom"
 msgstr "Wali Kelas"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group
 #, python-format
 msgid "Homeroom Teacher"
 msgstr "Wali Kelas"
@@ -1536,6 +1636,9 @@ msgstr "Wali kelas dari pendaftaran yang dipilih."
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__id
@@ -1556,6 +1659,9 @@ msgid "ID"
 msgstr "ID"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_exception_icon
@@ -1568,6 +1674,9 @@ msgid "Icon"
 msgstr "Ikon"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__activity_exception_icon
@@ -1580,6 +1689,12 @@ msgid "Icon to indicate an exception activity."
 msgstr "Ikon untuk menunjukkan aktivitas pengecualian."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_unread
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_unread
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_needaction
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__message_needaction
@@ -1600,6 +1715,9 @@ msgid "If checked, new messages require your attention."
 msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_has_error
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_has_error
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__message_has_error
@@ -1612,6 +1730,9 @@ msgid "If checked, some messages have a delivery error."
 msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_is_follower
@@ -1657,6 +1778,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular____last_update
@@ -1681,6 +1805,9 @@ msgstr "Terakhir Diubah pada"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__write_uid
@@ -1704,6 +1831,9 @@ msgstr "Terakhir Diperbarui oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__write_date
@@ -1758,6 +1888,9 @@ msgid "Lowest score, from 0 to 100, that earns this predicate."
 msgstr "Nilai terendah, dari 0 sampai 100, yang memperoleh predikat ini."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_main_attachment_id
@@ -1777,6 +1910,7 @@ msgid "Main Subjects"
 msgstr "Mata Pelajaran Utama"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__manual_number_ok
@@ -1789,6 +1923,8 @@ msgstr ""
 "nomor dokumen"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__active
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_component__active
@@ -1808,6 +1944,8 @@ msgstr ""
 "diperlukan,\\ntetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__code
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_component__code
@@ -1832,6 +1970,9 @@ msgid "Meaning of the predicate, e.g. Very Good."
 msgstr "Makna predikat, misalnya Sangat Baik."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_has_error
@@ -1844,6 +1985,9 @@ msgid "Message Delivery error"
 msgstr "Kesalahan Pengiriman Pesan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_ids
@@ -1856,6 +2000,8 @@ msgid "Messages"
 msgstr "Pesan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular__term_type__mid_term
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__term_type__mid_term
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card_type__term_type__mid_term
 msgid "Mid-Term"
 msgstr "Tengah Semester"
@@ -1910,6 +2056,9 @@ msgstr ""
 "Nilai minimum (KKM) mata pelajaran, satu baris per tingkat yang berlaku."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__my_activity_date_deadline
@@ -1929,6 +2078,8 @@ msgstr "NUPTK"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__name
@@ -1960,6 +2111,7 @@ msgid "National Student ID (NISN)"
 msgstr "Nomor Induk Siswa Nasional (NISN)"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__need_validation
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__need_validation
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__need_validation
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__need_validation
@@ -1967,6 +2119,9 @@ msgid "Need Validation"
 msgstr "Perlu Validasi"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_date_deadline
@@ -1979,6 +2134,9 @@ msgid "Next Activity Deadline"
 msgstr "Batas Waktu Aktivitas Berikutnya"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_summary
@@ -1991,6 +2149,9 @@ msgid "Next Activity Summary"
 msgstr "Ringkasan Aktivitas Berikutnya"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_type_id
@@ -2003,6 +2164,7 @@ msgid "Next Activity Type"
 msgstr "Jenis Aktivitas Berikutnya"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__next_approval_ids
@@ -2022,6 +2184,9 @@ msgid "No."
 msgstr "No."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__note
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__note
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__note
@@ -2044,6 +2209,9 @@ msgid "Notes"
 msgstr "Catatan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_needaction_counter
@@ -2071,6 +2239,9 @@ msgid "Number of days the student was absent without a reason."
 msgstr "Jumlah hari siswa tidak hadir tanpa keterangan."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_has_error_counter
@@ -2083,6 +2254,9 @@ msgid "Number of errors"
 msgstr "Jumlah kesalahan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__message_needaction_counter
@@ -2095,6 +2269,9 @@ msgid "Number of messages which requires an action"
 msgstr "Jumlah pesan yang memerlukan tindakan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__message_has_error_counter
@@ -2112,6 +2289,9 @@ msgid "Number of the row on the ledger."
 msgstr "Nomor baris pada leger."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__message_unread_counter
@@ -2165,6 +2345,7 @@ msgid "Parent Response"
 msgstr "Tanggapan Orang Tua/Wali Murid"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__company_partner_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__company_partner_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__company_partner_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__company_partner_id
@@ -2201,6 +2382,7 @@ msgid "Phase"
 msgstr "Fase"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__policy_template_id
@@ -2213,6 +2395,7 @@ msgid "Policy that determines whether the Compute Scores button is visible."
 msgstr "Kebijakan yang menentukan apakah tombol Hitung Nilai terlihat."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__generate_lines_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__generate_lines_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__generate_lines_ok
 msgid "Policy that determines whether the Generate Lines button is visible."
@@ -2229,6 +2412,7 @@ msgid "Position of the column on the ledger."
 msgstr "Posisi kolom pada leger."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__predicate
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__predicate_line_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__name
 msgid "Predicate"
@@ -2320,6 +2504,7 @@ msgstr ""
 "peringkat dan ditampilkan sebagai tanda strip."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__reject_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__reject_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__reject_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__reject_ok
@@ -2332,8 +2517,10 @@ msgstr ""
 "mengeksekusi tombol 'Tolak'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__rejected
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__rejected
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__rejected
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__reject
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__rejected
@@ -2407,6 +2594,7 @@ msgid "Response of the parent or guardian printed on the report card."
 msgstr "Tanggapan orang tua/wali murid yang dicetak pada raport."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__user_id
@@ -2414,6 +2602,9 @@ msgid "Responsible"
 msgstr "Penanggung Jawab"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__activity_user_id
@@ -2426,6 +2617,7 @@ msgid "Responsible User"
 msgstr "Pengguna Penanggung Jawab"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__restart_approval_ok
@@ -2438,6 +2630,7 @@ msgstr ""
 "dan menjalankan tombol 'Mulai Ulang Persetujuan'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__restart_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__restart_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__restart_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__restart_ok
@@ -2450,6 +2643,7 @@ msgstr ""
 "tombol 'Mulai Ulang'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__reviewer_id
@@ -2674,6 +2868,8 @@ msgid "Scored"
 msgstr "Sudah Dinilai"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__score_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid "Scores"
 msgstr "Nilai"
@@ -2687,6 +2883,8 @@ msgstr "Semester"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__sequence
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__sequence
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__sequence
 msgid "Sequence"
@@ -2741,6 +2939,7 @@ msgid "Sick Days"
 msgstr "Hari Sakit"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__state
@@ -2748,6 +2947,9 @@ msgid "State"
 msgstr "Status"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__activity_state
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__activity_state
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__activity_state
@@ -2770,6 +2972,7 @@ msgstr ""
 #. openerp-web
 #: code:addons/ssi_school_academic/static/src/js/score_grid_renderer.js:0
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__student_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__student_id
 #, python-format
@@ -2804,6 +3007,7 @@ msgid "Student of the enrollment."
 msgstr "Siswa dari pendaftaran."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_line__student_id
 msgid "Student of the selected Enrollment."
@@ -2923,12 +3127,17 @@ msgid "Teaching hours per week every teacher of this school must carry. It is us
 msgstr "Jam pelajaran (JP) per minggu yang wajib diampu setiap guru sekolah ini. Dipakai rekap beban JP pada Manpower Planning. Nol berarti tidak ditetapkan, sehingga rekap tidak menilai kekurangan atau kelebihan JP."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__term_type
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__term_type
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__term_type
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_search
 msgid "Term Type"
 msgstr "Jenis Periode"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__theme
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__theme
 msgid "Theme"
 msgstr "Tema"
@@ -2978,6 +3187,7 @@ msgid "Total Weight"
 msgstr "Total Bobot"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__name
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__name
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__name
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__name
@@ -3000,6 +3210,9 @@ msgstr ""
 "\\n* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__activity_exception_decoration
@@ -3017,6 +3230,9 @@ msgid "Type of the report cards whose scores fill the ledger."
 msgstr "Jenis raport yang nilainya mengisi leger."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_unread
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_unread
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_unread
@@ -3029,6 +3245,9 @@ msgid "Unread Messages"
 msgstr "Pesan yang Belum Dibaca"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__message_unread_counter
@@ -3041,6 +3260,7 @@ msgid "Unread Messages Counter"
 msgstr "Penghitung Pesan yang Belum Dibaca"
 
 #. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_user_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_user_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_user_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_user_group
@@ -3048,6 +3268,7 @@ msgid "User"
 msgstr "Pengguna"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__user_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__user_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__user_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__user_id
@@ -3063,6 +3284,7 @@ msgstr ""
 "yang memulai pembuatan dokumen.\\n  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__reviewer_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__reviewer_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__reviewer_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__reviewer_id
@@ -3075,6 +3297,7 @@ msgstr ""
 "dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__active_approver_user_ids
@@ -3082,6 +3305,7 @@ msgid "Users that can approve/reject document"
 msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
 
 #. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_validator_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_validator_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_validator_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_validator_group
@@ -3089,6 +3313,7 @@ msgid "Validator"
 msgstr "Validator"
 
 #. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_viewer_group
@@ -3107,6 +3332,7 @@ msgid "Vocational Subjects"
 msgstr "Kelompok Mata Pelajaran Kejuruan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__confirm
@@ -3114,6 +3340,9 @@ msgid "Waiting for Approval"
 msgstr "Menunggu Persetujuan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__website_message_ids
@@ -3126,6 +3355,9 @@ msgid "Website Messages"
 msgstr "Pesan Situs Web"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__website_message_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__website_message_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__website_message_ids
@@ -3172,6 +3404,7 @@ msgid "Without Reason"
 msgstr "Tanpa Keterangan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__state
@@ -3628,6 +3861,7 @@ msgstr ""
 "guru."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__grade_class_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__grade_class_id
 msgid "Grade class of the selected Homeroom."
 msgstr "Kelas tingkat dari Wali Kelas yang dipilih."
@@ -4385,3 +4619,349 @@ msgstr ""
 "ID Basis Data: -\n"
 "Masalah: Operator %s dengan nilai %s tidak didukung pada Pengajaran Saya.\n"
 "Solusi: Cari dengan = atau != dan nilai True atau False\n"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_dimension
+msgid "School Co-Curricular Dimension"
+msgstr "Dimensi Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_dimension__sequence
+msgid "Order of the dimension in the assessment and in the sentence written on the report card."
+msgstr "Urutan dimensi pada penilaian dan pada kalimat yang ditulis di Raport."
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular
+msgid "School Co-Curricular"
+msgstr "Modul Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__theme
+msgid "Theme the module belongs to. It is printed before the title of the module on the report card."
+msgstr "Tema yang menaungi modul. Ditampilkan sebelum judul modul pada Raport."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__grade_id
+msgid "Grade the module is made for."
+msgstr "Tingkat yang dituju oleh modul."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__academic_term_id
+msgid "Academic term the module is run in."
+msgstr "Periode akademik tempat modul dijalankan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__term_type
+msgid "Kind of report the module is assessed for: Mid-Term = mid-term report card, Final = end-of-term report card."
+msgstr "Jenis Raport tempat modul dinilai: Tengah Semester = Raport tengah semester, Akhir = Raport akhir semester."
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment
+#: model:ir.module.category,name:ssi_school_academic.school_co_curricular_assessment_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic.school_co_curricular_assessment_workflow_module_category
+msgid "School Co-Curricular Assessment"
+msgstr "Penilaian Kokurikuler Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__date
+msgid "Date of the assessment. It is also the date the document number is generated from."
+msgstr "Tanggal penilaian. Tanggal ini juga menjadi dasar pembuatan nomor dokumen."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__homeroom_id
+msgid "Open homeroom that is assessed. The students are the open enrollments of this homeroom."
+msgstr "Rombel terbuka yang dinilai. Siswanya adalah pendaftaran terbuka pada rombel ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__academic_year_id
+msgid "Academic year of the selected Homeroom."
+msgstr "Tahun pelajaran dari Rombel yang dipilih."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__academic_term_id
+msgid "Academic term of the selected Homeroom."
+msgstr "Periode akademik dari Rombel yang dipilih."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__grade_id
+msgid "Grade of the selected Homeroom."
+msgstr "Tingkat dari Rombel yang dipilih."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__term_type
+msgid "Kind of report card the assessment is read by: Mid-Term = mid-term report card, Final = end-of-term report card."
+msgstr "Jenis Raport yang membaca penilaian: Tengah Semester = Raport tengah semester, Akhir = Raport akhir semester."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__co_curricular_id
+msgid "Co-curricular module that is assessed. It must be a module of the grade, the term and the term type."
+msgstr "Modul kokurikuler yang dinilai. Harus modul dari tingkat, periode akademik, dan jenis periode yang sama."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__dimension_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
+msgid "Dimensions"
+msgstr "Dimensi"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__dimension_ids
+msgid "Dimensions that are graded, with the description the homeroom teacher writes for each of them."
+msgstr "Dimensi yang dinilai, beserta deskripsi yang ditulis wali kelas untuk tiap dimensi."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__score_ids
+msgid "Predicate of every student in every dimension."
+msgstr "Predikat setiap siswa pada setiap dimensi."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment\n"
+"Context: Change assessment\n"
+"Database ID: %s\n"
+"Problem: The assessment can only be changed in draft state.\n"
+"Solution: Restart the document before changing it\n"
+msgstr ""
+"\n"
+"Dokumen: Penilaian Kokurikuler Sekolah\n"
+"Konteks: Ubah penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Penilaian hanya dapat diubah pada status draf.\n"
+"Solusi: Mulai ulang dokumen sebelum mengubahnya\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment\n"
+"Context: Save assessment\n"
+"Database ID: %s\n"
+"Problem: The homeroom already has an assessment for this term type and co-curricular.\n"
+"Solution: Cancel the other assessment or choose another co-curricular\n"
+msgstr ""
+"\n"
+"Dokumen: Penilaian Kokurikuler Sekolah\n"
+"Konteks: Simpan penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Rombel sudah memiliki penilaian untuk jenis periode dan kokurikuler ini.\n"
+"Solusi: Batalkan penilaian lainnya atau pilih kokurikuler lain\n"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_dimension
+msgid "School Co-Curricular Assessment Dimension"
+msgstr "Dimensi Penilaian Kokurikuler Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
+msgid "# Assessment"
+msgstr "# Penilaian"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
+msgid "Assessment this line belongs to."
+msgstr "Penilaian tempat baris ini berada."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__dimension_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__dimension_id
+msgid "Dimension"
+msgstr "Dimensi"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__dimension_id
+msgid "Dimension that is graded."
+msgstr "Dimensi yang dinilai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__sequence
+msgid "Order of the selected Dimension."
+msgstr "Urutan dari Dimensi yang dipilih."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__description
+msgid "What the students did in the dimension. It completes the sentence written on the report card."
+msgstr "Apa yang dilakukan siswa pada dimensi ini. Menjadi pelengkap kalimat yang ditulis di Raport."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_dimension.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Dimension\n"
+"Context: Save assessment dimension\n"
+"Database ID: %s\n"
+"Problem: The dimension is already listed in this assessment.\n"
+"Solution: Remove the duplicate line\n"
+msgstr ""
+"\n"
+"Dokumen: Dimensi Penilaian Kokurikuler Sekolah\n"
+"Konteks: Simpan dimensi penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Dimensi sudah terdaftar pada penilaian ini.\n"
+"Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_score
+msgid "School Co-Curricular Assessment Score"
+msgstr "Nilai Penilaian Kokurikuler Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__enrollment_id
+msgid "Enrollment of the student that is graded."
+msgstr "Pendaftaran siswa yang dinilai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__dimension_id
+msgid "Dimension the student is graded in."
+msgstr "Dimensi tempat siswa dinilai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate
+msgid "Grade of the student in the dimension. Empty means the student is not graded in it."
+msgstr "Predikat siswa pada dimensi. Kosong berarti siswa tidak dinilai pada dimensi ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_score__predicate__very_good
+msgid "Very Good"
+msgstr "Sangat Baik"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_score__predicate__good
+msgid "Good"
+msgstr "Baik"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_score__predicate__fair
+msgid "Fair"
+msgstr "Cukup"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_score__predicate__poor
+msgid "Poor"
+msgstr "Kurang"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Score\n"
+"Context: Save assessment score\n"
+"Database ID: %s\n"
+"Problem: The student is already graded in this dimension.\n"
+"Solution: Remove the duplicate line\n"
+msgstr ""
+"\n"
+"Dokumen: Nilai Penilaian Kokurikuler Sekolah\n"
+"Konteks: Simpan nilai penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa sudah dinilai pada dimensi ini.\n"
+"Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "Student %s has not received a co-curricular assessment yet."
+msgstr "Ananda %s belum mendapatkan penilaian kokurikuler."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "is very good at %s"
+msgstr "sudah sangat baik dalam %s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "is good at %s"
+msgstr "sudah baik dalam %s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "is fairly capable at %s"
+msgstr "cukup mampu dalam %s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "needs guidance in %s"
+msgstr "perlu bimbingan dalam %s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+msgid " and "
+msgstr " dan "
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid "Student %s"
+msgstr "Ananda %s"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
+msgid "This replaces every dimension line and every score line with the dimensions and the students of the homeroom. Continue?"
+msgstr "Tindakan ini mengganti setiap baris dimensi dan baris nilai dengan dimensi dan siswa pada rombel. Lanjutkan?"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_dimension_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_co_curricular_dimension_menu
+msgid "Co-Curricular Dimensions"
+msgstr "Dimensi Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_assessment_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_co_curricular_assessment_menu
+msgid "Co-Curricular Assessments"
+msgstr "Penilaian Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_co_curricular_dimension_group
+msgid "Co-Curricular Dimension"
+msgstr "Dimensi Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_faith_piety
+msgid "Faith and Piety"
+msgstr "Keimanan dan Ketakwaan"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_citizenship
+msgid "Citizenship"
+msgstr "Kewargaan"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_critical_reasoning
+msgid "Critical Reasoning"
+msgstr "Penalaran Kritis"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_creativity
+msgid "Creativity"
+msgstr "Kreativitas"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_collaboration
+msgid "Collaboration"
+msgstr "Kolaborasi"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_independence
+msgid "Independence"
+msgstr "Kemandirian"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_health
+msgid "Health"
+msgstr "Kesehatan"
+
+#. module: ssi_school_academic
+#: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_communication
+msgid "Communication"
+msgstr "Komunikasi"

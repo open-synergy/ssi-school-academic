@@ -1,0 +1,329 @@
+// Copyright 2026 OpenSynergy Indonesia
+// Copyright 2026 PT. Simetri Sinergi Indonesia
+// License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function (
+    require
+) {
+    "use strict";
+
+    var tour = require("web_tour.tour");
+
+    // Shared navigation block, Flow step 1 of every IK in
+    // docs/school_co_curricular_assessment/: "Open the School > Classroom >
+    // Co-Curricular Assessments menu." App root > Classroom section > leaf.
+    function openList() {
+        return [
+            tour.stepUtils.showAppsMenuItem(),
+            {
+                content: "Open the School app",
+                trigger: '.o_app[data-menu-xmlid="ssi_school.menu_school_root"]',
+            },
+            {
+                content: "Open the Classroom menu",
+                trigger:
+                    '.o_menu_sections [data-menu-xmlid="ssi_school.menu_school_classroom"]',
+            },
+            {
+                content: "Open the Co-Curricular Assessments menu",
+                trigger:
+                    '.o_menu_sections [data-menu-xmlid="ssi_school_academic.school_co_curricular_assessment_menu"]',
+            },
+            {
+                // Gate: wait for the TARGET action to be mounted.
+                content: "Co-Curricular Assessments list is displayed",
+                trigger:
+                    ".o_control_panel .breadcrumb-item.active:contains(Co-Curricular Assessments)",
+                extra_trigger: ".o_list_view",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ];
+    }
+
+    // The search text is the dedicated Co-Curricular module name of the
+    // scenario. Each module owns exactly one assessment, and no scenario
+    // suffix is a prefix of another, so the row is unique in the list.
+    function openRecord(searchText) {
+        return [
+            {
+                content: "Open the record",
+                trigger: ".o_data_row:contains(" + searchText + ") .o_data_cell:first",
+            },
+            {
+                content: "Form is open",
+                trigger: ".o_form_view",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ];
+    }
+
+    function confirmDialog() {
+        return [
+            {
+                content: "Confirm the dialog",
+                trigger: ".modal-footer button.btn-primary",
+                in_modal: true,
+            },
+        ];
+    }
+
+    // IK: docs/school_co_curricular_assessment/01-create.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_create",
+        {test: true, url: "/web"},
+        [].concat(openList(), [
+            {
+                content: "Click New",
+                trigger: ".o_list_button_add",
+                extra_trigger: ".o_list_view",
+            },
+            {
+                content: "Form is open in edit mode",
+                trigger: ".o_form_view.o_form_editable",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Select the Homeroom",
+                trigger: ".o_field_many2one[name='homeroom_id'] input",
+                run: "text TOUR-SCA-HR-001",
+            },
+            {
+                content: "Pick the Homeroom from the dropdown",
+                trigger: ".ui-autocomplete .ui-menu-item a:contains(TOUR-SCA-HR-001)",
+                in_modal: false,
+            },
+            {
+                // The Grade Class is filled by the onchange of the
+                // Homeroom, so wait for it before moving on.
+                content: "The Grade Class follows the Homeroom",
+                trigger:
+                    ".o_field_widget[name='grade_class_id']:contains(TOUR SCA Class)",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Select the Term Type",
+                trigger: "select.o_field_widget[name='term_type']",
+                run: "text Mid-Term",
+            },
+            {
+                content: "Select the Co-Curricular",
+                trigger: ".o_field_many2one[name='co_curricular_id'] input",
+                run: "text TOUR SCA Module CREATE",
+            },
+            {
+                content: "Pick the Co-Curricular from the dropdown",
+                trigger:
+                    ".ui-autocomplete .ui-menu-item a:contains(TOUR SCA Module CREATE)",
+                in_modal: false,
+            },
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+            },
+            {
+                content: "Record is saved",
+                trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Status is Draft",
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ])
+    );
+
+    // IK: docs/school_co_curricular_assessment/02-generate-lines.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_generate_lines",
+        {test: true, url: "/web"},
+        [].concat(
+            openList(),
+            openRecord("TOUR SCA Module GENERATE"),
+            [
+                {
+                    content: "Click the Generate Lines button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_generate_lines']",
+                    extra_trigger: ".o_form_view",
+                },
+            ],
+            confirmDialog(),
+            [
+                {
+                    content: "Open the Dimensions tab",
+                    trigger: ".o_notebook .nav-link:contains(Dimensions)",
+                    extra_trigger: "body:not(:has(.modal))",
+                },
+                {
+                    // Post-Condition: the fixture assessment starts without
+                    // lines, so a row can only appear once the generation ran.
+                    content: "A dimension line is listed",
+                    trigger:
+                        ".o_field_one2many[name='dimension_ids'] .o_data_row:contains(Faith and Piety)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "Open the Scores tab",
+                    trigger: ".o_notebook .nav-link:contains(Scores)",
+                },
+                {
+                    content: "A score line is listed for the student",
+                    trigger:
+                        ".o_field_one2many[name='score_ids'] .o_data_row:contains(TOUR SCA Student)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_co_curricular_assessment/03-confirm.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_confirm",
+        {test: true, url: "/web"},
+        [].concat(
+            openList(),
+            openRecord("TOUR SCA Module CONFIRM"),
+            [
+                {
+                    content: "Click the Confirm button",
+                    trigger: ".o_statusbar_buttons button[name='action_confirm']",
+                    extra_trigger: ".o_form_view",
+                },
+            ],
+            confirmDialog(),
+            [
+                {
+                    content: "Status is Waiting for Approval",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='confirm'].btn-primary",
+                    extra_trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_co_curricular_assessment/04-approve.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_approve",
+        {test: true, url: "/web"},
+        [].concat(
+            openList(),
+            openRecord("TOUR SCA Module APPROVE"),
+            [
+                {
+                    content: "Click the Approve button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_approve_approval']",
+                    extra_trigger: ".o_form_view",
+                },
+            ],
+            confirmDialog(),
+            [
+                {
+                    content: "Status is Done",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='done'].btn-primary",
+                    extra_trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_co_curricular_assessment/05-reject.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_reject",
+        {test: true, url: "/web"},
+        [].concat(
+            openList(),
+            openRecord("TOUR SCA Module REJECT"),
+            [
+                {
+                    content: "Click the Reject button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_reject_approval']",
+                    extra_trigger: ".o_form_view",
+                },
+            ],
+            confirmDialog(),
+            [
+                {
+                    content: "Status is Rejected",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='reject'].btn-primary",
+                    extra_trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_co_curricular_assessment/06-cancel.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_cancel",
+        {test: true, url: "/web"},
+        [].concat(
+            openList(),
+            openRecord("TOUR SCA Module CANCEL"),
+            [
+                // The Cancel button is a `type="action"` button, so its
+                // `name` attribute is a numeric action id in the DOM;
+                // target it by label instead.
+                {
+                    content: "Click the Cancel button",
+                    trigger: ".o_statusbar_buttons button:enabled:contains('Cancel')",
+                    extra_trigger: ".o_form_view",
+                },
+                {
+                    // 14.0: do NOT prefix the trigger with `.modal`.
+                    content: "Select the Cancellation Reason",
+                    trigger:
+                        ".o_field_widget[name='cancel_reason_id'] .o_radio_item:contains(TOUR SCA Cancel Reason) input",
+                    in_modal: true,
+                },
+                {
+                    content: "Confirm the wizard",
+                    trigger: ".modal-footer button[name='action_confirm']",
+                },
+            ],
+            confirmDialog(),
+            [
+                {
+                    content: "Status is Cancelled",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='cancel'].btn-primary",
+                    extra_trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+});

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<data noupdate="1">
+<record
+            id="school_co_curricular_dimension_faith_piety"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Faith and Piety</field>
+    <field name="code">FAITH</field>
+    <field name="sequence">10</field>
+</record>
+<record
+            id="school_co_curricular_dimension_citizenship"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Citizenship</field>
+    <field name="code">CITIZEN</field>
+    <field name="sequence">20</field>
+</record>
+<record
+            id="school_co_curricular_dimension_critical_reasoning"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Critical Reasoning</field>
+    <field name="code">CRITICAL</field>
+    <field name="sequence">30</field>
+</record>
+<record
+            id="school_co_curricular_dimension_creativity"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Creativity</field>
+    <field name="code">CREATIVE</field>
+    <field name="sequence">40</field>
+</record>
+<record
+            id="school_co_curricular_dimension_collaboration"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Collaboration</field>
+    <field name="code">COLLAB</field>
+    <field name="sequence">50</field>
+</record>
+<record
+            id="school_co_curricular_dimension_independence"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Independence</field>
+    <field name="code">INDEP</field>
+    <field name="sequence">60</field>
+</record>
+<record
+            id="school_co_curricular_dimension_health"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Health</field>
+    <field name="code">HEALTH</field>
+    <field name="sequence">70</field>
+</record>
+<record
+            id="school_co_curricular_dimension_communication"
+            model="school_co_curricular_dimension"
+        >
+    <field name="name">Communication</field>
+    <field name="code">COMM</field>
+    <field name="sequence">80</field>
+</record>
+</data>
+</odoo>

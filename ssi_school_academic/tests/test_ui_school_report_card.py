@@ -98,6 +98,17 @@ class TestUiSchoolReportCard(HttpSavepointCase):
                 "sequence": 10,
             }
         )
+        # The enrollment joins this homeroom so that the co-curricular
+        # assessments of the homeroom can fill the Co-Curricular tab.
+        cls.homeroom = cls.env["school_homeroom"].create(
+            {
+                "academic_year_id": year.id,
+                "academic_term_id": cls.term.id,
+                "school_id": school.id,
+                "grade_id": cls.grade.id,
+                "grade_class_id": cls.grade_class.id,
+            }
+        )
         cls.enrollment = cls._create_open_enrollment(school, year)
         # ``global_use`` makes the reason selectable on every document;
         # without it the wizard radio does not offer the reason.
@@ -121,6 +132,11 @@ class TestUiSchoolReportCard(HttpSavepointCase):
         compute.with_user(cls.admin).action_generate_lines()
         compute.invalidate_cache()
         cls._create_done_sheet()
+        # The Co-Curricular tab starts empty, and a done assessment of
+        # the homeroom waits to be read, so the tab can only show its
+        # sentence once the scores were computed.
+        compute.co_curricular_ids.unlink()
+        cls._create_done_assessment()
 
         # ── Refill tour: lines generated after the sheet is done, then a
         # text typed by hand over the filled learning objective ──
@@ -169,6 +185,7 @@ class TestUiSchoolReportCard(HttpSavepointCase):
                 "school_id": school.id,
                 "grade_id": cls.grade.id,
                 "grade_class_id": cls.grade_class.id,
+                "homeroom_id": cls.homeroom.id,
                 "student_id": student.id,
                 "currency_id": cls.env.company.currency_id.id,
             }
@@ -276,6 +293,63 @@ class TestUiSchoolReportCard(HttpSavepointCase):
         sheet.invalidate_cache()
         sheet.action_approve_approval()
         sheet.invalidate_cache()
+
+    @classmethod
+    def _create_done_assessment(cls):
+        """Create a co-curricular assessment of the homeroom that is done.
+
+        The student is very good at one dimension, written as the
+        description ``TOUR SRC Faith``.
+
+        :return: nothing
+        """
+        module = cls.env["school_co_curricular"].create(
+            {
+                "name": "TOUR SRC Module",
+                "code": "/",
+                "theme": "TOUR SRC Theme",
+                "grade_id": cls.grade.id,
+                "academic_term_id": cls.term.id,
+                "term_type": "mid_term",
+            }
+        )
+        dimension = cls.env.ref(
+            "ssi_school_academic.school_co_curricular_dimension_faith_piety"
+        )
+        assessment = cls.env["school_co_curricular_assessment"].create(
+            {
+                "homeroom_id": cls.homeroom.id,
+                "term_type": "mid_term",
+                "co_curricular_id": module.id,
+                "date": "2026-12-10",
+                "user_id": cls.admin.id,
+                "dimension_ids": [
+                    (
+                        0,
+                        0,
+                        {"dimension_id": dimension.id, "description": "TOUR SRC Faith"},
+                    )
+                ],
+                "score_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "enrollment_id": cls.enrollment.id,
+                            "dimension_id": dimension.id,
+                            "predicate": "very_good",
+                        },
+                    )
+                ],
+            }
+        )
+        assessment = assessment.with_user(cls.admin).with_context(
+            bypass_policy_check=True
+        )
+        assessment.action_confirm()
+        assessment.invalidate_cache()
+        assessment.action_approve_approval()
+        assessment.invalidate_cache()
 
     @classmethod
     def _confirm(cls, card):

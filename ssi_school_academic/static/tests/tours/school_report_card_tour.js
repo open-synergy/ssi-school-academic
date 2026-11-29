@@ -224,6 +224,23 @@ odoo.define("ssi_school_academic.school_report_card_tour", function (require) {
                         // Assertion only; do not trigger the default click.
                     },
                 },
+                // Flow 6 -- Open the Co-Curricular tab.
+                {
+                    content: "Open the Co-Curricular tab",
+                    trigger: ".o_notebook .nav-link:contains(Co-Curricular)",
+                },
+                {
+                    // Post-Condition: the empty Co-Curricular tab is filled
+                    // from the done assessment of the homeroom. The fixture
+                    // card starts with an empty tab, so a row with the
+                    // sentence can only appear once the scores were computed.
+                    content: "The tab shows the sentence of the student",
+                    trigger:
+                        ".o_field_one2many[name='co_curricular_ids'] .o_data_row:contains(is very good at TOUR SRC Faith)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
             ]
         )
     );

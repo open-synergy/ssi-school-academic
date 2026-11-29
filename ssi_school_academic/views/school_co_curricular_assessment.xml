@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_co_curricular_assessment_view_search" model="ir.ui.view">
+    <field name="name">school_co_curricular_assessment - search</field>
+    <field name="model">school_co_curricular_assessment</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="homeroom_id" />
+                <field name="academic_term_id" />
+                <field name="grade_class_id" />
+                <field name="co_curricular_id" />
+                <field name="term_type" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_academic_term_id"
+                            string="Academic Term"
+                            context="{'group_by': 'academic_term_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_class_id"
+                            string="Grade Class"
+                            context="{'group_by': 'grade_class_id'}"
+                        />
+                    <filter
+                            name="group_by_term_type"
+                            string="Term Type"
+                            context="{'group_by': 'term_type'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_co_curricular_assessment_view_tree" model="ir.ui.view">
+    <field name="name">school_co_curricular_assessment - tree</field>
+    <field name="model">school_co_curricular_assessment</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="academic_term_id" />
+                <field name="grade_class_id" />
+                <field name="term_type" />
+                <field name="co_curricular_id" />
+                <field name="date" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_co_curricular_assessment_view_form" model="ir.ui.view">
+    <field name="name">school_co_curricular_assessment - form</field>
+    <field name="model">school_co_curricular_assessment</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="term_type" />
+                <field name="co_curricular_id" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_generate_lines"
+                        type="object"
+                        string="Generate Lines"
+                        class="oe_highlight"
+                        confirm="This replaces every dimension line and every score line with the dimensions and the students of the homeroom. Continue?"
+                        attrs="{'invisible':[('generate_lines_ok','=',False)]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="date" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="dimension" string="Dimensions">
+                    <field name="dimension_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="dimension_id" />
+                            <field name="description" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="dimension_id" />
+                                <field name="description" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="score" string="Scores">
+                    <field name="score_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="enrollment_id" />
+                            <field name="student_id" />
+                            <field name="dimension_id" />
+                            <field name="predicate" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="enrollment_id" />
+                                <field name="student_id" />
+                                <field name="dimension_id" />
+                                <field name="predicate" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//group[@name='policy_2']" position="inside">
+                <field name="generate_lines_ok" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_co_curricular_assessment_action" model="ir.actions.act_window">
+    <field name="name">Co-Curricular Assessments</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_co_curricular_assessment</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_co_curricular_assessment_menu"
+        name="Co-Curricular Assessments"
+        parent="ssi_school.menu_school_classroom"
+        action="school_co_curricular_assessment_action"
+        groups="school_co_curricular_assessment_viewer_group"
+        sequence="65"
+    />
+</odoo>
