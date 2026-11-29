@@ -27,10 +27,21 @@
 
 ## Post-Condition
 
-- The **Learning Objective Achievement** of every line is replaced by the descriptions
-  of the objectives of the daily tests and assignments the student was scored for, one
-  per line, in the order of the objectives and without repeats. The text typed by hand
-  is overwritten.
+- The **Learning Objective Achievement** of every line is replaced by sentences built
+  from the learning objectives of the daily tests and assignments the student was scored
+  for. The text typed by hand is overwritten.
+- The score of a learning objective is the average of the scores of the locked, scored
+  cells of the columns that carry it. The score earns a predicate from the active
+  **Score Predicate** table of the grade; an objective that earns no predicate, or a
+  grade without an active table, is left out.
+- The objectives are grouped by predicate, from the highest **Minimum Score**. Each
+  group whose predicate is not marked **Needs Improvement** gives one sentence, such as
+  "The student is already very good in X and Y." (the predicate Description, in lower
+  case, or the predicate code when the Description is empty). The groups whose predicate
+  is marked **Needs Improvement** give one last sentence together, "The student still
+  needs improvement in Z." Two objectives are joined by "and", three or more by commas
+  with "and" before the last. The sentences follow the language of the user who clicked
+  the button.
 - A subject without a scored daily test or assignment gets an empty text.
 - The text stays editable by hand.
 - Status stays **Draft**.

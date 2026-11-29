@@ -107,15 +107,25 @@ setup:
           - - 0
             - 0
             - name: "A"
+              description: "Very Good"
               min_score: 88.0
           - - 0
             - 0
             - name: "B"
+              description: "Good"
               min_score: 80.0
           - - 0
             - 0
             - name: "C"
+              description: "Enough"
+              min_score: 60.0
+              needs_improvement: true
+          - - 0
+            - 0
+            - name: "D"
+              description: "Poor"
               min_score: 0.0
+              needs_improvement: true
 
     - step: "Create the home address partner of the teacher"
       action: "create"
@@ -171,6 +181,16 @@ setup:
         code: "EVAL: 'SSOC%d' % env['school_score_component'].search_count([])"
         category: "assignment"
         sequence: 30
+
+    - step: "Create the score component UH 3"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_4"
+      values:
+        name: "SSO UH 3"
+        code: "EVAL: 'SSOC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 25
 
     - step: "Create the score component PTS"
       action: "create"
@@ -331,6 +351,26 @@ setup:
         code: "TP3"
         description: "Presents the result of a project."
 
+    - step: "Create the learning objective TP 4"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_4"
+      values:
+        outcome_id: "REC: outcome.id"
+        sequence: 40
+        code: "TP4"
+        description: "Reads a graph."
+
+    - step: "Create the learning objective TP 5, with spaces at the edges"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "tp_5"
+      values:
+        outcome_id: "REC: outcome.id"
+        sequence: 50
+        code: "TP5"
+        description: "  Writes a short report.  "
+
     - step: "Create the learning outcome of the other subject"
       action: "create"
       model: "school_subject_outcome"
@@ -354,14 +394,14 @@ setup:
 scenarios:
   - name: "Subject Outcome - Objectives and one active outcome per scope"
     steps:
-      - step: "The outcome holds its three objectives"
+      - step: "The outcome holds its five objectives"
         action: "assert"
         target: "outcome"
         asserts:
           objective_ids:
             type: "o2m"
             check: "count"
-            expected_count: 3
+            expected_count: 5
 
       - step: "A second active outcome of the same scope is rejected"
         action: "create"
@@ -602,7 +642,9 @@ scenarios:
         asserts:
           learning_objective:
             type: "value"
-            expected: "Explains the basic concepts.\nSolves routine problems."
+            expected:
+              "The student is already good in Explains the basic concepts and Solves
+              routine problems."
 
       - step: "Write the learning objective by hand"
         action: "write"
@@ -638,7 +680,9 @@ scenarios:
         asserts:
           learning_objective:
             type: "value"
-            expected: "Explains the basic concepts.\nSolves routine problems."
+            expected:
+              "The student is already good in Explains the basic concepts and Solves
+              routine problems."
 
       - step: "Empty the learning objective"
         action: "write"
@@ -659,7 +703,467 @@ scenarios:
         asserts:
           learning_objective:
             type: "value"
-            expected: "Explains the basic concepts.\nSolves routine problems."
+            expected:
+              "The student is already good in Explains the basic concepts and Solves
+              routine problems."
+  - name: "Report Card - One sentence per predicate, needs improvement last"
+    steps:
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_1.id"
+                score: 92.0
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_2.id"
+                score: 90.0
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_3.id"
+                score: 70.0
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_4.id"
+                score: 40.0
+          component_ids:
+            - - 0
+              - 0
+              - component_id: "REC: component_1.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_1.id"
+                      - "REC: tp_2.id"
+            - - 0
+              - 0
+              - component_id: "REC: component_2.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_3.id"
+            - - 0
+              - 0
+              - component_id: "REC: component_3.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_3.id"
+                      - "REC: tp_4.id"
+            - - 0
+              - 0
+              - component_id: "REC: component_4.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_5.id"
+
+      - step: "Find the columns of the score sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "sheet_columns"
+
+      - step: "Lock the columns"
+        action: "call"
+        target: "sheet_columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "card"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Find the line of the subject"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["subject_id", "=", "REC: subject.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step:
+          "TP 1 and 2 earn A, TP 3 averages 90 and 70 to 80 and earns B, TP 4 and 5 need
+          improvement"
+        action: "assert"
+        target: "line"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected:
+              "The student is already very good in Explains the basic concepts and
+              Solves routine problems. The student is already good in Presents the
+              result of a project. The student still needs improvement in Reads a graph
+              and Writes a short report."
+  - name: "Report Card - Three objectives of one predicate are joined with commas"
+    steps:
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_1.id"
+                score: 92.0
+          component_ids:
+            - - 0
+              - 0
+              - component_id: "REC: component_1.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_1.id"
+                      - "REC: tp_2.id"
+                      - "REC: tp_3.id"
+
+      - step: "Find the columns of the score sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "sheet_columns"
+
+      - step: "Lock the columns"
+        action: "call"
+        target: "sheet_columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "card"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Find the line of the subject"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["subject_id", "=", "REC: subject.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "The three descriptions are joined with commas and a last and"
+        action: "assert"
+        target: "line"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected:
+              "The student is already very good in Explains the basic concepts, Solves
+              routine problems, and Presents the result of a project."
+  - name: "Report Card - Objectives of a column that is not locked are left out"
+    steps:
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_1.id"
+                score: 92.0
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_2.id"
+                score: 92.0
+          component_ids:
+            - - 0
+              - 0
+              - component_id: "REC: component_1.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_1.id"
+            - - 0
+              - 0
+              - component_id: "REC: component_2.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_2.id"
+
+      - step: "Find the column of the first daily test"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "sheet_columns"
+        expect_count: 1
+
+      - step: "Lock the columns"
+        action: "call"
+        target: "sheet_columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "card"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Find the line of the subject"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["subject_id", "=", "REC: subject.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "Only the locked column gives its objective"
+        action: "assert"
+        target: "line"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: "The student is already very good in Explains the basic concepts."
+  - name: "Report Card - Objectives without a matching predicate are left out"
+    steps:
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_1.id"
+                score: 92.0
+          component_ids:
+            - - 0
+              - 0
+              - component_id: "REC: component_1.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_1.id"
+
+      - step: "Find the columns of the score sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "sheet_columns"
+
+      - step: "Lock the columns"
+        action: "call"
+        target: "sheet_columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Archive the predicate table, so no table applies to the grade"
+        action: "write"
+        target: "predicate"
+        values:
+          active: false
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "card"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Find the line of the subject"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["subject_id", "=", "REC: subject.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "No predicate line matches, so the text is empty"
+        action: "assert"
+        target: "line"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: false
+  - name: "Report Card - A predicate without description is named by its code"
+    steps:
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                component_id: "REC: component_1.id"
+                score: 92.0
+          component_ids:
+            - - 0
+              - 0
+              - component_id: "REC: component_1.id"
+                objective_ids:
+                  - - 6
+                    - 0
+                    - - "REC: tp_1.id"
+
+      - step: "Find the columns of the score sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "sheet_columns"
+
+      - step: "Lock the columns"
+        action: "call"
+        target: "sheet_columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Find the predicate line A"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: predicate.id"]
+          - ["name", "=", "A"]
+        save_as: "predicate_line_a"
+        expect_count: 1
+
+      - step: "Empty the description of the predicate line A"
+        action: "write"
+        target: "predicate_line_a"
+        values:
+          description: false
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "card"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Find the line of the subject"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["subject_id", "=", "REC: subject.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "The sentence names the predicate by its code"
+        action: "assert"
+        target: "line"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: "The student is already A in Explains the basic concepts."
   - name: "Report Card - A subject without scored objectives stays empty"
     steps:
       - step: "Create the score sheet of the subject"

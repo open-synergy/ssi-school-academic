@@ -53,12 +53,14 @@
                             <field name="name" />
                             <field name="description" />
                             <field name="min_score" />
+                            <field name="needs_improvement" />
                         </tree>
                         <form>
                             <group name="line_group_1">
                                 <field name="name" />
                                 <field name="description" />
                                 <field name="min_score" />
+                                <field name="needs_improvement" />
                             </group>
                         </form>
                     </field>

@@ -142,6 +142,19 @@ odoo.define("ssi_school_academic.school_score_predicate_tour", function (require
                     trigger: ".o_selected_row .o_field_widget[name='min_score']",
                     run: "text 90",
                 },
+                {
+                    content: "Tick Needs Improvement of the line",
+                    trigger:
+                        ".o_selected_row .o_field_boolean[name='needs_improvement'] input",
+                },
+                {
+                    content: "Needs Improvement is ticked",
+                    trigger:
+                        ".o_selected_row .o_field_boolean[name='needs_improvement'] input:checked",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
 
                 // Flow 6 -- Click Save.
                 {

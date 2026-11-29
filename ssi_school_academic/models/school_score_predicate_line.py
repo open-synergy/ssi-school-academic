@@ -38,6 +38,14 @@ class SchoolScorePredicateLine(models.Model):
         required=True,
         help="Lowest score, from 0 to 100, that earns this predicate.",
     )
+    needs_improvement = fields.Boolean(
+        string="Needs Improvement",
+        default=False,
+        help="Tick it when this predicate means the student still needs "
+        "improvement. On the report card, the learning objectives that "
+        "earn such a predicate are written together in one last "
+        "sentence, instead of one sentence per predicate.",
+    )
 
     @api.constrains("predicate_id", "min_score")
     def _check_min_score_unique(self):
