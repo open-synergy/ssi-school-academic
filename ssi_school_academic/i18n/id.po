@@ -1610,7 +1610,7 @@ msgstr "Memiliki Nilai"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__homeroom_id
 msgid "Homeroom"
-msgstr "Wali Kelas"
+msgstr "Rombel"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -1629,7 +1629,7 @@ msgstr "Catatan Wali Kelas"
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__homeroom_id
 msgid "Homeroom of the selected Enrollment."
-msgstr "Wali kelas dari pendaftaran yang dipilih."
+msgstr "Rombel dari pendaftaran yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__id
@@ -3864,14 +3864,14 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__grade_class_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__grade_class_id
 msgid "Grade class of the selected Homeroom."
-msgstr "Kelas tingkat dari Wali Kelas yang dipilih."
+msgstr "Kelas tingkat dari Rombel yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__grade_id
 msgid ""
 "Grade of the selected Homeroom. It decides which subjects can be chosen."
 msgstr ""
-"Tingkat dari Wali Kelas yang dipilih. Tingkat ini menentukan mata "
+"Tingkat dari Rombel yang dipilih. Tingkat ini menentukan mata "
 "pelajaran yang dapat dipilih."
 
 #. module: ssi_school_academic
@@ -3881,7 +3881,7 @@ msgid ""
 "Homeroom can be chosen."
 msgstr ""
 "Mata pelajaran yang diajar guru. Hanya mata pelajaran yang diajarkan pada "
-"Tingkat dari Wali Kelas yang dapat dipilih."
+"Tingkat dari Rombel yang dapat dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__role
@@ -4965,3 +4965,219 @@ msgstr "Kesehatan"
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_communication
 msgid "Communication"
 msgstr "Komunikasi"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Add score line\n"
+"Database ID: %s\n"
+"Problem: The column %s is locked, so no line can be added to it.\n"
+"Solution: Unlock the column on the score sheet before adding lines\n"
+msgstr ""
+"\n"
+"Konteks: Tambah baris nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: Kolom %s terkunci, sehingga tidak ada baris yang dapat ditambahkan ke dalamnya.\n"
+"Solusi: Buka kunci kolom pada lembar nilai sebelum menambah baris\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Change score line\n"
+"Database ID: %s\n"
+"Problem: The column %s is locked, so its scores cannot be changed.\n"
+"Solution: Unlock the column on the score sheet before changing its scores\n"
+msgstr ""
+"\n"
+"Konteks: Ubah baris nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: Kolom %s terkunci, sehingga nilainya tidak dapat diubah.\n"
+"Solusi: Buka kunci kolom pada lembar nilai sebelum mengubah nilainya\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Lock score column\n"
+"Database ID: -\n"
+"Problem: The lock of a column can only be changed with the buttons.\n"
+"Solution: Use the Lock Column or Unlock Column button of the score sheet\n"
+msgstr ""
+"\n"
+"Konteks: Kunci kolom nilai\n"
+"ID Basis Data: -\n"
+"Masalah: Kunci kolom hanya dapat diubah dengan tombol.\n"
+"Solusi: Gunakan tombol Kunci Kolom atau Buka Kunci Kolom pada lembar nilai\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Confirm document\n"
+"Database ID: %s\n"
+"Problem: These columns are not locked yet: %s\n"
+"Solution: Lock every column of the score sheet before confirming it\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Konfirmasi dokumen\n"
+"ID Basis Data: %s\n"
+"Masalah: Kolom berikut belum dikunci: %s\n"
+"Solusi: Kunci setiap kolom pada lembar nilai sebelum mengonfirmasinya\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Generate lines\n"
+"Database ID: %s\n"
+"Problem: Lines cannot be generated while a column is locked\n"
+"Solution: Unlock every column before generating the lines\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Buat baris\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris tidak dapat dibuat selagi ada kolom yang terkunci\n"
+"Solusi: Buka kunci setiap kolom sebelum membuat baris\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Lock score column\n"
+"Database ID: %s\n"
+"Problem: A column can only be locked or unlocked in draft state\n"
+"Solution: Restart the document before changing the lock of the column\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Kunci kolom nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: Kolom hanya dapat dikunci atau dibuka kuncinya pada status draf\n"
+"Solusi: Mulai ulang dokumen sebelum mengubah kunci kolom\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Lock score column\n"
+"Database ID: %s\n"
+"Problem: Document is not allowed to change the lock of a column\n"
+"Solution: Check the %s policy prerequisite\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Kunci kolom nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: Dokumen tidak diizinkan mengubah kunci kolom\n"
+"Solusi: Periksa prasyarat kebijakan %s\n"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__lock_column_ok
+msgid "Can Lock Column"
+msgstr "Dapat Mengunci Kolom"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__unlock_column_ok
+msgid "Can Unlock Column"
+msgstr "Dapat Membuka Kunci Kolom"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__score_ids
+msgid "Component Scores"
+msgstr "Nilai Komponen"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__score_ids
+msgid "Copy of the score of each component, taken when the scores of the report card were computed. The print reads it, so it does not change when a score sheet changes later."
+msgstr "Salinan nilai tiap komponen, diambil saat nilai raport dihitung. Cetakan membacanya, sehingga tidak berubah ketika lembar nilai berubah kemudian."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Lock Column"
+msgstr "Kunci Kolom"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__is_locked
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__is_locked
+msgid "Locked"
+msgstr "Terkunci"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__lock_column_ok
+msgid "Policy that determines whether the Lock Column button is visible."
+msgstr "Kebijakan yang menentukan apakah tombol Kunci Kolom terlihat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__unlock_column_ok
+msgid "Policy that determines whether the Unlock Column button is visible."
+msgstr "Kebijakan yang menentukan apakah tombol Buka Kunci Kolom terlihat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line_score__line_id
+msgid "Report Card Line"
+msgstr "Baris Raport"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line_score__line_id
+msgid "Report card line the copied score belongs to."
+msgstr "Baris raport tempat nilai salinan ini berada."
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_homeroom
+msgid "School Homeroom"
+msgstr "Rombel Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_report_card_line_score
+msgid "School Report Card Line Score"
+msgstr "Nilai Baris Raport Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__column_ids
+msgid "Score columns of this sheet, one per score component that has lines, of any category. A column is locked and unlocked here."
+msgstr "Kolom nilai pada lembar ini, satu untuk setiap komponen nilai yang memiliki baris, dari kategori apa pun. Kolom dikunci dan dibuka kuncinya di sini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_component__component_id
+msgid "Score component of the sheet, for example Daily Test 1."
+msgstr "Komponen nilai pada lembar, misalnya Ulangan Harian 1."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line_score__component_id
+msgid "Score component the copied score is given for."
+msgstr "Komponen nilai yang menjadi tujuan nilai salinan ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line_score__score
+msgid "Score of the student for the component, as it was when the scores of the report card were computed."
+msgstr "Nilai siswa untuk komponen tersebut, sebagaimana saat nilai raport dihitung."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_line__is_locked
+msgid "Set when the column of this line is locked on the score sheet. The report card reads only the scores of locked columns, and the score of a locked line cannot be changed."
+msgstr "Terisi saat kolom baris ini dikunci pada lembar nilai. Raport hanya membaca nilai dari kolom yang terkunci, dan nilai pada baris yang terkunci tidak dapat diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_component__is_locked
+msgid "Set when the teacher locked the column. The scores of a locked column cannot be changed, and the report card reads them. It is changed only by the Lock Column and Unlock Column buttons, which follow the policy of the score sheet."
+msgstr "Terisi saat guru mengunci kolom. Nilai pada kolom yang terkunci tidak dapat diubah, dan raport membacanya. Hanya dapat diubah dengan tombol Kunci Kolom dan Buka Kunci Kolom, yang mengikuti kebijakan lembar nilai."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Unlock Column"
+msgstr "Buka Kunci Kolom"
