@@ -17,7 +17,7 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__display_name
 msgid "Display Name"
-msgstr ""
+msgstr "Nama Tampilan"
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
@@ -34,12 +34,12 @@ msgstr "Baik dalam mengikuti kegiatan %s"
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card____last_update
 msgid "Last Modified on"
-msgstr ""
+msgstr "Terakhir Diubah pada"
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
@@ -50,7 +50,7 @@ msgstr "Kurang dalam mengikuti kegiatan %s"
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card
 msgid "School Report Card"
-msgstr ""
+msgstr "Raport Sekolah"
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
