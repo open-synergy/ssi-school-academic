@@ -1435,6 +1435,12 @@ msgid "Code"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
+msgid ""
+"Code and name of the student, used as the row label of the scores matrix."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_collaboration
 msgid "Collaboration"
 msgstr ""
@@ -4223,6 +4229,11 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "Student %s has not received a co-curricular assessment yet."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
+msgid "Student Code - Name"
 msgstr ""
 
 #. module: ssi_school_academic
