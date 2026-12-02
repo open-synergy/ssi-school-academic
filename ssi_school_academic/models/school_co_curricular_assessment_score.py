@@ -42,6 +42,14 @@ class SchoolCoCurricularAssessmentScore(models.Model):
         readonly=True,
         help="Student of the selected Enrollment.",
     )
+    student_code_name = fields.Char(
+        string="Student Code - Name",
+        compute="_compute_student_code_name",
+        store=False,
+        compute_sudo=True,
+        help="Code and name of the student, used as the row label of "
+        "the scores matrix.",
+    )
     dimension_id = fields.Many2one(
         string="Dimension",
         comodel_name="school_co_curricular_dimension",
@@ -60,6 +68,22 @@ class SchoolCoCurricularAssessmentScore(models.Model):
         help="Grade of the student in the dimension. Empty means the "
         "student is not graded in it.",
     )
+
+    @api.depends("student_id", "student_id.code", "student_id.name")
+    def _compute_student_code_name(self):
+        """Compute the row label of the scores matrix.
+
+        The label is the student code, an en dash and the student
+        name. A line without student has no label.
+        """
+        for record in self:
+            result = False
+            if record.student_id:
+                result = "%s – %s" % (
+                    record.student_id.code,
+                    record.student_id.name,
+                )
+            record.student_code_name = result
 
     @api.model_create_multi
     def create(self, vals_list):

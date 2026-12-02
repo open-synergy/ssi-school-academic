@@ -21,6 +21,7 @@
         "ssi_transaction_done_mixin",
         "ssi_transaction_cancel_mixin",
         "web_tour",
+        "web_widget_x2many_2d_matrix",
     ],
     "data": [
         "security/ir_module_category/school_score_sheet.xml",

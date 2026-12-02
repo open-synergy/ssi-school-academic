@@ -20,7 +20,7 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         scenario. The unique key of a live assessment is its homeroom,
         term type and co-curricular module, so every scenario owns a
         dedicated module (suffixed CREATE, GENERATE, CONFIRM, APPROVE,
-        REJECT, CANCEL). No suffix is a prefix of another, so the list
+        REJECT, CANCEL, ENTER). No suffix is a prefix of another, so the list
         always shows one uniquely named row per scenario.
         """
         super().setUpClass()
@@ -102,6 +102,11 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
 
         # ── Cancel tour: a Draft assessment ──
         cls._create_assessment("CANCEL")
+
+        # ── Enter Predicates tour: a Draft assessment with its lines ──
+        # The matrix only shows a cell where a score line exists, so
+        # the lines are generated here, not by the tour.
+        cls._create_assessment("ENTER").action_generate_lines()
 
     @classmethod
     def _advance(cls, record):
@@ -258,5 +263,16 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_co_curricular_assessment_cancel",
+            login="admin",
+        )
+
+    def test_enter_predicates(self):
+        """Run the enter predicates tour for the assessment.
+
+        IK: docs/school_co_curricular_assessment/07-enter-predicates.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_co_curricular_assessment_enter_predicates",
             login="admin",
         )
