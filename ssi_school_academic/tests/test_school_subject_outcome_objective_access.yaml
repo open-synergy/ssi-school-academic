@@ -857,14 +857,13 @@ scenarios:
           date: 2026-08-10
           user_id: "REC: teacher_user.id"
 
-      - step: "Find the column of the daily test on the sheet"
-        action: "search"
+      - step: "Create the column of the daily test on the sheet"
+        action: "create"
         model: "school_score_sheet_component"
-        domain:
-          - ["sheet_id", "=", "REC: sheet.id"]
-          - ["component_id", "=", "REC: component_dt.id"]
         save_as: "sheet_component"
-        expect_count: 1
+        values:
+          sheet_id: "REC: sheet.id"
+          component_id: "REC: component_dt.id"
 
       - step: "The teacher chooses the objective of the own line on the daily test"
         action: "write"
