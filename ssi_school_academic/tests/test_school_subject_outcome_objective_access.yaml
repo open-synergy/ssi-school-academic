@@ -503,16 +503,18 @@ scenarios:
           code: "SSOA TP REFUSED"
           description: "Refused objective"
 
-  - name: "Teacher - Reads but cannot change the other objectives"
+  - name: "Teacher - Cannot read, change or delete the other objectives"
     steps:
-      - step: "The teacher reads the objective without a line"
-        action: "assert"
+      - step: "The teacher cannot read the objective without a line"
+        action: "call"
         target: "tp_other"
+        method: "read"
         as_user: "teacher_user"
-        asserts:
-          code:
-            type: "value"
-            expected: "SSOA TP other"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"
 
       - step: "The teacher cannot change the objective without a line"
         action: "write"
@@ -532,14 +534,16 @@ scenarios:
           type: "AccessError"
           message_contains: "not allowed to delete"
 
-      - step: "The teacher reads the objective of the assistant line"
-        action: "assert"
+      - step: "The teacher cannot read the objective of the assistant line"
+        action: "call"
         target: "tp_asst"
+        method: "read"
         as_user: "teacher_user"
-        asserts:
-          code:
-            type: "value"
-            expected: "SSOA TP asst"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"
 
       - step: "The teacher cannot change the objective of the assistant line"
         action: "write"
@@ -559,14 +563,16 @@ scenarios:
           type: "AccessError"
           message_contains: "not allowed to delete"
 
-      - step: "The teacher reads the objective of the term not started"
-        action: "assert"
+      - step: "The teacher cannot read the objective of the term not started"
+        action: "call"
         target: "tp_draft"
+        method: "read"
         as_user: "teacher_user"
-        asserts:
-          code:
-            type: "value"
-            expected: "SSOA TP draft"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"
 
       - step: "The teacher cannot change the objective of the term not started"
         action: "write"
@@ -586,14 +592,16 @@ scenarios:
           type: "AccessError"
           message_contains: "not allowed to delete"
 
-      - step: "The teacher reads the objective of the archived assignment"
-        action: "assert"
+      - step: "The teacher cannot read the objective of the archived assignment"
+        action: "call"
         target: "tp_arch"
+        method: "read"
         as_user: "teacher_user"
-        asserts:
-          code:
-            type: "value"
-            expected: "SSOA TP arch"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"
 
       - step: "The teacher cannot change the objective of the archived assignment"
         action: "write"
@@ -782,7 +790,7 @@ scenarios:
         save_as: "mine_negated"
         expect_count: 1
 
-      - step: "The other objectives of the year are not found"
+      - step: "The other objectives of the year are out of the reach of the teacher"
         action: "search"
         model: "school_subject_outcome_objective"
         as_user: "teacher_user"
@@ -790,9 +798,9 @@ scenarios:
           - ["is_my_teaching", "=", false]
           - ["grade_id", "=", "REC: grade.id"]
         save_as: "not_mine"
-        expect_count: 4
+        expect_count: 0
 
-      - step: "The other objectives are found by the negated operator too"
+      - step: "The other objectives are out of reach by the negated operator too"
         action: "search"
         model: "school_subject_outcome_objective"
         as_user: "teacher_user"
@@ -800,7 +808,7 @@ scenarios:
           - ["is_my_teaching", "!=", true]
           - ["grade_id", "=", "REC: grade.id"]
         save_as: "not_mine_negated"
-        expect_count: 4
+        expect_count: 0
 
       - step: "A user without a line finds no objective of the year"
         action: "search"
@@ -822,3 +830,184 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "is not supported on My Teaching"
+
+  - name:
+      "Teacher - Reads the objectives chosen on an own score sheet after the term is
+      closed"
+    steps:
+      - step: "Create the score component"
+        action: "create"
+        model: "school_score_component"
+        save_as: "component_dt"
+        values:
+          name: "SSOA UH"
+          code: "EVAL: 'SSOAUH%d' % env['school_score_component'].search_count([])"
+          category: "daily_test"
+          sequence: 10
+
+      - step: "Create the score sheet of the teacher in term 1"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: term_1.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject_a.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REC: teacher_user.id"
+
+      - step: "Find the column of the daily test on the sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["component_id", "=", "REC: component_dt.id"]
+        save_as: "sheet_component"
+        expect_count: 1
+
+      - step: "The teacher chooses the objective of the own line on the daily test"
+        action: "write"
+        target: "sheet_component"
+        as_user: "teacher_user"
+        values:
+          objective_ids:
+            - - 6
+              - 0
+              - - "REC: tp_ok.id"
+
+      - step: "The teacher creates an objective of the own line"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        save_as: "tp_mine"
+        values:
+          outcome_id: "REC: cp_ok.id"
+          code: "SSOA TP MINE"
+          description: "Created by the teacher"
+
+      - step: "Create a second objective under the same outcome, not chosen anywhere"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "tp_second"
+        values:
+          outcome_id: "REC: cp_ok.id"
+          code: "SSOA TP SECOND"
+          description: "Created by the superuser"
+
+      - step: "Close the first term"
+        action: "write"
+        target: "term_1"
+        values:
+          state: "done"
+
+      - step: "The teacher still reads the objective chosen on the own sheet"
+        action: "assert"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP ok"
+
+      - step: "The teacher still reads the objective created by the teacher"
+        action: "assert"
+        target: "tp_mine"
+        as_user: "teacher_user"
+        asserts:
+          code:
+            type: "value"
+            expected: "SSOA TP MINE"
+
+      - step: "The objective stays on the column of the daily test"
+        action: "assert"
+        target: "sheet_component"
+        as_user: "teacher_user"
+        asserts:
+          objective_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
+
+      - step:
+          "The teacher cannot read the objective that is neither chosen nor created by
+          the teacher"
+        action: "call"
+        target: "tp_second"
+        method: "read"
+        as_user: "teacher_user"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"
+
+  - name: "Learning Objective group - Reads every objective as a score sheet user"
+    steps:
+      - step: "Create the user of the Learning Objective and Score Sheet groups"
+        action: "create"
+        model: "res.users"
+        save_as: "objective_user"
+        values:
+          name: "SSOA Objective User"
+          login: "EVAL: 'ssoa_objective_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_academic.school_score_sheet_user_group"
+                - "REF: ssi_school_academic.school_subject_outcome_objective_group"
+
+      - step: "The user finds the objectives out of the scope of the teacher"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "objective_user"
+        domain:
+          - [
+              "id",
+              "in",
+              "EVAL: [registry['tp_other'].id, registry['tp_asst'].id,
+              registry['tp_arch'].id]",
+            ]
+        save_as: "found_all"
+        expect_count: 3
+
+  - name: "Score Sheet Validator group - Reads every objective but cannot change them"
+    steps:
+      - step:
+          "Create the user of the Score Sheet Validator group, without a teaching line"
+        action: "create"
+        model: "res.users"
+        save_as: "validator_user"
+        values:
+          name: "SSOA Validator User"
+          login: "EVAL: 'ssoa_validator_%d' % env['res.users'].search_count([])"
+          groups_id:
+            - - 6
+              - 0
+              - - "REF: base.group_user"
+                - "REF: ssi_school_academic.school_score_sheet_validator_group"
+
+      - step: "The validator finds the objectives out of the scope of the teacher"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "validator_user"
+        domain:
+          - [
+              "id",
+              "in",
+              "EVAL: [registry['tp_other'].id, registry['tp_asst'].id,
+              registry['tp_arch'].id]",
+            ]
+        save_as: "validator_found_all"
+        expect_count: 3
+
+      - step: "The validator cannot change an objective out of the own lines"
+        action: "write"
+        target: "tp_other"
+        as_user: "validator_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
+        values:
+          description: "Changed by the validator"

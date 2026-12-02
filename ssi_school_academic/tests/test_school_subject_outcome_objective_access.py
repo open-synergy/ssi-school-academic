@@ -15,9 +15,11 @@ class TestSchoolSubjectOutcomeObjectiveAccess(
 
     A teacher creates, changes and deletes the objectives of the
     subject, grade and academic term of an own main teaching line, reads
-    the others, and never manages the learning outcomes. The groups
-    Learning Objective and Subject Outcome keep their own reach, and
-    the search on My Teaching finds the objectives of the main lines.
+    only those, the own ones and those chosen on an own score sheet,
+    and never manages the learning outcomes. The groups Learning
+    Objective, Score Sheet Validator and Subject Outcome keep their own
+    reach, and the search on My Teaching finds the objectives of the
+    main lines.
     """
 
     def test_objective_access(self):
