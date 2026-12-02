@@ -105,10 +105,19 @@
                     </field>
                 </page>
                 <page name="score" string="Scores">
-                    <field name="score_ids" colspan="4" nolabel="1">
+                    <field
+                            name="score_ids"
+                            colspan="4"
+                            nolabel="1"
+                            widget="x2many_2d_matrix"
+                            field_x_axis="dimension_id"
+                            field_y_axis="student_code_name"
+                            field_value="predicate"
+                        >
                         <tree editable="bottom">
                             <field name="enrollment_id" />
                             <field name="student_id" />
+                            <field name="student_code_name" />
                             <field name="dimension_id" />
                             <field name="predicate" />
                         </tree>

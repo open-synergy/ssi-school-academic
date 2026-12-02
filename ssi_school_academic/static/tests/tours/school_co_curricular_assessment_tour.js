@@ -326,4 +326,69 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
             ]
         )
     );
+
+    // IK: docs/school_co_curricular_assessment/07-enter-predicates.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_enter_predicates",
+        {test: true, url: "/web"},
+        [].concat(openList(), openRecord("TOUR SCA Module ENTER"), [
+            {
+                content: "Click Edit",
+                trigger: ".o_form_button_edit",
+                extra_trigger: ".o_form_view.o_form_readonly",
+            },
+            {
+                content: "Form is in edit mode",
+                trigger: ".o_form_view.o_form_editable",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Open the Scores tab",
+                trigger: ".o_notebook .nav-link:contains(Scores)",
+            },
+            {
+                // The matrix has one column per dimension, the first
+                // one being the dimension with the lowest sequence.
+                content: "The matrix has a column for the first dimension",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_ids'] thead th:contains(Faith and Piety)",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                // The cell is a Selection widget in edit mode; the row
+                // is found by the student name inside its label.
+                content: "Choose the predicate in the first dimension cell",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_ids'] .o_data_row:contains(TOUR SCA Student) td.o_data_cell:first select.o_field_widget[name='predicate']",
+                run: "text Fair",
+            },
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+            },
+            {
+                // Post-Condition: the fixture lines start without a
+                // predicate, so Fair can only be shown once saved.
+                content: "The saved predicate is shown in the cell",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_ids'] .o_data_row:contains(TOUR SCA Student) td.o_data_cell:first .o_field_widget[name='predicate']:contains(Fair)",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Status is still Draft",
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ])
+    );
 });

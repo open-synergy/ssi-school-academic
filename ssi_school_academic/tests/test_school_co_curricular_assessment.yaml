@@ -687,3 +687,268 @@ scenarios:
           state:
             type: "value"
             expected: "draft"
+
+  - name:
+      "Co-Curricular Assessment - The scores matrix labels each student by code and name"
+    steps:
+      - step: "Create the contact of twin student 1"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_1"
+        values:
+          name: "SCA Twin Contact 1"
+
+      - step: "Create twin student 1"
+        action: "create"
+        model: "school_student"
+        save_as: "twin_1"
+        values:
+          name: "SCA Twin"
+          code: "EVAL: 'SCATW%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+
+      - step: "Create the enrollment of twin student 1 in homeroom 2"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "twin_enrollment_1"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          homeroom_id: "REC: homeroom_2.id"
+          student_id: "REC: twin_1.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+
+      - step: "Confirm the enrollment of twin student 1"
+        action: "call"
+        target: "twin_enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of twin student 1, which opens it"
+        action: "call"
+        target: "twin_enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the contact of twin student 2"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_2"
+        values:
+          name: "SCA Twin Contact 2"
+
+      - step: "Create twin student 2"
+        action: "create"
+        model: "school_student"
+        save_as: "twin_2"
+        values:
+          name: "SCA Twin"
+          code: "EVAL: 'SCATX%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+
+      - step: "Create the enrollment of twin student 2 in homeroom 2"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "twin_enrollment_2"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          homeroom_id: "REC: homeroom_2.id"
+          student_id: "REC: twin_2.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+
+      - step: "Confirm the enrollment of twin student 2"
+        action: "call"
+        target: "twin_enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of twin student 2, which opens it"
+        action: "call"
+        target: "twin_enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the contact of the student without a code"
+        action: "create"
+        model: "res.partner"
+        save_as: "contact_3"
+        values:
+          name: "SCA Twin Contact 3"
+
+      - step: "Create the student without a code"
+        action: "create"
+        model: "school_student"
+        save_as: "twin_3"
+        values:
+          name: "SCA Twin"
+          code: "/"
+          contact_id: "REC: contact_3.id"
+          school_id: "REC: school.id"
+
+      - step: "Create the enrollment of the student without a code in homeroom 2"
+        action: "create"
+        model: "school_enrollment"
+        save_as: "twin_enrollment_3"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_2.id"
+          homeroom_id: "REC: homeroom_2.id"
+          student_id: "REC: twin_3.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+
+      - step: "Confirm the enrollment of the student without a code"
+        action: "call"
+        target: "twin_enrollment_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of the student without a code, which opens it"
+        action: "call"
+        target: "twin_enrollment_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the assessment of homeroom 2 for the final term"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "matrix_assessment"
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_final.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "matrix_assessment"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "One score line per student and dimension"
+        action: "assert"
+        target: "matrix_assessment"
+        asserts:
+          score_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 24
+
+      - step: "Find the score line of twin student 1 in the Health dimension"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: matrix_assessment.id"]
+          - ["student_id", "=", "REC: twin_1.id"]
+          - [
+              "dimension_id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_academic.school_co_curricular_dimension_health').id",
+            ]
+        save_as: "matrix_score_1"
+        expect_count: 1
+
+      - step: "The row label of twin student 1 is code, en dash and name"
+        action: "assert"
+        target: "matrix_score_1"
+        asserts:
+          student_code_name:
+            type: "value"
+            expected: "EVAL: registry['twin_1'].code + ' – SCA Twin'"
+
+      - step: "Find the score line of twin student 2 in the Health dimension"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: matrix_assessment.id"]
+          - ["student_id", "=", "REC: twin_2.id"]
+          - [
+              "dimension_id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_academic.school_co_curricular_dimension_health').id",
+            ]
+        save_as: "matrix_score_2"
+        expect_count: 1
+
+      - step: "The row label of twin student 2 is code, en dash and name"
+        action: "assert"
+        target: "matrix_score_2"
+        asserts:
+          student_code_name:
+            type: "value"
+            expected: "EVAL: registry['twin_2'].code + ' – SCA Twin'"
+
+      - step:
+          "Find the score line of the student without a code in the Health dimension"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: matrix_assessment.id"]
+          - ["student_id", "=", "REC: twin_3.id"]
+          - [
+              "dimension_id",
+              "=",
+              "EVAL:
+              env.ref('ssi_school_academic.school_co_curricular_dimension_health').id",
+            ]
+        save_as: "matrix_score_3"
+        expect_count: 1
+
+      - step: "The row label of the student without a code is code, en dash and name"
+        action: "assert"
+        target: "matrix_score_3"
+        asserts:
+          student_code_name:
+            type: "value"
+            expected: "/ – SCA Twin"
+
+      - step: "The two same-named students get two different row labels"
+        action: "assert"
+        target: "matrix_score_1"
+        asserts:
+          student_code_name:
+            type: "value"
+            operator: "not_equals"
+            expected: "EVAL: registry['matrix_score_2'].student_code_name"

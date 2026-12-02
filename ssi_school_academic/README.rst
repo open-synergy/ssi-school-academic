@@ -116,6 +116,7 @@ Work Instruction
 * `Approve School Co-Curricular Assessment <docs/school_co_curricular_assessment/04-approve.html>`_
 * `Reject School Co-Curricular Assessment <docs/school_co_curricular_assessment/05-reject.html>`_
 * `Cancel School Co-Curricular Assessment <docs/school_co_curricular_assessment/06-cancel.html>`_
+* `Enter Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/07-enter-predicates.html>`_
 
 
 Installation
@@ -162,8 +163,23 @@ Usage
   listed with dashes and without a rank, below the other students. The rank follows the
   total; a tie is broken by the main subjects of the class and then by all the subjects.
   A score below the minimum score (KKM) of its subject is shown on a red background.
+* The **Scores** tab of a co-curricular assessment is a matrix: one row per student,
+  labelled with the student code, a dash and the student name, and one column per
+  dimension. Choose the **Predicate** in each cell while the assessment is draft; the
+  cells are locked in any other status. A cell exists only where a score line exists,
+  so use **Generate Lines** to create the full set of lines first. The matrix never
+  adds or removes a line.
 * To show the Print wizard of the SSI document form, configure the
   **Print Document Type** in the user interface; it is not part of this module.
+
+Known issues / Roadmap
+======================
+
+* In the **Scores** matrix of a co-curricular assessment, two students with the same
+  name who both still have the code ``/`` are shown in one row, because the row is
+  identified by its label.
+* A dimension added by hand in the **Dimensions** tab gets its column in the **Scores**
+  matrix only after **Generate Lines** is run again.
 
 Bug Tracker
 ===========
