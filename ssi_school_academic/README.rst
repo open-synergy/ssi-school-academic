@@ -27,7 +27,9 @@ objectives each daily test and assignment of a score sheet measures, and the
 Learning Objective Achievement of the report card lines is filled from the
 objectives of the components the student was scored for. A teacher manages
 the objectives of the subject, grade and academic term of the own main
-teaching lines only, and reads the others.
+teaching lines only, and reads those, the objectives the teacher created,
+and the objectives chosen on a score sheet of the teacher. The validators of
+the score sheets and the Learning Objective group read every objective.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. The score sheets of the main teachers are generated from it, the

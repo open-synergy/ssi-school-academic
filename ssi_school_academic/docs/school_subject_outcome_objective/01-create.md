@@ -33,6 +33,9 @@
   Grade and Academic Term are the ones of the Subject Outcome.
 - If the Subject, the Grade and the Academic Term of the Subject Outcome do not match a
   main line of the teacher, the save is refused with an access error and nothing is
-  created. The objectives of every other Subject Outcome stay readable.
+  created. A teacher in the Score Sheet User group reads only the objectives of the own
+  main teaching lines, the objectives created by the teacher, and the objectives chosen
+  on a score sheet of the teacher; the Score Sheet Validator and Learning Objective
+  groups read every objective.
 - The **Score Sheet Components** of the objective stay empty until a teacher chooses the
   objective on a score sheet.
