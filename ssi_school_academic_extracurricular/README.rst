@@ -13,7 +13,9 @@ of the report card. The description of each line is a sentence made
 from the predicate and the name of the activity, followed by the note of
 the coach when there is one. The tab is filled only while it is empty,
 so computing again never duplicates a line and a line typed by hand is
-kept.
+kept. The line of a participation is also added to the draft report
+card as soon as the coach fills in its predicate, without waiting for
+Compute Scores; lines that already exist are never changed or doubled.
 
 
 Work Instruction

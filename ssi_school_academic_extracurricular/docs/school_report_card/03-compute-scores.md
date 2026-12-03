@@ -11,14 +11,21 @@
   Participant** instructions of `ssi_school_extracurricular`). A participation that is
   still in **Draft**, was **Cancelled**, or has no Predicate is not read.
 - **Record:** The **Extracurricular** tab of the report card is empty. When the tab
-  already has a line, it is left as it is.
+  already has a line, it is left as it is. A line may already be there without this
+  action: it is added by itself when the coach fills in the **Predicate** of a
+  participation while the report card is in **Draft** (see the Post-Condition).
 - **Module:** `ssi_school_academic_extracurricular` is installed.
 
 ## Additional Post-Condition
 
 - The **Extracurricular** tab shows one line per participation read, ordered by the name
   of the activity. This is not a Flow step; it happens as a side effect of the existing
-  Compute Scores action.
+  Compute Scores action. The line of a participation can also be added before this
+  action is clicked: when the coach fills in the **Predicate** of an **Open** or
+  **Done** participation (or the participation becomes **Open** or **Done** with its
+  Predicate already filled in), the **Draft** report card of the student in the same
+  Academic Term gets its line at once. A line that already points to the participation,
+  and a line typed by hand with the name of the same activity, are not added again.
 - The **Activity** of a line is the name of the extracurricular activity.
 - The **Description** of a line is a sentence made from the Predicate and the name of
   the activity, for example **Very good in joining the Pramuka activity** (in
