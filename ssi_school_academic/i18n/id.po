@@ -2998,11 +2998,6 @@ msgid "Student"
 msgstr "Siswa"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
-msgid "Student Code - Name"
-msgstr "Kode - Nama Siswa"
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__student_code
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 msgid "Student ID"
@@ -4986,12 +4981,6 @@ msgstr "Penalaran Kritis"
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_creativity
 msgid "Creativity"
 msgstr "Kreativitas"
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
-msgid ""
-"Code and name of the student, used as the row label of the scores matrix."
-msgstr "Kode dan nama siswa, dipakai sebagai label baris pada matriks nilai."
 
 #. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_collaboration
