@@ -36,6 +36,17 @@ class SchoolReportCardType(models.Model):
             "Final = end-of-term report card."
         ),
     )
+    auto_create_on_enrollment_open = fields.Boolean(
+        string="Auto-Create on Enrollment Open",
+        default=False,
+        help=(
+            "When checked, a draft report card of this type is created, "
+            "with one line per subject of the grade and no score, for "
+            "every enrollment that has a homeroom when the enrollment is "
+            "opened. The draft report card is cancelled with the "
+            "enrollment. The scores stay empty until Compute Scores."
+        ),
+    )
     average_component_ids = fields.Many2many(
         string="Averaged Components",
         comodel_name="school_score_component",

@@ -51,6 +51,7 @@
         <data>
             <xpath expr="//field[@name='code']" position="after">
                 <field name="term_type" />
+                <field name="auto_create_on_enrollment_open" />
             </xpath>
             <xpath expr="//notebook/page[@name='note']" position="before">
                 <page name="calculation" string="Calculation">

@@ -315,6 +315,29 @@ Solution: Restart the document before changing it
             ]
         )
 
+    @ssi_decorator.post_done_action()
+    def _50_add_report_card_co_curricular(self):
+        """Add the assessment to the draft report cards of its homeroom.
+
+        Post-done hook: every draft report card of the homeroom whose
+        type has the term type of the assessment gets a co-curricular
+        line, without computing the scores. Runs on the sudo record of
+        ``action_done``, so the search ignores the record rules of the
+        approver.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        report_cards = self.env["school_report_card"].search(
+            [
+                ("state", "=", "draft"),
+                ("homeroom_id", "=", self.homeroom_id.id),
+                ("type_id.term_type", "=", self.term_type),
+            ]
+        )
+        for report_card in report_cards:
+            report_card._add_co_curricular_assessment(self)
+
     @api.constrains("homeroom_id", "term_type", "co_curricular_id", "state")
     def _check_unique_assessment(self):
         """Check that an assessment is made once per homeroom.

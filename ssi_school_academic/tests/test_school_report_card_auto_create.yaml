@@ -1,0 +1,630 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated per
+# replay and aliases never carry over. Each scenario builds its own report
+# card types and asserts only on them, because the types flagged by earlier
+# scenarios stay alive and also create report cards for the new enrollments.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "SRAC UH"
+        code: "EVAL: 'SRACC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SRAC Grade Type"
+        code: "EVAL: 'SRACGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SRAC School"
+        code: "EVAL: 'SRACSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SRAC Academic Year"
+        code: "EVAL: 'SRACAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "SRAC Term"
+        code: "EVAL: 'SRACTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SRAC Grade"
+        code: "EVAL: 'SRACGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "SRAC Class"
+        code: "EVAL: 'SRACCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the first subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_1"
+      values:
+        name: "SRAC Subject 1"
+        code: "EVAL: 'SRACSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the second subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_2"
+      values:
+        name: "SRAC Subject 2"
+        code: "EVAL: 'SRACSJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the home address partner of the teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner"
+      values:
+        name: "SRAC Teacher Home Address"
+    - step: "Create the employee of the teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "SRAC Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "SRAC Teacher"
+        code: "EVAL: 'SRACTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+    - step: "Create the homeroom"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: teacher.id"
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "SRAC Student Contact 1"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "SRAC Student 1"
+        code: "EVAL: 'SRACST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the draft enrollment of student 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "SRAC Student Contact 2"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "SRAC Student 2"
+        code: "EVAL: 'SRACST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the draft enrollment of student 2"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Create the contact of student 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_3"
+      values:
+        name: "SRAC Student Contact 3"
+    - step: "Create student 3"
+      action: "create"
+      model: "school_student"
+      save_as: "student_3"
+      values:
+        name: "SRAC Student 3"
+        code: "EVAL: 'SRACST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_3.id"
+        school_id: "REC: school.id"
+    - step: "Create the draft enrollment of student 3"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_3"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student_3.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+scenarios:
+  - name:
+      "Report Card Auto Create - Open creates a draft report card with subject lines"
+    steps:
+      - step: "Create the report card type Auto A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Auto A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "One draft report card exists for the enrollment and the type"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_a.id"]
+          - ["state", "=", "draft"]
+        save_as: "card"
+        expect_count: 1
+
+      - step: "Two subject lines are written"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "lines"
+        expect_count: 2
+
+      - step: "No line has a score"
+        action: "search"
+        model: "school_report_card_line"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["is_scored", "=", False]
+        save_as: "unscored"
+        expect_count: 2
+
+      - step: "The co-curricular tab stays empty"
+        action: "search"
+        model: "school_report_card_co_curricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "co_curricular"
+        expect_count: 0
+
+  - name:
+      "Report Card Auto Create - An enrollment without a homeroom gets no report card"
+    steps:
+      - step: "Create the report card type Auto A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Auto A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Confirm the enrollment of student 3"
+        action: "call"
+        target: "enrollment_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 3, which opens it"
+        action: "call"
+        target: "enrollment_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No report card exists for the enrollment without a homeroom"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_3.id"]
+        save_as: "card"
+        expect_count: 0
+
+  - name: "Report Card Auto Create - A live report card is not doubled"
+    steps:
+      - step: "Create the report card type Auto A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Auto A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Create the report card of the enrollment by hand"
+        action: "create"
+        model: "school_report_card"
+        save_as: "manual_card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: type_a.id"
+          user_id: "REF: base.user_admin"
+
+      - step: "Check the type for auto-create"
+        action: "write"
+        target: "type_a"
+        values:
+          auto_create_on_enrollment_open: true
+
+      - step: "Run the open hook of the enrollment again"
+        action: "call"
+        target: "enrollment_1"
+        method: "_50_create_report_card"
+
+      - step: "Still one report card for the enrollment and the type"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_a.id"]
+        save_as: "card"
+        expect_count: 1
+
+  - name: "Report Card Auto Create - A type that is not checked creates nothing"
+    steps:
+      - step: "Create the report card type Plain A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Plain A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No report card of the unchecked type exists"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_a.id"]
+        save_as: "card"
+        expect_count: 0
+
+  - name:
+      "Report Card Auto Create - Cancel cancels the draft and leaves the done report
+      card"
+    steps:
+      - step: "Create the report card type Auto A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Auto A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Create the report card type Auto B"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_b"
+        values:
+          name: "SRAC Auto B"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "The draft report card of type A exists"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_a.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_a"
+        expect_count: 1
+
+      - step: "The draft report card of type B exists"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_b.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_b"
+        expect_count: 1
+
+      - step: "Confirm the report card of type B"
+        action: "call"
+        target: "card_b"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the report card of type B, which finishes it"
+        action: "call"
+        target: "card_b"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Cancel the enrollment"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "The report card of type A is cancelled"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_a.id"]
+          - ["state", "=", "cancel"]
+        save_as: "card_a_cancel"
+        expect_count: 1
+
+      - step: "The report card of type B is still done"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_b.id"]
+          - ["state", "=", "done"]
+        save_as: "card_b_done"
+        expect_count: 1
+
+  - name:
+      "Report Card Auto Create - Opening several enrollments at once creates a report
+      card for each"
+    steps:
+      - step: "Create the report card type Auto A"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_a"
+        values:
+          name: "SRAC Auto A"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Find the confirmed enrollments of the homeroom"
+        action: "search"
+        model: "school_enrollment"
+        domain:
+          - ["homeroom_id", "=", "REC: homeroom.id"]
+          - ["state", "=", "confirm"]
+        save_as: "confirmed"
+        expect_count: 2
+
+      - step: "Open both enrollments at once"
+        action: "call"
+        target: "confirmed"
+        method: "action_open"
+        context:
+          bypass_policy_check: true
+
+      - step: "Each enrollment of the homeroom has a draft report card of the type"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["type_id", "=", "REC: type_a.id"]
+          - ["enrollment_id.homeroom_id", "=", "REC: homeroom.id"]
+          - ["state", "=", "draft"]
+        save_as: "cards"
+        expect_count: 2

@@ -32,3 +32,11 @@ class SchoolReportCardCoCurricular(models.Model):
         string="Description",
         help="Description of what the student did in the theme.",
     )
+    assessment_id = fields.Many2one(
+        string="Co-Curricular Assessment",
+        comodel_name="school_co_curricular_assessment",
+        ondelete="set null",
+        readonly=True,
+        help="Assessment this line was written from. Empty for a line "
+        "written by hand.",
+    )
