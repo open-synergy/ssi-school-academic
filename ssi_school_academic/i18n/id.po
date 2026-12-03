@@ -731,6 +731,14 @@ msgid "Approved"
 msgstr "Disetujui"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__assessment_id
+msgid ""
+"Assessment this line was written from. Empty for a line written by hand."
+msgstr ""
+"Penilaian tempat baris ini ditulis. Kosong untuk baris yang ditulis "
+"secara manual."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_component__category__assignment
 msgid "Assignment"
 msgstr "Tugas"
@@ -760,6 +768,11 @@ msgstr "Jumlah Lampiran"
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 msgid "Attendance and Notes"
 msgstr "Kehadiran dan Catatan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__auto_create_on_enrollment_open
+msgid "Auto-Create on Enrollment Open"
+msgstr "Buat Otomatis saat Pendaftaran Dibuka"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet.py:0
@@ -2671,6 +2684,11 @@ msgid "Rows"
 msgstr "Baris"
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_enrollment
+msgid "School Enrollment"
+msgstr "Pendaftaran Sekolah"
+
+#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_grade
 msgid "School Grade"
 msgstr "Tingkat Sekolah"
@@ -3396,6 +3414,19 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type_weight__weight
 msgid "Weight, in percent, of the component in the final score."
 msgstr "Bobot, dalam persen, komponen terhadap nilai akhir."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__auto_create_on_enrollment_open
+msgid ""
+"When checked, a draft report card of this type is created, with one line per"
+" subject of the grade and no score, for every enrollment that has a homeroom"
+" when the enrollment is opened. The draft report card is cancelled with the "
+"enrollment. The scores stay empty until Compute Scores."
+msgstr ""
+"Jika dicentang, raport draf jenis ini dibuat, dengan satu baris per mata "
+"pelajaran pada tingkat dan tanpa nilai, untuk setiap pendaftaran yang "
+"memiliki rombel saat pendaftaran dibuka. Raport draf dibatalkan bersama "
+"pendaftarannya. Nilai tetap kosong sampai Hitung Nilai dijalankan."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -4914,6 +4945,11 @@ msgstr "Tindakan ini mengganti setiap baris dimensi dan baris nilai dengan dimen
 #: model:ir.ui.menu,name:ssi_school_academic.school_co_curricular_dimension_menu
 msgid "Co-Curricular Dimensions"
 msgstr "Dimensi Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__assessment_id
+msgid "Co-Curricular Assessment"
+msgstr "Penilaian Kokurikuler"
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_assessment_action
