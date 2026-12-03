@@ -20,6 +20,21 @@ msgid "Display Name"
 msgstr "Nama Tampilan"
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_participant
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__participant_id
+msgid "Extracurricular Participant"
+msgstr "Peserta Ekstrakurikuler"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__participant_id
+msgid ""
+"Extracurricular participation this line was made from. Empty for a line "
+"typed by hand."
+msgstr ""
+"Keikutsertaan ekstrakurikuler yang menjadi dasar baris ini. Kosong untuk "
+"baris yang diketik manual."
+
+#. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
 #, python-format
 msgid "Fair in joining the %s activity"
@@ -51,6 +66,11 @@ msgstr "Kurang dalam mengikuti kegiatan %s"
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card
 msgid "School Report Card"
 msgstr "Raport Sekolah"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card_extracurricular
+msgid "School Report Card Extracurricular"
+msgstr "Ekstrakurikuler Raport Sekolah"
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
