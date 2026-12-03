@@ -48,6 +48,37 @@ class SchoolReportCard(models.Model):  # pylint: disable=too-few-public-methods
         if values:
             self.env["school_report_card_extracurricular"].sudo().create(values)
 
+    def _add_extracurricular_participant(self, participant):
+        """Add the extracurricular line of one participation.
+
+        Does nothing when the report card is not draft, when the
+        participation is not read by Compute Scores, when a line already
+        points to the participation, or when a line without a reference
+        has the name of the activity, which is a line of an earlier
+        compute or a line typed by hand. Other lines are kept.
+
+        :param participant: the ``school_extracurricular_participant``
+        :return: nothing
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            return
+        domain = self._get_extracurricular_participant_domain() + [
+            ("id", "=", participant.id)
+        ]
+        participant = (
+            self.env["school_extracurricular_participant"].sudo().search(domain)
+        )
+        if not participant:
+            return
+        values = self._prepare_extracurricular_values(participant)
+        for line in self.extracurricular_ids:
+            if line.participant_id == participant:
+                return
+            if not line.participant_id and line.name == values["name"]:
+                return
+        self.env["school_report_card_extracurricular"].sudo().create(values)
+
     def _get_extracurricular_participant_domain(self):
         """Return the domain of the participants that get a line.
 
@@ -91,4 +122,5 @@ class SchoolReportCard(models.Model):  # pylint: disable=too-few-public-methods
             "report_card_id": self.id,
             "name": activity,
             "description": description,
+            "participant_id": participant.id,
         }
