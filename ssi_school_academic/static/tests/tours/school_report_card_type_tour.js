@@ -109,6 +109,12 @@ odoo.define("ssi_school_academic.school_report_card_type_tour", function (requir
                     trigger: "select.o_field_widget[name='term_type']",
                     run: "text Mid-Term",
                 },
+                {
+                    content: "Check Auto-Create on Enrollment Open",
+                    trigger:
+                        ".o_field_widget[name='auto_create_on_enrollment_open'] input",
+                    run: "click",
+                },
 
                 // Flow 4 -- On the Calculation tab, set the average. The
                 // Calculation page is the first page of the notebook, so it is

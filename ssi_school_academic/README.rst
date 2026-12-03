@@ -149,6 +149,21 @@ Usage
   has zero to four columns and the table has exactly those columns plus the final
   score, without empty columns. A component can be printed once per type. The final
   score is not changed: components that are not printed still count in it.
+* Check **Auto-Create on Enrollment Open** on a **Report Card Type** to get a draft
+  report card of that type for every enrollment that has a homeroom as soon as the
+  enrollment is opened, whether through its approval, the start button or the open of
+  several enrollments at once. The report card has one line per subject of the grade
+  and no score; the scores stay empty until you click **Compute Scores**. An enrollment
+  without a homeroom gets none, and a type that already has a live report card for the
+  enrollment does not get a second one. When the enrollment is cancelled, its draft
+  report cards are cancelled too; a confirmed or done report card is left as it is.
+* When a **Co-Curricular Assessment** becomes done, every draft report card of the same
+  homeroom and term type gets one line for it in the **Co-Curricular** tab, without
+  **Compute Scores**, and the line without an assessment (**-**) is removed. A line
+  that is already there, typed by hand or written for this assessment, is kept and not
+  doubled. **Compute Scores** still fills only an empty tab, so an assessment that was
+  done before the report card was made, in a tab that already has a line, is not added
+  by it: empty the tab and compute again.
 * The **Phase** of the grade is filled on the grade form and printed in the page
   header of the report card.
 * The **Main Subjects** menu lists the subjects that break a tie in the rank of the

@@ -60,6 +60,10 @@
   example _Student Ana is very good at A, is good at B and is fairly capable at C._ A
   student without any predicate in the assessment gets _Student Ana has not received a
   co-curricular assessment yet._
+- A co-curricular assessment that becomes **Done** after the report card was made has
+  already added its line to a **Draft** report card (`04-approve` of the school
+  co-curricular assessment). Such a tab already has a line, so **Compute Scores** keeps
+  it and does not write a second one.
 - An assessment of the **Mid-Term** term type is not read by a **Final** report card and
   the other way around.
 - Without any assessment that fits, the tab gets one line with the **Theme** **-** and

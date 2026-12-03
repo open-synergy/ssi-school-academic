@@ -467,13 +467,26 @@ Solution: Restart the document before running this action
         :return: nothing
         """
         self.ensure_one()
+        self._generate_subject_lines()
+        self._compute_scores()
+
+    def _generate_subject_lines(self):
+        """Replace the lines by one line per subject, without scores.
+
+        Used by the generate lines action, which computes the scores
+        afterwards, and by the report card created when an enrollment
+        is opened, which stays empty until the scores are computed.
+
+        :raises UserError: when the report card is not in draft state.
+        :return: nothing
+        """
+        self.ensure_one()
         self._check_draft_state("Generate lines")
         self.line_ids.unlink()
         subjects = self.env["school_subject"].search(self._get_subject_domain())
         self.env["school_report_card_line"].create(
             [self._prepare_line_values(subject) for subject in subjects]
         )
-        self._compute_scores()
 
     def _compute_scores(self):
         """Fill the final score of every line.
@@ -563,7 +576,36 @@ Solution: Restart the document before running this action
             "report_card_id": self.id,
             "theme": "%s: %s" % (module.theme, module.name),
             "description": self._get_co_curricular_description(assessment),
+            "assessment_id": assessment.id,
         }
+
+    def _add_co_curricular_assessment(self, assessment):
+        """Add the co-curricular line of an assessment that is done.
+
+        Does nothing when the report card is not draft, when a line
+        already points to the assessment, or when a line without a
+        reference has the same theme, which is a line of an earlier
+        compute or a line written by hand. Otherwise the line that
+        tells that there is no assessment yet is removed and the
+        line of the assessment is added. Other lines are kept.
+
+        :param assessment: assessment that became done.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :return: nothing
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            return
+        values = self._prepare_co_curricular_values(assessment)
+        for line in self.co_curricular_ids:
+            if line.assessment_id == assessment:
+                return
+            if not line.assessment_id and line.theme == values["theme"]:
+                return
+        self.co_curricular_ids.filtered(
+            lambda r: r.theme == "-" and not r.assessment_id
+        ).unlink()
+        self.env["school_report_card_co_curricular"].create(values)
 
     def _get_co_curricular_fallback(self):
         """Return the sentence of a student without an assessment.

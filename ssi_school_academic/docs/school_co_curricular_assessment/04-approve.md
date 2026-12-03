@@ -28,3 +28,9 @@
 - A document number is assigned.
 - The assessment is read when the report cards of the same homeroom and term type
   compute their scores (`03-compute-scores` of the school report card).
+- Every **Draft** report card of the same homeroom and term type gets one line in its
+  **Co-Curricular** tab for this assessment, without the **Compute Scores** button. The
+  line that tells that the student has no assessment yet (the **Theme** **-**) is
+  removed. A line that is already there, typed by hand or written for this assessment
+  before, is kept and not doubled, and a report card that is not **Draft** is not
+  changed.

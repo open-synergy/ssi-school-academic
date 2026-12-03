@@ -11,6 +11,7 @@ from . import (  # noqa: F401
     school_co_curricular_dimension,
     school_curriculum,
     school_curriculum_line,
+    school_enrollment,
     school_grade,
     school_homeroom,
     school_report_card,
