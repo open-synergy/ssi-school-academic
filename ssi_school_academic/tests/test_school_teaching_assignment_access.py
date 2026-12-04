@@ -82,8 +82,6 @@ class TestSchoolTeachingAssignmentAccess(YamlTransactionCase):
         if not header:
             header = env["school_teaching_assignment"].create(
                 {
-                    "name": "SSTAA %s" % teacher.name,
-                    "code": "/",
                     "teacher_id": teacher.id,
                     "academic_term_id": self.term.id,
                 }

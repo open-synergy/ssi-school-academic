@@ -216,8 +216,6 @@ setup:
       model: "school_teaching_assignment"
       save_as: "assignment_1"
       values:
-        name: "SSOA Assignment 1"
-        code: "/"
         teacher_id: "REC: teacher.id"
         academic_term_id: "REC: term_1.id"
 
@@ -248,8 +246,6 @@ setup:
       model: "school_teaching_assignment"
       save_as: "assignment_2"
       values:
-        name: "SSOA Assignment 2"
-        code: "/"
         teacher_id: "REC: teacher.id"
         academic_term_id: "REC: term_2.id"
 
@@ -269,15 +265,13 @@ setup:
       model: "school_teaching_assignment"
       save_as: "assignment_3"
       values:
-        name: "SSOA Assignment 3"
-        code: "/"
         teacher_id: "REC: teacher.id"
         academic_term_id: "REC: term_3.id"
 
     - step: "Create the main line of subject A in term 3"
       action: "create"
       model: "school_teaching_assignment_line"
-      save_as: "line_archived"
+      save_as: "line_cancelled"
       values:
         assignment_id: "REC: assignment_3.id"
         homeroom_id: "REC: homeroom_3.id"
@@ -285,11 +279,26 @@ setup:
         role: "main"
         weekly_hours: 2
 
-    - step: "Archive the assignment of term 3"
-      action: "write"
-      target: "assignment_3"
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
       values:
-        active: false
+        name: "SSOA Cancel Reason"
+        code: "EVAL: 'SSOACR%d' % env['base.cancel_reason'].search_count([])"
+
+    - step: "Cancel the assignment of term 3"
+      action: "wizard"
+      model: "base.select_cancel_reason"
+      target: "assignment_3"
+      as_user: "base.user_admin"
+      values:
+        cancel_reason_id: "REC: cancel_reason.id"
+      method: "action_confirm"
+      asserts:
+        state:
+          type: "value"
+          expected: "cancel"
 
     - step: "Create the learning outcome with the own main line"
       action: "create"
@@ -371,7 +380,7 @@ setup:
         code: "SSOA TP draft"
         description: "Objective of the outcome with the term not started"
 
-    - step: "Create the learning outcome with the archived assignment"
+    - step: "Create the learning outcome with the cancelled assignment"
       action: "create"
       model: "school_subject_outcome"
       save_as: "cp_arch"
@@ -382,14 +391,14 @@ setup:
         grade_id: "REC: grade.id"
         academic_term_id: "REC: term_3.id"
 
-    - step: "Create the objective of the outcome with the archived assignment"
+    - step: "Create the objective of the outcome with the cancelled assignment"
       action: "create"
       model: "school_subject_outcome_objective"
       save_as: "tp_arch"
       values:
         outcome_id: "REC: cp_arch.id"
         code: "SSOA TP arch"
-        description: "Objective of the outcome with the archived assignment"
+        description: "Objective of the outcome with the cancelled assignment"
 
 scenarios:
   - name: "Teacher - Manages the objectives of an own main line"
@@ -491,7 +500,7 @@ scenarios:
           code: "SSOA TP REFUSED"
           description: "Refused objective"
 
-      - step: "The assignment of term 3 is archived"
+      - step: "The assignment of term 3 is cancelled"
         action: "create"
         model: "school_subject_outcome_objective"
         as_user: "teacher_user"
@@ -592,7 +601,7 @@ scenarios:
           type: "AccessError"
           message_contains: "not allowed to delete"
 
-      - step: "The teacher cannot read the objective of the archived assignment"
+      - step: "The teacher cannot read the objective of the cancelled assignment"
         action: "call"
         target: "tp_arch"
         method: "read"
@@ -603,7 +612,7 @@ scenarios:
           type: "AccessError"
           message_contains: "not allowed to access"
 
-      - step: "The teacher cannot change the objective of the archived assignment"
+      - step: "The teacher cannot change the objective of the cancelled assignment"
         action: "write"
         target: "tp_arch"
         as_user: "teacher_user"
@@ -613,7 +622,7 @@ scenarios:
         values:
           description: "Changed by the user"
 
-      - step: "The teacher cannot delete the objective of the archived assignment"
+      - step: "The teacher cannot delete the objective of the cancelled assignment"
         action: "unlink"
         target: "tp_arch"
         as_user: "teacher_user"
@@ -690,7 +699,7 @@ scenarios:
           code: "SSOA TP ADMIN"
           description: "Created by the manager"
 
-      - step: "The manager changes an objective of the archived assignment"
+      - step: "The manager changes an objective of the cancelled assignment"
         action: "write"
         target: "tp_arch"
         as_user: "base.user_admin"

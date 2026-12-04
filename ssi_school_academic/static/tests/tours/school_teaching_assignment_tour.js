@@ -73,6 +73,104 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
         ];
     }
 
+    // Opens the row identified by the unique teacher name set by
+    // setUpClass. Draft assignments share the placeholder number "/", so
+    // the teacher is the only stable row key.
+    function openAssignmentByTeacher(teacher) {
+        return [
+            {
+                content: "Open the assignment",
+                trigger: ".o_data_row:contains(" + teacher + ") .o_data_cell:first",
+                extra_trigger: ".o_list_view",
+            },
+            {
+                content: "Form is open",
+                trigger: ".o_form_view",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+        ];
+    }
+
+    // Clicks a statusbar button, then OK on the confirmation dialog, then
+    // waits for the status to settle.
+    function clickWorkflowButton(buttonName, status) {
+        return [
+            {
+                content: "Click the " + buttonName + " button",
+                trigger: ".o_statusbar_buttons button[name='" + buttonName + "']",
+                extra_trigger: ".o_form_view",
+            },
+            {
+                content: "Confirm the dialog",
+                trigger: ".modal-footer button.btn-primary",
+                in_modal: true,
+            },
+            {
+                content: "Status is " + status,
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='" +
+                    status +
+                    "'].btn-primary",
+                extra_trigger: "body:not(:has(.modal))",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+        ];
+    }
+
+    // Clicks a statusbar button that opens the reason wizard, picks the
+    // reason, confirms the wizard and the stacked dialog, then waits for
+    // the status to settle.
+    function clickReasonWizardButton(buttonLabel, fieldName, reason, status) {
+        return [
+            {
+                content: "Click the " + buttonLabel + " button",
+                trigger: ".o_statusbar_buttons button:contains(" + buttonLabel + ")",
+                extra_trigger: ".o_form_view",
+            },
+            {
+                content: "Wizard is open",
+                trigger: ".o_field_widget[name='" + fieldName + "']",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+            {
+                content: "Select the reason",
+                trigger:
+                    ".o_field_widget[name='" +
+                    fieldName +
+                    "'] label:contains(" +
+                    reason +
+                    ")",
+            },
+            {
+                content: "Confirm the wizard",
+                trigger: ".modal-footer button[name='action_confirm']",
+            },
+            {
+                content: "Confirm the stacked dialog",
+                trigger: ".modal-footer button.btn-primary",
+                in_modal: true,
+            },
+            {
+                content: "Status is " + status,
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='" +
+                    status +
+                    "'].btn-primary",
+                extra_trigger: "body:not(:has(.modal))",
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+        ];
+    }
+
     // IK: docs/school_teaching_assignment/01-create.md
     tour.register(
         "ssi_school_academic_school_teaching_assignment_create",
@@ -95,17 +193,8 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                     },
                 },
 
-                // Flow 3 -- Fill in the required fields.
-                {
-                    content: "Fill in the Name",
-                    trigger: ".o_field_widget[name='name']",
-                    run: "text TOUR TA Assignment Create",
-                },
-                {
-                    content: "Fill in the Code",
-                    trigger: ".o_field_widget[name='code']",
-                    run: "text /",
-                },
+                // Flow 3 -- Fill in the required fields. The document
+                // number stays "/" until the assignment is approved.
             ],
             pickMany2one("teacher_id", "TOUR TA Teacher"),
             pickMany2one("academic_term_id", "TOUR TA Term"),
@@ -154,7 +243,7 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 {
                     content: "Record is saved",
                     trigger:
-                        ".o_control_panel .breadcrumb-item.active:contains(TOUR TA Assignment Create)",
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
                     extra_trigger: ".o_form_view.o_form_readonly",
                     run: function () {
                         // Assertion only; do not trigger the default click action.
@@ -183,8 +272,7 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 // Flow 2 -- Open the Teaching Assignment.
                 {
                     content: "Open the record",
-                    trigger:
-                        ".o_data_row:contains(TOUR TG Assignment) .o_data_cell:first",
+                    trigger: ".o_data_row:contains(TOUR TG Teacher) .o_data_cell:first",
                 },
                 {
                     content: "Form is open",
@@ -274,8 +362,7 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 // Flow 2 -- Find and open the record to delete.
                 {
                     content: "Open the record",
-                    trigger:
-                        ".o_data_row:contains(TOUR TD Assignment) .o_data_cell:first",
+                    trigger: ".o_data_row:contains(TOUR TD Teacher) .o_data_cell:first",
                 },
                 {
                     content: "Form is open",
@@ -325,7 +412,7 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 {
                     content: "The deleted assignment is no longer listed",
                     trigger:
-                        ".o_list_view:not(:has(.o_data_row:contains(TOUR TD Assignment)))",
+                        ".o_list_view:not(:has(.o_data_row:contains(TOUR TD Teacher)))",
                     run: function () {
                         // Assertion only; do not trigger the default click action.
                     },
@@ -392,7 +479,7 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 // The Source Term offers every assignment of that term.
                 content: "The assignments of the source term are offered",
                 trigger:
-                    ".o_field_many2manytags[name='assignment_ids'] .o_badge_text:contains(TOUR TC Assignment)",
+                    ".o_field_many2manytags[name='assignment_ids'] .o_badge_text:contains(TOUR TC Teacher)",
                 run: function () {
                     // Assertion only; do not trigger the default click action.
                 },
@@ -431,5 +518,120 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 },
             },
         ]
+    );
+
+    // IK: docs/school_teaching_assignment/06-confirm.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_confirm",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to confirm.
+            openAssignmentByTeacher("TOUR Confirm Teacher"),
+            // Flow 3-4 -- Click the button, then OK on the dialog; the
+            // Post-Condition is the new status on the statusbar.
+            clickWorkflowButton("action_confirm", "confirm")
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/07-approve.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_approve",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to approve.
+            openAssignmentByTeacher("TOUR Approve Teacher"),
+            // Flow 3-4 -- Click the button, then OK on the dialog; the
+            // Post-Condition is the new status on the statusbar.
+            clickWorkflowButton("action_approve_approval", "open")
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/08-reject.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_reject",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to reject.
+            openAssignmentByTeacher("TOUR Reject Teacher"),
+            // Flow 3-4 -- Click the button, then OK on the dialog; the
+            // Post-Condition is the new status on the statusbar.
+            clickWorkflowButton("action_reject_approval", "reject")
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/09-finish.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_finish",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to finish.
+            openAssignmentByTeacher("TOUR Finish Teacher"),
+            // Flow 3-4 -- Click the button, then OK on the dialog; the
+            // Post-Condition is the new status on the statusbar.
+            clickWorkflowButton("action_done", "done")
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/10-terminate.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_terminate",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to terminate.
+            openAssignmentByTeacher("TOUR Terminate Teacher"),
+            // Flow 3-6 -- Click Terminate, select the reason, click
+            // Confirm and OK; the Post-Condition is the new status.
+            clickReasonWizardButton(
+                "Terminate",
+                "terminate_reason_id",
+                "Tour TA Terminate Reason",
+                "terminate"
+            )
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/11-cancel.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_cancel",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to cancel.
+            openAssignmentByTeacher("TOUR Cancel Teacher"),
+            // Flow 3-6 -- Click Cancel, select the reason, click Confirm
+            // and OK; the Post-Condition is the new status.
+            clickReasonWizardButton(
+                "Cancel",
+                "cancel_reason_id",
+                "Tour TA Cancel Reason",
+                "cancel"
+            )
+        )
+    );
+
+    // IK: docs/school_teaching_assignment/12-restart.md
+    tour.register(
+        "ssi_school_academic_school_teaching_assignment_restart",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Teaching Assignments menu.
+            openAssignmentList(),
+            // Flow 2 -- Open the assignment to restart.
+            openAssignmentByTeacher("TOUR Restart Teacher"),
+            // Flow 3-4 -- Click the button, then OK on the dialog; the
+            // Post-Condition is the new status on the statusbar.
+            clickWorkflowButton("action_restart", "draft")
+        )
     );
 });

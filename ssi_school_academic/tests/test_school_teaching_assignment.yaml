@@ -240,8 +240,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -303,8 +301,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -312,8 +308,6 @@ scenarios:
         action: "create"
         model: "school_teaching_assignment"
         values:
-          name: "SSTA duplicate"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
         expect_error:
@@ -325,8 +319,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_term_2"
         values:
-          name: "SSTA other term"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_2.id"
 
@@ -337,8 +329,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -347,8 +337,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTA header_2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 
@@ -405,8 +393,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -462,8 +448,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -487,8 +471,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -497,8 +479,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTA header_2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 
@@ -563,8 +543,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -573,8 +551,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTA header 2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 
@@ -583,8 +559,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_3"
         values:
-          name: "SSTA header 3"
-          code: "/"
           teacher_id: "REC: teacher_3.id"
           academic_term_id: "REC: term_1.id"
 
@@ -655,7 +629,92 @@ scenarios:
           date: 2026-08-10
           user_id: "REF: base.user_admin"
 
-      - step: "Open the generate wizard on the three assignments"
+      - step: "Create the draft assignment of teacher 1 in term 2"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "header_4"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term_2.id"
+
+      - step: "Main line of the draft assignment in term 2"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_6"
+        values:
+          assignment_id: "REC: header_4.id"
+          homeroom_id: "REC: homeroom_x2.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 2
+
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Confirm the assignment of teacher 2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Confirm the assignment of teacher 3, who has no user"
+        action: "call"
+        target: "header_3"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 3, who has no user, which opens it"
+        action: "call"
+        target: "header_3"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Open the generate wizard on the four assignments"
         action: "create"
         model: "generate_score_sheet_from_teaching_assignment"
         save_as: "wizard"
@@ -666,6 +725,7 @@ scenarios:
               - - "REC: header_1.id"
                 - "REC: header_2.id"
                 - "REC: header_3.id"
+                - "REC: header_4.id"
 
       - step: "Run the generate wizard"
         action: "call"
@@ -675,7 +735,7 @@ scenarios:
           result_note:
             type: "value"
             operator: "contains"
-            expected: "Score sheets created: 2"
+            expected: "Score sheets created: 0"
 
       - step: "The result note names the line that already has a sheet"
         action: "assert"
@@ -685,6 +745,15 @@ scenarios:
             type: "value"
             operator: "contains"
             expected: "a score sheet already exists"
+
+      - step: "The result note names the assignment that is not in progress"
+        action: "assert"
+        target: "wizard"
+        asserts:
+          result_note:
+            type: "value"
+            operator: "contains"
+            expected: "the assignment is not in progress"
 
       - step: "The result note names the teacher without a user"
         action: "assert"
@@ -742,12 +811,30 @@ scenarios:
             type: "m2o"
             expected: "REC: user_2"
 
-      - step: "No sheet is made for the line that already had one"
+      - step: "The sheet that already existed is linked to its line and not duplicated"
         action: "search"
         model: "school_score_sheet"
         domain:
           - ["teaching_assignment_line_id", "=", "REC: line_2.id"]
         save_as: "sheet_2"
+        expect_count: 1
+
+      - step: "Only one sheet exists for class Y and subject A"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["academic_term_id", "=", "REC: term_1.id"]
+          - ["grade_class_id", "=", "REC: class_y.id"]
+          - ["subject_id", "=", "REC: subject_a.id"]
+        save_as: "sheets_y"
+        expect_count: 1
+
+      - step: "No sheet is made for the main line of the draft assignment"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line_6.id"]
+        save_as: "sheet_6"
         expect_count: 0
 
       - step: "No sheet is made for the assistant line"
@@ -766,7 +853,7 @@ scenarios:
         save_as: "sheet_5"
         expect_count: 0
 
-      - step: "Open the generate wizard again on the same assignments"
+      - step: "Open the generate wizard again on the open assignments"
         action: "create"
         model: "generate_score_sheet_from_teaching_assignment"
         save_as: "wizard_again"
@@ -794,8 +881,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -804,8 +889,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTA header 2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 
@@ -847,8 +930,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2_target"
         values:
-          name: "SSTA header 2 term 2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_2.id"
 
@@ -910,7 +991,10 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 1
-          code:
+          state:
+            type: "value"
+            expected: "draft"
+          name:
             type: "value"
             expected: "/"
 
@@ -955,8 +1039,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -965,8 +1047,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2_target"
         values:
-          name: "SSTA header 2 term 2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_2.id"
 
@@ -1031,8 +1111,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -1041,8 +1119,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTA header 2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 

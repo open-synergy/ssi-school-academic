@@ -32,11 +32,18 @@ and the objectives chosen on a score sheet of the teacher. The validators of
 the score sheets and the Learning Objective group read every objective.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
-weekly hours. The score sheets of the main teachers are generated from it, the
-assignments of a term can be copied to the next term, a new score sheet of a
-teacher is filled with the teacher and the classes and subjects of the main
-lines, and an assistant teacher may read, but never change, the score sheet of
-the homeroom and subject assisted.
+weekly hours. It is a transaction document: it is made in draft, confirmed,
+approved and thereby opened, and then finished or terminated, and its lines can
+only be changed in draft. When it opens, a draft score sheet is made for every
+main line of a teacher who has a user, and when it is terminated the draft
+score sheets of its lines are cancelled. The assignments of a term can be
+copied to the next term, a new score sheet of a teacher is filled with the
+teacher and the classes and subjects of the main lines, and an assistant
+teacher may read, but never change, the score sheet of the homeroom and subject
+assisted. A student whose enrollment opens is added to the draft score sheets of
+the class and one whose enrollment is cancelled is removed from them, and a
+class mutation moves the scores of the student to the score sheet of the
+destination class, or is refused when the scores cannot move safely.
 The co-curricular part of the report card is assessed on eight dimensions
 that the module ships (Faith and Piety, Citizenship, Critical Reasoning,
 Creativity, Collaboration, Independence, Health and Communication). A school
@@ -78,6 +85,14 @@ Work Instruction
 * `Generate Score Sheets from Teaching Assignment <docs/school_teaching_assignment/03-generate-score-sheets.html>`_
 * `Copy Teaching Assignments from the Previous Term <docs/school_teaching_assignment/04-copy-from-previous-term.html>`_
 * `Delete Teaching Assignment <docs/school_teaching_assignment/05-delete.html>`_
+* `Confirm Teaching Assignment <docs/school_teaching_assignment/06-confirm.html>`_
+* `Approve Teaching Assignment <docs/school_teaching_assignment/07-approve.html>`_
+* `Reject Teaching Assignment <docs/school_teaching_assignment/08-reject.html>`_
+* `Finish Teaching Assignment <docs/school_teaching_assignment/09-finish.html>`_
+* `Terminate Teaching Assignment <docs/school_teaching_assignment/10-terminate.html>`_
+* `Cancel Teaching Assignment <docs/school_teaching_assignment/11-cancel.html>`_
+* `Restart Teaching Assignment <docs/school_teaching_assignment/12-restart.html>`_
+* `Restart Approval of Teaching Assignment <docs/school_teaching_assignment/13-restart-approval.html>`_
 * `Create Report Card Main Subject <docs/school_report_card_main_subject/01-create.html>`_
 * `Edit Report Card Main Subject <docs/school_report_card_main_subject/02-edit.html>`_
 * `Archive Report Card Main Subject <docs/school_report_card_main_subject/03-archive.html>`_

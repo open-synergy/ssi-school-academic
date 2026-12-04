@@ -5,29 +5,114 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+from odoo.addons.ssi_decorator import ssi_decorator
+
 
 class SchoolTeachingAssignment(models.Model):
     """Represents what one teacher teaches in one academic term.
 
-    A teaching assignment is the master data of one teacher and one
-    academic term. Its lines list the homerooms the teacher teaches,
-    the subject of each homeroom, the role of the teacher (main or
-    assistant) and the weekly hours. The assignment is the source the
-    score sheets of the main teacher are generated from, and it tells
-    which score sheets an assistant teacher may read. Only one
-    assignment may exist for the same teacher and academic term.
+    A teaching assignment is a transaction document of one teacher and
+    one academic term. It is made in draft, confirmed, approved and
+    thereby opened, and then finished or terminated. Its lines list the
+    homerooms the teacher teaches, the subject of each homeroom, the
+    role of the teacher (main or assistant) and the weekly hours, and
+    they can only be changed while the assignment is in draft. When the
+    assignment opens, a draft score sheet is made for every main line
+    of a teacher who has a user; when it is terminated, the draft score
+    sheets of its lines are cancelled. Only one assignment may exist
+    for the same teacher and academic term.
     """
 
     _name = "school_teaching_assignment"
-    _inherit = ["mixin.master_data"]
+    _inherit = [
+        "mixin.transaction_terminate",
+        "mixin.transaction_cancel",
+        "mixin.transaction_done",
+        "mixin.transaction_open",
+        "mixin.transaction_confirm",
+    ]
     _description = "School Teaching Assignment"
     _order = "academic_term_id, teacher_id, id"
+
+    # Multiple approval attribute
+    _approval_from_state = "draft"
+    _approval_to_state = "open"
+    _approval_state = "confirm"
+    _after_approved_method = "action_open"
+
+    # Attributes related to add element on view automatically
+    _automatically_insert_view_element = True
+    _automatically_insert_open_button = False
+    _automatically_insert_open_policy_fields = False
+    _automatically_insert_multiple_approval_page = True
+
+    # Attributes related to add element on form view automatically
+    _statusbar_visible_label = "draft,confirm,open,done"
+    _policy_field_order = [
+        "confirm_ok",
+        "approve_ok",
+        "reject_ok",
+        "restart_approval_ok",
+        "done_ok",
+        "terminate_ok",
+        "cancel_ok",
+        "restart_ok",
+        "manual_number_ok",
+    ]
+    _header_button_order = [
+        "action_confirm",
+        "action_approve_approval",
+        "action_reject_approval",
+        "action_done",
+        "%(ssi_transaction_terminate_mixin.base_select_terminate_reason_action)d",
+        "%(ssi_transaction_cancel_mixin.base_select_cancel_reason_action)d",
+        "action_restart",
+    ]
+
+    # Attributes related to add element on search view automatically
+    _state_filter_order = [
+        "dom_draft",
+        "dom_confirm",
+        "dom_reject",
+        "dom_open",
+        "dom_done",
+        "dom_terminate",
+        "dom_cancel",
+    ]
+
+    # Sequence attribute
+    _create_sequence_state = "open"
+
+    # Redeclare the state selection so that the translation entries of
+    # the state values belong to this module. The values and labels are
+    # identical with the mixins, only the module is recorded.
+    state = fields.Selection(
+        selection_add=[
+            ("draft", "Draft"),
+            ("confirm", "Waiting for Approval"),
+            ("reject", "Rejected"),
+            ("open", "On Progress"),
+            ("done", "Done"),
+            ("terminate", "Terminated"),
+            ("cancel", "Cancelled"),
+        ],
+        ondelete={
+            "confirm": "set default",
+            "reject": "set default",
+            "open": "set default",
+            "done": "set default",
+            "terminate": "set default",
+            "cancel": "set default",
+        },
+    )
 
     company_id = fields.Many2one(
         string="Company",
         comodel_name="res.company",
         required=True,
         default=lambda self: self.env.company,
+        readonly=True,
+        states={"draft": [("readonly", False)]},
         help="Company the teaching assignment belongs to.",
     )
     teacher_id = fields.Many2one(
@@ -35,6 +120,8 @@ class SchoolTeachingAssignment(models.Model):
         comodel_name="school_teacher",
         required=True,
         ondelete="restrict",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
         help="Teacher whose teaching assignment is recorded.",
     )
     academic_term_id = fields.Many2one(
@@ -43,6 +130,8 @@ class SchoolTeachingAssignment(models.Model):
         required=True,
         ondelete="restrict",
         default=lambda self: self._default_academic_term_id(),
+        readonly=True,
+        states={"draft": [("readonly", False)]},
         help="Academic term the teaching assignment is valid for. One "
         "academic term is one semester.",
     )
@@ -50,8 +139,11 @@ class SchoolTeachingAssignment(models.Model):
         string="Lines",
         comodel_name="school_teaching_assignment_line",
         inverse_name="assignment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
         help="Homerooms and subjects the teacher teaches in the term, "
-        "each with the role of the teacher and the weekly hours.",
+        "each with the role of the teacher and the weekly hours. They "
+        "can only be changed while the assignment is in draft.",
     )
     main_weekly_hours = fields.Integer(
         string="Main Weekly Hours",
@@ -77,6 +169,96 @@ class SchoolTeachingAssignment(models.Model):
         help="Total weekly hours of all the lines, whatever the role "
         "of the teacher.",
     )
+
+    @ssi_decorator.insert_on_form_view()
+    def _insert_form_element(self, view_arch):
+        if self._automatically_insert_view_element:
+            view_arch = self._reconfigure_statusbar_visible(view_arch)
+        return view_arch
+
+    @api.model
+    def _get_policy_field(self):
+        res = super(SchoolTeachingAssignment, self)._get_policy_field()
+        policy_field = [
+            "confirm_ok",
+            "approve_ok",
+            "reject_ok",
+            "restart_approval_ok",
+            "open_ok",
+            "done_ok",
+            "terminate_ok",
+            "cancel_ok",
+            "restart_ok",
+            "manual_number_ok",
+        ]
+        res += policy_field
+        return res
+
+    @ssi_decorator.post_open_action()
+    def _10_sync_draft_score_sheet(self):
+        """Hand the draft score sheets of the main lines to the teacher.
+
+        Post-open hook: the draft score sheet that already exists for a
+        main line gets the teacher of the assignment, so the sheet made
+        by hand before the assignment opened is not made again.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        self.line_ids._sync_draft_score_sheet()
+
+    @ssi_decorator.post_open_action()
+    def _20_create_score_sheet(self):
+        """Create the draft score sheets of the main lines.
+
+        Post-open hook: the shared generator of the score sheet wizard
+        makes one draft score sheet per main line that has none, owned
+        by the user of the teacher, and fills its lines from the open
+        enrollments. When the teacher of a main line has no user, one
+        message listing those lines is posted on the assignment.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        wizard = (
+            self.env["generate_score_sheet_from_teaching_assignment"]
+            .sudo()
+            .create({"assignment_ids": [(6, 0, self.ids)]})
+        )
+        sheets, _notes, no_user_lines = wizard._create_score_sheets()
+        for sheet in sheets:
+            sheet._generate_lines()
+        if no_user_lines:
+            labels = ", ".join(no_user_lines.mapped("display_name"))
+            self.message_post(
+                body=_(
+                    "No score sheet was made for these lines, because the "
+                    "teacher has no user: %s"
+                )
+                % (labels,)
+            )
+
+    @ssi_decorator.post_terminate_action()
+    def _10_cancel_draft_score_sheet(self):
+        """Cancel the draft score sheets of the lines.
+
+        Post-terminate hook: score sheets that are confirmed, done or
+        already cancelled are left as they are.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        sheets = (
+            self.env["school_score_sheet"]
+            .sudo()
+            .search(
+                [
+                    ("state", "=", "draft"),
+                    ("teaching_assignment_line_id", "in", self.line_ids.ids),
+                ]
+            )
+        )
+        sheets.with_context(bypass_policy_check=True).action_cancel()
 
     def write(self, vals):
         """Write the assignments and sync the draft score sheets.
@@ -166,7 +348,7 @@ class SchoolTeachingAssignment(models.Model):
 Context: Save teaching assignment
 Database ID: %s
 Problem: This teacher already has a teaching assignment in this term.
-Solution: Edit the existing teaching assignment, or archive it first
+Solution: Edit or restart the existing teaching assignment
 """
                     )
                     % (record.id,)

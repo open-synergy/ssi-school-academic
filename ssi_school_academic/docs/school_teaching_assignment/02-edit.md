@@ -4,11 +4,13 @@
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
 > **Actor:** user in group `Teaching Assignment`\
+> **State:** `draft` (unchanged)\
 > **Requires:** `01-create`
 
 ## Pre-Condition
 
-- **Record:** The Teaching Assignment already exists.
+- **Record:** Status is **Draft**. The **Teacher**, the **Academic Term** and the
+  **Lines** are read-only in any other status; restart the assignment first.
 - **Access:** User is in group `Teaching Assignment`.
 
 ## Flow
@@ -30,3 +32,5 @@
   sheet; a teacher without a user account leaves the previous **Responsible** unchanged.
   A line made Assistant moves nothing. A score sheet that is confirmed, done or
   cancelled is never changed.
+- Changing, adding or deleting a line of an assignment that is not in **Draft** status
+  is rejected with an error message.

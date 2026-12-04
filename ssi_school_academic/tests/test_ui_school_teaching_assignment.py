@@ -132,18 +132,72 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
         )
 
     @classmethod
-    def setUpClass(cls):
-        """Create the master data the four tours work with.
+    def _create_assignment(cls, label, with_user=False):
+        """Create one draft assignment with a main line for a single tour.
 
-        Pre-Condition IK: the teacher, the term, the homerooms and the
-        subjects already exist. The create tour gets a teacher, a term,
-        a homeroom and a subject to pick. The generate tour gets an
-        assignment with one main line of a teacher who has a user. The
-        copy tour gets two terms, an assignment in the first one, and
-        the homeroom of the same class in both terms. The delete tour
-        gets an assignment with one line and no score sheet.
+        Every assignment gets its own structure, term and teacher, so
+        that the one assignment per teacher and term rule never links
+        two tours. The row of the list is found by the teacher name.
+
+        :param label: short scenario name, e.g. ``"Confirm"``
+        :param with_user: give the teacher a user, so that opening the
+            assignment makes a draft score sheet
+        :return: the new ``school_teaching_assignment``, in draft
+        """
+        structure = cls._create_structure(label)
+        term = cls._create_term(
+            structure["year"], "TOUR %s Term" % label, "2026-07-01", "2026-12-31"
+        )
+        homeroom = cls._create_homeroom(structure, term)
+        teacher = cls._create_teacher(label, with_user=with_user)
+        header = cls.env["school_teaching_assignment"].create(
+            {
+                "teacher_id": teacher.id,
+                "academic_term_id": term.id,
+                "user_id": cls.admin.id,
+            }
+        )
+        cls.env["school_teaching_assignment_line"].create(
+            {
+                "assignment_id": header.id,
+                "homeroom_id": homeroom.id,
+                "subject_id": structure["subject"].id,
+                "role": "main",
+                "weekly_hours": 2,
+            }
+        )
+        return header
+
+    @classmethod
+    def _run_transition(cls, assignment, method):
+        """Advance a fixture assignment through one workflow method.
+
+        The policy fields guarding each button are computed from
+        ``policy.template`` against the state written by the previous
+        transition, so the cache is dropped before every call.
+
+        :param assignment: the ``school_teaching_assignment`` to advance
+        :param method: name of the workflow method, e.g.
+            ``"action_confirm"``
+        """
+        assignment.invalidate_cache()
+        getattr(assignment.with_user(cls.admin), method)()
+        assignment.invalidate_cache()
+
+    @classmethod
+    def setUpClass(cls):
+        """Create the master data and one assignment per tour.
+
+        ``base.user_admin`` belongs to the validator group of
+        ``school_teaching_assignment``, so it can run every tour below
+        and sees every fixture. Each assignment gets an explicit
+        ``user_id`` and its own teacher, term and homeroom.
         """
         super().setUpClass()
+        cls.admin = cls.env.ref("base.user_admin")
+
+        # Pre-Condition 01-create.md: the teacher, the term, the
+        # homeroom and the subject the tour picks already exist.
         create = cls._create_structure("TA")
         term = cls._create_term(
             create["year"], "TOUR TA Term", "2026-07-01", "2026-12-31"
@@ -151,30 +205,22 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
         cls._create_homeroom(create, term)
         cls._create_teacher("TA", with_user=False)
 
-        generate = cls._create_structure("TG")
-        term_generate = cls._create_term(
-            generate["year"], "TOUR TG Term", "2026-07-01", "2026-12-31"
+        # Pre-Condition 03-generate-score-sheets.md: On Progress, with a
+        # main line of a teacher who has a user. Opening made the draft
+        # score sheet, which is cancelled so the wizard makes one again.
+        generate = cls._create_assignment("TG", with_user=True)
+        cls._run_transition(generate, "action_confirm")
+        cls._run_transition(generate, "action_approve_approval")
+        sheets = (
+            cls.env["school_score_sheet"]
+            .sudo()
+            .search([("teaching_assignment_line_id", "in", generate.line_ids.ids)])
         )
-        homeroom_generate = cls._create_homeroom(generate, term_generate)
-        teacher_generate = cls._create_teacher("TG")
-        header = cls.env["school_teaching_assignment"].create(
-            {
-                "name": "TOUR TG Assignment",
-                "code": "/",
-                "teacher_id": teacher_generate.id,
-                "academic_term_id": term_generate.id,
-            }
-        )
-        cls.env["school_teaching_assignment_line"].create(
-            {
-                "assignment_id": header.id,
-                "homeroom_id": homeroom_generate.id,
-                "subject_id": generate["subject"].id,
-                "role": "main",
-                "weekly_hours": 2,
-            }
-        )
+        sheets.with_context(bypass_policy_check=True).action_cancel()
 
+        # Pre-Condition 04-copy-from-previous-term.md: two terms, an
+        # assignment in the first one, and the homeroom of the same class
+        # in both terms.
         copy = cls._create_structure("TC")
         term_a = cls._create_term(
             copy["year"], "TOUR TC Term A", "2026-07-01", "2026-12-31"
@@ -187,10 +233,9 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
         teacher_copy = cls._create_teacher("TC", with_user=False)
         header_copy = cls.env["school_teaching_assignment"].create(
             {
-                "name": "TOUR TC Assignment",
-                "code": "/",
                 "teacher_id": teacher_copy.id,
                 "academic_term_id": term_a.id,
+                "user_id": cls.admin.id,
             }
         )
         cls.env["school_teaching_assignment_line"].create(
@@ -203,29 +248,62 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
             }
         )
 
-        delete = cls._create_structure("TD")
-        term_delete = cls._create_term(
-            delete["year"], "TOUR TD Term", "2026-07-01", "2026-12-31"
+        # Pre-Condition 05-delete.md: Draft, no score sheet.
+        cls._create_assignment("TD")
+
+        # Pre-Condition 06-confirm.md: Draft.
+        cls._create_assignment("Confirm")
+
+        # Pre-Condition 07-approve.md and 08-reject.md: Waiting for
+        # Approval, with ``admin`` among the active approvers.
+        approve = cls._create_assignment("Approve")
+        cls._run_transition(approve, "action_confirm")
+        reject = cls._create_assignment("Reject")
+        cls._run_transition(reject, "action_confirm")
+
+        # Pre-Condition 09-finish.md and 10-terminate.md: On Progress,
+        # reached by approving a confirmed assignment.
+        finish = cls._create_assignment("Finish")
+        cls._run_transition(finish, "action_confirm")
+        cls._run_transition(finish, "action_approve_approval")
+        terminate = cls._create_assignment("Terminate")
+        cls._run_transition(terminate, "action_confirm")
+        cls._run_transition(terminate, "action_approve_approval")
+
+        # Pre-Condition 11-cancel.md: a reason exists and is global, so
+        # the wizard lists it whatever the demo data holds; the
+        # assignment is Draft, one of the states the policy allows.
+        cls.cancel_reason = (
+            cls.env["base.cancel_reason"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "name": "Tour TA Cancel Reason",
+                    "code": "TOURTACR",
+                    "global_use": True,
+                }
+            )
         )
-        homeroom_delete = cls._create_homeroom(delete, term_delete)
-        teacher_delete = cls._create_teacher("TD", with_user=False)
-        header_delete = cls.env["school_teaching_assignment"].create(
-            {
-                "name": "TOUR TD Assignment",
-                "code": "/",
-                "teacher_id": teacher_delete.id,
-                "academic_term_id": term_delete.id,
-            }
+        cls._create_assignment("Cancel")
+
+        # Pre-Condition 10-terminate.md: the same for the termination
+        # reason the wizard offers.
+        cls.terminate_reason = (
+            cls.env["base.terminate_reason"]
+            .with_user(cls.admin)
+            .create(
+                {
+                    "name": "Tour TA Terminate Reason",
+                    "code": "TOURTATR",
+                    "global_use": True,
+                }
+            )
         )
-        cls.env["school_teaching_assignment_line"].create(
-            {
-                "assignment_id": header_delete.id,
-                "homeroom_id": homeroom_delete.id,
-                "subject_id": delete["subject"].id,
-                "role": "main",
-                "weekly_hours": 2,
-            }
-        )
+
+        # Pre-Condition 12-restart.md: Rejected.
+        restart = cls._create_assignment("Restart")
+        cls._run_transition(restart, "action_confirm")
+        cls._run_transition(restart, "action_reject_approval")
 
     def test_create(self):
         """Run the create tour for ``school_teaching_assignment``.
@@ -268,5 +346,82 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_teaching_assignment_delete",
+            login="admin",
+        )
+
+    def test_confirm(self):
+        """Run the confirm tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/06-confirm.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_confirm",
+            login="admin",
+        )
+
+    def test_approve(self):
+        """Run the approve tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/07-approve.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_approve",
+            login="admin",
+        )
+
+    def test_reject(self):
+        """Run the reject tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/08-reject.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_reject",
+            login="admin",
+        )
+
+    def test_finish(self):
+        """Run the finish tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/09-finish.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_finish",
+            login="admin",
+        )
+
+    def test_terminate(self):
+        """Run the terminate tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/10-terminate.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_terminate",
+            login="admin",
+        )
+
+    def test_cancel(self):
+        """Run the cancel tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/11-cancel.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_cancel",
+            login="admin",
+        )
+
+    def test_restart(self):
+        """Run the restart tour for ``school_teaching_assignment``.
+
+        IK: docs/school_teaching_assignment/12-restart.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_teaching_assignment_restart",
             login="admin",
         )

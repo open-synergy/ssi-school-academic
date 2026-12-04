@@ -1,0 +1,792 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated per
+# replay and aliases never carry over. Score components of other scenarios
+# stay alive, so the scenarios assert only on the own component.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSTW Grade Type"
+        code: "EVAL: 'SSTWGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSTW School"
+        code: "EVAL: 'SSTWSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSTW Academic Year"
+        code: "EVAL: 'SSTWAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SSTW Term"
+        code: "EVAL: 'SSTWTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSTW Grade"
+        code: "EVAL: 'SSTWGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create class X"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_x"
+      values:
+        name: "SSTW Class X"
+        code: "EVAL: 'SSTWCX%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create class Y"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_y"
+      values:
+        name: "SSTW Class Y"
+        code: "EVAL: 'SSTWCY%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create subject A taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "SSTW Subject A"
+        code: "EVAL: 'SSTWSA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "SSTW UH"
+        code: "EVAL: 'SSTWC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the homeroom of class X"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_x"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+
+    - step: "Create the homeroom of class Y"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_y"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_y.id"
+
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "SSTW Teacher User 1"
+        login: "EVAL: 'sstw_user_1_%d' % env['res.users'].search_count([])"
+
+    - step: "Create the home address of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "SSTW Teacher Home 1"
+
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "SSTW Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+        user_id: "REC: user_1.id"
+
+    - step: "Create teacher 1, who has a user"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "SSTW Teacher 1"
+        code: "EVAL: 'SSTWTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+
+    - step: "Create the home address of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "SSTW Teacher Home 2"
+
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "SSTW Teacher Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+
+    - step: "Create teacher 2, who has no user"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "SSTW Teacher 2"
+        code: "EVAL: 'SSTWTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "SSTW Cancel Reason"
+        code: "EVAL: 'SSTWCR%d' % env['base.cancel_reason'].search_count([])"
+
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "SSTW Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "SSTW Student"
+        code: "EVAL: 'SSTWST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of the student in class X"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+scenarios:
+  - name: "Teaching Assignment Workflow - Draft to open to done"
+    steps:
+      - step: "Create the draft assignment"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Add a main line to the draft assignment"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 4
+
+      - step: "The new assignment is a draft without a document number"
+        action: "assert"
+        target: "assignment"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          name:
+            type: "value"
+            expected: "/"
+
+      - step: "A second assignment of the teacher in the term is refused"
+        action: "create"
+        model: "school_teaching_assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Edit or restart the existing teaching assignment"
+
+      - step: "Confirm the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment, which opens it"
+        action: "call"
+        target: "assignment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "The document number is generated when the assignment opens"
+        action: "assert"
+        target: "assignment"
+        asserts:
+          name:
+            type: "value"
+            operator: "contains"
+            expected: "STA/"
+
+      - step: "A line of an open assignment cannot be changed"
+        action: "write"
+        target: "line"
+        values:
+          weekly_hours: 6
+        expect_error:
+          type: "UserError"
+          message_contains: "in draft state"
+
+      - step: "A line cannot be added to an open assignment"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_y.id"
+          subject_id: "REC: subject_a.id"
+          role: "assistant"
+          weekly_hours: 1
+        expect_error:
+          type: "UserError"
+          message_contains: "in draft state"
+
+      - step: "A line of an open assignment cannot be deleted"
+        action: "unlink"
+        target: "line"
+        expect_error:
+          type: "UserError"
+          message_contains: "in draft state"
+
+      - step: "An open assignment cannot be cancelled"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "assignment"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to cancel"
+
+      - step: "Finish the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+  - name: "Teaching Assignment Workflow - Reject and restart"
+    steps:
+      - step: "Create the draft assignment"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Confirm the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Confirm the restarted assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Cancel the assignment that waits for approval"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "assignment"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "Restart the cancelled assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "The lines of the restarted assignment can be changed again"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 2
+
+  - name: "Teaching Assignment Workflow - Opening makes the draft score sheets"
+    steps:
+      - step: "Create the assignment of teacher 1, who has a user"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment_1"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Main line of teacher 1 in class X"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_main"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 4
+
+      - step: "Assistant line of teacher 1 in class Y"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_assistant"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_y.id"
+          subject_id: "REC: subject_a.id"
+          role: "assistant"
+          weekly_hours: 1
+
+      - step: "Create the assignment of teacher 2, who has no user"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment_2"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Main line of teacher 2 in class Y"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_no_user"
+        values:
+          assignment_id: "REC: assignment_2.id"
+          homeroom_id: "REC: homeroom_y.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 2
+
+      - step: "No sheet exists before the assignments open"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["academic_term_id", "=", "REC: term.id"]
+        save_as: "sheets_before"
+        expect_count: 0
+
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Confirm the assignment of teacher 2"
+        action: "call"
+        target: "assignment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 2, which opens it"
+        action: "call"
+        target: "assignment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Find the sheet made for the main line of teacher 1"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line_main.id"]
+        save_as: "sheet"
+        expect_count: 1
+
+      - step: "The sheet is a draft owned by the user of teacher 1"
+        action: "assert"
+        target: "sheet"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          user_id:
+            type: "m2o"
+            expected: "REC: user_1"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_1"
+          grade_class_id:
+            type: "m2o"
+            expected: "REC: class_x"
+
+      - step: "The sheet has a line of the open enrollment for the own component"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment.id"]
+          - ["component_id", "=", "REC: component.id"]
+        save_as: "sheet_line"
+        expect_count: 1
+
+      - step: "No sheet is made for the assistant line"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line_assistant.id"]
+        save_as: "sheet_assistant"
+        expect_count: 0
+
+      - step: "No sheet is made for the teacher without a user"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line_no_user.id"]
+        save_as: "sheet_no_user"
+        expect_count: 0
+
+      - step: "The assignment of teacher 2 notes the line without a sheet"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "school_teaching_assignment"]
+          - ["res_id", "=", "REC: assignment_2.id"]
+          - ["body", "ilike", "the teacher has no user"]
+        save_as: "note_no_user"
+        expect_count: 1
+
+      - step: "The assignment of teacher 1 has no such note"
+        action: "search"
+        model: "mail.message"
+        domain:
+          - ["model", "=", "school_teaching_assignment"]
+          - ["res_id", "=", "REC: assignment_1.id"]
+          - ["body", "ilike", "the teacher has no user"]
+        save_as: "note_none"
+        expect_count: 0
+
+      - step: "Finish the assignment of teacher 1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Restart is not allowed for a finished assignment"
+        action: "call"
+        target: "assignment_1"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "not allowed to restart"
+
+  - name: "Teaching Assignment Workflow - Terminate cancels the draft sheets"
+    steps:
+      - step: "Create the assignment"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Main line in class X"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 4
+
+      - step: "Confirm the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment, which opens it"
+        action: "call"
+        target: "assignment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Terminate the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_terminate"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "terminate"
+
+      - step: "The sheet of the terminated assignment is cancelled"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line.id"]
+          - ["state", "=", "cancel"]
+        save_as: "cancelled_sheet"
+        expect_count: 1
+
+      - step: "No draft sheet is left for the line"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line.id"]
+          - ["state", "=", "draft"]
+        save_as: "draft_sheet"
+        expect_count: 0
+
+  - name: "Teaching Assignment Workflow - Terminate leaves confirmed sheets"
+    steps:
+      - step: "Create the assignment"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "Main line in class X"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_x"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 4
+
+      - step: "Confirm the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment, which opens it"
+        action: "call"
+        target: "assignment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Find the sheet of the line"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line_x.id"]
+        save_as: "sheet"
+        expect_count: 1
+
+      - step: "Find every column of the sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "columns"
+
+      - step: "Lock every column of the sheet"
+        action: "call"
+        target: "columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Confirm the sheet, so it waits for approval"
+        action: "call"
+        target: "sheet"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Terminate the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_terminate"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "terminate"
+
+      - step: "The confirmed sheet is untouched"
+        action: "assert"
+        target: "sheet"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"

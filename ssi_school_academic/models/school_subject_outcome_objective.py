@@ -93,7 +93,7 @@ class SchoolSubjectOutcomeObjective(models.Model):
         help="Ticked when the logged in user is the main teacher of the "
         "subject, grade and academic term of this objective. The "
         "academic term must be on progress, and the teaching "
-        "assignment must be active. A teacher manages only the "
+        "assignment must not be cancelled. A teacher manages only the "
         "objectives that are ticked.",
     )
 
@@ -102,8 +102,8 @@ class SchoolSubjectOutcomeObjective(models.Model):
         """Return the teaching lines that give the user the objectives.
 
         A line counts when the user is the teacher of its assignment,
-        the role is main, the assignment is active and the academic
-        term is on progress.
+        the role is main, the assignment is not cancelled and the
+        academic term is on progress.
 
         :return: a ``school_teaching_assignment_line`` recordset
         """
@@ -113,7 +113,7 @@ class SchoolSubjectOutcomeObjective(models.Model):
             .search(
                 [
                     ("role", "=", "main"),
-                    ("assignment_id.active", "=", True),
+                    ("assignment_id.state", "!=", "cancel"),
                     ("academic_term_id.state", "=", "open"),
                     ("teacher_id.employee_id.user_id", "=", self.env.uid),
                 ]

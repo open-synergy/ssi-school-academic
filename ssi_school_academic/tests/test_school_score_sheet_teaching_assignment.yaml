@@ -262,8 +262,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -301,8 +299,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSSTA header 1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 

@@ -8,7 +8,7 @@
 
 ## Pre-Condition
 
-- **Record:** The Teaching Assignments of the source term exist.
+- **Record:** The Teaching Assignments of the source term exist, in any status.
 - **Data:** The homerooms of the target term exist, with the same grade classes as the
   lines to copy.
 - **Access:** User is in group `Teaching Assignment`.
@@ -30,9 +30,10 @@
 
 ## Post-Condition
 
-- A Teaching Assignment is created in the target term for every teacher who had none
-  there. Its lines are moved to the homeroom of the target term that has the same grade
-  class, and keep the subject, the role and the weekly hours.
+- A Teaching Assignment is created in **Draft** status in the target term for every
+  teacher who had none there. Its lines are moved to the homeroom of the target term
+  that has the same grade class, and keep the subject, the role and the weekly hours.
+  Confirm and approve it to open it.
 - A line is skipped when the target term has no such homeroom or more than one, or when
   its subject already has a main teacher in the target term. An assignment is skipped
   when the teacher already has one in the target term. Everything skipped is named in

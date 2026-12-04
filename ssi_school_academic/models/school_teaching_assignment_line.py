@@ -170,17 +170,47 @@ class SchoolTeachingAssignmentLine(models.Model):
                     vals["user_id"] = user.id
                 sheets.write(vals)
 
+    def _check_assignment_draft(self, assignments):
+        """Refuse a change of lines whose assignment is not draft.
+
+        :param assignments: ``school_teaching_assignment`` records the
+            lines belong to.
+        :raises UserError: when one assignment is not in draft state.
+        """
+        for assignment in assignments.filtered(lambda r: r.state != "draft"):
+            error_message = (
+                _(
+                    """
+Document: School Teaching Assignment
+Context: Change teaching assignment line
+Database ID: %s
+Problem: The lines can only be changed while the assignment is in draft state.
+Solution: Restart the document before changing the lines
+"""
+                )
+                % (assignment.id,)
+            )
+            raise UserError(error_message)
+
     @api.model_create_multi
     def create(self, vals_list):
         """Create the lines and sync the draft score sheet of main lines.
 
         The sync runs after the constraints, so a line that is refused
-        never moves a score sheet.
+        never moves a score sheet. A line is refused when its
+        assignment is not in draft state.
 
         :param list vals_list: values of the lines to create.
         :return: the created lines
         :rtype: recordset
+        :raises UserError: when an assignment is not in draft state.
         """
+        assignment_ids = [
+            vals["assignment_id"] for vals in vals_list if vals.get("assignment_id")
+        ]
+        self._check_assignment_draft(
+            self.env["school_teaching_assignment"].browse(assignment_ids)
+        )
         records = super().create(vals_list)
         records._sync_draft_score_sheet()
         return records
@@ -189,12 +219,15 @@ class SchoolTeachingAssignmentLine(models.Model):
         """Write the lines and sync the draft score sheet on a new main role.
 
         The sync runs only when the role is written, and only for the
-        lines that are main after the write.
+        lines that are main after the write. A line is refused when its
+        assignment is not in draft state.
 
         :param dict vals: values to write.
         :return: True
         :rtype: bool
+        :raises UserError: when an assignment is not in draft state.
         """
+        self._check_assignment_draft(self.mapped("assignment_id"))
         result = super().write(vals)
         if vals.get("role") == "main":
             self._sync_draft_score_sheet()
@@ -256,8 +289,9 @@ Solution: Cancel or delete the score sheet first
         :return: True
         :rtype: bool
         :raises UserError: when a line has a score sheet that is not
-            cancelled.
+            cancelled, or its assignment is not in draft state.
         """
+        self._check_assignment_draft(self.mapped("assignment_id"))
         self._check_no_active_score_sheet(_("teaching assignment line"))
         sheets = (
             self.env["school_score_sheet"]

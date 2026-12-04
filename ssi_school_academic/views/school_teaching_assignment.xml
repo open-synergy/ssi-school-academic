@@ -8,26 +8,26 @@
     <field name="model">school_teaching_assignment</field>
     <field
             name="inherit_id"
-            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
         />
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//search" position="inside">
+            <xpath expr="//field[@name='name']" position="after">
                 <field name="teacher_id" />
                 <field name="academic_term_id" />
-                <group expand="0" string="Group By">
-                    <filter
-                            name="group_by_teacher_id"
-                            string="Teacher"
-                            context="{'group_by': 'teacher_id'}"
-                        />
-                    <filter
-                            name="group_by_academic_term_id"
-                            string="Academic Term"
-                            context="{'group_by': 'academic_term_id'}"
-                        />
-                </group>
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="group_by_teacher_id"
+                        string="Teacher"
+                        context="{'group_by': 'teacher_id'}"
+                    />
+                <filter
+                        name="group_by_academic_term_id"
+                        string="Academic Term"
+                        context="{'group_by': 'academic_term_id'}"
+                    />
             </xpath>
         </data>
     </field>
@@ -36,11 +36,11 @@
 <record id="school_teaching_assignment_view_tree" model="ir.ui.view">
     <field name="name">school_teaching_assignment - tree</field>
     <field name="model">school_teaching_assignment</field>
-    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//field[@name='name']" position="after">
+            <xpath expr="//field[@name='company_id']" position="after">
                 <field name="teacher_id" />
                 <field name="academic_term_id" />
                 <field name="main_weekly_hours" />
@@ -54,19 +54,18 @@
 <record id="school_teaching_assignment_view_form" model="ir.ui.view">
     <field name="name">school_teaching_assignment - form</field>
     <field name="model">school_teaching_assignment</field>
-    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
-            <xpath expr="//field[@name='code']" position="after">
-                <field name="company_id" groups="base.group_multi_company" />
-                <field name="teacher_id" />
-                <field name="academic_term_id" />
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="teacher_id" options="{'no_create': True}" />
+                <field name="academic_term_id" options="{'no_create': True}" />
                 <field name="main_weekly_hours" />
                 <field name="assistant_weekly_hours" />
                 <field name="total_weekly_hours" />
             </xpath>
-            <xpath expr="//notebook/page[@name='note']" position="before">
+            <xpath expr="//page[1]" position="before">
                 <page name="line" string="Lines">
                     <field name="line_ids" nolabel="1">
                         <tree editable="bottom">
