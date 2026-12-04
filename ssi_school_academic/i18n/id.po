@@ -1127,6 +1127,12 @@ msgstr ""
 "mengeksekusi tombol 'Konfirmasi'"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "Create the score sheet of the destination class first"
+msgstr "Buat lembar nilai kelas tujuan terlebih dahulu"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__create_uid
@@ -1643,6 +1649,17 @@ msgstr "Catatan Wali Kelas"
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__homeroom_id
 msgid "Homeroom of the selected Enrollment."
 msgstr "Rombel dari pendaftaran yang dipilih."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__line_ids
+msgid ""
+"Homerooms and subjects the teacher teaches in the term, each with the role "
+"of the teacher and the weekly hours. They can only be changed while the "
+"assignment is in draft."
+msgstr ""
+"Rombel dan mata pelajaran yang diajar guru pada periode, masing-masing "
+"dengan peran guru dan jam per minggu. Hanya dapat diubah saat "
+"pembelajaran guru berstatus draf."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__id
@@ -2189,6 +2206,15 @@ msgstr "Persetujuan Berikutnya"
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 msgid "No"
 msgstr "No"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
+#, python-format
+msgid ""
+"No score sheet was made for these lines, because the teacher has no user: %s"
+msgstr ""
+"Lembar nilai tidak dibuat untuk baris-baris ini, karena guru tidak "
+"memiliki pengguna: %s"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -2998,6 +3024,11 @@ msgid "Student"
 msgstr "Siswa"
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_student_mutation
+msgid "Student Class Mutation"
+msgstr "Mutasi Kelas Siswa"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__student_code
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 msgid "Student ID"
@@ -3246,6 +3277,13 @@ msgstr "Jenis aktivitas pengecualian pada catatan."
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger__type_id
 msgid "Type of the report cards whose scores fill the ledger."
 msgstr "Jenis raport yang nilainya mengisi leger."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "Unlock the column before completing the mutation"
+msgstr "Buka kunci kolom sebelum menyelesaikan mutasi"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_unread
@@ -3994,6 +4032,22 @@ msgstr ""
 "Solusi: Ubah baris yang ada, jangan menambah baris baru\n"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment\n"
+"Database ID: %s\n"
+"Problem: This teacher already has a teaching assignment in this term.\n"
+"Solution: Edit or restart the existing teaching assignment\n"
+msgstr ""
+"\n"
+"Konteks: Simpan pembelajaran guru\n"
+"ID Basis Data: %s\n"
+"Masalah: Guru ini sudah memiliki pembelajaran guru pada periode ini.\n"
+"Solusi: Ubah atau mulai ulang pembelajaran guru yang sudah ada\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid ""
@@ -4171,6 +4225,18 @@ msgid "Teaching assignments whose main lines get a score sheet."
 msgstr "Pembelajaran guru yang baris utamanya mendapat lembar nilai."
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "Restart the destination score sheet first"
+msgstr "Mulai ulang lembar nilai tujuan terlebih dahulu"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "Restart the score sheet, or cancel the mutation"
+msgstr "Mulai ulang lembar nilai, atau batalkan mutasi"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_generate_score_sheet_from_teaching_assignment__result_note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__result_note
 msgid "Result"
@@ -4257,6 +4323,22 @@ msgid "Assignments copied: %s, lines copied: %s"
 msgstr "Pembelajaran guru disalin: %s, baris disalin: %s"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Complete class mutation\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: %s\n"
+msgstr ""
+"\n"
+"Konteks: Selesaikan mutasi kelas\n"
+"ID Basis Data: %s\n"
+"Masalah: %s\n"
+"Solusi: %s\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
 #, python-format
 msgid ""
@@ -4283,6 +4365,12 @@ msgstr "Dilewati %s: guru sudah memiliki pembelajaran guru."
 #, python-format
 msgid "Skipped %s: the target term has %s matching homerooms."
 msgstr "Dilewati %s: periode tujuan memiliki %s rombel yang cocok."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
+#, python-format
+msgid "Skipped %s: the assignment is not in progress."
+msgstr "%s dilewati: pembelajaran guru tidak sedang berjalan."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
@@ -4329,6 +4417,19 @@ msgstr "Kurikulum Sekolah"
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_line
 msgid "School Curriculum Line"
 msgstr "Baris Kurikulum Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__is_my_teaching
+msgid ""
+"Ticked when the logged in user is the main teacher of the subject, grade and"
+" academic term of this objective. The academic term must be on progress, and"
+" the teaching assignment must not be cancelled. A teacher manages only the "
+"objectives that are ticked."
+msgstr ""
+"Dicentang saat pengguna yang masuk adalah guru utama mata pelajaran, "
+"tingkat, dan periode akademik tujuan ini. Periode akademik harus sedang "
+"berjalan, dan pembelajaran guru tidak boleh dibatalkan. Guru hanya "
+"mengelola tujuan yang dicentang."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__title
@@ -4606,6 +4707,61 @@ msgstr "%(first)s dan %(last)s"
 #, python-format
 msgid "%(items)s, and %(last)s"
 msgstr "%(items)s, dan %(last)s"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__terminate_reason_id
+msgid "Terminate Reason"
+msgstr "Alasan Penghentian"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__terminate_ok
+msgid ""
+"Terminate policy\n"
+"\n"
+"* If active user can see and execute 'Terminate' button"
+msgstr ""
+"Kebijakan hentikan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Hentikan'"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__terminate
+msgid "Terminated"
+msgstr "Dihentikan"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "The column %s of the destination score sheet %s is locked."
+msgstr "Kolom %s pada lembar nilai tujuan %s terkunci."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "The column %s of the score sheet %s is locked."
+msgstr "Kolom %s pada lembar nilai %s terkunci."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid ""
+"The destination class has no score sheet for the subject of the score sheet "
+"%s."
+msgstr ""
+"Kelas tujuan tidak memiliki lembar nilai untuk mata pelajaran pada lembar "
+"nilai %s."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "The destination score sheet %s is not in draft state."
+msgstr "Lembar nilai tujuan %s tidak berstatus draf."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_student_mutation.py:0
+#, python-format
+msgid "The score sheet %s is not in draft state."
+msgstr "Lembar nilai %s tidak berstatus draf."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
@@ -4925,6 +5081,24 @@ msgid "needs guidance in %s"
 msgstr "perlu bimbingan dalam %s"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Teaching Assignment\n"
+"Context: Change teaching assignment line\n"
+"Database ID: %s\n"
+"Problem: The lines can only be changed while the assignment is in draft state.\n"
+"Solution: Restart the document before changing the lines\n"
+msgstr ""
+"\n"
+"Dokumen: Pembelajaran Guru Sekolah\n"
+"Konteks: Ubah baris pembelajaran guru\n"
+"ID Basis Data: %s\n"
+"Masalah: Baris hanya dapat diubah saat pembelajaran guru berstatus draf.\n"
+"Solusi: Mulai ulang dokumen sebelum mengubah baris\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 msgid " and "
 msgstr " dan "
@@ -5126,6 +5300,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__lock_column_ok
 msgid "Can Lock Column"
 msgstr "Dapat Mengunci Kolom"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__terminate_ok
+msgid "Can Terminate"
+msgstr "Dapat Menghentikan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__unlock_column_ok
