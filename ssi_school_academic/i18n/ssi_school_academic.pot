@@ -1003,6 +1003,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_all_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_all_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_all_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_all_group
 msgid "All"
 msgstr ""
 
@@ -1531,6 +1532,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_company_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_company_group
 msgid "Company"
 msgstr ""
 
@@ -1548,6 +1550,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_child_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_company_child_group
 msgid "Company and All Child Companies"
 msgstr ""
 
@@ -3968,6 +3971,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment
+#: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_workflow_module_category
 msgid "School Teaching Assignment"
 msgstr ""
@@ -4915,6 +4919,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_user_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_user_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_user_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_user_group
 msgid "User"
 msgstr ""
 
@@ -4979,6 +4984,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_viewer_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_viewer_group
 msgid "Viewer"
 msgstr ""
 
