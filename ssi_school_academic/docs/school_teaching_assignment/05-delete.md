@@ -8,7 +8,8 @@
 
 ## Pre-Condition
 
-- **Record:** The Teaching Assignment already exists.
+- **Record:** Status is **Draft**.
+- **Record:** Document number is still **/** (not yet generated).
 - **Data:** No score sheet that is not cancelled exists for the term, the grade class
   and the subject of any line of the assignment. The main and the assistant lines are
   guarded alike. A score sheet that was made by hand, without a link to the line, counts

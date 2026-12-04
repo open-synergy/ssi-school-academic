@@ -3,7 +3,8 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`
+> **Actor:** user in group `Teaching Assignment`\
+> **State:** `—` → `draft`
 
 ## Pre-Condition
 
@@ -20,10 +21,6 @@
 1. Open the **School > Configuration > Subject & Scoring > Teaching Assignments** menu.
 2. Click the **New** button. **(14.0: "Create")**
 3. Fill in the required fields:
-   - **Name** _(required)_: Enter the name of the assignment, for example the teacher
-     and the term.
-   - **Code** _(required)_: Enter a unique code identifying this record, or enter **/**
-     if you do not need a unique identifier.
    - **Teacher** _(required)_: Select the teacher.
    - **Academic Term** _(required)_: Select the academic term (one term is one
      semester). It defaults to the first term that is on progress.
@@ -43,11 +40,12 @@
 
 ## Post-Condition
 
-- A new Teaching Assignment record is created and active, with its lines.
+- A new Teaching Assignment record is created in **Draft** status, with its lines.
+- The document number stays `/` until the assignment is approved.
 - **Main Weekly Hours**, **Assistant Weekly Hours** and **Total Weekly Hours** show the
   sum of the weekly hours of the lines per role and in total.
 - Saving is rejected when the teacher already has an assignment in the same academic
-  term, when the subject of the homeroom already has another main teacher, when the
-  teacher already teaches the subject in the homeroom, or when the subject is not taught
-  in the Grade of the homeroom.
+  term (edit or restart that assignment instead), when the subject of the homeroom
+  already has another main teacher, when the teacher already teaches the subject in the
+  homeroom, or when the subject is not taught in the Grade of the homeroom.
 - The **Teaching Assignments** tab of the homeroom lists the line.

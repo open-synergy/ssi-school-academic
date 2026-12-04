@@ -187,8 +187,8 @@ Solution: Choose a target term that differs from the source term
     def _prepare_assignment_values(self, source, target_term):
         """Build the values of the assignment created in the target term.
 
-        Extension point. The name is the teacher and the target term,
-        and the code is ``/`` so no unique code is required.
+        Extension point. The assignment is made in draft state, so its
+        document number stays ``/`` until it opens.
 
         :param source: the source ``school_teaching_assignment``
         :param target_term: the target ``school_academic_term``
@@ -196,8 +196,6 @@ Solution: Choose a target term that differs from the source term
         """
         self.ensure_one()
         return {
-            "name": "%s - %s" % (source.teacher_id.name, target_term.display_name),
-            "code": "/",
             "company_id": source.company_id.id,
             "teacher_id": source.teacher_id.id,
             "academic_term_id": target_term.id,

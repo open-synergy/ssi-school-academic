@@ -1,0 +1,555 @@
+# T-01: records of earlier scenarios stay alive; each scenario asserts only on
+# its own sheet and components, which are created per replay of `setup:`.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSTE Grade Type"
+        code: "EVAL: 'SSTEGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSTE School"
+        code: "EVAL: 'SSTESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSTE Academic Year"
+        code: "EVAL: 'SSTEAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SSTE Term"
+        code: "EVAL: 'SSTETM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSTE Grade"
+        code: "EVAL: 'SSTEGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create class A"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_a"
+      values:
+        name: "SSTE Class A"
+        code: "EVAL: 'SSTECA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        capacity: 30
+
+    - step: "Create class B"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_b"
+      values:
+        name: "SSTE Class B"
+        code: "EVAL: 'SSTECB%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        capacity: 30
+
+    - step: "Create the subject taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "SSTE Subject"
+        code: "EVAL: 'SSTESJ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create the first score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "SSTE UH 1"
+        code: "EVAL: 'SSTEC1%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the second score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_2"
+      values:
+        name: "SSTE UH 2"
+        code: "EVAL: 'SSTEC2%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 20
+
+    - step: "Create the home address of the teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner"
+      values:
+        name: "SSTE Teacher Home"
+
+    - step: "Create the employee of the teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "SSTE Teacher Employee"
+        company_id: "base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "SSTE Teacher"
+        code: "EVAL: 'SSTETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "SSTE Student Contact 1"
+
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "SSTE Student 1"
+        code: "EVAL: 'SSTEST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of student 1 in class A"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_a.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment of student 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment of student 1, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "SSTE Student Contact 2"
+
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "SSTE Student 2"
+        code: "EVAL: 'SSTEST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of student 2 in class A"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_a.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Create the score sheet of class A"
+      action: "create"
+      model: "school_score_sheet"
+      save_as: "sheet"
+      values:
+        academic_term_id: "REC: term.id"
+        grade_class_id: "REC: class_a.id"
+        subject_id: "REC: subject.id"
+        teacher_id: "REC: teacher.id"
+        date: 2026-08-10
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - enrollment_id: "REC: enrollment_1.id"
+              component_id: "REC: component_1.id"
+              score: 80.0
+          - - 0
+            - 0
+            - enrollment_id: "REC: enrollment_1.id"
+              component_id: "REC: component_2.id"
+              score: 80.0
+
+scenarios:
+  - name: "Enrollment Sheet - Opening adds the student to the draft sheet"
+    steps:
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 2, which opens it"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "The new enrollment gets a line for the first component"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "The new enrollment gets a line for the second component"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_2.id"]
+        save_as: "l2"
+        expect_count: 1
+
+      - step: "The line of the first enrollment is not doubled"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l0"
+        expect_count: 1
+
+      - step: "The new lines have no score"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["score", "!=", False]
+        save_as: "scored"
+        expect_count: 0
+
+  - name: "Enrollment Sheet - Opening skips a locked column"
+    steps:
+      - step: "Find the column of the first component"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "column_1"
+        expect_count: 1
+
+      - step: "Lock the column of the first component"
+        action: "call"
+        target: "column_1"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 2, which opens it"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No line is added in the locked column"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l1"
+        expect_count: 0
+
+      - step: "A line is added in the unlocked column"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_2.id"]
+        save_as: "l2"
+        expect_count: 1
+
+  - name: "Enrollment Sheet - Opening leaves a confirmed sheet alone"
+    steps:
+      - step: "Find every column of the sheet"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+        save_as: "columns"
+
+      - step: "Lock every column of the sheet"
+        action: "call"
+        target: "columns"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Confirm the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 2, which opens it"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "The confirmed sheet gets no line of the new enrollment"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+        save_as: "lines"
+        expect_count: 0
+
+  - name: "Enrollment Sheet - Cancelling removes the student from the draft sheet"
+    steps:
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 2, which opens it"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Score the first component of the new enrollment"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "scored_line"
+        expect_count: 1
+
+      - step: "Write the score"
+        action: "write"
+        target: "scored_line"
+        values:
+          score: 77.0
+
+      - step: "Cancel the enrollment"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "The scored line is removed"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l1"
+        expect_count: 0
+
+      - step: "The other line is removed"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_2.id"]
+        save_as: "l2"
+        expect_count: 0
+
+      - step: "The lines of the other enrollment stay"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l0"
+        expect_count: 1
+
+  - name: "Enrollment Sheet - Cancelling keeps the line of a locked column"
+    steps:
+      - step: "Confirm the enrollment of student 2"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 2, which opens it"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Find the column of the first component"
+        action: "search"
+        model: "school_score_sheet_component"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "column_1"
+        expect_count: 1
+
+      - step: "Lock the column of the first component"
+        action: "call"
+        target: "column_1"
+        method: "action_lock_column"
+        as_user: "base.user_admin"
+
+      - step: "Cancel the enrollment"
+        action: "call"
+        target: "enrollment_2"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+      - step: "The line of the locked column stays"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_1.id"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "The line of the unlocked column is removed"
+        action: "search"
+        model: "school_score_sheet_line"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+          - ["component_id", "=", "REC: component_2.id"]
+        save_as: "l2"
+        expect_count: 0

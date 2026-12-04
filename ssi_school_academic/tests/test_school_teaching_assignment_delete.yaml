@@ -174,8 +174,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -216,8 +214,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -259,8 +255,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -269,8 +263,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_2"
         values:
-          name: "SSTD header_2"
-          code: "/"
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
 
@@ -329,8 +321,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -390,8 +380,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -469,8 +457,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -549,8 +535,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -639,8 +623,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
@@ -704,8 +686,6 @@ scenarios:
         model: "school_teaching_assignment"
         save_as: "header_1"
         values:
-          name: "SSTD header_1"
-          code: "/"
           teacher_id: "REC: teacher_1.id"
           academic_term_id: "REC: term_1.id"
 
