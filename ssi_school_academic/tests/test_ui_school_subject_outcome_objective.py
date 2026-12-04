@@ -109,8 +109,6 @@ class TestUiSchoolSubjectOutcomeObjective(HttpSavepointCase):
         )
         assignment = env["school_teaching_assignment"].create(
             {
-                "name": "TOUR SSOO Assignment",
-                "code": "/",
                 "teacher_id": teacher.id,
                 "academic_term_id": term.id,
             }
