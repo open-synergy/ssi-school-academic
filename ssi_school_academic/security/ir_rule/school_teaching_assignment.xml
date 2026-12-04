@@ -16,10 +16,53 @@
     <field name="perm_create" eval="0" />
 </record>
 
+<record id="school_teaching_assignment_internal_user_rule" model="ir.rule">
+    <field name="name">School Teaching Assignment - Internal Users</field>
+    <field name="model_id" ref="model_school_teaching_assignment" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[
+      ('user_id','=',user.id),
+    ]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_teaching_assignment_company_rule" model="ir.rule">
+    <field name="name">School Teaching Assignment - Responsible to company data</field>
+    <field name="model_id" ref="model_school_teaching_assignment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_teaching_assignment_company_group'))]"
+        />
+    <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_teaching_assignment_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Teaching Assignment - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_teaching_assignment" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_teaching_assignment_company_child_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
 <record id="school_teaching_assignment_all_rule" model="ir.rule">
     <field name="name">School Teaching Assignment - All</field>
     <field name="model_id" ref="model_school_teaching_assignment" />
-    <field name="groups" eval="[(4, ref('school_teaching_assignment_group'))]" />
+    <field name="groups" eval="[(4, ref('school_teaching_assignment_all_group'))]" />
     <field name="domain_force">[(1,'=',1)]</field>
     <field name="perm_unlink" eval="1" />
     <field name="perm_write" eval="1" />
@@ -43,7 +86,7 @@
 <record id="school_teaching_assignment_line_all_rule" model="ir.rule">
     <field name="name">School Teaching Assignment Line - All</field>
     <field name="model_id" ref="model_school_teaching_assignment_line" />
-    <field name="groups" eval="[(4, ref('school_teaching_assignment_group'))]" />
+    <field name="groups" eval="[(4, ref('school_teaching_assignment_viewer_group'))]" />
     <field name="domain_force">[(1,'=',1)]</field>
     <field name="perm_unlink" eval="1" />
     <field name="perm_write" eval="1" />

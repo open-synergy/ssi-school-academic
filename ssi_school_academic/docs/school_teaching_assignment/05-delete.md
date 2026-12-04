@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **Requires:** `01-create`
 
 ## Pre-Condition
@@ -14,7 +14,9 @@
   and the subject of any line of the assignment. The main and the assistant lines are
   guarded alike. A score sheet that was made by hand, without a link to the line, counts
   too. A cancelled score sheet does not count.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 

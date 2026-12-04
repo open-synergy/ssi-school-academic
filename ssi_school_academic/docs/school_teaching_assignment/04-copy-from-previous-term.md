@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Copy Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **Requires:** `01-create`
 
 ## Pre-Condition
@@ -11,7 +11,9 @@
 - **Record:** The Teaching Assignments of the source term exist, in any status.
 - **Data:** The homerooms of the target term exist, with the same grade classes as the
   lines to copy.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 

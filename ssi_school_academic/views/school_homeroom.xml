@@ -13,7 +13,7 @@
                 <page
                         name="teaching_assignment"
                         string="Teaching Assignments"
-                        groups="ssi_school_academic.school_teaching_assignment_group,ssi_school_academic.school_score_sheet_user_group"
+                        groups="ssi_school_academic.school_teaching_assignment_viewer_group,ssi_school_academic.school_score_sheet_user_group"
                     >
                     <field name="teaching_assignment_line_ids" nolabel="1" readonly="1">
                         <tree create="0" delete="0" edit="0">

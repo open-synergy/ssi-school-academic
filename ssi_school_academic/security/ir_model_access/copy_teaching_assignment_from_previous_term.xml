@@ -9,7 +9,7 @@
     >
     <field name="name">copy_teaching_assignment_from_previous_term - user</field>
     <field name="model_id" ref="model_copy_teaching_assignment_from_previous_term" />
-    <field name="group_id" ref="school_teaching_assignment_group" />
+    <field name="group_id" ref="school_teaching_assignment_user_group" />
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
     <field name="perm_write" eval="1" />

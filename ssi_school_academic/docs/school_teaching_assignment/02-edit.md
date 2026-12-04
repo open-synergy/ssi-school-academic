@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **State:** `draft` (unchanged)\
 > **Requires:** `01-create`
 
@@ -11,7 +11,9 @@
 
 - **Record:** Status is **Draft**. The **Teacher**, the **Academic Term** and the
   **Lines** are read-only in any other status; restart the assignment first.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 
