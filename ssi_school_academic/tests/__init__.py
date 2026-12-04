@@ -33,6 +33,7 @@ from . import (  # noqa: F401
     test_school_teaching_assignment_delete,
     test_school_teaching_assignment_enrollment_sheet,
     test_school_teaching_assignment_migration,
+    test_school_teaching_assignment_hidden_employee,
     test_school_teaching_assignment_security,
     test_school_teaching_assignment_mutation_sheet,
     test_school_teaching_assignment_sync,

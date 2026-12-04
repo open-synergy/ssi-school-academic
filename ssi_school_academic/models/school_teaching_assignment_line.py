@@ -142,12 +142,16 @@ class SchoolTeachingAssignmentLine(models.Model):
         required and the save of the teaching assignment must not be
         refused. The sheets are found and written as the superuser,
         because a user of the teaching assignment may not write them.
+        The employee and the user of the teacher are read as the
+        superuser too, because a record rule of the employee, for
+        example one per operating unit, may hide the employee of the
+        teacher from a user of the teaching assignment.
         A sheet that is not draft is never touched.
         """
         sheet_model = self.env["school_score_sheet"].sudo()
         for record in self.filtered(lambda r: r.role == "main"):
             teacher = record.assignment_id.teacher_id
-            user = teacher.employee_id.user_id
+            user = teacher.sudo().employee_id.user_id
             sheets = sheet_model.search(
                 [
                     ("state", "=", "draft"),

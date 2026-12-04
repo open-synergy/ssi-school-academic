@@ -1,0 +1,518 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique value is generated
+# per replay and aliases never carry over. A global rule that only reads
+# hides the employee of teacher 1 from the users, like the operating unit
+# rule of the employee does; the access right of the employee stays open,
+# so the guard proves the refusal comes from the rule.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSHE Grade Type"
+        code: "EVAL: 'SSHEGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSHE School"
+        code: "EVAL: 'SSHESC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSHE Academic Year"
+        code: "EVAL: 'SSHEAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SSHE Term"
+        code: "EVAL: 'SSHETM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSHE Grade"
+        code: "EVAL: 'SSHEGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create class X"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_x"
+      values:
+        name: "SSHE Class X"
+        code: "EVAL: 'SSHECX%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create class Y"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_y"
+      values:
+        name: "SSHE Class Y"
+        code: "EVAL: 'SSHECY%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create subject A taught in the grade"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "SSHE Subject A"
+        code: "EVAL: 'SSHESA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "SSHE UH"
+        code: "EVAL: 'SSHEC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the homeroom of class X"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_x"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+
+    - step: "Create the homeroom of class Y"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_y"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_y.id"
+
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "SSHE Teacher User 1"
+        login: "EVAL: 'sshe_user_1_%d' % env['res.users'].search_count([])"
+
+    - step: "Create the home address of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "SSHE Teacher Home 1"
+
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "SSHE Teacher Employee 1"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_1.id"
+        user_id: "REC: user_1.id"
+
+    - step: "Create teacher 1, who has a user"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "SSHE Teacher 1"
+        code: "EVAL: 'SSHETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+
+    - step: "Create the home address of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "SSHE Teacher Home 2"
+
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "SSHE Teacher Employee 2"
+        company_id: "base.main_company"
+        address_home_id: "REC: partner_2.id"
+
+    - step: "Create teacher 2, who has no user"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "SSHE Teacher 2"
+        code: "EVAL: 'SSHETC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+
+    - step: "Create the user with all data"
+      action: "create"
+      model: "res.users"
+      save_as: "user_all"
+      values:
+        name: "SSHE user_all"
+        login: "EVAL: 'sshe_user_%d@example.com' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_teaching_assignment_user_group"
+              - "REF: ssi_school_academic.school_teaching_assignment_all_group"
+              - "REF: ssi_school.school_homeroom_all_group"
+
+    - step: "Create the validator with all data"
+      action: "create"
+      model: "res.users"
+      save_as: "validator_all"
+      values:
+        name: "SSHE validator_all"
+        login:
+          "EVAL: 'sshe_validator_%d@example.com' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_teaching_assignment_validator_group"
+              - "REF: ssi_school_academic.school_teaching_assignment_all_group"
+              - "REF: ssi_school.school_homeroom_all_group"
+
+    - step: "Create the rule that hides the employee of teacher 1"
+      action: "create"
+      model: "ir.rule"
+      values:
+        name: "EVAL: 'SSHE hide teacher employee %d' % env['ir.rule'].search_count([])"
+        model_id: "REF: hr.model_hr_employee"
+        domain_force: 'EVAL: ''[("id", "!=", %d)]'' % registry[''employee_1''].id'
+        perm_read: true
+        perm_write: false
+        perm_create: false
+        perm_unlink: false
+
+scenarios:
+  - name: "Hidden Employee - Create the assignment with a main line"
+    steps:
+      - step: "Guard - The rule hides the employee of teacher 1 from user_all"
+        action: "search"
+        model: "hr.employee"
+        as_user: "user_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_user_all"
+        expect_count: 0
+
+      - step: "Guard - The superuser still finds the employee of teacher 1"
+        action: "search"
+        model: "hr.employee"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_superuser"
+        expect_count: 1
+
+      - step: "The user creates the assignment with a main line"
+        action: "create"
+        model: "school_teaching_assignment"
+        as_user: "user_all"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+          line_ids:
+            - - 0
+              - 0
+              - homeroom_id: "REC: homeroom_x.id"
+                subject_id: "REC: subject_a.id"
+                role: "main"
+                weekly_hours: 4
+
+      - step: "The assignment holds the main line"
+        action: "assert"
+        target: "assignment"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Hidden Employee - Add a main line to a draft assignment"
+    steps:
+      - step: "Guard - The rule hides the employee of teacher 1 from user_all"
+        action: "search"
+        model: "hr.employee"
+        as_user: "user_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_user_all"
+        expect_count: 0
+
+      - step: "Guard - The superuser still finds the employee of teacher 1"
+        action: "search"
+        model: "hr.employee"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_superuser"
+        expect_count: 1
+
+      - step: "The user creates the assignment without lines"
+        action: "create"
+        model: "school_teaching_assignment"
+        as_user: "user_all"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "The user adds a main line to the assignment"
+        action: "write"
+        target: "assignment"
+        as_user: "user_all"
+        values:
+          line_ids:
+            - - 0
+              - 0
+              - homeroom_id: "REC: homeroom_x.id"
+                subject_id: "REC: subject_a.id"
+                role: "main"
+                weekly_hours: 4
+
+      - step: "The assignment holds the main line"
+        action: "assert"
+        target: "assignment"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Hidden Employee - Change an assistant line to main"
+    steps:
+      - step: "Guard - The rule hides the employee of teacher 1 from user_all"
+        action: "search"
+        model: "hr.employee"
+        as_user: "user_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_user_all"
+        expect_count: 0
+
+      - step: "Guard - The superuser still finds the employee of teacher 1"
+        action: "search"
+        model: "hr.employee"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_superuser"
+        expect_count: 1
+
+      - step: "The user creates the assignment without lines"
+        action: "create"
+        model: "school_teaching_assignment"
+        as_user: "user_all"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+
+      - step: "The user adds an assistant line"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        as_user: "user_all"
+        save_as: "line"
+        values:
+          assignment_id: "REC: assignment.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "assistant"
+          weekly_hours: 2
+
+      - step: "The user changes the role of the line to main"
+        action: "write"
+        target: "line"
+        as_user: "user_all"
+        values:
+          role: "main"
+
+      - step: "The line is a main line"
+        action: "assert"
+        target: "line"
+        asserts:
+          role:
+            type: "value"
+            expected: "main"
+
+  - name: "Hidden Employee - Change the teacher of a draft assignment"
+    steps:
+      - step: "Guard - The rule hides the employee of teacher 1 from user_all"
+        action: "search"
+        model: "hr.employee"
+        as_user: "user_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_user_all"
+        expect_count: 0
+
+      - step: "Guard - The superuser still finds the employee of teacher 1"
+        action: "search"
+        model: "hr.employee"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_superuser"
+        expect_count: 1
+
+      - step: "The user creates the assignment with a main line"
+        action: "create"
+        model: "school_teaching_assignment"
+        as_user: "user_all"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+          line_ids:
+            - - 0
+              - 0
+              - homeroom_id: "REC: homeroom_x.id"
+                subject_id: "REC: subject_a.id"
+                role: "main"
+                weekly_hours: 4
+
+      - step: "The user changes the teacher to teacher 2"
+        action: "write"
+        target: "assignment"
+        as_user: "user_all"
+        values:
+          teacher_id: "REC: teacher_2.id"
+
+      - step: "The assignment belongs to teacher 2"
+        action: "assert"
+        target: "assignment"
+        asserts:
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_2"
+
+  - name: "Hidden Employee - The validator opens the assignment"
+    steps:
+      - step: "Guard - The rule hides the employee of teacher 1 from user_all"
+        action: "search"
+        model: "hr.employee"
+        as_user: "user_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_user_all"
+        expect_count: 0
+
+      - step: "Guard - The superuser still finds the employee of teacher 1"
+        action: "search"
+        model: "hr.employee"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_superuser"
+        expect_count: 1
+
+      - step: "The user creates the assignment with a main line"
+        action: "create"
+        model: "school_teaching_assignment"
+        as_user: "user_all"
+        save_as: "assignment"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          academic_term_id: "REC: term.id"
+          line_ids:
+            - - 0
+              - 0
+              - homeroom_id: "REC: homeroom_x.id"
+                subject_id: "REC: subject_a.id"
+                role: "main"
+                weekly_hours: 4
+
+      - step: "Guard - The rule hides the employee of teacher 1 from the validator"
+        action: "search"
+        model: "hr.employee"
+        as_user: "validator_all"
+        domain:
+          - ["id", "=", "REC: employee_1.id"]
+        save_as: "seen_by_validator"
+        expect_count: 0
+
+      - step: "The user confirms the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_confirm"
+        as_user: "user_all"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The validator approves the assignment, which opens it"
+        action: "call"
+        target: "assignment"
+        method: "action_approve_approval"
+        as_user: "validator_all"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Find the line of the assignment"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        domain:
+          - ["assignment_id", "=", "REC: assignment.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "Find the sheet made for the main line"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["teaching_assignment_line_id", "=", "REC: line.id"]
+        save_as: "sheet"
+        expect_count: 1
+
+      - step: "The sheet is a draft owned by the user of teacher 1"
+        action: "assert"
+        target: "sheet"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+          user_id:
+            type: "m2o"
+            expected: "REC: user_1"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: teacher_1"
