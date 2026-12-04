@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **State:** `—` → `draft`
 
 ## Pre-Condition
@@ -14,7 +14,9 @@
   term for every class the teacher teaches, and the **Subject** is taught in the Grade
   of the homeroom.
 - **Config:** The teacher has no other teaching assignment in the same academic term.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 

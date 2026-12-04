@@ -3,10 +3,18 @@
      Copyright 2026 PT. Simetri Sinergi Indonesia
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
+<record id="school_teaching_assignment_all_access" model="ir.model.access">
+    <field name="name">school_teaching_assignment - all</field>
+    <field name="model_id" ref="model_school_teaching_assignment" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
 <record id="school_teaching_assignment_user_access" model="ir.model.access">
     <field name="name">school_teaching_assignment - user</field>
     <field name="model_id" ref="model_school_teaching_assignment" />
-    <field name="group_id" ref="school_teaching_assignment_group" />
+    <field name="group_id" ref="school_teaching_assignment_user_group" />
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
     <field name="perm_write" eval="1" />
@@ -21,10 +29,19 @@
     <field name="perm_write" eval="0" />
     <field name="perm_unlink" eval="0" />
 </record>
+<record id="school_teaching_assignment_line_viewer_access" model="ir.model.access">
+    <field name="name">school_teaching_assignment_line - viewer</field>
+    <field name="model_id" ref="model_school_teaching_assignment_line" />
+    <field name="group_id" ref="school_teaching_assignment_viewer_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
 <record id="school_teaching_assignment_line_user_access" model="ir.model.access">
     <field name="name">school_teaching_assignment_line - user</field>
     <field name="model_id" ref="model_school_teaching_assignment_line" />
-    <field name="group_id" ref="school_teaching_assignment_group" />
+    <field name="group_id" ref="school_teaching_assignment_user_group" />
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
     <field name="perm_write" eval="1" />

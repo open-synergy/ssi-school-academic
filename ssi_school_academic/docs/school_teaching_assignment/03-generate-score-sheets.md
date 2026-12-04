@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **Requires:** `07-approve`
 
 ## Pre-Condition
@@ -15,7 +15,9 @@
   subject of the line, otherwise that line is skipped. Approving the assignment already
   makes these score sheets, so this action is for the lines that have none, for example
   after their score sheet was cancelled.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 

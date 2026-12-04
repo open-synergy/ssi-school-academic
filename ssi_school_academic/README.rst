@@ -44,6 +44,13 @@ assisted. A student whose enrollment opens is added to the draft score sheets of
 the class and one whose enrollment is cancelled is removed from them, and a
 class mutation moves the scores of the student to the score sheet of the
 destination class, or is refused when the scores cannot move safely.
+The access to a teaching assignment follows the workflow groups of the
+document: *Viewer* reads, *User* creates, changes and confirms, and *Validator*
+approves or rejects. The data ownership groups *Company*, *Company and All
+Child Companies* and *All* limit the assignments a user reaches. The former
+group *Teaching Assignment* is kept for compatibility only: it implies the
+*User* and *All* groups, so a user who had it keeps the same access. A
+teacher still reads only the own assignments.
 The co-curricular part of the report card is assessed on eight dimensions
 that the module ships (Faith and Piety, Citizenship, Critical Reasoning,
 Creativity, Collaboration, Independence, Health and Communication). A school

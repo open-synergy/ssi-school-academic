@@ -3,7 +3,7 @@
 > **Module:** `ssi_school_academic`\
 > **Model:** `school_teaching_assignment`\
 > **Menu:** School > Configuration > Subject & Scoring > Teaching Assignments\
-> **Actor:** user in group `Teaching Assignment`\
+> **Actor:** user in group `User` (School Teaching Assignment)\
 > **State:** `draft` → `confirm`\
 > **Requires:** `01-create`
 
@@ -14,7 +14,9 @@
   `draft` to the actor's group.
 - **Config:** An active `approval.template` for this model matches this record and has
   at least one approver level.
-- **Access:** User is in group `Teaching Assignment`.
+- **Access:** User is in group `User` (School Teaching Assignment) and in a data
+  ownership group such as `All` (School Teaching Assignment) to see records of other
+  users.
 
 ## Flow
 
