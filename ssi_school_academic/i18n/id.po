@@ -5404,3 +5404,174 @@ msgstr "Terisi saat guru mengunci kolom. Nilai pada kolom yang terkunci tidak da
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid "Unlock Column"
 msgstr "Buka Kunci Kolom"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum\n"
+"Context: Save curriculum\n"
+"Database ID: %s\n"
+"Problem: Effective weeks must be at least 1.\n"
+"Solution: Enter a value of 1 or more\n"
+msgstr ""
+"\n"
+"Dokumen: Kurikulum Sekolah\n"
+"Konteks: Simpan kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: Minggu efektif minimal 1.\n"
+"Solusi: Masukkan nilai 1 atau lebih\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line\n"
+"Context: Save curriculum line\n"
+"Database ID: %s\n"
+"Problem: Yearly hours cannot be negative.\n"
+"Solution: Enter a value of 0 or more\n"
+msgstr ""
+"\n"
+"Dokumen: Baris Kurikulum Sekolah\n"
+"Konteks: Simpan baris kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: JP per tahun tidak boleh negatif.\n"
+"Solusi: Masukkan nilai 0 atau lebih\n"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__arts
+msgid "Arts"
+msgstr "Seni"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
+msgid "Co-Curricular Weekly Hours"
+msgstr "JP Kokurikuler per Minggu"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__co_curricular_yearly_hours
+msgid "Co-Curricular Yearly Hours"
+msgstr "JP Kokurikuler per Tahun"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_yearly_hours
+msgid ""
+"Co-curricular hours (JP) of the subject per year for one class. It cannot be"
+" negative."
+msgstr ""
+"JP kokurikuler mata pelajaran per tahun untuk satu kelas. Tidak boleh "
+"negatif."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
+msgid ""
+"Co-curricular yearly hours divided by the effective weeks of the curriculum,"
+" rounded half-up to a whole number."
+msgstr ""
+"JP kokurikuler per tahun dibagi minggu efektif kurikulum, dibulatkan ke "
+"atas pada setengah ke bilangan bulat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
+msgid ""
+"Code and name of the student, used as the row label of the scores matrix."
+msgstr "Kode dan nama siswa, dipakai sebagai label baris pada matriks nilai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_grade__minutes_per_hour
+msgid ""
+"Default length in minutes of one lesson hour (JP) of the grade. It is copied"
+" to the curriculum lines of the grade. Leave empty when not applicable."
+msgstr ""
+"Lama bawaan satu jam pelajaran (JP) pada tingkat, dalam menit. Nilai ini "
+"disalin ke baris kurikulum tingkat tersebut. Biarkan kosong bila tidak "
+"berlaku."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__effective_weeks
+msgid "Effective Weeks"
+msgstr "Minggu Efektif"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__elective
+msgid "Elective"
+msgstr "Pilihan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
+msgid "Intracurricular Weekly Hours"
+msgstr "JP Intrakurikuler per Minggu"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__intracurricular_yearly_hours
+msgid "Intracurricular Yearly Hours"
+msgstr "JP Intrakurikuler per Tahun"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_yearly_hours
+msgid ""
+"Intracurricular hours (JP) of the subject per year for one class. It cannot "
+"be negative."
+msgstr ""
+"JP intrakurikuler mata pelajaran per tahun untuk satu kelas. Tidak boleh "
+"negatif."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
+msgid ""
+"Intracurricular yearly hours divided by the effective weeks of the "
+"curriculum, rounded half-up to a whole number."
+msgstr ""
+"JP intrakurikuler per tahun dibagi minggu efektif kurikulum, dibulatkan "
+"ke atas pada setengah ke bilangan bulat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__minutes_per_hour
+msgid ""
+"Length in minutes of one lesson hour (JP). It is copied from the grade when "
+"the grade is chosen and is kept on the line, so a later change of the grade "
+"does not touch it."
+msgstr ""
+"Lama satu jam pelajaran (JP) dalam menit. Nilai ini disalin dari tingkat "
+"saat tingkat dipilih dan disimpan pada baris, sehingga perubahan tingkat "
+"di kemudian hari tidak memengaruhinya."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__local_content
+msgid "Local Content"
+msgstr "Muatan Lokal"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory
+msgid "Mandatory"
+msgstr "Wajib"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory_service
+msgid "Mandatory Service"
+msgstr "Layanan Wajib"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__minutes_per_hour
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__minutes_per_hour
+msgid "Minutes per Hour"
+msgstr "Menit per JP"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_weeks
+msgid ""
+"Number of effective weeks in the academic year. The yearly hours of the "
+"lines are divided by it to get the weekly hours. It must be at least 1. A "
+"grade with another number of weeks uses a separate curriculum."
+msgstr ""
+"Jumlah minggu efektif dalam tahun ajaran. JP per tahun pada baris dibagi "
+"dengan angka ini untuk mendapatkan JP per minggu. Minimal 1. Tingkat "
+"dengan jumlah minggu lain memakai kurikulum tersendiri."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
+msgid "Student Code - Name"
+msgstr "Kode - Nama Siswa"
