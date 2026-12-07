@@ -48,6 +48,7 @@ setup:
         name: "SSCU Grade 1"
         code: "EVAL: 'SSCUG1%d' % env['school_grade'].search_count([])"
         type_id: "REC: grade_type.id"
+        minutes_per_hour: 45
 
     - step: "Create grade 2"
       action: "create"
@@ -116,7 +117,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 4
+          intracurricular_yearly_hours: 144
           total_class: 3
 
       - step: "Confirm the curriculum"
@@ -268,7 +269,7 @@ scenarios:
             type: "value"
             expected: "cancel"
 
-  - name: "School Curriculum - Total time and category of a line"
+  - name: "School Curriculum - Weekly hours, total time and category of a line"
     steps:
       - step: "Create the draft curriculum SSCU Compute"
         action: "create"
@@ -282,7 +283,7 @@ scenarios:
           effective_end: 2027-06-30
           user_id: "REF: base.user_admin"
 
-      - step: "Add a line of the general subject, 4 hours for 3 classes"
+      - step: "Line A: intra 108, co-curricular 36 yearly hours, 3 classes"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_a"
@@ -290,55 +291,196 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 4
+          category: "mandatory"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 36
           total_class: 3
 
-      - step: "Add a line of the vocational subject, 2 hours for 5 classes"
+      - step: "Line B: intra 90 yearly hours (2.5 weekly)"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_b"
         values:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_b.id"
-          grade_id: "REC: grade_2.id"
-          weekly_hours: 2
-          total_class: 5
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 90
+          total_class: 2
 
-      - step: "The total time is 4 x 3 and the category follows the subject group"
+      - step: "Line C: intra 100 yearly hours (2.78 weekly)"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_c"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 100
+          total_class: 2
+
+      - step:
+          "108 + 36 over 36 weeks gives 3 + 1 weekly hours, and the total time is 4 x 3"
         action: "assert"
         target: "line_a"
         asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+          co_curricular_weekly_hours:
+            type: "value"
+            expected: 1
+          weekly_hours:
+            type: "value"
+            expected: 4
           total_time:
             type: "value"
             expected: 12
           category:
             type: "value"
-            expected: "general"
+            expected: "mandatory"
 
-      - step: "The second line takes its category from its own subject"
+      - step: "90 over 36 weeks is 2.5 and is rounded half-up to 3"
         action: "assert"
         target: "line_b"
         asserts:
-          total_time:
+          intracurricular_weekly_hours:
             type: "value"
-            expected: 10
-          category:
+            expected: 3
+          weekly_hours:
             type: "value"
-            expected: "vocational"
+            expected: 3
 
-      - step: "Change the weekly hours of the line"
+      - step: "100 over 36 weeks is 2.78 and is rounded to 3"
+        action: "assert"
+        target: "line_c"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+
+      - step: "Change the effective weeks of the draft curriculum to 32"
+        action: "write"
+        target: "curriculum"
+        values:
+          effective_weeks: 32
+
+      - step: "Change line A to intra 96 and co-curricular 32 yearly hours"
         action: "write"
         target: "line_a"
         values:
-          weekly_hours: 5
+          intracurricular_yearly_hours: 96
+          co_curricular_yearly_hours: 32
 
-      - step: "The total time follows the new weekly hours"
+      - step: "96 and 32 over 32 weeks give 3 + 1 weekly hours"
         action: "assert"
         target: "line_a"
         asserts:
-          total_time:
+          intracurricular_weekly_hours:
             type: "value"
-            expected: 15
+            expected: 3
+          co_curricular_weekly_hours:
+            type: "value"
+            expected: 1
+          weekly_hours:
+            type: "value"
+            expected: 4
+
+  - name: "School Curriculum - Effective weeks"
+    steps:
+      - step: "Create the draft curriculum SSCU Weeks"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCU Weeks"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
+      - step: "The effective weeks default to 36"
+        action: "assert"
+        target: "curriculum"
+        asserts:
+          effective_weeks:
+            type: "value"
+            expected: 36
+
+      - step: "Zero effective weeks are rejected"
+        action: "write"
+        target: "curriculum"
+        values:
+          effective_weeks: 0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Effective weeks must be at least 1"
+
+  - name: "School Curriculum - Minutes per hour come from the grade"
+    steps:
+      - step: "Create the draft curriculum SSCU Minutes"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCU Minutes"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
+      - step: "Choosing the grade fills the minutes per hour of the line"
+        action: "form"
+        model: "school_curriculum_line"
+        save_as: "line_form"
+        values:
+          curriculum_id: "REC: curriculum"
+          subject_id: "REC: subject_a"
+          grade_id: "REC: grade_1"
+        asserts:
+          minutes_per_hour:
+            type: "value"
+            expected: 45
+
+      - step: "The minutes per hour are stored on the line"
+        action: "assert"
+        target: "line_form"
+        asserts:
+          minutes_per_hour:
+            type: "value"
+            expected: 45
+
+      - step: "Changing the grade master does not touch the line"
+        action: "write"
+        target: "grade_1"
+        values:
+          minutes_per_hour: 40
+
+      - step: "The line keeps 45 minutes per hour"
+        action: "assert"
+        target: "line_form"
+        asserts:
+          minutes_per_hour:
+            type: "value"
+            expected: 45
+
+      - step: "A line created without minutes per hour has zero"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_plain"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+
+      - step: "The minutes per hour of that line are 0"
+        action: "assert"
+        target: "line_plain"
+        asserts:
+          minutes_per_hour:
+            type: "value"
+            expected: 0
 
   - name: "School Curriculum - Line constraints"
     steps:
@@ -362,7 +504,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 4
+          intracurricular_yearly_hours: 144
           total_class: 3
 
       - step: "A grade outside the applicable grades of the subject is rejected"
@@ -372,7 +514,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_2.id"
-          weekly_hours: 4
+          intracurricular_yearly_hours: 144
           total_class: 3
         expect_error:
           type: "ValidationError"
@@ -385,24 +527,57 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 2
+          intracurricular_yearly_hours: 72
           total_class: 2
         expect_error:
           type: "ValidationError"
           message_contains: "already listed"
 
-      - step: "Zero weekly hours is rejected"
+      - step: "Negative yearly hours are rejected"
         action: "create"
         model: "school_curriculum_line"
         values:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 0
+          intracurricular_yearly_hours: -1
           total_class: 2
         expect_error:
           type: "ValidationError"
-          message_contains: "at least 1"
+          message_contains: "cannot be negative"
+
+      - step: "Negative co-curricular yearly hours are rejected"
+        action: "create"
+        model: "school_curriculum_line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          co_curricular_yearly_hours: -1
+          total_class: 2
+        expect_error:
+          type: "ValidationError"
+          message_contains: "cannot be negative"
+
+      - step: "A line with zero hours is accepted"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "zero_line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 0
+          co_curricular_yearly_hours: 0
+          total_class: 1
+
+      - step: "A line with zero hours has zero weekly hours"
+        action: "assert"
+        target: "zero_line"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 0
 
       - step: "Zero classes is rejected"
         action: "create"
@@ -411,7 +586,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 2
+          intracurricular_yearly_hours: 72
           total_class: 0
         expect_error:
           type: "ValidationError"
@@ -424,7 +599,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 2
+          intracurricular_yearly_hours: 72
           total_class: 2
 
   - name: "School Curriculum - One curriculum per school and academic year"
@@ -596,7 +771,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 4
+          intracurricular_yearly_hours: 144
           total_class: 3
 
       - step: "Confirm the curriculum"
@@ -625,7 +800,7 @@ scenarios:
         action: "write"
         target: "line"
         values:
-          weekly_hours: 6
+          intracurricular_yearly_hours: 216
         expect_error:
           type: "ValidationError"
           message_contains: "can only be changed in draft"
@@ -644,7 +819,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_1.id"
-          weekly_hours: 2
+          intracurricular_yearly_hours: 72
           total_class: 2
         expect_error:
           type: "ValidationError"
@@ -655,6 +830,15 @@ scenarios:
         target: "curriculum"
         values:
           title: "SSCU Changed"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can only be changed in draft"
+
+      - step: "Changing the effective weeks of the open curriculum is rejected"
+        action: "write"
+        target: "curriculum"
+        values:
+          effective_weeks: 40
         expect_error:
           type: "ValidationError"
           message_contains: "can only be changed in draft"

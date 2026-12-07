@@ -159,8 +159,14 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     extra_trigger: ".o_form_view.o_form_editable",
                     run: "text 06/30/2027",
                 },
+                {
+                    content: "Fill in Effective Weeks",
+                    trigger: ".o_field_widget[name='effective_weeks']",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                    run: "text 36",
+                },
                 // Flow 4 -- On the Lines tab, click Add a line and fill in
-                // Subject, Grade, Weekly Hours and Total Class.
+                // Subject, Grade, Category, the yearly hours and Total Class.
                 {
                     content: "Add a line",
                     trigger:
@@ -191,9 +197,21 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     in_modal: false,
                 },
                 {
-                    content: "Fill in the Weekly Hours",
-                    trigger: ".o_selected_row .o_field_widget[name='weekly_hours']",
-                    run: "text 4",
+                    content: "Select the Category",
+                    trigger: ".o_selected_row select.o_field_widget[name='category']",
+                    run: "text Mandatory",
+                },
+                {
+                    content: "Fill in the Intracurricular Yearly Hours",
+                    trigger:
+                        ".o_selected_row .o_field_widget[name='intracurricular_yearly_hours']",
+                    run: "text 144",
+                },
+                {
+                    content: "Fill in the Co-Curricular Yearly Hours",
+                    trigger:
+                        ".o_selected_row .o_field_widget[name='co_curricular_yearly_hours']",
+                    run: "text 36",
                 },
                 {
                     content: "Fill in the Total Class",
@@ -214,7 +232,7 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     },
                 },
                 // Post-Condition -- a new curriculum is created in Draft
-                // status. Category and Total Time are values and belong to
+                // status. The weekly hours and Total Time are values and belong to
                 // the unit test.
                 {
                     content: "Status is Draft",

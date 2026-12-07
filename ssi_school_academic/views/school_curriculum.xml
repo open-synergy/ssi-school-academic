@@ -65,6 +65,7 @@
                 <field name="academic_year_id" options="{'no_create': True}" />
                 <field name="effective_start" />
                 <field name="effective_end" />
+                <field name="effective_weeks" />
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="line" string="Lines">
@@ -73,18 +74,39 @@
                             <field name="subject_id" options="{'no_create': True}" />
                             <field name="grade_id" options="{'no_create': True}" />
                             <field name="category" />
+                            <field name="intracurricular_yearly_hours" />
+                            <field name="co_curricular_yearly_hours" />
+                            <field
+                                    name="intracurricular_weekly_hours"
+                                    optional="show"
+                                />
+                            <field name="co_curricular_weekly_hours" optional="show" />
                             <field name="weekly_hours" />
                             <field name="total_class" />
                             <field name="total_time" sum="Total" />
+                            <field
+                                    name="minutes_per_hour"
+                                    readonly="1"
+                                    force_save="1"
+                                />
                         </tree>
                         <form>
                             <group name="line_group_1">
                                 <field name="subject_id" />
                                 <field name="grade_id" />
                                 <field name="category" />
+                                <field name="intracurricular_yearly_hours" />
+                                <field name="co_curricular_yearly_hours" />
+                                <field name="intracurricular_weekly_hours" />
+                                <field name="co_curricular_weekly_hours" />
                                 <field name="weekly_hours" />
                                 <field name="total_class" />
                                 <field name="total_time" />
+                                <field
+                                        name="minutes_per_hour"
+                                        readonly="1"
+                                        force_save="1"
+                                    />
                             </group>
                         </form>
                     </field>
