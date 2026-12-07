@@ -208,6 +208,16 @@ Usage
   adds or removes a line.
 * To show the Print wizard of the SSI document form, configure the
   **Print Document Type** in the user interface; it is not part of this module.
+* A **Curriculum** keeps one **Effective Weeks** value in its header (36 by default).
+  A grade that runs another number of weeks, for example 32 for the final grade, uses
+  a separate curriculum. Each line holds the **Intracurricular Yearly Hours** and the
+  **Co-Curricular Yearly Hours** (JP per year), a **Category** of the curriculum and
+  the **Minutes per Hour**. The weekly hours of each part are the yearly hours divided
+  by the effective weeks, rounded half-up to a whole number (2.5 becomes 3), and the
+  **Weekly Hours** of the line is the sum of the two rounded parts. The **Minutes per
+  Hour** is copied from the **Minutes per Hour** of the grade when the grade is chosen
+  on the line; it is read-only on the line, and a later change of the
+  grade does not touch lines that already exist.
 
 Known issues / Roadmap
 ======================
@@ -217,6 +227,8 @@ Known issues / Roadmap
   identified by its label.
 * A dimension added by hand in the **Dimensions** tab gets its column in the **Scores**
   matrix only after **Generate Lines** is run again.
+* The **Category** of the existing curriculum lines is emptied by the upgrade, because
+  the old values (General, Vocational) are not curriculum categories. Fill it again.
 
 Bug Tracker
 ===========

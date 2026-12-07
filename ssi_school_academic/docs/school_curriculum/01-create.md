@@ -24,21 +24,31 @@
    - **Academic Year** _(required)_: Select the academic year of the curriculum.
    - **Effective Start** _(required)_: Enter the first date the curriculum is in force.
    - **Effective End** _(required)_: Enter the last date the curriculum is in force.
+   - **Effective Weeks** _(required)_: Keep 36 or enter the number of effective weeks of
+     the academic year.
 4. On the **Lines** tab, click **Add a line** and fill in:
    - **Subject** _(required)_: Select the subject.
    - **Grade** _(required)_: Select a grade the subject is applicable to.
-   - **Weekly Hours** _(required)_: Enter the weekly hours (JP) of one class.
+   - **Category**: Select the curriculum category of the subject.
+   - **Intracurricular Yearly Hours** _(required)_: Enter the intracurricular hours (JP)
+     per year of one class.
+   - **Co-Curricular Yearly Hours** _(required)_: Enter the co-curricular hours (JP) per
+     year of one class.
    - **Total Class** _(required)_: Enter the number of classes that take the subject.
 5. Click **Save**.
 
 ## Post-Condition
 
 - A new School Curriculum record is created in **Draft** status.
-- **Category** of each line is filled from the subject group, and **Total Time** is
-  **Weekly Hours** times **Total Class**.
+- **Intracurricular Weekly Hours** and **Co-Curricular Weekly Hours** of each line are
+  the yearly hours divided by **Effective Weeks**, rounded half-up to a whole number.
+  **Weekly Hours** is their sum, and **Total Time** is **Weekly Hours** times **Total
+  Class**.
+- **Minutes per Hour** of each line is copied from the grade and cannot be edited on the
+  line.
 - The document number stays `/` until the curriculum is approved.
 - Saving is rejected with an error when the school already has a curriculum that is not
   cancelled for the same academic year, when **Effective Start** is later than
   **Effective End**, when a grade is not applicable to its subject, when a subject is
-  listed twice for the same grade, or when **Weekly Hours** or **Total Class** is
-  below 1.
+  listed twice for the same grade, when **Effective Weeks** or **Total Class** is below
+  1, or when a yearly hours value is negative.

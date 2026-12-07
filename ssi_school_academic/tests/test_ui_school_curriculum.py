@@ -134,7 +134,7 @@ class TestUiSchoolCurriculum(HttpSavepointCase):
                             {
                                 "subject_id": structure["subject"].id,
                                 "grade_id": structure["grade"].id,
-                                "weekly_hours": 4,
+                                "intracurricular_yearly_hours": 144,
                                 "total_class": 3,
                             },
                         ),

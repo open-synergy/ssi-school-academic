@@ -21,5 +21,5 @@
 ## Post-Condition
 
 - The curriculum is updated with the new values.
-- **Category** and **Total Time** of the lines are recomputed.
+- The weekly hours and **Total Time** of the lines are recomputed.
 - The header and the lines cannot be changed once the curriculum has left **Draft**.

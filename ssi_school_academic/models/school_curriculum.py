@@ -12,13 +12,14 @@ class SchoolCurriculum(models.Model):
     """Represents the curriculum of one school for one academic year.
 
     A curriculum is a transaction document that lists, per subject and
-    per grade, the weekly hours (JP) and the number of classes the
-    school runs. It is made in draft, confirmed, approved and thereby
-    opened, and finished when it is no longer in force. A school has
-    at most one curriculum that is not cancelled per academic year,
-    and at most one curriculum that is open at the same time. The
-    header and the lines can only be changed while the curriculum is in
-    draft.
+    per grade, the yearly hours (JP) and the number of classes the
+    school runs. The effective weeks of the header turn the yearly
+    hours into whole weekly hours. It is made in draft, confirmed,
+    approved and thereby opened, and finished when it is no longer in
+    force. A school has at most one curriculum that is not cancelled
+    per academic year, and at most one curriculum that is open at the
+    same time. The header and the lines can only be changed while the
+    curriculum is in draft.
     """
 
     _name = "school_curriculum"
@@ -84,6 +85,7 @@ class SchoolCurriculum(models.Model):
         "academic_year_id",
         "effective_start",
         "effective_end",
+        "effective_weeks",
         "line_ids",
     ]
 
@@ -152,6 +154,17 @@ class SchoolCurriculum(models.Model):
         help="Last date the curriculum is in force. It cannot be "
         "earlier than the effective start.",
     )
+    effective_weeks = fields.Integer(
+        string="Effective Weeks",
+        required=True,
+        default=36,
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Number of effective weeks in the academic year. The "
+        "yearly hours of the lines are divided by it to get the weekly "
+        "hours. It must be at least 1. A grade with another number of "
+        "weeks uses a separate curriculum.",
+    )
     line_ids = fields.One2many(
         string="Lines",
         comodel_name="school_curriculum_line",
@@ -159,7 +172,7 @@ class SchoolCurriculum(models.Model):
         readonly=True,
         states={"draft": [("readonly", False)]},
         copy=True,
-        help="Weekly hours and number of classes per subject and " "grade.",
+        help="Yearly hours and number of classes per subject and grade.",
     )
 
     @ssi_decorator.insert_on_form_view()
@@ -236,6 +249,29 @@ Context: Save curriculum
 Database ID: %s
 Problem: Effective start cannot be later than effective end.
 Solution: Correct the effective dates
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("effective_weeks")
+    def _check_effective_weeks(self):
+        """Check that the effective weeks are at least 1.
+
+        :raises ValidationError: when the effective weeks is less
+            than 1.
+        """
+        for record in self:
+            if record.effective_weeks < 1:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum
+Context: Save curriculum
+Database ID: %s
+Problem: Effective weeks must be at least 1.
+Solution: Enter a value of 1 or more
 """
                     )
                     % (record.id,)

@@ -4,14 +4,18 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import float_round
 
 
 class SchoolCurriculumLine(models.Model):
     """Represents one subject of a grade in a school curriculum.
 
-    A line states how many weekly hours (JP) a subject takes in one
-    grade and in how many classes the school runs it. The total time is
-    the weekly hours of one class times the number of classes. A
+    A line states how many yearly hours (JP) a subject takes in one
+    grade, split into intracurricular and co-curricular hours, and in
+    how many classes the school runs it. The weekly hours are computed
+    from the yearly hours and the effective weeks of the curriculum and
+    rounded half-up to whole hours. The total time is the weekly hours
+    of one class times the number of classes. A
     subject can only be listed for a grade it is applicable to, and
     only once per grade in the same curriculum. The lines can only be
     changed while the curriculum is in draft.
@@ -45,18 +49,59 @@ class SchoolCurriculumLine(models.Model):
     )
     category = fields.Selection(
         string="Category",
-        related="subject_id.subject_group",
-        store=True,
+        selection=[
+            ("mandatory", "Mandatory"),
+            ("arts", "Arts"),
+            ("local_content", "Local Content"),
+            ("elective", "Elective"),
+            ("mandatory_service", "Mandatory Service"),
+        ],
+        help="Curriculum category of the subject in this curriculum. "
+        "It is independent of the subject group of the subject.",
+    )
+    intracurricular_yearly_hours = fields.Integer(
+        string="Intracurricular Yearly Hours",
+        required=True,
+        default=0,
+        help="Intracurricular hours (JP) of the subject per year for "
+        "one class. It cannot be negative.",
+    )
+    co_curricular_yearly_hours = fields.Integer(
+        string="Co-Curricular Yearly Hours",
+        required=True,
+        default=0,
+        help="Co-curricular hours (JP) of the subject per year for one "
+        "class. It cannot be negative.",
+    )
+    intracurricular_weekly_hours = fields.Integer(
+        string="Intracurricular Weekly Hours",
+        compute="_compute_intracurricular_weekly_hours",
         compute_sudo=True,
-        readonly=True,
-        help="Subject group of the selected Subject.",
+        store=True,
+        help="Intracurricular yearly hours divided by the effective "
+        "weeks of the curriculum, rounded half-up to a whole number.",
+    )
+    co_curricular_weekly_hours = fields.Integer(
+        string="Co-Curricular Weekly Hours",
+        compute="_compute_co_curricular_weekly_hours",
+        compute_sudo=True,
+        store=True,
+        help="Co-curricular yearly hours divided by the effective "
+        "weeks of the curriculum, rounded half-up to a whole number.",
     )
     weekly_hours = fields.Integer(
         string="Weekly Hours",
-        required=True,
-        default=1,
-        help="Weekly hours (JP) of the subject for one class. It must "
-        "be at least 1.",
+        compute="_compute_weekly_hours",
+        compute_sudo=True,
+        store=True,
+        help="Weekly hours (JP) of the subject for one class: the sum "
+        "of the rounded intracurricular and co-curricular weekly hours.",
+    )
+    minutes_per_hour = fields.Integer(
+        string="Minutes per Hour",
+        help="Length in minutes of one lesson hour (JP). It is copied "
+        "from the grade when the grade is chosen and is kept on the "
+        "line, so a later change of the grade does not touch it.",
     )
     total_class = fields.Integer(
         string="Total Class",
@@ -72,6 +117,56 @@ class SchoolCurriculumLine(models.Model):
         store=True,
         help="Total weekly hours of all classes: weekly hours times " "total class.",
     )
+
+    @api.model
+    def _yearly_to_weekly(self, yearly_hours, effective_weeks):
+        """Convert yearly hours to whole weekly hours, rounded half-up.
+
+        :param int yearly_hours: hours per year.
+        :param int effective_weeks: effective weeks of the curriculum.
+        :return: weekly hours, 0 when the effective weeks is below 1.
+        :rtype: int
+        """
+        if effective_weeks < 1:
+            return 0
+        return int(
+            float_round(
+                float(yearly_hours) / effective_weeks,
+                precision_digits=0,
+                rounding_method="HALF-UP",
+            )
+        )
+
+    @api.depends("intracurricular_yearly_hours", "curriculum_id.effective_weeks")
+    def _compute_intracurricular_weekly_hours(self):
+        """Compute the intracurricular weekly hours of the line."""
+        for record in self:
+            record.intracurricular_weekly_hours = record._yearly_to_weekly(
+                record.intracurricular_yearly_hours,
+                record.curriculum_id.effective_weeks,
+            )
+
+    @api.depends("co_curricular_yearly_hours", "curriculum_id.effective_weeks")
+    def _compute_co_curricular_weekly_hours(self):
+        """Compute the co-curricular weekly hours of the line."""
+        for record in self:
+            record.co_curricular_weekly_hours = record._yearly_to_weekly(
+                record.co_curricular_yearly_hours,
+                record.curriculum_id.effective_weeks,
+            )
+
+    @api.depends("intracurricular_weekly_hours", "co_curricular_weekly_hours")
+    def _compute_weekly_hours(self):
+        """Add the rounded intracurricular and co-curricular hours."""
+        for record in self:
+            record.weekly_hours = (
+                record.intracurricular_weekly_hours + record.co_curricular_weekly_hours
+            )
+
+    @api.onchange("grade_id")
+    def onchange_minutes_per_hour(self):
+        """Copy the minutes per hour of the grade to the line."""
+        self.minutes_per_hour = self.grade_id.minutes_per_hour or 0
 
     @api.depends("weekly_hours", "total_class")
     def _compute_total_time(self):
@@ -106,8 +201,9 @@ class SchoolCurriculumLine(models.Model):
         :raises ValidationError: when an editable field is written on
             a line of a curriculum that is not draft.
         """
-        editable = ["curriculum_id", "subject_id", "grade_id"]
-        editable += ["weekly_hours", "total_class"]
+        editable = ["curriculum_id", "subject_id", "grade_id", "category"]
+        editable += ["intracurricular_yearly_hours", "co_curricular_yearly_hours"]
+        editable += ["minutes_per_hour", "total_class"]
         if any(field in vals for field in editable):
             for record in self.filtered(lambda r: r.curriculum_id.state != "draft"):
                 record.curriculum_id._raise_not_draft()
@@ -125,22 +221,47 @@ class SchoolCurriculumLine(models.Model):
             record.curriculum_id._raise_not_draft()
         return super().unlink()
 
-    @api.constrains("weekly_hours", "total_class")
-    def _check_positive(self):
-        """Check that the weekly hours and the classes are positive.
+    @api.constrains("intracurricular_yearly_hours", "co_curricular_yearly_hours")
+    def _check_yearly_hours(self):
+        """Check that the yearly hours are not negative.
 
-        :raises ValidationError: when the weekly hours or the total
-            class is less than 1.
+        :raises ValidationError: when the intracurricular or the
+            co-curricular yearly hours is less than 0.
         """
         for record in self:
-            if record.weekly_hours < 1 or record.total_class < 1:
+            if (
+                record.intracurricular_yearly_hours < 0
+                or record.co_curricular_yearly_hours < 0
+            ):
                 error_message = (
                     _(
                         """
 Document: School Curriculum Line
 Context: Save curriculum line
 Database ID: %s
-Problem: Weekly hours and total class must be at least 1.
+Problem: Yearly hours cannot be negative.
+Solution: Enter a value of 0 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("total_class")
+    def _check_total_class(self):
+        """Check that the number of classes is positive.
+
+        :raises ValidationError: when the total class is less than 1.
+        """
+        for record in self:
+            if record.total_class < 1:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Line
+Context: Save curriculum line
+Database ID: %s
+Problem: Total class must be at least 1.
 Solution: Enter a value of 1 or more
 """
                     )
