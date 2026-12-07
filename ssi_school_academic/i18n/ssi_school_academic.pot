@@ -596,6 +596,18 @@ msgid ""
 "Document: School Curriculum\n"
 "Context: Save curriculum\n"
 "Database ID: %s\n"
+"Problem: Effective weeks must be at least 1.\n"
+"Solution: Enter a value of 1 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum\n"
+"Context: Save curriculum\n"
+"Database ID: %s\n"
 "Problem: The school already has a curriculum for this academic year.\n"
 "Solution: Cancel the other curriculum or choose another academic year\n"
 msgstr ""
@@ -632,8 +644,20 @@ msgid ""
 "Document: School Curriculum Line\n"
 "Context: Save curriculum line\n"
 "Database ID: %s\n"
-"Problem: Weekly hours and total class must be at least 1.\n"
+"Problem: Total class must be at least 1.\n"
 "Solution: Enter a value of 1 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line\n"
+"Context: Save curriculum line\n"
+"Database ID: %s\n"
+"Problem: Yearly hours cannot be negative.\n"
+"Solution: Enter a value of 0 or more\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1092,6 +1116,11 @@ msgid "Approved"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__arts
+msgid "Arts"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
 msgid "Assessment this line belongs to."
@@ -1463,6 +1492,16 @@ msgid "Co-Curricular Dimensions"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
+msgid "Co-Curricular Weekly Hours"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__co_curricular_yearly_hours
+msgid "Co-Curricular Yearly Hours"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_action
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__co_curricular_ids
 #: model:ir.ui.menu,name:ssi_school_academic.school_co_curricular_menu
@@ -1475,6 +1514,13 @@ msgid "Co-Teaching Hour Factor"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_yearly_hours
+msgid ""
+"Co-curricular hours (JP) of the subject per year for one class. It cannot be"
+" negative."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__co_curricular_id
 msgid ""
 "Co-curricular module that is assessed. It must be a module of the grade, the"
@@ -1484,6 +1530,13 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__co_curricular_ids
 msgid "Co-curricular themes written by hand."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
+msgid ""
+"Co-curricular yearly hours divided by the effective weeks of the curriculum,"
+" rounded half-up to a whole number."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1737,6 +1790,13 @@ msgid "Curriculum"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__category
+msgid ""
+"Curriculum category of the subject in this curriculum. It is independent of "
+"the subject group of the subject."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_grade__phase
 msgid ""
 "Curriculum phase of the grade, for example E or F. It is printed in the "
@@ -1805,6 +1865,13 @@ msgstr ""
 msgid ""
 "Decimal part from which the final score is rounded up. With 0.56, a score of"
 " 87.56 becomes 88 and 87.55 becomes 87. It must be between 0 and 1."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_grade__minutes_per_hour
+msgid ""
+"Default length in minutes of one lesson hour (JP) of the grade. It is copied"
+" to the curriculum lines of the grade. Leave empty when not applicable."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1953,6 +2020,16 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__effective_start
 msgid "Effective Start"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__effective_weeks
+msgid "Effective Weeks"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__elective
+msgid "Elective"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2541,6 +2618,30 @@ msgid "Independence"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
+msgid "Intracurricular Weekly Hours"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__intracurricular_yearly_hours
+msgid "Intracurricular Yearly Hours"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_yearly_hours
+msgid ""
+"Intracurricular hours (JP) of the subject per year for one class. It cannot "
+"be negative."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
+msgid ""
+"Intracurricular yearly hours divided by the effective weeks of the "
+"curriculum, rounded half-up to a whole number."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__message_is_follower
@@ -2782,6 +2883,14 @@ msgid "Ledger this row belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__minutes_per_hour
+msgid ""
+"Length in minutes of one lesson hour (JP). It is copied from the grade when "
+"the grade is chosen and is kept on the line, so a later change of the grade "
+"does not touch it."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__line_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__line_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__line_ids
@@ -2795,6 +2904,11 @@ msgstr ""
 msgid ""
 "Lines of the teaching assignments that name this homeroom, for every teacher"
 " who teaches in it."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__local_content
+msgid "Local Content"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2861,6 +2975,16 @@ msgid ""
 "Main lines of the teaching assignment of the logged in teacher in the "
 "academic term of the sheet. It is empty for a user who is not a teacher or "
 "has no line in the term."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory
+msgid "Mandatory"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory_service
+msgid "Mandatory Service"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3013,6 +3137,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__minimum_score_ids
 msgid "Minimum score (KKM) of the subject, one line per applicable grade."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__minutes_per_hour
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__minutes_per_hour
+msgid "Minutes per Hour"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3240,6 +3370,14 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__absent_days
 msgid "Number of days the student was absent without a reason."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_weeks
+msgid ""
+"Number of effective weeks in the academic year. The yearly hours of the "
+"lines are divided by it to get the weekly hours. It must be at least 1. A "
+"grade with another number of weeks uses a separate curriculum."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4456,11 +4594,6 @@ msgid "Subject columns of the ledger."
 msgstr ""
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__category
-msgid "Subject group of the selected Subject."
-msgstr ""
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_cell__subject_id
 msgid "Subject of the column this cell belongs to."
 msgstr ""
@@ -5050,12 +5183,9 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__weekly_hours
-msgid "Weekly hours (JP) of the subject for one class. It must be at least 1."
-msgstr ""
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__line_ids
-msgid "Weekly hours and number of classes per subject and grade."
+msgid ""
+"Weekly hours (JP) of the subject for one class: the sum of the rounded "
+"intracurricular and co-curricular weekly hours."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5130,6 +5260,11 @@ msgid ""
 "* 'draft' is the only base state provided by this mixin.\n"
 "* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
 "  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__line_ids
+msgid "Yearly hours and number of classes per subject and grade."
 msgstr ""
 
 #. module: ssi_school_academic
