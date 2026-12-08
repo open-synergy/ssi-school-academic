@@ -57,6 +57,28 @@
                         <field name="grade_ids" widget="many2many_tags" />
                     </group>
                 </page>
+                <page name="report_card" string="Report Card">
+                    <group name="report_card_group_1">
+                        <field name="predicate_id" />
+                        <field name="direct_input" />
+                    </group>
+                    <field
+                            name="description_template_ids"
+                            nolabel="1"
+                            attrs="{'invisible': [('direct_input', '=', False)]}"
+                        >
+                        <tree editable="bottom">
+                            <field name="predicate_line_id" />
+                            <field name="description" />
+                        </tree>
+                        <form>
+                            <group name="description_template_group_1">
+                                <field name="predicate_line_id" />
+                                <field name="description" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
                 <page name="minimum_score" string="Minimum Score">
                     <field name="minimum_score_ids" nolabel="1">
                         <tree editable="bottom">

@@ -2481,11 +2481,15 @@ msgstr "Tabel predikat tempat baris ini berada."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__predicate_line_id
 msgid ""
-"Predicate the final score earns in the predicate table of the grade. It is "
-"empty when the grade has no predicate table."
+"Predicate the final score earns in the predicate table of the subject, or of "
+"the grade when the subject has none. It is empty when no table applies. On a "
+"direct input subject it is chosen by the subject teacher and kept when the "
+"scores are computed."
 msgstr ""
-"Predikat yang diperoleh nilai akhir pada tabel predikat tingkat. Kosong bila "
-"tingkat tidak memiliki tabel predikat."
+"Predikat yang diperoleh nilai akhir pada tabel predikat mata pelajaran, atau "
+"tabel predikat tingkat bila mata pelajaran tidak memilikinya. Kosong bila "
+"tidak ada tabel yang berlaku. Pada mata pelajaran input langsung, predikat "
+"dipilih oleh guru mata pelajaran dan dipertahankan saat nilai dihitung."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
@@ -3737,8 +3741,8 @@ msgstr "Kebijakan yang menentukan apakah tombol Isi Ulang Tujuan Pembelajaran te
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__learning_objective
-msgid "Sentences about the learning objectives of the student. It is filled from the learning objectives of the daily tests and assignments that were scored: the average score of each objective earns a predicate, and one sentence is written per predicate, from the highest. The predicates marked as needing improvement share one last sentence. The text can still be edited by hand. Computing the scores only fills an empty text; the Refill Learning Objective button overwrites it."
-msgstr "Kalimat tentang tujuan pembelajaran siswa. Diisi dari tujuan pembelajaran pada ulangan harian dan tugas yang dinilai: nilai rata-rata tiap tujuan memperoleh predikat, dan satu kalimat ditulis per predikat, dari yang tertinggi. Predikat yang ditandai perlu peningkatan berbagi satu kalimat terakhir. Teks tetap dapat diedit manual. Hitung nilai hanya mengisi teks yang kosong; tombol Isi Ulang Tujuan Pembelajaran menimpanya."
+msgid "Sentences about the learning objectives of the student. It is filled from the learning objectives of the daily tests and assignments that were scored: the average score of each objective earns a predicate, and one sentence is written per predicate, from the highest. The predicates marked as needing improvement share one last sentence. The text can still be edited by hand. Computing the scores only fills an empty text; the Refill Learning Objective button overwrites it. A direct input subject is never filled by either: its text is proposed from the description template when the teacher chooses a predicate."
+msgstr "Kalimat tentang tujuan pembelajaran siswa. Diisi dari tujuan pembelajaran pada ulangan harian dan tugas yang dinilai: nilai rata-rata tiap tujuan memperoleh predikat, dan satu kalimat ditulis per predikat, dari yang tertinggi. Predikat yang ditandai perlu peningkatan berbagi satu kalimat terakhir. Teks tetap dapat diedit manual. Hitung nilai hanya mengisi teks yang kosong; tombol Isi Ulang Tujuan Pembelajaran menimpanya. Mata pelajaran input langsung tidak pernah diisi oleh keduanya: teksnya diusulkan dari templat deskripsi saat guru memilih predikat."
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_subject_outcome_action

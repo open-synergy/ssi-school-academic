@@ -1,0 +1,83 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+
+class SchoolReportCardDescriptionTemplate(models.Model):
+    """
+    Detail line of ``school_subject``.
+    One line stores the description proposed on the report card line
+    when the teacher chooses one predicate for a direct input subject.
+    The literal ``{nickname}`` in the description is replaced by the
+    nickname of the student.
+    """
+
+    _name = "school_report_card_description_template"
+    _description = "School Report Card Description Template"
+    _order = "subject_id, id"
+
+    subject_id = fields.Many2one(
+        string="# Subject",
+        comodel_name="school_subject",
+        required=True,
+        ondelete="cascade",
+        help="Subject this description template belongs to.",
+    )
+    predicate_line_id = fields.Many2one(
+        string="Predicate",
+        comodel_name="school_score_predicate_line",
+        required=True,
+        ondelete="restrict",
+        help="Predicate that proposes this description.",
+    )
+    description = fields.Text(
+        string="Description",
+        required=True,
+        help=(
+            "Description proposed for the predicate. Write {nickname} "
+            "where the nickname of the student must appear."
+        ),
+    )
+
+    @api.constrains("subject_id", "predicate_line_id")
+    def _check_template_unique_predicate(self):
+        """Reject a second template of the same predicate in a subject.
+
+        :raises ValidationError: when
+            ``_check_template_unique_predicate_condition`` returns
+            False.
+        """
+        for record in self.sudo():
+            if not record._check_template_unique_predicate_condition():
+                error_message = (
+                    _(
+                        """
+Context: Validate description template
+Database ID: %s
+Problem: Each predicate may only have one description template per subject.
+Solution: Remove or merge the description templates of the same predicate
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_template_unique_predicate_condition(self):
+        """Tell whether the predicate is used once in the subject.
+
+        Extension point: override to relax the rule without touching
+        the error message.
+
+        :return: True when no other template of the subject uses the
+            same predicate; never raises.
+        """
+        self.ensure_one()
+        criteria = [
+            ("subject_id", "=", self.subject_id.id),
+            ("predicate_line_id", "=", self.predicate_line_id.id),
+            ("id", "!=", self.id),
+        ]
+        return self.search_count(criteria) == 0

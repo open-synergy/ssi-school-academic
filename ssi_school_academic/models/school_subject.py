@@ -49,6 +49,38 @@ class SchoolSubject(models.Model):
         help=("Minimum score (KKM) of the subject, one line per applicable " "grade."),
     )
 
+    direct_input = fields.Boolean(
+        string="Direct Input",
+        default=False,
+        help=(
+            "Tick it to let the subject teacher choose the predicate and "
+            "write the description directly on the report card line, "
+            "without a score sheet. No score sheet is created for such a "
+            "subject, and Compute Scores and Refill Learning Objective "
+            "keep what the teacher entered."
+        ),
+    )
+    predicate_id = fields.Many2one(
+        string="Predicate Table",
+        comodel_name="school_score_predicate",
+        domain="[('usage', '=', 'special')]",
+        ondelete="restrict",
+        help=(
+            "Special predicate table this subject uses on the report card "
+            "instead of the table of the grade. Leave it empty to use the "
+            "table of the grade."
+        ),
+    )
+    description_template_ids = fields.One2many(
+        string="Description Templates",
+        comodel_name="school_report_card_description_template",
+        inverse_name="subject_id",
+        help=(
+            "Description proposed on the report card line when the "
+            "teacher chooses a predicate of a direct input subject."
+        ),
+    )
+
     @api.constrains("grade_ids")
     def _check_minimum_score_grade_ids(self):
         """Reject removing a grade that still has a minimum score.

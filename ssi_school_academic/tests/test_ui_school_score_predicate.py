@@ -91,3 +91,14 @@ class TestUiSchoolScorePredicate(HttpSavepointCase):
         self.start_tour(
             "/web", "ssi_school_academic_school_score_predicate_archive", login="admin"
         )
+
+    def test_create_subject_table(self):
+        """Run the subject table tour for ``school_score_predicate``.
+
+        IK: docs/school_score_predicate/04-create-subject-table.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_score_predicate_create_subject_table",
+            login="admin",
+        )

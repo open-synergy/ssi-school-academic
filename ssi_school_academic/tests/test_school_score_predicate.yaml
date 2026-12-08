@@ -422,3 +422,77 @@ scenarios:
               - 0
               - name: "D"
                 min_score: -1.0
+  - name: "Special Table Needs No Grade"
+    steps:
+      - step: "Create a grade table for grade A"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "grade_table"
+        values:
+          name: "Special Grade Table"
+          code: "/"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_a.id"
+          line_ids:
+            - - 0
+              - 0
+              - name: "A"
+                min_score: 90.0
+      - step: "Create a special table without any grade"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "special_table"
+        values:
+          name: "Special Table"
+          code: "/"
+          usage: "special"
+          line_ids:
+            - - 0
+              - 0
+              - name: "BSB"
+                min_score: 90.0
+      - step: "Special table is saved without a grade"
+        action: "assert"
+        target: "special_table"
+        asserts:
+          usage:
+            type: "value"
+            expected: "special"
+          grade_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+      - step: "Create a special table that lists grade A as well"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "special_table_2"
+        values:
+          name: "Special Table With Grade"
+          code: "/"
+          usage: "special"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_a.id"
+      - step: "Special table keeps the grade it was given"
+        action: "assert"
+        target: "special_table_2"
+        asserts:
+          grade_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
+  - name: "Reject Grade Table Without Grade"
+    steps:
+      - step: "Reject a grade table without any grade"
+        action: "create"
+        model: "school_score_predicate"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "needs at least one grade"
+        values:
+          name: "Grade Table Without Grade"
+          code: "/"
+          usage: "grade"

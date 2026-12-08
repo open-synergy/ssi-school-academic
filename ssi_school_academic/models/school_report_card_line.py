@@ -3,7 +3,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
 
 
 class SchoolReportCardLine(models.Model):
@@ -76,8 +77,77 @@ class SchoolReportCardLine(models.Model):
         compute="_compute_predicate_line_id",
         store=True,
         compute_sudo=True,
+        readonly=False,
         help="Predicate the final score earns in the predicate table of "
-        "the grade. It is empty when the grade has no predicate table.",
+        "the subject, or of the grade when the subject has none. It is "
+        "empty when no table applies. On a direct input subject it is "
+        "chosen by the subject teacher and kept when the scores are "
+        "computed.",
+    )
+    is_direct_input = fields.Boolean(
+        string="Direct Input",
+        related="subject_id.direct_input",
+        readonly=True,
+        help="Ticked when the subject is entered directly on the report "
+        "card: the predicate and the description are chosen by the "
+        "subject teacher instead of computed from a score sheet.",
+    )
+    allowed_predicate_line_ids = fields.Many2many(
+        string="Allowed Predicates",
+        comodel_name="school_score_predicate_line",
+        compute="_compute_allowed_predicate_line_ids",
+        readonly=True,
+        help="Predicates of the predicate table that applies to this "
+        "line. They are the only predicates the teacher can choose.",
+    )
+    student_id = fields.Many2one(
+        string="Student",
+        comodel_name="school_student",
+        related="report_card_id.student_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Student of the report card. It is stored because the "
+        "subject teacher cannot read the report card header.",
+    )
+    homeroom_id = fields.Many2one(
+        string="Homeroom",
+        comodel_name="school_homeroom",
+        related="report_card_id.homeroom_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Homeroom of the report card. It is stored because the "
+        "subject teacher cannot read the report card header.",
+    )
+    academic_term_id = fields.Many2one(
+        string="Academic Term",
+        comodel_name="school_academic_term",
+        related="report_card_id.academic_term_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Academic term of the report card. It is stored because "
+        "the subject teacher cannot read the report card header.",
+    )
+    report_card_state = fields.Selection(
+        string="Report Card Status",
+        related="report_card_id.state",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Status of the report card. The subject teacher can only "
+        "enter a direct input subject while it is draft.",
+    )
+    is_my_teaching = fields.Boolean(
+        string="My Teaching",
+        compute="_compute_is_my_teaching",
+        search="_search_is_my_teaching",
+        store=False,
+        help="Ticked when the logged in user is the main teacher of the "
+        "subject, homeroom and academic term of this line, through a "
+        "teaching assignment that is open. A teacher enters only the "
+        "direct input lines that are ticked.",
     )
     score_ids = fields.One2many(
         string="Component Scores",
@@ -97,7 +167,10 @@ class SchoolReportCardLine(models.Model):
         "predicate, from the highest. The predicates marked as needing "
         "improvement share one last sentence. The text can still be "
         "edited by hand. Computing the scores only fills an empty "
-        "text; the Refill Learning Objective button overwrites it.",
+        "text; the Refill Learning Objective button overwrites it. A "
+        "direct input subject is never filled by either: its text is "
+        "proposed from the description template when the teacher "
+        "chooses a predicate.",
     )
 
     photo_attachment_ids = fields.Many2many(
@@ -222,23 +295,195 @@ Solution: Remove photos, or raise the activity photo slots of the type
                     result = line.minimum_score
             record.minimum_score = result
 
-    @api.depends("final_score", "is_scored", "report_card_id.grade_id")
+    def _get_predicate_table(self):
+        """Return the predicate table that applies to this line.
+
+        The table chosen on the subject wins; otherwise the active
+        Grade table of the grade of the report card is used.
+
+        :return: the predicate table, or an empty recordset when none
+            applies.
+        :rtype: recordset of ``school_score_predicate``
+        """
+        self.ensure_one()
+        table = self.subject_id.sudo().predicate_id
+        if not table:
+            table = (
+                self.env["school_score_predicate"]
+                .sudo()
+                ._get_predicate_for_grade(self.report_card_id.grade_id)
+            )
+        return table
+
+    @api.depends(
+        "final_score",
+        "is_scored",
+        "report_card_id.grade_id",
+        "subject_id.predicate_id",
+        "subject_id.direct_input",
+    )
     def _compute_predicate_line_id(self):
         """Compute the predicate the final score earns.
 
-        Takes the active predicate table of the grade and asks it for
-        the line of the final score; empty when no table applies or
-        when the line is not scored.
+        A direct input subject keeps the predicate chosen by the
+        teacher. Otherwise it takes the predicate table of the line and
+        asks it for the line of the final score; empty when no table
+        applies or when the line is not scored.
         """
-        predicate_model = self.env["school_score_predicate"]
         for record in self:
             result = self.env["school_score_predicate_line"]
-            table = predicate_model._get_predicate_for_grade(
-                record.report_card_id.grade_id
-            )
-            if table and record.is_scored:
-                result = table.get_predicate_line(record.final_score)
+            if record.subject_id.direct_input:
+                result = record.predicate_line_id
+            else:
+                table = record._get_predicate_table()
+                if table and record.is_scored:
+                    result = table.get_predicate_line(record.final_score)
             record.predicate_line_id = result
+
+    @api.depends(
+        "report_card_id.grade_id",
+        "subject_id.predicate_id",
+        "subject_id.predicate_id.line_ids",
+    )
+    def _compute_allowed_predicate_line_ids(self):
+        """Compute the predicates the teacher can choose from.
+
+        Takes the lines of the predicate table that applies to the line.
+        """
+        for record in self:
+            table = record._get_predicate_table()
+            record.allowed_predicate_line_ids = table.line_ids
+
+    @api.model
+    def _get_my_teaching_lines(self):
+        """Return the teaching lines that give the user the direct input.
+
+        A line counts when the user is the teacher of its assignment,
+        the role is main and the assignment is open. A done assignment
+        no longer counts, because assignments are set to done after the
+        report cards are released.
+
+        :return: a ``school_teaching_assignment_line`` recordset
+        """
+        return (
+            self.env["school_teaching_assignment_line"]
+            .sudo()
+            .search(
+                [
+                    ("role", "=", "main"),
+                    ("assignment_id.state", "=", "open"),
+                    ("teacher_id.employee_id.user_id", "=", self.env.uid),
+                ]
+            )
+        )
+
+    @api.depends("subject_id", "homeroom_id", "academic_term_id")
+    @api.depends_context("uid")
+    def _compute_is_my_teaching(self):
+        """Compute whether the logged in user teaches the line.
+
+        The line is matched with the main lines of the user on subject,
+        homeroom and academic term. The result depends on the logged in
+        user, so the field is not stored. The scope of each record is
+        read as superuser.
+        """
+        scopes = {
+            (line.subject_id.id, line.homeroom_id.id, line.academic_term_id.id)
+            for line in self._get_my_teaching_lines()
+        }
+        for record in self:
+            scoped = record.sudo()
+            result = (
+                scoped.subject_id.id,
+                scoped.homeroom_id.id,
+                scoped.academic_term_id.id,
+            ) in scopes
+            record.is_my_teaching = result
+
+    @api.model
+    def _search_is_my_teaching(self, operator, value):
+        """Search the lines the logged in user teaches.
+
+        Used by the record rule and the menu domain of the subject
+        teacher. Only ``=`` and ``!=`` with a boolean value are
+        supported.
+
+        :param operator: search operator on ``is_my_teaching``
+        :param value: ``True`` or ``False``
+        :return: domain on the subject, homeroom and term, or on ``id``
+        :raises UserError: when the operator or the value is not
+            supported.
+        """
+        if operator not in ("=", "!=") or not isinstance(value, bool):
+            error_message = (
+                _(
+                    """
+Context: Search report card line by my teaching
+Database ID: -
+Problem: The operator %s with the value %s is not supported on My Teaching.
+Solution: Search with = or != and the value True or False
+"""
+                )
+                % (operator, value)
+            )
+            raise UserError(error_message)
+        positive = (operator == "=") == value
+        scopes = {
+            (line.subject_id.id, line.homeroom_id.id, line.academic_term_id.id)
+            for line in self._get_my_teaching_lines()
+        }
+        domains = [
+            [
+                ("subject_id", "=", subject_id),
+                ("homeroom_id", "=", homeroom_id),
+                ("academic_term_id", "=", term_id),
+            ]
+            for subject_id, homeroom_id, term_id in sorted(scopes)
+        ]
+        if positive:
+            result = expression.OR(domains) if domains else [("id", "=", 0)]
+        else:
+            matched = self.browse()
+            if domains:
+                matched = self.sudo().search(expression.OR(domains))
+            result = [("id", "not in", matched.ids)]
+        return result
+
+    def _get_template_description(self):
+        """Return the description template text of the chosen predicate.
+
+        The literal ``{nickname}`` is replaced by the nickname of the
+        student, or by the name of the student when there is no
+        nickname.
+
+        :return: the description, or an empty string when the subject
+            has no template for the predicate.
+        :rtype: str
+        """
+        self.ensure_one()
+        scoped = self.sudo()
+        template = scoped.subject_id.description_template_ids.filtered(
+            lambda t: t.predicate_line_id == scoped.predicate_line_id
+        )[:1]
+        if not template:
+            return ""
+        student = scoped.student_id
+        nickname = student.contact_id.nickname or student.name or ""
+        return (template.description or "").replace("{nickname}", nickname)
+
+    @api.onchange("predicate_line_id")
+    def onchange_learning_objective(self):
+        """Fill the description from the template of the predicate.
+
+        Only a direct input subject with a template for the chosen
+        predicate is filled; the text can still be edited by hand.
+        """
+        for record in self:
+            if not record.is_direct_input:
+                continue
+            text = record._get_template_description()
+            if text:
+                record.learning_objective = text
 
     @api.constrains("report_card_id", "subject_id")
     def _check_unique_subject(self):
@@ -443,11 +688,7 @@ Solution: Remove the duplicate line
         """
         self.ensure_one()
         objective_scores = self._get_objective_scores()
-        table = (
-            self.env["school_score_predicate"]
-            .sudo()
-            ._get_predicate_for_grade(self.report_card_id.grade_id)
-        )
+        table = self._get_predicate_table()
         if not objective_scores or not table:
             return ""
         grouped = {}
@@ -485,12 +726,17 @@ Solution: Remove the duplicate line
     def _refill_learning_objective(self, overwrite):
         """Fill the learning objective text of the lines.
 
+        A direct input subject is always skipped: its text is the one
+        the subject teacher entered.
+
         :param bool overwrite: when False a line that already has a text
             is left as it is; when True every line gets the built text,
             an empty one included.
         :return: nothing
         """
         for record in self:
+            if record.subject_id.direct_input:
+                continue
             if record.learning_objective and not overwrite:
                 continue
             text = record._get_learning_objective_text()

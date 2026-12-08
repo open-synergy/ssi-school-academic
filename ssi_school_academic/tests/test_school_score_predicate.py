@@ -158,3 +158,22 @@ class TestSchoolScorePredicate(YamlTransactionCase):
             self.grade_c
         )
         self.assertFalse(result)
+
+    def test_predicate_for_grade_ignores_special(self):
+        """Assert a special table is never returned for a grade.
+
+        Pure Python -- trigger P1 (L-01: the ``call`` action discards
+        the return value of ``_get_predicate_for_grade``).
+        """
+        self.env["school_score_predicate"].create(
+            {
+                "name": "Predicate Py Special Table",
+                "code": "/",
+                "usage": "special",
+                "grade_ids": [(6, 0, [self.grade_c.id])],
+            }
+        )
+        result = self.env["school_score_predicate"]._get_predicate_for_grade(
+            self.grade_c
+        )
+        self.assertFalse(result)

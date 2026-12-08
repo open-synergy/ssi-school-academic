@@ -19,6 +19,7 @@ from . import (  # noqa: F401
     school_homeroom,
     school_report_card,
     school_report_card_co_curricular,
+    school_report_card_description_template,
     school_report_card_extracurricular,
     school_report_card_line,
     school_report_card_line_score,

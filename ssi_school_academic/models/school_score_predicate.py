@@ -18,16 +18,32 @@ class SchoolScorePredicate(models.Model):
     _inherit = ["mixin.master_data"]
     _description = "School Score Predicate"
 
+    usage = fields.Selection(
+        string="Usage",
+        selection=[
+            ("grade", "Grade"),
+            ("special", "Special"),
+        ],
+        default="grade",
+        required=True,
+        help=(
+            "How the predicate table is chosen: "
+            "Grade = applies to the grades listed on the table, "
+            "Special = chosen explicitly, e.g. per subject on the "
+            "subject form, per co-curricular module or per "
+            "extracurricular activity."
+        ),
+    )
     grade_ids = fields.Many2many(
         string="Applicable Grades",
         comodel_name="school_grade",
         relation="school_score_predicate_grade_rel",
         column1="predicate_id",
         column2="grade_id",
-        required=True,
         help=(
             "Grades this predicate table applies to. A grade can belong "
-            "to only one active predicate table."
+            "to only one active predicate table. Required when the "
+            "usage is Grade."
         ),
     )
     line_ids = fields.One2many(
@@ -37,7 +53,43 @@ class SchoolScorePredicate(models.Model):
         help="Predicate earned from a minimum score, one line per predicate.",
     )
 
-    @api.constrains("grade_ids", "active")
+    @api.constrains("usage", "grade_ids")
+    def _check_grade_ids_required(self):
+        """Reject a grade table that has no applicable grade.
+
+        :raises ValidationError: when
+            ``_check_grade_ids_required_condition`` returns False.
+        """
+        for record in self.sudo():
+            if not record._check_grade_ids_required_condition():
+                error_message = (
+                    _(
+                        """
+Context: Validate score predicate
+Database ID: %s
+Problem: A predicate table with usage Grade needs at least one grade.
+Solution: Add the applicable grades or change the usage to Special
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_grade_ids_required_condition(self):
+        """Tell whether the table has the grades its usage requires.
+
+        Extension point: override to relax the requirement without
+        touching the error message.
+
+        :return: False when the usage is Grade and no grade is set;
+            True otherwise; never raises.
+        """
+        self.ensure_one()
+        if self.usage != "grade":
+            return True
+        return bool(self.grade_ids)
+
+    @api.constrains("usage", "grade_ids", "active")
     def _check_grade_single_active_table(self):
         """Reject a grade that belongs to two active predicate tables.
 
@@ -66,15 +118,17 @@ Solution: Remove the grade from the other active predicate table or archive it
         Extension point: override to allow overlapping grades without
         touching the error message.
 
-        :return: True when the table is archived or no other active
-            table uses any of its grades; never raises.
+        :return: True when the table is archived, is not a Grade table,
+            or no other active Grade table uses any of its grades;
+            never raises.
         """
         self.ensure_one()
-        if not self.active:
+        if not self.active or self.usage != "grade":
             return True
         criteria = [
             ("id", "!=", self.id),
             ("active", "=", True),
+            ("usage", "=", "grade"),
             ("grade_ids", "in", self.grade_ids.ids),
         ]
         return self.search_count(criteria) == 0
@@ -102,10 +156,15 @@ Solution: Remove the grade from the other active predicate table or archive it
 
         :param grade: grade to look up.
         :type grade: recordset of ``school_grade``
-        :return: the active predicate table that includes the grade, or
-            an empty recordset when no active table includes it.
+        :return: the active Grade predicate table that includes the
+            grade, or an empty recordset when no active table does.
         :rtype: recordset of ``school_score_predicate``
         """
         return self.search(
-            [("active", "=", True), ("grade_ids", "in", grade.ids)], limit=1
+            [
+                ("active", "=", True),
+                ("usage", "=", "grade"),
+                ("grade_ids", "in", grade.ids),
+            ],
+            limit=1,
         )
