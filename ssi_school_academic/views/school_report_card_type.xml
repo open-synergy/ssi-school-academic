@@ -52,9 +52,15 @@
             <xpath expr="//field[@name='code']" position="after">
                 <field name="term_type" />
                 <field name="auto_create_on_enrollment_open" />
+                <field name="assessment_mode" />
+                <field name="photo_slot_count" />
             </xpath>
             <xpath expr="//notebook/page[@name='note']" position="before">
-                <page name="calculation" string="Calculation">
+                <page
+                        name="calculation"
+                        string="Calculation"
+                        attrs="{'invisible': [('assessment_mode', '=', 'narrative')]}"
+                    >
                     <group name="calculation_group_1" string="Average">
                         <field name="average_component_ids" widget="many2many_tags" />
                         <field name="average_weight" />
@@ -76,7 +82,11 @@
                         </form>
                     </field>
                 </page>
-                <page name="display" string="Display">
+                <page
+                        name="display"
+                        string="Display"
+                        attrs="{'invisible': [('assessment_mode', '=', 'narrative')]}"
+                    >
                     <separator string="Printed Columns" />
                     <field name="print_column_ids" nolabel="1">
                         <tree editable="bottom">

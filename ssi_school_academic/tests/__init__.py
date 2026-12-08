@@ -13,6 +13,7 @@ from . import (  # noqa: F401
     test_school_curriculum_migration,
     test_school_grade,
     test_school_report_card,
+    test_school_report_card_activity_photo,
     test_school_report_card_auto_create,
     test_school_report_card_co_curricular,
     test_school_report_card_co_curricular_auto,

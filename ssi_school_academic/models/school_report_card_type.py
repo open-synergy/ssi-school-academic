@@ -47,6 +47,30 @@ class SchoolReportCardType(models.Model):
             "enrollment. The scores stay empty until Compute Scores."
         ),
     )
+    assessment_mode = fields.Selection(
+        string="Assessment Mode",
+        selection=[
+            ("numeric", "Numeric"),
+            ("narrative", "Narrative"),
+        ],
+        required=True,
+        default="numeric",
+        help=(
+            "How the report card of this type is assessed: "
+            "Numeric = scores weighted into a final score, "
+            "Narrative = predicates and descriptions only, with no "
+            "weights and no score columns."
+        ),
+    )
+    photo_slot_count = fields.Integer(
+        string="Activity Photo Slots",
+        default=0,
+        help=(
+            "Number of activity photos, with a caption each, that a "
+            "subject line or a co-curricular line of the report card may "
+            "hold. 0 turns the activity photos off."
+        ),
+    )
     average_component_ids = fields.Many2many(
         string="Averaged Components",
         comodel_name="school_score_component",
@@ -140,7 +164,7 @@ class SchoolReportCardType(models.Model):
             result = record.average_weight + sum(record.weight_ids.mapped("weight"))
             record.total_weight = result
 
-    @api.constrains("total_weight")
+    @api.constrains("total_weight", "assessment_mode")
     def _check_total_weight(self):
         """Reject a configuration whose weights do not total 100%.
 
@@ -168,11 +192,48 @@ Solution: Adjust the average weight and the component weights to total 100%%
         Extension point: override to change the expected total without
         touching the error message.
 
-        :return: True when the sum is 100 to two decimals; never raises.
+        :return: True when the type is narrative, or when the sum is 100
+            to two decimals; never raises.
         """
         self.ensure_one()
+        if self.assessment_mode == "narrative":
+            return True
         total = self.average_weight + sum(self.weight_ids.mapped("weight"))
         return float_compare(total, 100.0, precision_digits=2) == 0
+
+    @api.constrains("photo_slot_count")
+    def _check_photo_slot_count(self):
+        """Reject a negative number of activity photo slots.
+
+        :raises ValidationError: when
+            ``_check_photo_slot_count_condition`` returns False.
+        """
+        for record in self.sudo():
+            if not record._check_photo_slot_count_condition():
+                error_message = (
+                    _(
+                        """
+Context: Validate report card type
+Database ID: %s
+Problem: Activity photo slots must not be negative.
+Solution: Enter 0 to turn the photos off, or a positive number of slots
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_photo_slot_count_condition(self):
+        """Tell whether the number of photo slots is not negative.
+
+        Extension point: override to change the accepted range without
+        touching the error message.
+
+        :return: True when ``photo_slot_count`` is 0 or more; never
+            raises.
+        """
+        self.ensure_one()
+        return self.photo_slot_count >= 0
 
     @api.constrains("average_component_ids", "weight_ids")
     def _check_component_weighted_once(self):
