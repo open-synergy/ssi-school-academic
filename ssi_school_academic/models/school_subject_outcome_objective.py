@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.osv import expression
 
 
@@ -28,6 +28,14 @@ class SchoolSubjectOutcomeObjective(models.Model):
         required=True,
         ondelete="cascade",
         help="Learning outcome this objective belongs to.",
+    )
+    group_id = fields.Many2one(
+        string="Sub-Element",
+        comodel_name="school_subject_outcome_objective_group",
+        ondelete="restrict",
+        help="Sub-element that groups this objective. It must belong to "
+        "the subject of the learning outcome, and to its grade when the "
+        "sub-element lists grades.",
     )
     sequence = fields.Integer(
         string="Sequence",
@@ -75,6 +83,13 @@ class SchoolSubjectOutcomeObjective(models.Model):
         readonly=True,
         help="Academic term of the selected Learning Outcome.",
     )
+    indicator_ids = fields.One2many(
+        string="Indicators",
+        comodel_name="school_subject_outcome_objective_indicator",
+        inverse_name="objective_id",
+        help="Achievement indicators (IKTP) of this learning objective, "
+        "in the order they are listed.",
+    )
     score_sheet_component_ids = fields.Many2many(
         string="Score Sheet Components",
         comodel_name="school_score_sheet_component",
@@ -96,6 +111,36 @@ class SchoolSubjectOutcomeObjective(models.Model):
         "assignment must not be cancelled. A teacher manages only the "
         "objectives that are ticked.",
     )
+
+    @api.constrains("group_id", "subject_id", "grade_id")
+    def _check_group_scope(self):
+        """Check that the sub-element fits the subject and the grade.
+
+        :raises ValidationError: when the sub-element belongs to
+            another subject, or lists grades that do not include the
+            grade of the objective.
+        """
+        for record in self.sudo():
+            group = record.group_id
+            if not group:
+                continue
+            wrong_subject = group.subject_id != record.subject_id
+            wrong_grade = bool(group.grade_ids) and (
+                record.grade_id not in group.grade_ids
+            )
+            if wrong_subject or wrong_grade:
+                error_message = (
+                    _(
+                        """
+Context: Save learning objective
+Database ID: %s
+Problem: The sub-element %s does not fit the subject or the grade of the learning outcome.
+Solution: Select a sub-element of the same subject, valid for the grade of the learning outcome
+"""
+                    )
+                    % (record.id, group.display_name)
+                )
+                raise ValidationError(error_message)
 
     @api.model
     def _get_my_teaching_lines(self):

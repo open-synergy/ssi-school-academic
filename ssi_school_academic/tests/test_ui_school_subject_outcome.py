@@ -17,7 +17,8 @@ class TestUiSchoolSubjectOutcome(HttpSavepointCase):
         """Create the master data the create tour picks from.
 
         Pre-Condition IK: the Subject, the Grade and the Academic Term
-        of the outcome already exist.
+        of the outcome already exist, with a Sub-Element of the
+        subject and the grade.
         """
         super().setUpClass()
         grade_type = cls.env["school_grade_type"].create(
@@ -43,10 +44,18 @@ class TestUiSchoolSubjectOutcome(HttpSavepointCase):
         grade = cls.env["school_grade"].create(
             {"name": "TOUR SSO Grade", "code": "/", "type_id": grade_type.id}
         )
-        cls.env["school_subject"].create(
+        subject = cls.env["school_subject"].create(
             {
                 "name": "TOUR SSO Subject",
                 "code": "/",
+                "grade_ids": [(6, 0, [grade.id])],
+            }
+        )
+        cls.env["school_subject_outcome_objective_group"].create(
+            {
+                "name": "TOUR SSO Sub Element",
+                "code": "/",
+                "subject_id": subject.id,
                 "grade_ids": [(6, 0, [grade.id])],
             }
         )

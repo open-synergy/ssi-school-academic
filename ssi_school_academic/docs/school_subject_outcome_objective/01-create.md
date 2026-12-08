@@ -25,12 +25,23 @@
    - **Code** _(required)_: Enter the short code of the objective, for example "TP 1".
    - **Description** _(required)_: Enter the sentence printed on the report card.
    - **Sequence**: Enter the order of the objective.
-4. Click **Save**.
+4. Check that the **Subject**, the **Grade** and the **Academic Term** are filled in
+   from the Learning Outcome.
+5. Fill in **Sub-Element**: Select the sub-element that groups the objective. Only the
+   sub-elements of the same subject, valid for the grade, are offered. It is optional.
+6. Open the **Indicators** tab, click **Add a line** for each indicator (IKTP), and fill
+   in the line:
+   - **Code** _(required)_: Enter the code of the indicator, for example "1.4.a".
+   - **Description** _(required)_: Enter the description of the indicator.
+   - **Sequence**: Drag the line to set the order of the indicators.
+7. Click **Save**.
 
 ## Post-Condition
 
-- A new Learning Objective is created under the chosen Subject Outcome. Its Subject,
-  Grade and Academic Term are the ones of the Subject Outcome.
+- A new Learning Objective is created under the chosen Subject Outcome, with its
+  indicators. Its Subject, Grade and Academic Term are the ones of the Subject Outcome.
+- A Sub-Element of another subject, or one that lists grades without the grade of the
+  Subject Outcome, is refused on save. The indicators are deleted with the objective.
 - If the Subject, the Grade and the Academic Term of the Subject Outcome do not match a
   main line of the teacher, the save is refused with an access error and nothing is
   created. A teacher in the Score Sheet User group reads only the objectives of the own

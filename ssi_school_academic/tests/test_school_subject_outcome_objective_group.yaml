@@ -1,0 +1,275 @@
+# T-01 (odoo-development-unit-test/test-traps.md): the `setup:` block replays
+# before every scenario inside one un-rolled-back transaction, so every
+# unique-constrained code is generated per replay from a count of the existing
+# records, and the user login too. The searches are narrowed to the subject of
+# the replay and never count the records of an earlier replay.
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSOG Grade Type"
+        code: "EVAL: 'SSOGGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SSOG Academic Year"
+        code: "EVAL: 'SSOGAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the academic term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SSOG Term"
+        code: "EVAL: 'SSOGTA%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+
+    - step: "Create grade 1"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_1"
+      values:
+        name: "SSOG Grade 1"
+        code: "EVAL: 'SSOGG1%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create grade 2"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_2"
+      values:
+        name: "SSOG Grade 2"
+        code: "EVAL: 'SSOGG2%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create subject A"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "SSOG Subject A"
+        code: "EVAL: 'SSOGSA%d' % env['school_subject'].search_count([])"
+
+    - step: "Create subject B"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "SSOG Subject B"
+        code: "EVAL: 'SSOGSB%d' % env['school_subject'].search_count([])"
+
+    - step: "Create the learning outcome of subject A, grade 1"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "cp"
+      values:
+        name: "SSOG Outcome"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_id: "REC: grade_1.id"
+        academic_term_id: "REC: term.id"
+
+    - step: "Create the sub-element of subject A listing grade 1"
+      action: "create"
+      model: "school_subject_outcome_objective_group"
+      save_as: "group_grade_1"
+      values:
+        name: "SSOG Sub-Element grade 1"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+
+    - step: "Create the sub-element of subject A listing grade 2"
+      action: "create"
+      model: "school_subject_outcome_objective_group"
+      save_as: "group_grade_2"
+      values:
+        name: "SSOG Sub-Element grade 2"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_2.id"
+
+    - step: "Create the sub-element of subject A for every grade"
+      action: "create"
+      model: "school_subject_outcome_objective_group"
+      save_as: "group_all"
+      values:
+        name: "SSOG Sub-Element all grades"
+        code: "/"
+        subject_id: "REC: subject_a.id"
+
+    - step: "Create the sub-element of subject B"
+      action: "create"
+      model: "school_subject_outcome_objective_group"
+      save_as: "group_b"
+      values:
+        name: "SSOG Sub-Element subject B"
+        code: "/"
+        subject_id: "REC: subject_b.id"
+
+    - step: "Create the user of a teacher, in the score sheet user group"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user"
+      values:
+        name: "SSOG Teacher User"
+        login: "EVAL: 'ssog_teacher_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
+
+scenarios:
+  - name: "Sub-Element - Create, change and archive"
+    steps:
+      - step: "Create a sub-element with a subject and a grade"
+        action: "create"
+        model: "school_subject_outcome_objective_group"
+        save_as: "sub_element"
+        values:
+          name: "SSOG Sub-Element new"
+          code: "/"
+          subject_id: "REC: subject_b.id"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_1.id"
+
+      - step: "The sub-element keeps the values"
+        action: "assert"
+        target: "sub_element"
+        asserts:
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject_b"
+          grade_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: grade_1"
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Change the name"
+        action: "write"
+        target: "sub_element"
+        values:
+          name: "SSOG Sub-Element renamed"
+
+      - step: "The name is changed"
+        action: "assert"
+        target: "sub_element"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSOG Sub-Element renamed"
+
+      - step: "Archive the sub-element"
+        action: "write"
+        target: "sub_element"
+        values:
+          active: false
+
+      - step: "The sub-element is archived"
+        action: "assert"
+        target: "sub_element"
+        asserts:
+          active:
+            type: "value"
+            expected: false
+
+  - name: "Objective - The sub-element must fit the subject and the grade"
+    steps:
+      - step: "A sub-element of the same subject listing the grade is saved"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "tp_ok"
+        values:
+          outcome_id: "REC: cp.id"
+          group_id: "REC: group_grade_1.id"
+          code: "SSOG TP ok"
+          description: "Objective with a sub-element that fits"
+
+      - step: "The sub-element is set"
+        action: "assert"
+        target: "tp_ok"
+        asserts:
+          group_id:
+            type: "m2o"
+            expected: "REC: group_grade_1"
+
+      - step: "A sub-element without grades is saved for any grade"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "tp_all"
+        values:
+          outcome_id: "REC: cp.id"
+          group_id: "REC: group_all.id"
+          code: "SSOG TP all"
+          description: "Objective with a sub-element of every grade"
+
+      - step: "A sub-element of another subject is rejected"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not fit the subject or the grade"
+        values:
+          outcome_id: "REC: cp.id"
+          group_id: "REC: group_b.id"
+          code: "SSOG TP wrong subject"
+          description: "Objective with the sub-element of another subject"
+
+      - step: "A sub-element that does not list the grade is rejected"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not fit the subject or the grade"
+        values:
+          outcome_id: "REC: cp.id"
+          group_id: "REC: group_grade_2.id"
+          code: "SSOG TP wrong grade"
+          description: "Objective with a sub-element of another grade"
+
+  - name: "Teacher - Reads the sub-elements and cannot create one"
+    steps:
+      - step: "The teacher reads the sub-element"
+        action: "assert"
+        target: "group_grade_1"
+        as_user: "teacher_user"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSOG Sub-Element grade 1"
+
+      - step: "The teacher cannot create a sub-element"
+        action: "create"
+        model: "school_subject_outcome_objective_group"
+        as_user: "teacher_user"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to create"
+        values:
+          name: "SSOG Sub-Element refused"
+          code: "/"
+          subject_id: "REC: subject_a.id"
