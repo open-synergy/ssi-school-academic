@@ -17,6 +17,7 @@ from . import (  # noqa: F401
     test_school_report_card_auto_create,
     test_school_report_card_co_curricular,
     test_school_report_card_co_curricular_auto,
+    test_school_report_card_co_curricular_table,
     test_school_report_card_direct_input,
     test_school_report_card_homeroom_teacher_access,
     test_school_report_card_main_subject,

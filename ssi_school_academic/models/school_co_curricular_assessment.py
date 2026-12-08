@@ -83,6 +83,7 @@ class SchoolCoCurricularAssessment(models.Model):
         "co_curricular_id",
         "dimension_ids",
         "score_ids",
+        "score_table_ids",
     ]
 
     # Redeclare the state selection so that the translation entries of
@@ -203,6 +204,25 @@ class SchoolCoCurricularAssessment(models.Model):
         states={"draft": [("readonly", False)]},
         copy=True,
         help="Predicate of every student in every dimension.",
+    )
+    score_table_ids = fields.One2many(
+        string="Table Scores",
+        comodel_name="school_co_curricular_assessment_score",
+        inverse_name="assessment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=False,
+        help="Same lines as Scores, filled with the predicates of the "
+        "predicate table of the co-curricular module.",
+    )
+    predicate_id = fields.Many2one(
+        string="Predicate Table",
+        comodel_name="school_score_predicate",
+        related="co_curricular_id.predicate_id",
+        compute_sudo=True,
+        readonly=True,
+        help="Predicate table of the selected Co-Curricular. Empty means "
+        "the four default predicates.",
     )
     generate_lines_ok = fields.Boolean(
         string="Can Generate Lines",

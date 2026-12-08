@@ -69,6 +69,7 @@
                 <field name="grade_id" />
                 <field name="academic_term_id" />
                 <field name="term_type" />
+                <field name="predicate_id" />
             </xpath>
         </data>
     </field>

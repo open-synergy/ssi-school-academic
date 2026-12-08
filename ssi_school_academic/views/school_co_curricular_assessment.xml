@@ -71,6 +71,7 @@
                 <field name="homeroom_id" />
                 <field name="term_type" />
                 <field name="co_curricular_id" />
+                <field name="predicate_id" invisible="1" />
             </xpath>
             <xpath expr="//header" position="inside">
                 <button
@@ -104,7 +105,11 @@
                         </form>
                     </field>
                 </page>
-                <page name="score" string="Scores">
+                <page
+                        name="score"
+                        string="Scores"
+                        attrs="{'invisible': [('predicate_id', '!=', False)]}"
+                    >
                     <field
                             name="score_ids"
                             colspan="4"
@@ -127,6 +132,45 @@
                                 <field name="student_id" />
                                 <field name="dimension_id" />
                                 <field name="predicate" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page
+                        name="score_table"
+                        string="Scores"
+                        attrs="{'invisible': [('predicate_id', '=', False)]}"
+                    >
+                    <field
+                            name="score_table_ids"
+                            colspan="4"
+                            nolabel="1"
+                            widget="x2many_2d_matrix"
+                            field_x_axis="dimension_id"
+                            field_y_axis="student_code_name"
+                            field_value="predicate_line_id"
+                        >
+                        <tree editable="bottom">
+                            <field name="enrollment_id" />
+                            <field name="student_id" />
+                            <field name="student_code_name" />
+                            <field name="dimension_id" />
+                            <field name="predicate_table_id" invisible="1" />
+                            <field
+                                    name="predicate_line_id"
+                                    domain="[('predicate_id', '=', predicate_table_id)]"
+                                />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="enrollment_id" />
+                                <field name="student_id" />
+                                <field name="dimension_id" />
+                                <field name="predicate_table_id" invisible="1" />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('predicate_id', '=', predicate_table_id)]"
+                                    />
                             </group>
                         </form>
                     </field>

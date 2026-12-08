@@ -20,8 +20,9 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         scenario. The unique key of a live assessment is its homeroom,
         term type and co-curricular module, so every scenario owns a
         dedicated module (suffixed CREATE, GENERATE, CONFIRM, APPROVE,
-        REJECT, CANCEL, ENTER). No suffix is a prefix of another, so the list
-        always shows one uniquely named row per scenario.
+        REJECT, CANCEL, ENTER, TBLSCORES). No suffix is a prefix of
+        another, so the list always shows one uniquely named row per
+        scenario.
         """
         super().setUpClass()
         cls.admin = cls.env.ref("base.user_admin")
@@ -107,6 +108,23 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         # The matrix only shows a cell where a score line exists, so
         # the lines are generated here, not by the tour.
         cls._create_assessment("ENTER").action_generate_lines()
+
+        # ── Enter Table Predicates tour: a module with a predicate table ──
+        # Only the table lines exist; the tour picks one of them.
+        table = cls.env["school_score_predicate"].create(
+            {
+                "name": "TOUR SCA Predicate",
+                "code": "/",
+                "usage": "special",
+                "line_ids": [
+                    (0, 0, {"name": "BSB", "min_score": 90.0}),
+                    (0, 0, {"name": "MB", "min_score": 0.0}),
+                ],
+            }
+        )
+        assessment = cls._create_assessment("TBLSCORES")
+        assessment.co_curricular_id.predicate_id = table
+        assessment.action_generate_lines()
 
     @classmethod
     def _advance(cls, record):
@@ -274,5 +292,16 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_co_curricular_assessment_enter_predicates",
+            login="admin",
+        )
+
+    def test_enter_table_predicates(self):
+        """Run the enter table predicates tour for the assessment.
+
+        IK: docs/school_co_curricular_assessment/08-enter-table-predicates.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_co_curricular_assessment_enter_table_predicates",
             login="admin",
         )
