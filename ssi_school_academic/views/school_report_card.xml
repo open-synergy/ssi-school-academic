@@ -122,7 +122,13 @@
                                     name="minimum_score"
                                     attrs="{'column_invisible': [('parent.assessment_mode', '=', 'narrative')]}"
                                 />
-                            <field name="predicate_line_id" />
+                            <field name="is_direct_input" invisible="1" />
+                            <field name="allowed_predicate_line_ids" invisible="1" />
+                            <field
+                                    name="predicate_line_id"
+                                    domain="[('id', 'in', allowed_predicate_line_ids)]"
+                                    attrs="{'readonly': [('is_direct_input', '=', False)]}"
+                                />
                             <field name="learning_objective" />
                             <button
                                     name="action_open_activity_photos"
@@ -147,7 +153,16 @@
                                         name="minimum_score"
                                         attrs="{'invisible': [('parent.assessment_mode', '=', 'narrative')]}"
                                     />
-                                <field name="predicate_line_id" />
+                                <field name="is_direct_input" invisible="1" />
+                                <field
+                                        name="allowed_predicate_line_ids"
+                                        invisible="1"
+                                    />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('id', 'in', allowed_predicate_line_ids)]"
+                                        attrs="{'readonly': [('is_direct_input', '=', False)]}"
+                                    />
                                 <field name="learning_objective" />
                             </group>
                         </form>
@@ -233,6 +248,98 @@
         groups="school_report_card_viewer_group"
         sequence="60"
     />
+<record id="school_report_card_line_view_form" model="ir.ui.view">
+    <field name="name">school_report_card_line - form</field>
+    <field name="model">school_report_card_line</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="line_group_1">
+                <field name="subject_id" />
+                <field name="student_id" />
+                <field name="is_direct_input" invisible="1" />
+                <field name="allowed_predicate_line_ids" invisible="1" />
+                <field
+                        name="predicate_line_id"
+                        domain="[('id', 'in', allowed_predicate_line_ids)]"
+                        attrs="{'readonly': [('is_direct_input', '=', False)]}"
+                    />
+                <field name="learning_objective" />
+            </group>
+        </form>
+    </field>
+</record>
+
+<record id="school_report_card_line_entry_view_search" model="ir.ui.view">
+    <field name="name">school_report_card_line - entry search</field>
+    <field name="model">school_report_card_line</field>
+    <field name="priority" eval="99" />
+    <field name="arch" type="xml">
+        <search>
+            <field name="student_id" />
+            <field name="homeroom_id" />
+            <field name="subject_id" />
+            <group name="entry_group_by" string="Group By">
+                <filter
+                        name="group_homeroom"
+                        string="Homeroom"
+                        context="{'group_by': 'homeroom_id'}"
+                    />
+                <filter
+                        name="group_subject"
+                        string="Subject"
+                        context="{'group_by': 'subject_id'}"
+                    />
+            </group>
+        </search>
+    </field>
+</record>
+
+<record id="school_report_card_line_entry_view_tree" model="ir.ui.view">
+    <field name="name">school_report_card_line - entry tree</field>
+    <field name="model">school_report_card_line</field>
+    <field name="priority" eval="99" />
+    <field name="arch" type="xml">
+        <tree editable="bottom" create="0" delete="0">
+            <field name="report_card_state" invisible="1" />
+            <field name="is_direct_input" invisible="1" />
+            <field name="allowed_predicate_line_ids" invisible="1" />
+            <field name="student_id" readonly="1" />
+            <field name="homeroom_id" readonly="1" />
+            <field name="subject_id" readonly="1" />
+            <field
+                    name="predicate_line_id"
+                    domain="[('id', 'in', allowed_predicate_line_ids)]"
+                    attrs="{'readonly': [('report_card_state', '!=', 'draft')]}"
+                />
+            <field
+                    name="learning_objective"
+                    attrs="{'readonly': [('report_card_state', '!=', 'draft')]}"
+                />
+        </tree>
+    </field>
+</record>
+
+<record id="school_report_card_line_entry_action" model="ir.actions.act_window">
+    <field name="name">Subject Report Card Entry</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_report_card_line</field>
+    <field name="view_mode">tree</field>
+    <field name="view_id" ref="school_report_card_line_entry_view_tree" />
+    <field name="search_view_id" ref="school_report_card_line_entry_view_search" />
+    <field
+            name="domain"
+        >[('is_my_teaching', '=', True), ('is_direct_input', '=', True)]</field>
+</record>
+
+<menuitem
+        id="school_report_card_line_entry_menu"
+        name="Subject Report Card Entry"
+        parent="ssi_school.menu_school_classroom"
+        action="school_report_card_line_entry_action"
+        groups="school_report_card_subject_teacher_group"
+        sequence="61"
+    />
+
 <record id="school_report_card_line_photo_view_form" model="ir.ui.view">
     <field name="name">school_report_card_line - activity photos form</field>
     <field name="model">school_report_card_line</field>

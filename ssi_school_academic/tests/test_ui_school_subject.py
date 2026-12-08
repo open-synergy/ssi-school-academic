@@ -48,6 +48,23 @@ class TestUiSchoolSubject(HttpSavepointCase):
                 "grade_ids": [(6, 0, [cls.grade_edit.id])],
             }
         )
+        # Pre-Condition 04-set-direct-input.md: the Subject and a Special
+        # predicate table with one predicate already exist.
+        cls.env["school_score_predicate"].create(
+            {
+                "name": "TOUR Direct Special Table",
+                "code": "/",
+                "usage": "special",
+                "line_ids": [(0, 0, {"name": "TOUR DI Top", "min_score": 80.0})],
+            }
+        )
+        cls.env["school_subject"].create(
+            {
+                "name": "TOUR Subject Direct Input",
+                "code": "/",
+                "grade_ids": [(6, 0, [cls.grade_edit.id])],
+            }
+        )
         cls.env["school_subject_minimum_score"].create(
             {
                 "subject_id": cls.subject_edit.id,
@@ -87,4 +104,13 @@ class TestUiSchoolSubject(HttpSavepointCase):
         """
         self.start_tour(
             "/web", "ssi_school_academic_school_subject_archive", login="admin"
+        )
+
+    def test_set_direct_input(self):
+        """Run the direct input tour for ``school_subject``.
+
+        IK: docs/school_subject/04-set-direct-input.md
+        """
+        self.start_tour(
+            "/web", "ssi_school_academic_school_subject_set_direct_input", login="admin"
         )

@@ -291,4 +291,95 @@ odoo.define("ssi_school_academic.school_subject_tour", function (require) {
             ]
         )
     );
+
+    // IK: docs/school_subject/04-set-direct-input.md
+    tour.register(
+        "ssi_school_academic_school_subject_set_direct_input",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Subjects menu.
+            openSubjectList(),
+            // Flow 2 -- Find and open the record to edit.
+            openRecord("TOUR Subject Direct Input"),
+            [
+                {
+                    content: "Click the Edit button",
+                    trigger: ".o_form_button_edit",
+                },
+                {
+                    content: "Form is now editable",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 3 -- Open the Report Card tab.
+                {
+                    content: "Open the Report Card tab",
+                    trigger: ".o_notebook .nav-link:contains(Report Card)",
+                },
+
+                // Flow 4 -- Select the Predicate Table and tick Direct Input.
+                {
+                    content: "Select the Predicate Table",
+                    trigger: ".o_field_many2one[name='predicate_id'] input",
+                    run: "text TOUR Direct Special Table",
+                },
+                {
+                    content: "Pick the Predicate Table from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR Direct Special Table)",
+                    in_modal: false,
+                },
+                {
+                    content: "Tick Direct Input",
+                    trigger: ".o_field_boolean[name='direct_input'] input",
+                },
+
+                // Flow 5 -- Add a Description Template line.
+                {
+                    content: "Click Add a line",
+                    trigger:
+                        ".o_field_x2many[name='description_template_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Select the Predicate of the template",
+                    trigger:
+                        ".o_selected_row .o_field_many2one[name='predicate_line_id'] input",
+                    run: "text TOUR DI Top",
+                },
+                {
+                    content: "Pick the Predicate from the dropdown",
+                    trigger: ".ui-autocomplete .ui-menu-item a:contains(TOUR DI Top)",
+                    in_modal: false,
+                },
+                {
+                    content: "Fill in the Description of the template",
+                    trigger: ".o_selected_row .o_field_widget[name='description']",
+                    run: "text {nickname} is very good.",
+                },
+
+                // Flow 6 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                },
+
+                // Post-Condition -- the record is updated.
+                {
+                    content: "Record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    extra_trigger:
+                        ".o_field_x2many[name='description_template_ids'] .o_data_row:contains(is very good)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+            ]
+        )
+    );
 });

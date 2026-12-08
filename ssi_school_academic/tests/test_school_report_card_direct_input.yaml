@@ -1,0 +1,611 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code and login is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "RCDI Grade Type"
+        code: "EVAL: 'RCDIGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "RCDI School"
+        code: "EVAL: 'RCDISC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "RCDI Academic Year"
+        code: "EVAL: 'RCDIAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term, open and open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "RCDI Term"
+        code: "EVAL: 'RCDITM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        state: "open"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "RCDI Grade"
+        code: "EVAL: 'RCDIGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "RCDI Class"
+        code: "EVAL: 'RCDICL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the special predicate table, without any grade"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "special_table"
+      values:
+        name: "RCDI Special Table"
+        code: "EVAL: 'RCDIPR%d' % env['school_score_predicate'].search_count([])"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "BSB"
+              min_score: 90.0
+          - - 0
+            - 0
+            - name: "BSH"
+              min_score: 70.0
+          - - 0
+            - 0
+            - name: "MB"
+              min_score: 0.0
+    - step: "Find the predicate BSB"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: special_table.id"]
+        - ["name", "=", "BSB"]
+      save_as: "line_bsb"
+      expect_count: 1
+    - step: "Find the predicate BSH"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: special_table.id"]
+        - ["name", "=", "BSH"]
+      save_as: "line_bsh"
+      expect_count: 1
+    - step: "Create subject D, direct input, with the special table and a template"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_d"
+      values:
+        name: "RCDI Subject D"
+        code: "EVAL: 'RCDISD%d' % env['school_subject'].search_count([])"
+        direct_input: true
+        predicate_id: "REC: special_table.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        description_template_ids:
+          - - 0
+            - 0
+            - predicate_line_id: "REC: line_bsb.id"
+              description: "{nickname} is very good."
+    - step: "Create subject E, direct input, taught by nobody"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_e"
+      values:
+        name: "RCDI Subject E"
+        code: "EVAL: 'RCDISE%d' % env['school_subject'].search_count([])"
+        direct_input: true
+        predicate_id: "REC: special_table.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create subject M, scored, with the special table"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_m"
+      values:
+        name: "RCDI Subject M"
+        code: "EVAL: 'RCDISM%d' % env['school_subject'].search_count([])"
+        predicate_id: "REC: special_table.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the score component UH 1"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_1"
+      values:
+        name: "RCDI UH 1"
+        code: "EVAL: 'RCDIC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the score component PTS"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component_pts"
+      values:
+        name: "RCDI PTS"
+        code: "EVAL: 'RCDIC%d' % env['school_score_component'].search_count([])"
+        category: "mid_term_exam"
+        sequence: 40
+    - step: "Create the mid-term type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "RCDI Mid-Term"
+        code: "EVAL: 'RCDIRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 70.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component_1.id"
+        weight_ids:
+          - - 0
+            - 0
+            - component_id: "REC: component_pts.id"
+              weight: 30.0
+    - step: "Create the user S, a subject teacher without the report card user group"
+      action: "create"
+      model: "res.users"
+      save_as: "user_s"
+      values:
+        name: "RCDI Subject Teacher User"
+        login: "EVAL: 'rcdi_subject_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_report_card_subject_teacher_group"
+    - step: "Create the home address partner of the subject teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_s"
+      values:
+        name: "RCDI Subject Teacher Home"
+    - step: "Create the employee of the subject teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_s"
+      values:
+        name: "RCDI Subject Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: partner_s.id"
+        user_id: "REC: user_s.id"
+    - step: "Create the subject teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_s"
+      values:
+        name: "RCDI Subject Teacher"
+        code: "EVAL: 'RCDITS%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_s.id"
+    - step: "Create the user W, a report card user and homeroom teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "user_w"
+      values:
+        name: "RCDI Homeroom Teacher User"
+        login: "EVAL: 'rcdi_homeroom_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_report_card_user_group"
+              - "REF: ssi_school_academic.school_report_card_homeroom_teacher_group"
+    - step: "Create the home address partner of the homeroom teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_w"
+      values:
+        name: "RCDI Homeroom Teacher Home"
+    - step: "Create the employee of the homeroom teacher"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_w"
+      values:
+        name: "RCDI Homeroom Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: partner_w.id"
+        user_id: "REC: user_w.id"
+    - step: "Create the homeroom teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_w"
+      values:
+        name: "RCDI Homeroom Teacher"
+        code: "EVAL: 'RCDITW%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_w.id"
+    - step: "Create the user M, a report card user in the All group"
+      action: "create"
+      model: "res.users"
+      save_as: "user_m"
+      values:
+        name: "RCDI All User"
+        login: "EVAL: 'rcdi_all_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_report_card_user_group"
+              - "REF: ssi_school_academic.school_report_card_all_group"
+    - step: "Create the homeroom led by the homeroom teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: teacher_w.id"
+    - step: "Create the contact of the student, with a nickname"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "RCDI Student Contact"
+        nickname: "Dodo"
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "RCDI Student One"
+        code: "EVAL: 'RCDIST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of the student in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the report card"
+      action: "create"
+      model: "school_report_card"
+      save_as: "card"
+      values:
+        enrollment_id: "REC: enrollment_1.id"
+        type_id: "REC: mid_type.id"
+        print_date: 2026-12-20
+        print_city: "Jakarta"
+        user_id: "REF: base.user_admin"
+    - step: "Generate the lines of the report card"
+      action: "call"
+      target: "card"
+      method: "action_generate_lines"
+      as_user: "base.user_admin"
+      refresh: true
+    - step: "Find the line of subject D"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_d.id"]
+      save_as: "line_d"
+      expect_count: 1
+    - step: "Find the line of subject E"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_e.id"]
+      save_as: "line_e"
+      expect_count: 1
+    - step: "Find the line of subject M"
+      action: "search"
+      model: "school_report_card_line"
+      domain:
+        - ["report_card_id", "=", "REC: card.id"]
+        - ["subject_id", "=", "REC: subject_m.id"]
+      save_as: "line_m"
+      expect_count: 1
+    - step: "Create the assignment of the subject teacher"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment"
+      values:
+        teacher_id: "REC: teacher_s.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "The subject teacher teaches subject D in the homeroom"
+      action: "create"
+      model: "school_teaching_assignment_line"
+      save_as: "assignment_line"
+      values:
+        assignment_id: "REC: assignment.id"
+        homeroom_id: "REC: homeroom.id"
+        subject_id: "REC: subject_d.id"
+        role: "main"
+        weekly_hours: 4
+    - step: "Confirm the assignment"
+      action: "call"
+      target: "assignment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the assignment, which opens it"
+      action: "call"
+      target: "assignment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+scenarios:
+  - name: "Direct Input - A subject table gives the predicate of the line"
+    steps:
+      - step: "Score the line of subject M"
+        action: "write"
+        target: "line_m"
+        values:
+          is_scored: true
+          final_score: 92.0
+      - step: "The predicate comes from the table of the subject"
+        action: "assert"
+        target: "line_m"
+        asserts:
+          predicate_line_id.name:
+            type: "value"
+            expected: "BSB"
+          predicate_line_id.predicate_id.name:
+            type: "value"
+            expected: "RCDI Special Table"
+
+  - name: "Direct Input - The entered predicate and text survive the actions"
+    steps:
+      - step: "The teacher enters a predicate and a text on subject D"
+        action: "write"
+        target: "line_d"
+        values:
+          predicate_line_id: "REC: line_bsh.id"
+          learning_objective: "Typed by the teacher."
+      - step: "Compute the scores of the report card"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The predicate and the text are kept after Compute Scores"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          predicate_line_id.name:
+            type: "value"
+            expected: "BSH"
+          learning_objective:
+            type: "value"
+            expected: "Typed by the teacher."
+      - step: "Refill the learning objective of the report card"
+        action: "call"
+        target: "card"
+        method: "action_refill_learning_objective"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The predicate and the text are kept after Refill"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          predicate_line_id.name:
+            type: "value"
+            expected: "BSH"
+          learning_objective:
+            type: "value"
+            expected: "Typed by the teacher."
+
+  - name: "Direct Input - Choosing a predicate fills the description with the nickname"
+    steps:
+      - step: "Choose the predicate BSB on the line of subject D"
+        action: "form"
+        target: "line_d"
+        save: false
+        ops:
+          - set:
+              predicate_line_id: "REC: line_bsb"
+          - assert:
+              learning_objective:
+                type: "value"
+                operator: "contains"
+                expected: "Dodo is very good."
+
+  - name: "Direct Input - Without a nickname the description uses the name"
+    steps:
+      - step: "Remove the nickname of the student"
+        action: "write"
+        target: "contact_1"
+        values:
+          nickname: false
+      - step: "Choose the predicate BSB on the line of subject D"
+        action: "form"
+        target: "line_d"
+        save: false
+        ops:
+          - set:
+              predicate_line_id: "REC: line_bsb"
+          - assert:
+              learning_objective:
+                type: "value"
+                operator: "contains"
+                expected: "RCDI Student One is very good."
+
+  - name: "Direct Input - No score sheet is made for a direct input subject"
+    steps:
+      - step: "Open the generate wizard on the assignment"
+        action: "create"
+        model: "generate_score_sheet_from_teaching_assignment"
+        save_as: "wizard"
+        values:
+          assignment_ids:
+            - - 6
+              - 0
+              - - "REC: assignment.id"
+      - step: "Run the wizard"
+        action: "call"
+        target: "wizard"
+        method: "action_generate"
+        asserts:
+          result_note:
+            type: "value"
+            operator: "contains"
+            expected: "entered directly"
+      - step: "No score sheet exists for subject D"
+        action: "search"
+        model: "school_score_sheet"
+        domain:
+          - ["subject_id", "=", "REC: subject_d.id"]
+        save_as: "sheets"
+        expect_count: 0
+
+  - name: "Direct Input - The subject teacher enters only the own subject"
+    steps:
+      - step: "The subject teacher writes the text of subject D"
+        action: "write"
+        target: "line_d"
+        as_user: "user_s"
+        values:
+          learning_objective: "Entered by the subject teacher."
+      - step: "The text is saved"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: "Entered by the subject teacher."
+      - step: "The subject teacher finds only the own line"
+        action: "search"
+        model: "school_report_card_line"
+        as_user: "user_s"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["is_my_teaching", "=", true]
+        save_as: "my_lines"
+        expect_count: 1
+      - step: "The subject teacher cannot write another direct input subject"
+        action: "write"
+        target: "line_e"
+        as_user: "user_s"
+        values:
+          learning_objective: "Not allowed."
+        expect_error:
+          type: "AccessError"
+          message_contains: "security restrictions"
+
+  - name: "Direct Input - A done assignment no longer gives access"
+    steps:
+      - step: "Finish the assignment"
+        action: "call"
+        target: "assignment"
+        method: "action_done"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "The subject teacher cannot write the line any more"
+        action: "write"
+        target: "line_d"
+        as_user: "user_s"
+        values:
+          learning_objective: "Too late."
+        expect_error:
+          type: "AccessError"
+          message_contains: "security restrictions"
+
+  - name: "Direct Input - The homeroom teacher reads but cannot write the line"
+    steps:
+      - step: "The homeroom teacher cannot write a direct input line"
+        action: "write"
+        target: "line_d"
+        as_user: "user_w"
+        values:
+          learning_objective: "Not allowed."
+        expect_error:
+          type: "AccessError"
+          message_contains: "security restrictions"
+      - step: "The homeroom teacher can write the line of a scored subject"
+        action: "write"
+        target: "line_m"
+        as_user: "user_w"
+        values:
+          learning_objective: "Written by the homeroom teacher."
+      - step: "The text of the scored subject is saved"
+        action: "assert"
+        target: "line_m"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: "Written by the homeroom teacher."
+      - step: "A user of the All group can write a direct input line"
+        action: "write"
+        target: "line_d"
+        as_user: "user_m"
+        values:
+          learning_objective: "Written by the All group."
+      - step: "The text of the direct input line is saved"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: "Written by the All group."

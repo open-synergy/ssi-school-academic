@@ -90,6 +90,7 @@ Work Instruction
 * `Create Subject <docs/school_subject/01-create.html>`_
 * `Edit Subject <docs/school_subject/02-edit.html>`_
 * `Archive Subject <docs/school_subject/03-archive.html>`_
+* `Set Subject Report Card Entry <docs/school_subject/04-set-direct-input.html>`_
 * `Create Curriculum Standard <docs/school_curriculum_standard/01-create.html>`_
 * `Edit Curriculum Standard <docs/school_curriculum_standard/02-edit.html>`_
 * `Archive Curriculum Standard <docs/school_curriculum_standard/03-archive.html>`_
@@ -97,6 +98,7 @@ Work Instruction
 * `Create Score Component <docs/school_score_component/01-create.html>`_
 * `Edit Score Component <docs/school_score_component/02-edit.html>`_
 * `Archive Score Component <docs/school_score_component/03-archive.html>`_
+* `Create Subject Predicate Table <docs/school_score_predicate/04-create-subject-table.html>`_
 * `Create Subject Outcome <docs/school_subject_outcome/01-create.html>`_
 * `Edit Subject Outcome <docs/school_subject_outcome/02-edit.html>`_
 * `Create Sub-Element <docs/school_subject_outcome_objective_group/01-create.html>`_
@@ -145,6 +147,7 @@ Work Instruction
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
 * `Fill Activity Photos of School Report Card <docs/school_report_card/10-fill-activity-photos.html>`_
+* `Enter Direct Input Report Card Line <docs/school_report_card_line/01-enter-direct-input.html>`_
 * `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
 * `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
 * `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_
@@ -176,6 +179,21 @@ To install this module, you need to:
 Usage
 =====
 
+* A **Score Predicate** table has a **Usage**. **Grade** tables are matched to the
+  grade of a report card, one active table per grade. A **Special** table needs no
+  grade and is only used by the subjects that select it in the **Predicate Table**
+  field of their **Report Card** tab.
+* Tick **Direct Input** on a **Subject** when its predicate and description are
+  entered by the subject teacher directly on the report card line, without a score sheet.
+  The **Generate Score Sheets** wizard skips such a subject. The **Description
+  Templates** of the subject propose the description of each predicate; write
+  ``{nickname}`` where the nickname of the student must appear (the name is used when
+  the student has no nickname).
+* Add a user to the **Subject Teacher** group to let that user fill the
+  **School > Classroom > Subject Report Card Entry** list. The user sees and changes only
+  the direct input lines of the subjects taught as main teacher under an open teaching
+  assignment, while the report card is draft. Homeroom teachers inherit this group, but
+  they cannot change the direct input lines of other teachers' subjects.
 * The **Learning Objective Achievement** of a report card line is filled when the
   lines are generated and when the scores are computed, but only when it is empty.
   The text stays editable. The **Refill Learning Objective** button overwrites it.

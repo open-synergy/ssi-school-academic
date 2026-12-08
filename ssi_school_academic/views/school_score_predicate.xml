@@ -14,6 +14,7 @@
     <field name="arch" type="xml">
         <data>
             <xpath expr="//search" position="inside">
+                <field name="usage" />
                 <field name="grade_ids" />
             </xpath>
         </data>
@@ -28,6 +29,7 @@
     <field name="arch" type="xml">
         <data>
             <xpath expr="//field[@name='name']" position="after">
+                <field name="usage" />
                 <field name="grade_ids" widget="many2many_tags" />
             </xpath>
         </data>
@@ -41,10 +43,17 @@
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//group[@name='group_1']" position="inside">
+                <field name="usage" />
+            </xpath>
             <xpath expr="//notebook/page[@name='note']" position="before">
                 <page name="applicability" string="Applicability">
                     <group name="applicability_group_1">
-                        <field name="grade_ids" widget="many2many_tags" />
+                        <field
+                                name="grade_ids"
+                                widget="many2many_tags"
+                                attrs="{'required': [('usage', '=', 'grade')], 'invisible': [('usage', '!=', 'grade')]}"
+                            />
                     </group>
                 </page>
                 <page name="predicate_line" string="Predicate Lines">

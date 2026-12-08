@@ -90,7 +90,8 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
         Shared by the button of the wizard and by the hook that runs
         when a teaching assignment opens. Only an assignment that is
         on progress is handled; the other ones are skipped. A main line
-        that already has a live score sheet, and a main line whose
+        that already has a live score sheet, a main line whose subject
+        is entered directly on the report card, and a main line whose
         teacher has no user, are skipped too.
 
         :return: a tuple ``(sheets, notes, no_user_lines)``: the score
@@ -114,6 +115,15 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
                 if line.role != "main":
                     continue
                 label = line.display_name
+                if not self._check_line_needs_score_sheet(line):
+                    notes.append(
+                        _(
+                            "Skipped %s: the subject is entered directly "
+                            "on the report card."
+                        )
+                        % (label,)
+                    )
+                    continue
                 if sheet_model.search_count(self._get_existing_sheet_criteria(line)):
                     notes.append(
                         _("Skipped %s: a score sheet already exists.") % (label,)
@@ -125,6 +135,21 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
                     continue
                 sheets |= sheet_model.create(self._prepare_score_sheet_values(line))
         return sheets, notes, no_user_lines
+
+    def _check_line_needs_score_sheet(self, line):
+        """Tell whether a main line needs a score sheet.
+
+        Extension point: override to skip the lines of other subjects
+        that are scored without a score sheet.
+
+        :param line: the ``school_teaching_assignment_line`` record
+        :return: False when the subject of the line is a direct input
+            subject, whose predicate and description are entered on the
+            report card; True otherwise; never raises.
+        :rtype: bool
+        """
+        self.ensure_one()
+        return not line.subject_id.direct_input
 
     def _get_existing_sheet_criteria(self, line):
         """Return the domain of the score sheets that block a line.

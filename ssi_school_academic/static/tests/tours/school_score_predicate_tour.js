@@ -303,4 +303,89 @@ odoo.define("ssi_school_academic.school_score_predicate_tour", function (require
             ]
         )
     );
+
+    // IK: docs/school_score_predicate/04-create-subject-table.md
+    tour.register(
+        "ssi_school_academic_school_score_predicate_create_subject_table",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Score Predicates menu.
+            openPredicateList(),
+            [
+                // Flow 2 -- Click the New button. (14.0: "Create")
+                {
+                    content: "Click New",
+                    trigger: ".o_list_button_add",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open in edit mode",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 3 -- Fill in Name and Code, and select the Usage.
+                {
+                    content: "Fill in the Name",
+                    trigger: ".o_field_widget[name='name']",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                    run: "text TOUR Predicate Special Table",
+                },
+                {
+                    content: "Fill in the Code",
+                    trigger: ".o_field_widget[name='code']",
+                    run: "text /",
+                },
+                {
+                    // 14.0: a selection <select> carries o_field_widget itself.
+                    content: "Select the Usage Special",
+                    trigger: "select.o_field_widget[name='usage']",
+                    run: "text Special",
+                },
+
+                // Flow 4 -- On the Predicate Lines tab, add a line.
+                {
+                    content: "Open the Predicate Lines tab",
+                    trigger: ".o_notebook .nav-link:contains(Predicate Lines)",
+                },
+                {
+                    content: "Click Add a line",
+                    trigger:
+                        ".o_field_x2many[name='line_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Fill in the Predicate of the line",
+                    trigger: ".o_selected_row .o_field_widget[name='name']",
+                    run: "text BSB",
+                },
+                {
+                    content: "Fill in the Minimum Score of the line",
+                    trigger: ".o_selected_row .o_field_widget[name='min_score']",
+                    run: "text 90",
+                },
+
+                // Flow 5 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                },
+
+                // Post-Condition -- the table is saved without any grade.
+                {
+                    content: "Record is saved",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(TOUR Predicate Special Table)",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+            ]
+        )
+    );
 });
