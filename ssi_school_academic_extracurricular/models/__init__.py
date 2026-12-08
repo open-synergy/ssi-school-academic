@@ -5,3 +5,7 @@
 from . import school_report_card  # noqa: F401
 from . import school_report_card_extracurricular  # noqa: F401
 from . import school_extracurricular_participant  # noqa: F401
+from . import school_extracurricular  # noqa: F401
+from . import school_extracurricular_criterion  # noqa: F401
+from . import school_extracurricular_participant_criterion  # noqa: F401
+from . import school_report_card_extracurricular_line  # noqa: F401

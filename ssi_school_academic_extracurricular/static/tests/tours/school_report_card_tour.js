@@ -87,6 +87,17 @@ odoo.define("ssi_school_academic_extracurricular.school_report_card_tour", funct
                     // Assertion only; do not trigger the default click.
                 },
             },
+            {
+                // The Letter Grade column shows the letter grade of the
+                // participation next to the sentence made from its
+                // description.
+                content: "The letter graded line shows the Letter Grade",
+                trigger:
+                    ".o_field_one2many[name='extracurricular_ids'] .o_data_row:contains(Excellent in joining the TOUR ACE Speaking activity):contains(TOUR ACE Alpha)",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
         ]
     );
 });

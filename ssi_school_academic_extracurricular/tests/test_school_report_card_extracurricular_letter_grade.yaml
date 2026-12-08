@@ -1,0 +1,741 @@
+# T-01 (odoo-development-unit-test/test-traps.md): the `setup:` block replays
+# before every scenario, so every unique code and login is generated per
+# replay and aliases never carry over; each scenario creates its own
+# participations and report card after the replay. The fixture is the one
+# of test_school_report_card_extracurricular_auto.yaml plus two letter
+# grade tables, one activity that turned Letter Grade on, one that did not,
+# and a coach user who is the teacher in charge of every offering.
+
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "ELG Grade Type"
+        code: "EVAL: 'ELGGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "ELG School"
+        code: "EVAL: 'ELGSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "ELG Academic Year"
+        code: "EVAL: 'ELGAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the first academic term, open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "ELG Term 1"
+        code: "EVAL: 'ELGTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the second academic term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "other_term"
+      values:
+        name: "ELG Term 2"
+        code: "EVAL: 'ELGTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: academic_year.id"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "ELG Grade"
+        code: "EVAL: 'ELGGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "ELG Class"
+        code: "EVAL: 'ELGCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create the score component of the report card type"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "ELG UH 1"
+        code: "EVAL: 'ELGC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "card_type"
+      values:
+        name: "ELG Mid-Term"
+        code: "EVAL: 'ELGRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 100.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "ELG Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "ELG Student"
+        code: "EVAL: 'ELGST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of the student"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create the extracurricular category"
+      action: "create"
+      model: "school_extracurricular_category"
+      save_as: "category"
+      values:
+        name: "ELG Category"
+        code:
+          "EVAL: 'ELGCA%d' % env['school_extracurricular_category'].search_count([])"
+
+    - step: "Create the user of the coach"
+      action: "create"
+      model: "res.users"
+      save_as: "coach_user"
+      values:
+        name: "ELG Coach User"
+        login: "EVAL: 'elg_coach_%d@example.com' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF:
+                ssi_school_extracurricular.school_extracurricular_offering_user_group"
+              - "REF:
+                ssi_school_extracurricular.school_extracurricular_participant_user_group"
+              - "REF:
+                ssi_school_extracurricular.school_extracurricular_offering_teacher_group"
+              - "REF:
+                ssi_school_extracurricular.school_extracurricular_participant_teacher_group"
+
+    - step: "Create the employee of the coach"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "ELG Coach Employee"
+        user_id: "REC: coach_user.id"
+
+    - step: "Create the coach"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "ELG Coach"
+        code: "EVAL: 'ELGTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+
+    - step: "Create the product of the fee"
+      action: "create"
+      model: "product.product"
+      save_as: "product"
+      values:
+        name: "ELG Fee"
+
+    - step: "Create the letter grade table of the activity"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "table"
+      values:
+        name: "ELG Table"
+        code: "EVAL: 'ELGPT%d' % env['school_score_predicate'].search_count([])"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "A"
+              description: "Excellent"
+              min_score: 90.0
+          - - 0
+            - 0
+            - name: "B"
+              description: "Good"
+              min_score: 75.0
+
+    - step: "Find the line A of the table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table.id"]
+        - ["name", "=", "A"]
+      save_as: "grade_a"
+      expect_count: 1
+
+    - step: "Find the line B of the table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table.id"]
+        - ["name", "=", "B"]
+      save_as: "grade_b"
+      expect_count: 1
+
+    - step: "Create another letter grade table"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "other_table"
+      values:
+        name: "ELG Other Table"
+        code: "EVAL: 'ELGPT%d' % env['school_score_predicate'].search_count([])"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "X"
+              description: "Other"
+              min_score: 50.0
+
+    - step: "Find the line X of the other table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: other_table.id"]
+        - ["name", "=", "X"]
+      save_as: "grade_x"
+      expect_count: 1
+
+    - step: "Create the activity that uses letter grades"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_speaking"
+      values:
+        name: "Speaking Club"
+        code: "EVAL: 'ELGEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+        use_letter_grade: true
+        predicate_id: "REC: table.id"
+        criterion_ids:
+          - - 0
+            - 0
+            - name: "Speaking"
+              sequence: 10
+          - - 0
+            - 0
+            - name: "Listening"
+              sequence: 20
+
+    - step: "Find the sub-criterion Speaking"
+      action: "search"
+      model: "school_extracurricular_criterion"
+      domain:
+        - ["extracurricular_id", "=", "REC: ext_speaking.id"]
+        - ["name", "=", "Speaking"]
+      save_as: "crit_speaking"
+      expect_count: 1
+
+    - step: "Find the sub-criterion Listening"
+      action: "search"
+      model: "school_extracurricular_criterion"
+      domain:
+        - ["extracurricular_id", "=", "REC: ext_speaking.id"]
+        - ["name", "=", "Listening"]
+      save_as: "crit_listening"
+      expect_count: 1
+
+    - step: "Create the offering of the Speaking Club in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_speaking"
+      values:
+        extracurricular_id: "REC: ext_speaking.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+    - step: "Create the activity of another club that uses letter grades"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_other"
+      values:
+        name: "Other Club"
+        code: "EVAL: 'ELGEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+        use_letter_grade: true
+        predicate_id: "REC: table.id"
+        criterion_ids:
+          - - 0
+            - 0
+            - name: "Other Skill"
+              sequence: 10
+
+    - step: "Find the sub-criterion of the other club"
+      action: "search"
+      model: "school_extracurricular_criterion"
+      domain:
+        - ["extracurricular_id", "=", "REC: ext_other.id"]
+      save_as: "crit_other"
+      expect_count: 1
+
+    - step: "Create the activity that keeps the four-level predicate"
+      action: "create"
+      model: "school_extracurricular"
+      save_as: "ext_plain"
+      values:
+        name: "Plain Club"
+        code: "EVAL: 'ELGEX%d' % env['school_extracurricular'].search_count([])"
+        category_id: "REC: category.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the offering of the Plain Club in the first term"
+      action: "create"
+      model: "school_extracurricular_offering"
+      save_as: "offering_plain"
+      values:
+        extracurricular_id: "REC: ext_plain.id"
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        teacher_id: "REC: teacher.id"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        product_id: "REC: product.id"
+        price_unit: 100000.0
+
+scenarios:
+  - name: "Letter Grade - The write of the grades adds the line with the copies"
+    steps:
+      - step: "Create the open participation p1 without grades"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_speaking.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "Create the draft report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Nothing is added before the letter grade"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "lines_0"
+        expect_count: 0
+
+      - step: "Write the letter grade and the two sub-criteria grades"
+        action: "write"
+        target: "p1"
+        values:
+          predicate_line_id: "REC: grade_a.id"
+          note: "Keen"
+          criterion_line_ids:
+            - - 0
+              - 0
+              - criterion_id: "REC: crit_speaking.id"
+                predicate_line_id: "REC: grade_a.id"
+            - - 0
+              - 0
+              - criterion_id: "REC: crit_listening.id"
+                predicate_line_id: "REC: grade_b.id"
+
+      - step: "Find the line of the Speaking Club"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "Assert the line of the Speaking Club"
+        action: "assert"
+        target: "l1"
+        asserts:
+          name:
+            type: "value"
+            expected: "Speaking Club"
+          participant_id:
+            type: "m2o"
+            expected: "REC: p1"
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: grade_a"
+          description:
+            type: "value"
+            expected: "Excellent in joining the Speaking Club activity. Keen"
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "Find the copy of the grade of Speaking"
+        action: "search"
+        model: "school_report_card_extracurricular_line"
+        domain:
+          - ["extracurricular_id", "=", "REC: l1.id"]
+          - ["name", "=", "Speaking"]
+        save_as: "copy_speaking"
+        expect_count: 1
+
+      - step: "Assert the copy of the grade of Speaking"
+        action: "assert"
+        target: "copy_speaking"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: grade_a"
+
+      - step: "Find the copy of the grade of Listening"
+        action: "search"
+        model: "school_report_card_extracurricular_line"
+        domain:
+          - ["extracurricular_id", "=", "REC: l1.id"]
+          - ["name", "=", "Listening"]
+        save_as: "copy_listening"
+        expect_count: 1
+
+      - step: "Assert the copy of the grade of Listening"
+        action: "assert"
+        target: "copy_listening"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: grade_b"
+
+  - name: "Letter Grade - Compute Scores adds the same line"
+    steps:
+      - step: "Create the open participation p1 with the grades"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_speaking.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+          predicate_line_id: "REC: grade_b.id"
+          criterion_line_ids:
+            - - 0
+              - 0
+              - criterion_id: "REC: crit_speaking.id"
+                predicate_line_id: "REC: grade_b.id"
+            - - 0
+              - 0
+              - criterion_id: "REC: crit_listening.id"
+                predicate_line_id: "REC: grade_a.id"
+
+      - step: "Create the draft report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The tab has one line"
+        action: "assert"
+        target: "card"
+        asserts:
+          extracurricular_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Find the line of the Speaking Club"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "Assert the line of the Speaking Club"
+        action: "assert"
+        target: "l1"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: grade_b"
+          description:
+            type: "value"
+            expected: "Good in joining the Speaking Club activity"
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "Letter Grade - An activity without the option behaves as before"
+    steps:
+      - step: "Create the open participation p1 with the four-level predicate"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_plain.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "Create the draft report card card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: card_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Write the predicate"
+        action: "write"
+        target: "p1"
+        values:
+          predicate: "good"
+
+      - step: "Find the line of the Plain Club"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "l1"
+        expect_count: 1
+
+      - step: "Assert the line of the Plain Club"
+        action: "assert"
+        target: "l1"
+        asserts:
+          description:
+            type: "value"
+            expected: "Good in joining the Plain Club activity"
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+
+      - step: "The line carries no letter grade"
+        action: "search"
+        model: "school_report_card_extracurricular"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["predicate_line_id", "!=", false]
+        save_as: "graded_lines"
+        expect_count: 0
+
+  - name: "Letter Grade - The constraints reject a wrong grade"
+    steps:
+      - step: "An activity with Letter Grade and no table is refused"
+        action: "create"
+        model: "school_extracurricular"
+        values:
+          name: "No Table Club"
+          code: "EVAL: 'ELGEX%d' % env['school_extracurricular'].search_count([])"
+          category_id: "REC: category.id"
+          school_id: "REC: school.id"
+          use_letter_grade: true
+        expect_error:
+          type: "ValidationError"
+          message_contains: "needs a letter grade table"
+
+      - step: "Create the open participation p1"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_speaking.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "A letter grade of another table is refused on the participation"
+        action: "write"
+        target: "p1"
+        values:
+          predicate_line_id: "REC: grade_x.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a line of the letter grade table"
+
+      - step: "A sub-criterion of another activity is refused"
+        action: "create"
+        model: "school_extracurricular_participant_criterion"
+        values:
+          participant_id: "REC: p1.id"
+          criterion_id: "REC: crit_other.id"
+          predicate_line_id: "REC: grade_a.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the extracurricular"
+
+      - step: "A letter grade of another table is refused on the sub-criterion"
+        action: "create"
+        model: "school_extracurricular_participant_criterion"
+        values:
+          participant_id: "REC: p1.id"
+          criterion_id: "REC: crit_speaking.id"
+          predicate_line_id: "REC: grade_x.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a line of the letter grade table"
+
+      - step: "Grade Speaking once"
+        action: "create"
+        model: "school_extracurricular_participant_criterion"
+        save_as: "first_grade"
+        values:
+          participant_id: "REC: p1.id"
+          criterion_id: "REC: crit_speaking.id"
+          predicate_line_id: "REC: grade_a.id"
+
+      - step: "Grading Speaking a second time is refused"
+        action: "create"
+        model: "school_extracurricular_participant_criterion"
+        values:
+          participant_id: "REC: p1.id"
+          criterion_id: "REC: crit_speaking.id"
+          predicate_line_id: "REC: grade_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only once"
+
+  - name: "Letter Grade - The coach writes the grades of the own participant"
+    steps:
+      - step: "Create the open participation p1"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_speaking.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "The coach writes the letter grade and a sub-criterion grade"
+        action: "write"
+        target: "p1"
+        as_user: "coach_user"
+        values:
+          predicate_line_id: "REC: grade_a.id"
+          criterion_line_ids:
+            - - 0
+              - 0
+              - criterion_id: "REC: crit_speaking.id"
+                predicate_line_id: "REC: grade_b.id"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: grade_a"
+          criterion_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1

@@ -19,6 +19,13 @@
         "web_tour",
     ],
     "data": [
+        "security/ir_model_access/school_extracurricular_criterion.xml",
+        "security/ir_model_access/school_extracurricular_participant_criterion.xml",
+        "security/ir_model_access/school_report_card_extracurricular_line.xml",
+        "views/school_extracurricular.xml",
+        "views/school_extracurricular_participant.xml",
+        "views/school_extracurricular_offering.xml",
+        "views/school_report_card.xml",
         "views/assets.xml",
     ],
     "demo": [],

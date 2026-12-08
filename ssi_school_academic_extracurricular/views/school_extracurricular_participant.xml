@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+<record
+        id="school_extracurricular_participant_view_form_letter_grade"
+        model="ir.ui.view"
+    >
+    <field name="name">school_extracurricular_participant form - letter grade</field>
+    <field name="model">school_extracurricular_participant</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_extracurricular.school_extracurricular_participant_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='predicate']" position="attributes">
+                <attribute
+                        name="attrs"
+                    >{'invisible': [('use_letter_grade', '=', True)]}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='predicate']" position="before">
+                <field name="use_letter_grade" invisible="1" />
+                <field name="letter_grade_predicate_id" invisible="1" />
+            </xpath>
+            <xpath expr="//field[@name='predicate']" position="after">
+                <field
+                        name="predicate_line_id"
+                        attrs="{'invisible': [('use_letter_grade', '=', False)]}"
+                    />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                        name="criterion"
+                        string="Sub-Criteria Grades"
+                        attrs="{'invisible': [('use_letter_grade', '=', False)]}"
+                    >
+                    <field name="criterion_line_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field
+                                    name="criterion_id"
+                                    domain="[('extracurricular_id', '=', parent.extracurricular_id)]"
+                                    options="{'no_create': True}"
+                                />
+                            <field
+                                    name="predicate_line_id"
+                                    domain="[('predicate_id', '=', parent.letter_grade_predicate_id)]"
+                                    options="{'no_create': True}"
+                                />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field
+                                        name="criterion_id"
+                                        domain="[('extracurricular_id', '=', parent.extracurricular_id)]"
+                                        options="{'no_create': True}"
+                                    />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('predicate_id', '=', parent.letter_grade_predicate_id)]"
+                                        options="{'no_create': True}"
+                                    />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>
