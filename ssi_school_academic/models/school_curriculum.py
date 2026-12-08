@@ -86,6 +86,7 @@ class SchoolCurriculum(models.Model):
         "effective_start",
         "effective_end",
         "effective_weeks",
+        "standard_id",
         "line_ids",
     ]
 
@@ -165,6 +166,16 @@ class SchoolCurriculum(models.Model):
         "hours. It must be at least 1. A grade with another number of "
         "weeks uses a separate curriculum.",
     )
+    standard_id = fields.Many2one(
+        string="Curriculum Standard",
+        comodel_name="school_curriculum_standard",
+        ondelete="restrict",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Optional curriculum standard the yearly hours of the "
+        "lines are compared with. The status of every line and grade "
+        "always follows the current content of the standard.",
+    )
     line_ids = fields.One2many(
         string="Lines",
         comodel_name="school_curriculum_line",
@@ -173,6 +184,21 @@ class SchoolCurriculum(models.Model):
         states={"draft": [("readonly", False)]},
         copy=True,
         help="Yearly hours and number of classes per subject and grade.",
+    )
+    grade_summary_ids = fields.One2many(
+        string="Grade Summary",
+        comodel_name="school_curriculum_grade_summary",
+        inverse_name="curriculum_id",
+        readonly=True,
+        help="Total yearly hours per grade compared with the " "curriculum standard.",
+    )
+    fill_from_standard_ok = fields.Boolean(
+        string="Can Fill From Standard",
+        compute="_compute_policy",
+        store=False,
+        compute_sudo=True,
+        help="Policy that determines whether the Fill from Standard "
+        "button is visible.",
     )
 
     @ssi_decorator.insert_on_form_view()
@@ -194,9 +220,69 @@ class SchoolCurriculum(models.Model):
             "cancel_ok",
             "restart_ok",
             "manual_number_ok",
+            "fill_from_standard_ok",
         ]
         res += policy_field
         return res
+
+    def action_fill_from_standard(self):
+        """Add the lines of the standard that the curriculum lacks.
+
+        Adds one line per subject and grade of the curriculum standard
+        that is not yet listed. Lines already listed are not touched.
+        The button is shown according to the ``fill_from_standard_ok``
+        policy.
+
+        :return: nothing
+        """
+        for record in self.sudo():
+            record._fill_from_standard()
+
+    def _fill_from_standard(self):
+        """Create the lines of the standard that are not yet listed.
+
+        Does nothing when the curriculum has no standard. The effective
+        weeks of the curriculum are not copied from the standard.
+
+        :raises ValidationError: when the curriculum is not draft.
+        :return: nothing
+        """
+        self.ensure_one()
+        if self.state != "draft":
+            self._raise_not_draft()
+        if not self.standard_id:
+            return
+        listed = {(line.subject_id.id, line.grade_id.id) for line in self.line_ids}
+        vals_list = []
+        for standard_line in self.standard_id.line_ids:
+            key = (standard_line.subject_id.id, standard_line.grade_id.id)
+            if key in listed:
+                continue
+            listed.add(key)
+            vals_list.append(self._prepare_line_from_standard(standard_line))
+        if vals_list:
+            self.env["school_curriculum_line"].create(vals_list)
+
+    def _prepare_line_from_standard(self, standard_line):
+        """Build the values of a curriculum line from a standard line.
+
+        :param standard_line: the line of the curriculum standard.
+        :return: values for ``school_curriculum_line``.
+        :rtype: dict
+        """
+        self.ensure_one()
+        return {
+            "curriculum_id": self.id,
+            "subject_id": standard_line.subject_id.id,
+            "grade_id": standard_line.grade_id.id,
+            "category": standard_line.category,
+            "intracurricular_yearly_hours": (
+                standard_line.intracurricular_yearly_hours
+            ),
+            "co_curricular_yearly_hours": standard_line.co_curricular_yearly_hours,
+            "minutes_per_hour": standard_line.grade_id.minutes_per_hour or 0,
+            "total_class": 1,
+        }
 
     def write(self, vals):
         """Write the curriculum and refuse changes outside draft.

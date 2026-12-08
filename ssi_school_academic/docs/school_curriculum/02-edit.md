@@ -22,4 +22,6 @@
 
 - The curriculum is updated with the new values.
 - The weekly hours and **Total Time** of the lines are recomputed.
+- The statuses of the lines and the **Grade Summary** tab are refreshed against the
+  current content of the **Curriculum Standard**.
 - The header and the lines cannot be changed once the curriculum has left **Draft**.

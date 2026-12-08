@@ -94,6 +94,10 @@
             />
             <script
                 type="text/javascript"
+                src="/ssi_school_academic/static/tests/tours/school_curriculum_standard_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_school_academic/static/tests/tours/school_co_curricular_dimension_tour.js"
             />
             <script

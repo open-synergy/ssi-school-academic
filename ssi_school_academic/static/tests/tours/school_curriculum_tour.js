@@ -165,6 +165,10 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     extra_trigger: ".o_form_view.o_form_editable",
                     run: "text 36",
                 },
+            ],
+            // Flow 3 (cont.) -- Optionally select the Curriculum Standard.
+            pickMany2one("standard_id", "TOUR Create Standard"),
+            [
                 // Flow 4 -- On the Lines tab, click Add a line and fill in
                 // Subject, Grade, Category, the yearly hours and Total Class.
                 {
@@ -238,6 +242,42 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     content: "Status is Draft",
                     trigger:
                         ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_curriculum/15-fill-from-standard.md
+    tour.register(
+        "ssi_school_academic_school_curriculum_fill_from_standard",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Curriculums menu.
+            openCurriculumList(),
+            // Flow 2 -- Open the draft curriculum that has a standard.
+            openCurriculumByTitle("Tour CU Fill Curriculum"),
+            [
+                // Flow 3 -- Click the Fill from Standard button.
+                {
+                    content: "Click the Fill from Standard button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_fill_from_standard']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Post-Condition -- a line of the standard that was not
+                // listed is added on the Lines tab. The subject name exists
+                // only on the standard line, so the row cannot match before
+                // the button has run.
+                {
+                    content: "The line of the standard is added",
+                    trigger:
+                        ".o_field_x2many[name='line_ids'] .o_data_row:contains(TOUR Fill Extra Subject)",
                     run: function () {
                         // Assertion only.
                     },

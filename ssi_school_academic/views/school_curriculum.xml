@@ -66,6 +66,19 @@
                 <field name="effective_start" />
                 <field name="effective_end" />
                 <field name="effective_weeks" />
+                <field name="standard_id" options="{'no_create': True}" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_fill_from_standard"
+                        type="object"
+                        string="Fill from Standard"
+                        class="oe_highlight"
+                        attrs="{'invisible':['|',('fill_from_standard_ok','=',False),('standard_id','=',False)]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='policy_2']" position="inside">
+                <field name="fill_from_standard_ok" />
             </xpath>
             <xpath expr="//page[1]" position="before">
                 <page name="line" string="Lines">
@@ -76,6 +89,30 @@
                             <field name="category" />
                             <field name="intracurricular_yearly_hours" />
                             <field name="co_curricular_yearly_hours" />
+                            <field
+                                    name="standard_intracurricular_yearly_hours"
+                                    optional="show"
+                                />
+                            <field
+                                    name="intracurricular_hours_status"
+                                    optional="show"
+                                    decoration-success="intracurricular_hours_status == 'equal'"
+                                    decoration-warning="intracurricular_hours_status == 'lower'"
+                                    decoration-danger="intracurricular_hours_status == 'higher'"
+                                    decoration-muted="intracurricular_hours_status == 'not_in_standard'"
+                                />
+                            <field
+                                    name="standard_co_curricular_yearly_hours"
+                                    optional="show"
+                                />
+                            <field
+                                    name="co_curricular_hours_status"
+                                    optional="show"
+                                    decoration-success="co_curricular_hours_status == 'equal'"
+                                    decoration-warning="co_curricular_hours_status == 'lower'"
+                                    decoration-danger="co_curricular_hours_status == 'higher'"
+                                    decoration-muted="co_curricular_hours_status == 'not_in_standard'"
+                                />
                             <field
                                     name="intracurricular_weekly_hours"
                                     optional="show"
@@ -97,6 +134,10 @@
                                 <field name="category" />
                                 <field name="intracurricular_yearly_hours" />
                                 <field name="co_curricular_yearly_hours" />
+                                <field name="standard_intracurricular_yearly_hours" />
+                                <field name="intracurricular_hours_status" />
+                                <field name="standard_co_curricular_yearly_hours" />
+                                <field name="co_curricular_hours_status" />
                                 <field name="intracurricular_weekly_hours" />
                                 <field name="co_curricular_weekly_hours" />
                                 <field name="weekly_hours" />
@@ -107,6 +148,42 @@
                                         readonly="1"
                                         force_save="1"
                                     />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="grade_summary" string="Grade Summary">
+                    <field name="grade_summary_ids" nolabel="1">
+                        <tree>
+                            <field name="grade_id" />
+                            <field name="intracurricular_yearly_hours" />
+                            <field name="standard_intracurricular_yearly_hours" />
+                            <field
+                                    name="intracurricular_hours_status"
+                                    decoration-success="intracurricular_hours_status == 'equal'"
+                                    decoration-warning="intracurricular_hours_status == 'lower'"
+                                    decoration-danger="intracurricular_hours_status == 'higher'"
+                                    decoration-muted="intracurricular_hours_status == 'not_in_standard'"
+                                />
+                            <field name="co_curricular_yearly_hours" />
+                            <field name="standard_co_curricular_yearly_hours" />
+                            <field
+                                    name="co_curricular_hours_status"
+                                    decoration-success="co_curricular_hours_status == 'equal'"
+                                    decoration-warning="co_curricular_hours_status == 'lower'"
+                                    decoration-danger="co_curricular_hours_status == 'higher'"
+                                    decoration-muted="co_curricular_hours_status == 'not_in_standard'"
+                                />
+                        </tree>
+                        <form>
+                            <group name="grade_summary_group_1">
+                                <field name="grade_id" />
+                                <field name="intracurricular_yearly_hours" />
+                                <field name="standard_intracurricular_yearly_hours" />
+                                <field name="intracurricular_hours_status" />
+                                <field name="co_curricular_yearly_hours" />
+                                <field name="standard_co_curricular_yearly_hours" />
+                                <field name="co_curricular_hours_status" />
                             </group>
                         </form>
                     </field>
