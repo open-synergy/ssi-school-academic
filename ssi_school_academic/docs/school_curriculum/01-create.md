@@ -26,6 +26,8 @@
    - **Effective End** _(required)_: Enter the last date the curriculum is in force.
    - **Effective Weeks** _(required)_: Keep 36 or enter the number of effective weeks of
      the academic year.
+   - **Curriculum Standard**: Optionally select the standard the yearly hours are
+     compared with.
 4. On the **Lines** tab, click **Add a line** and fill in:
    - **Subject** _(required)_: Select the subject.
    - **Grade** _(required)_: Select a grade the subject is applicable to.
@@ -46,6 +48,10 @@
   Class**.
 - **Minutes per Hour** of each line is copied from the grade and cannot be edited on the
   line.
+- When a **Curriculum Standard** is selected, each line shows the standard yearly hours
+  and a status for the intracurricular and the co-curricular hours: **Equal**,
+  **Lower**, **Higher** or **Not in Standard**. The **Grade Summary** tab compares the
+  totals per grade the same way. Without a standard the statuses are empty.
 - The document number stays `/` until the curriculum is approved.
 - Saving is rejected with an error when the school already has a curriculum that is not
   cancelled for the same academic year, when **Effective Start** is later than

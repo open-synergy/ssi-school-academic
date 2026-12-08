@@ -28,7 +28,45 @@ class TestUiSchoolCurriculum(HttpSavepointCase):
 
         # Pre-Condition 01-create.md: the school, academic year, subject
         # and grade the tour picks from the dropdowns already exist.
-        cls._create_structure("Create")
+        structure = cls._create_structure("Create")
+
+        # Pre-Condition 01-create.md: the optional Curriculum Standard
+        # the tour picks already exists.
+        cls.standard_create = cls.env["school_curriculum_standard"].create(
+            {"name": "TOUR Create Standard", "code": "/"}
+        )
+        cls.env["school_curriculum_standard_line"].create(
+            {
+                "standard_id": cls.standard_create.id,
+                "subject_id": structure["subject"].id,
+                "grade_id": structure["grade"].id,
+                "intracurricular_yearly_hours": 144,
+            }
+        )
+
+        # Pre-Condition 15-fill-from-standard.md: a Draft curriculum with
+        # a Curriculum Standard whose line is not listed on the curriculum.
+        cls.curriculum_fill = cls._create_curriculum("Fill")
+        fill_grade = cls.curriculum_fill.line_ids.grade_id
+        fill_subject = cls.env["school_subject"].create(
+            {
+                "name": "TOUR Fill Extra Subject",
+                "code": "/",
+                "grade_ids": [(6, 0, [fill_grade.id])],
+            }
+        )
+        fill_standard = cls.env["school_curriculum_standard"].create(
+            {"name": "TOUR Fill Standard", "code": "/"}
+        )
+        cls.env["school_curriculum_standard_line"].create(
+            {
+                "standard_id": fill_standard.id,
+                "subject_id": fill_subject.id,
+                "grade_id": fill_grade.id,
+                "intracurricular_yearly_hours": 72,
+            }
+        )
+        cls.curriculum_fill.standard_id = fill_standard
 
         # Pre-Condition 10-cancel.md: a reason exists and is global, so
         # the wizard lists it whatever the demo data holds.
@@ -233,5 +271,16 @@ class TestUiSchoolCurriculum(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_curriculum_restart",
+            login="admin",
+        )
+
+    def test_fill_from_standard(self):
+        """Run the fill from standard tour for ``school_curriculum``.
+
+        IK: docs/school_curriculum/15-fill-from-standard.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_curriculum_fill_from_standard",
             login="admin",
         )

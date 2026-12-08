@@ -118,6 +118,60 @@ class SchoolCurriculumLine(models.Model):
         help="Total weekly hours of all classes: weekly hours times " "total class.",
     )
 
+    # Status of the line against the curriculum standard. These fields
+    # are not stored: they always follow the current standard.
+    standard_line_id = fields.Many2one(
+        string="Standard Line",
+        comodel_name="school_curriculum_standard_line",
+        compute="_compute_standard_line_id",
+        compute_sudo=True,
+        help="Line of the curriculum standard with the same subject "
+        "and grade. It is empty when the curriculum has no standard "
+        "or the standard does not list the subject for the grade.",
+    )
+    standard_intracurricular_yearly_hours = fields.Integer(
+        string="Standard Intracurricular Yearly Hours",
+        compute="_compute_standard_intracurricular_yearly_hours",
+        compute_sudo=True,
+        help="Intracurricular yearly hours the standard prescribes.",
+    )
+    standard_co_curricular_yearly_hours = fields.Integer(
+        string="Standard Co-Curricular Yearly Hours",
+        compute="_compute_standard_co_curricular_yearly_hours",
+        compute_sudo=True,
+        help="Co-curricular yearly hours the standard prescribes.",
+    )
+    intracurricular_hours_status = fields.Selection(
+        string="Intracurricular Status",
+        selection=[
+            ("equal", "Equal"),
+            ("lower", "Lower"),
+            ("higher", "Higher"),
+            ("not_in_standard", "Not in Standard"),
+        ],
+        compute="_compute_intracurricular_hours_status",
+        compute_sudo=True,
+        help="Intracurricular yearly hours of the line compared with "
+        "the standard: Equal, Lower or Higher. Not in Standard when "
+        "the standard has no line for the subject and grade. Empty "
+        "when the curriculum has no standard.",
+    )
+    co_curricular_hours_status = fields.Selection(
+        string="Co-Curricular Status",
+        selection=[
+            ("equal", "Equal"),
+            ("lower", "Lower"),
+            ("higher", "Higher"),
+            ("not_in_standard", "Not in Standard"),
+        ],
+        compute="_compute_co_curricular_hours_status",
+        compute_sudo=True,
+        help="Co-curricular yearly hours of the line compared with "
+        "the standard: Equal, Lower or Higher. Not in Standard when "
+        "the standard has no line for the subject and grade. Empty "
+        "when the curriculum has no standard.",
+    )
+
     @api.model
     def _yearly_to_weekly(self, yearly_hours, effective_weeks):
         """Convert yearly hours to whole weekly hours, rounded half-up.
@@ -162,6 +216,91 @@ class SchoolCurriculumLine(models.Model):
             record.weekly_hours = (
                 record.intracurricular_weekly_hours + record.co_curricular_weekly_hours
             )
+
+    @api.depends(
+        "subject_id",
+        "grade_id",
+        "curriculum_id.standard_id.line_ids.subject_id",
+        "curriculum_id.standard_id.line_ids.grade_id",
+    )
+    def _compute_standard_line_id(self):
+        """Find the standard line of the same subject and grade."""
+        for record in self:
+            result = self.env["school_curriculum_standard_line"]
+            standard = record.curriculum_id.standard_id
+            if standard and record.subject_id and record.grade_id:
+                result = standard.line_ids.filtered(
+                    lambda r: r.subject_id == record.subject_id
+                    and r.grade_id == record.grade_id
+                )[:1]
+            record.standard_line_id = result
+
+    @api.depends("standard_line_id.intracurricular_yearly_hours")
+    def _compute_standard_intracurricular_yearly_hours(self):
+        """Read the intracurricular yearly hours of the standard."""
+        for record in self:
+            result = record.standard_line_id.intracurricular_yearly_hours
+            record.standard_intracurricular_yearly_hours = result
+
+    @api.depends("standard_line_id.co_curricular_yearly_hours")
+    def _compute_standard_co_curricular_yearly_hours(self):
+        """Read the co-curricular yearly hours of the standard."""
+        for record in self:
+            result = record.standard_line_id.co_curricular_yearly_hours
+            record.standard_co_curricular_yearly_hours = result
+
+    @api.model
+    def _compare_hours(self, hours, standard_hours):
+        """Compare yearly hours with the hours of the standard.
+
+        :param int hours: yearly hours of the curriculum line.
+        :param int standard_hours: yearly hours of the standard.
+        :return: ``equal``, ``lower`` or ``higher``.
+        :rtype: str
+        """
+        if hours == standard_hours:
+            return "equal"
+        if hours < standard_hours:
+            return "lower"
+        return "higher"
+
+    @api.depends(
+        "intracurricular_yearly_hours",
+        "curriculum_id.standard_id",
+        "standard_line_id.intracurricular_yearly_hours",
+    )
+    def _compute_intracurricular_hours_status(self):
+        """Compare the intracurricular yearly hours with the standard."""
+        for record in self:
+            result = False
+            if record.curriculum_id.standard_id:
+                if record.standard_line_id:
+                    result = record._compare_hours(
+                        record.intracurricular_yearly_hours,
+                        record.standard_line_id.intracurricular_yearly_hours,
+                    )
+                else:
+                    result = "not_in_standard"
+            record.intracurricular_hours_status = result
+
+    @api.depends(
+        "co_curricular_yearly_hours",
+        "curriculum_id.standard_id",
+        "standard_line_id.co_curricular_yearly_hours",
+    )
+    def _compute_co_curricular_hours_status(self):
+        """Compare the co-curricular yearly hours with the standard."""
+        for record in self:
+            result = False
+            if record.curriculum_id.standard_id:
+                if record.standard_line_id:
+                    result = record._compare_hours(
+                        record.co_curricular_yearly_hours,
+                        record.standard_line_id.co_curricular_yearly_hours,
+                    )
+                else:
+                    result = "not_in_standard"
+            record.co_curricular_hours_status = result
 
     @api.onchange("grade_id")
     def onchange_minutes_per_hour(self):

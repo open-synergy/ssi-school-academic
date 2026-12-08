@@ -1,0 +1,583 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSCS Grade Type"
+        code: "EVAL: 'SSCSGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSCS School"
+        code: "EVAL: 'SSCSSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year_a"
+      values:
+        name: "SSCS Year A"
+        code: "EVAL: 'SSCSYA%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create grade 1 with 45 minutes per hour"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_1"
+      values:
+        name: "SSCS Grade 1"
+        code: "EVAL: 'SSCSG1%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+        minutes_per_hour: 45
+
+    - step: "Create grade 2"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_2"
+      values:
+        name: "SSCS Grade 2"
+        code: "EVAL: 'SSCSG2%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create subject A taught in both grades"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "SSCS Subject A"
+        code: "EVAL: 'SSCSSA%d' % env['school_subject'].search_count([])"
+        subject_group: "general"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+
+    - step: "Create subject B taught in both grades"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "SSCS Subject B"
+        code: "EVAL: 'SSCSSB%d' % env['school_subject'].search_count([])"
+        subject_group: "vocational"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+
+    - step: "Create subject C taught in grade 1 only"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_c"
+      values:
+        name: "SSCS Subject C"
+        code: "EVAL: 'SSCSSC%d' % env['school_subject'].search_count([])"
+        subject_group: "general"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+
+    - step: "Create the curriculum standard with 36 effective weeks"
+      action: "create"
+      model: "school_curriculum_standard"
+      save_as: "std"
+      values:
+        name: "SSCS Standard"
+        code: "EVAL: 'SSCSST%d' % env['school_curriculum_standard'].search_count([])"
+        effective_weeks: 36
+
+    - step: "Create the standard line of subject A in grade 1"
+      action: "create"
+      model: "school_curriculum_standard_line"
+      save_as: "std_line_a"
+      values:
+        standard_id: "REC: std.id"
+        subject_id: "REC: subject_a.id"
+        grade_id: "REC: grade_1.id"
+        category: "mandatory"
+        intracurricular_yearly_hours: 108
+        co_curricular_yearly_hours: 36
+
+    - step: "Create the standard line of subject B in grade 1"
+      action: "create"
+      model: "school_curriculum_standard_line"
+      save_as: "std_line_b"
+      values:
+        standard_id: "REC: std.id"
+        subject_id: "REC: subject_b.id"
+        grade_id: "REC: grade_1.id"
+        intracurricular_yearly_hours: 72
+        co_curricular_yearly_hours: 0
+
+scenarios:
+  - name: "Curriculum Standard - Model, weekly hours and constraints"
+    steps:
+      - step: "The standard model exists"
+        action: "search"
+        model: "ir.model"
+        domain:
+          - ["model", "=", "school_curriculum_standard"]
+        save_as: "standard_model"
+        expect_count: 1
+
+      - step: "The standard line model exists"
+        action: "search"
+        model: "ir.model"
+        domain:
+          - ["model", "=", "school_curriculum_standard_line"]
+        save_as: "standard_line_model"
+        expect_count: 1
+
+      - step: "The standard has no state field"
+        action: "search"
+        model: "ir.model.fields"
+        domain:
+          - ["model", "=", "school_curriculum_standard"]
+          - ["name", "=", "state"]
+        save_as: "state_field"
+        expect_count: 0
+
+      - step: "108 and 36 over 36 weeks give 3 + 1 weekly hours"
+        action: "assert"
+        target: "std_line_a"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+          co_curricular_weekly_hours:
+            type: "value"
+            expected: 1
+
+      - step: "Zero effective weeks are rejected"
+        action: "write"
+        target: "std"
+        values:
+          effective_weeks: 0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Effective weeks must be at least 1"
+
+      - step: "Negative yearly hours are rejected"
+        action: "write"
+        target: "std_line_a"
+        values:
+          intracurricular_yearly_hours: -1
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Yearly hours cannot be negative"
+
+      - step: "A subject outside its applicable grades is rejected"
+        action: "create"
+        model: "school_curriculum_standard_line"
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 36
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not applicable to the grade"
+
+      - step: "The same subject and grade twice is rejected"
+        action: "create"
+        model: "school_curriculum_standard_line"
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 36
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already listed"
+
+  - name: "Curriculum Standard - Status of the lines follows the current standard"
+    steps:
+      - step: "Create the draft curriculum SSCS Status"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS Status"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
+      - step: "Add the line line_a"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_a"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 36
+
+      - step: "Add the line line_b"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_b"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 36
+          co_curricular_yearly_hours: 36
+
+      - step: "Add the line line_c"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_c"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 36
+          co_curricular_yearly_hours: 36
+
+      - step: "Line A equals the standard in both parts"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: "equal"
+          co_curricular_hours_status:
+            type: "value"
+            expected: "equal"
+          standard_intracurricular_yearly_hours:
+            type: "value"
+            expected: 108
+          standard_co_curricular_yearly_hours:
+            type: "value"
+            expected: 36
+
+      - step: "Line B is lower intracurricular and higher co-curricular"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: "lower"
+          co_curricular_hours_status:
+            type: "value"
+            expected: "higher"
+
+      - step: "Line C is not in the standard"
+        action: "assert"
+        target: "line_c"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: "not_in_standard"
+          co_curricular_hours_status:
+            type: "value"
+            expected: "not_in_standard"
+
+      - step: "Raise the intracurricular hours of the standard line A to 144"
+        action: "write"
+        target: "std_line_a"
+        values:
+          intracurricular_yearly_hours: 144
+
+      - step: "Line A is now lower than the changed standard"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: "lower"
+          co_curricular_hours_status:
+            type: "value"
+            expected: "equal"
+
+  - name: "Curriculum Standard - Summary per grade"
+    steps:
+      - step: "Create the draft curriculum SSCS Summary"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS Summary"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
+      - step: "Add the line line_a"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_a"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 36
+
+      - step: "Add the line line_b"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_b"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 36
+          co_curricular_yearly_hours: 36
+
+      - step: "Add the line line_c"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_c"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 36
+          co_curricular_yearly_hours: 36
+
+      - step: "Find the summary row of grade 1"
+        action: "search"
+        model: "school_curriculum_grade_summary"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["grade_id", "=", "REC: grade_1.id"]
+        save_as: "summary_1"
+        limit: 1
+        expect_count: 1
+
+      - step: "The summary of grade 1 compares the totals with the standard"
+        action: "assert"
+        target: "summary_1"
+        asserts:
+          intracurricular_yearly_hours:
+            type: "value"
+            expected: 144
+          standard_intracurricular_yearly_hours:
+            type: "value"
+            expected: 180
+          intracurricular_hours_status:
+            type: "value"
+            expected: "lower"
+          co_curricular_yearly_hours:
+            type: "value"
+            expected: 72
+          standard_co_curricular_yearly_hours:
+            type: "value"
+            expected: 36
+          co_curricular_hours_status:
+            type: "value"
+            expected: "higher"
+
+      - step: "Find the summary row of grade 2"
+        action: "search"
+        model: "school_curriculum_grade_summary"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["grade_id", "=", "REC: grade_2.id"]
+        save_as: "summary_2"
+        limit: 1
+        expect_count: 1
+
+      - step: "The summary of grade 2 compares the totals with the standard"
+        action: "assert"
+        target: "summary_2"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: "not_in_standard"
+          co_curricular_hours_status:
+            type: "value"
+            expected: "not_in_standard"
+
+  - name: "Curriculum Standard - Curriculum without a standard"
+    steps:
+      - step: "Create the draft curriculum SSCS No Standard"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS No Standard"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+      - step: "Add the line line_a"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_a"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 36
+
+      - step: "The line has no status without a standard"
+        action: "assert"
+        target: "line_a"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: false
+          co_curricular_hours_status:
+            type: "value"
+            expected: false
+
+      - step: "Find the summary row of grade 1"
+        action: "search"
+        model: "school_curriculum_grade_summary"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["grade_id", "=", "REC: grade_1.id"]
+        save_as: "summary_1"
+        limit: 1
+        expect_count: 1
+
+      - step: "The summary has no status without a standard"
+        action: "assert"
+        target: "summary_1"
+        asserts:
+          intracurricular_hours_status:
+            type: "value"
+            expected: false
+          co_curricular_hours_status:
+            type: "value"
+            expected: false
+
+      - step: "Confirm the curriculum without a standard"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "Curriculum Standard - Fill the missing lines from the standard"
+    steps:
+      - step: "Create the draft curriculum SSCS Fill"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS Fill"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
+      - step: "Add the line line_b"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_b"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 10
+          co_curricular_yearly_hours: 0
+
+      - step: "Fill the curriculum from the standard"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+
+      - step: "The curriculum now has two lines"
+        action: "search"
+        model: "school_curriculum_line"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+        save_as: "lines"
+        expect_count: 2
+
+      - step: "Find the line of subject A that was added"
+        action: "search"
+        model: "school_curriculum_line"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["subject_id", "=", "REC: subject_a.id"]
+        save_as: "added_line"
+        limit: 1
+        expect_count: 1
+
+      - step: "The added line copies the standard line"
+        action: "assert"
+        target: "added_line"
+        asserts:
+          intracurricular_yearly_hours:
+            type: "value"
+            expected: 108
+          co_curricular_yearly_hours:
+            type: "value"
+            expected: 36
+          category:
+            type: "value"
+            expected: "mandatory"
+          minutes_per_hour:
+            type: "value"
+            expected: 45
+          total_class:
+            type: "value"
+            expected: 1
+
+      - step: "The line that was listed is not changed"
+        action: "assert"
+        target: "line_b"
+        asserts:
+          intracurricular_yearly_hours:
+            type: "value"
+            expected: 10
+
+      - step: "Fill the curriculum from the standard again"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+
+      - step: "The second fill adds nothing"
+        action: "search"
+        model: "school_curriculum_line"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+        save_as: "lines_again"
+        expect_count: 2
+
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Fill is refused outside draft"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can only be changed in draft"

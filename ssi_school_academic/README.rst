@@ -79,6 +79,10 @@ Work Instruction
 * `Create Subject <docs/school_subject/01-create.html>`_
 * `Edit Subject <docs/school_subject/02-edit.html>`_
 * `Archive Subject <docs/school_subject/03-archive.html>`_
+* `Create Curriculum Standard <docs/school_curriculum_standard/01-create.html>`_
+* `Edit Curriculum Standard <docs/school_curriculum_standard/02-edit.html>`_
+* `Archive Curriculum Standard <docs/school_curriculum_standard/03-archive.html>`_
+* `Fill School Curriculum from Standard <docs/school_curriculum/15-fill-from-standard.html>`_
 * `Create Score Component <docs/school_score_component/01-create.html>`_
 * `Edit Score Component <docs/school_score_component/02-edit.html>`_
 * `Archive Score Component <docs/school_score_component/03-archive.html>`_
@@ -218,6 +222,21 @@ Usage
   Hour** is copied from the **Minutes per Hour** of the grade when the grade is chosen
   on the line; it is read-only on the line, and a later change of the
   grade does not touch lines that already exist.
+* A **Curriculum Standard** (menu **Curriculum Standards** under Configuration) is master
+  data that lists, per subject and grade, the **Intracurricular Yearly Hours** and the
+  **Co-Curricular Yearly Hours** a regulation prescribes, with its own **Effective
+  Weeks** and **Regulation** reference. A standard can span several education levels.
+  When a new regulation applies, create a new standard and archive the old one.
+* A draft **Curriculum** can refer to one **Curriculum Standard**; it is optional. The
+  **Fill from Standard** button adds one line for each subject and grade of the standard
+  that the curriculum does not list yet. Lines that exist are not changed, running it
+  again adds nothing, and the **Effective Weeks** of the curriculum is not copied.
+* Each curriculum line shows the yearly hours of the standard and a status for the
+  intracurricular and the co-curricular hours separately: **Equal**, **Lower**,
+  **Higher**, or **Not in Standard** when the standard has no line for the subject and
+  grade. The **Grade Summary** tab compares the total yearly hours per grade the same
+  way. The statuses always follow the current content of the standard; they are empty
+  when the curriculum has no standard.
 
 Known issues / Roadmap
 ======================

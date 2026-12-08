@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_curriculum_standard_view_search" model="ir.ui.view">
+    <field name="name">school_curriculum_standard - search</field>
+    <field name="model">school_curriculum_standard</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="regulation" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_curriculum_standard_view_tree" model="ir.ui.view">
+    <field name="name">school_curriculum_standard - tree</field>
+    <field name="model">school_curriculum_standard</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="regulation" />
+                <field name="effective_weeks" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_curriculum_standard_view_form" model="ir.ui.view">
+    <field name="name">school_curriculum_standard - form</field>
+    <field name="model">school_curriculum_standard</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//notebook/page[@name='note']" position="before">
+                <page name="general" string="General">
+                    <group name="general_group_1">
+                        <field name="effective_weeks" />
+                        <field name="regulation" />
+                    </group>
+                </page>
+                <page name="line" string="Lines">
+                    <field name="line_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="subject_id" options="{'no_create': True}" />
+                            <field name="grade_id" options="{'no_create': True}" />
+                            <field name="category" />
+                            <field name="intracurricular_yearly_hours" />
+                            <field name="co_curricular_yearly_hours" />
+                            <field
+                                    name="intracurricular_weekly_hours"
+                                    optional="show"
+                                />
+                            <field name="co_curricular_weekly_hours" optional="show" />
+                        </tree>
+                        <form>
+                            <group name="line_group_1">
+                                <field name="subject_id" />
+                                <field name="grade_id" />
+                                <field name="category" />
+                                <field name="intracurricular_yearly_hours" />
+                                <field name="co_curricular_yearly_hours" />
+                                <field name="intracurricular_weekly_hours" />
+                                <field name="co_curricular_weekly_hours" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_curriculum_standard_action" model="ir.actions.act_window">
+    <field name="name">Curriculum Standards</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_curriculum_standard</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_curriculum_standard_menu"
+        name="Curriculum Standards"
+        parent="ssi_school.menu_subject_configuration"
+        action="school_curriculum_standard_action"
+        groups="school_curriculum_standard_group"
+        sequence="21"
+    />
+</odoo>
