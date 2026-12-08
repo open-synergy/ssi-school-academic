@@ -181,6 +181,11 @@ class TestUiSchoolReportCardLine(HttpSavepointCase):
         env["school_report_card_line"].create(
             {"report_card_id": card.id, "subject_id": subject.id}
         )
+        # The HR demo data already links ``hr.employee_admin`` to the
+        # admin user, and one user can have one employee per company.
+        env["hr.employee"].search([("user_id", "=", cls.admin.id)]).write(
+            {"user_id": False}
+        )
         partner = env["res.partner"].create({"name": "TOUR Entry Teacher Home"})
         employee = env["hr.employee"].create(
             {
