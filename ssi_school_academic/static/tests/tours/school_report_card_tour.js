@@ -416,4 +416,85 @@ odoo.define("ssi_school_academic.school_report_card_tour", function (require) {
             ]
         )
     );
+    // IK: docs/school_report_card/10-fill-activity-photos.md
+    tour.register(
+        "ssi_school_academic_school_report_card_fill_activity_photos",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Report Cards menu.
+            openCardsList(),
+            // Flow 2 -- Open the record to fill.
+            openRecord("TOUR SRC Type PHOTO"),
+            [
+                // Flow 3 -- Open the Subjects tab.
+                {
+                    content: "Open the Subjects tab",
+                    trigger: ".o_notebook .nav-link:contains(Subjects)",
+                },
+                // Flow 4 -- Click the Activity Photos button of the line.
+                {
+                    content: "Click the Activity Photos button of the line",
+                    trigger:
+                        ".o_field_one2many[name='line_ids'] .o_data_row:contains(TOUR SRC Subject) button[name='action_open_activity_photos']",
+                },
+                // Flow 5 -- Add a line, click Create and fill in the line. The
+                // Photo upload is a file chooser that a tour cannot drive, so
+                // the tour fills in the Name and the Caption only.
+                {
+                    content: "Click Add a line in the Activity Photos dialog",
+                    trigger:
+                        ".o_field_many2many[name='photo_attachment_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Click Create in the selection dialog",
+                    trigger: ".modal-footer button.btn-primary:contains(Create)",
+                },
+                {
+                    content: "Fill in the Name of the photo",
+                    trigger: ".o_form_view .o_field_widget[name='name']",
+                    run: "text TOUR SRC Photo",
+                },
+                {
+                    content: "Fill in the Caption of the photo",
+                    trigger: ".o_form_view .o_field_widget[name='description']",
+                    run: "text TOUR SRC Photo Caption",
+                },
+                // Flow 6 -- Click Save & Close.
+                {
+                    content: "Click Save & Close",
+                    trigger: ".modal-footer .btn-primary:contains(Save & Close)",
+                },
+                // Flow 7 -- Click Save in the Activity Photos dialog.
+                {
+                    content: "The photo is a line of the Activity Photos dialog",
+                    trigger:
+                        ".o_field_many2many[name='photo_attachment_ids'] .o_data_row:contains(TOUR SRC Photo)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "Save the Activity Photos dialog",
+                    trigger: ".modal-footer .btn-primary:contains(Save)",
+                },
+                // Post-Condition -- the dialog is closed and the report card
+                // stays Draft.
+                {
+                    content: "The dialog is closed",
+                    trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "Status is Draft",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
 });

@@ -21,6 +21,12 @@ from the score sheets that are done, plus the co-curricular, extracurricular,
 absence and note parts written by hand, finished through approval. A report
 card is printed as a PDF from one py3o template, for the Mid-Term and the Final
 type.
+A report card type can be set to the narrative assessment mode: it needs no
+weights, and the report cards of the type hide the final score and minimum
+score columns, so the report card holds predicates and descriptions only. A type
+can also give a number of activity photo slots: every subject line and every
+co-curricular line of its report cards then holds that many photos, each with
+a caption. Both options are off by default, so existing types are unchanged.
 The learning outcomes (CP) of a subject, grade and academic term, with their
 learning objectives (TP), are kept as master data. Teachers choose the
 objectives each daily test and assignment of a score sheet measures, and the
@@ -117,6 +123,7 @@ Work Instruction
 * `Create Report Card Type <docs/school_report_card_type/01-create.html>`_
 * `Edit Report Card Type <docs/school_report_card_type/02-edit.html>`_
 * `Archive Report Card Type <docs/school_report_card_type/03-archive.html>`_
+* `Create Narrative Report Card Type <docs/school_report_card_type/04-create-narrative.html>`_
 * `Create School Score Sheet <docs/school_score_sheet/01-create.html>`_
 * `Generate Lines of School Score Sheet <docs/school_score_sheet/02-generate-lines.html>`_
 * `Confirm School Score Sheet <docs/school_score_sheet/03-confirm.html>`_
@@ -137,6 +144,7 @@ Work Instruction
 * `Cancel School Report Card <docs/school_report_card/07-cancel.html>`_
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
+* `Fill Activity Photos of School Report Card <docs/school_report_card/10-fill-activity-photos.html>`_
 * `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
 * `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
 * `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_

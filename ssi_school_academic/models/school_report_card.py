@@ -179,6 +179,19 @@ class SchoolReportCard(models.Model):
         help="Kind of report card, for example Mid-Term or Final. It "
         "decides how the final score of every subject is computed.",
     )
+    assessment_mode = fields.Selection(
+        string="Assessment Mode",
+        related="type_id.assessment_mode",
+        readonly=True,
+        help="Assessment mode of the selected Report Card Type.",
+    )
+    photo_slot_count = fields.Integer(
+        string="Activity Photo Slots",
+        related="type_id.photo_slot_count",
+        readonly=True,
+        help="Number of activity photos a line may hold, from the "
+        "selected Report Card Type. 0 means no photos.",
+    )
     sick_days = fields.Integer(
         string="Sick Days",
         default=0,

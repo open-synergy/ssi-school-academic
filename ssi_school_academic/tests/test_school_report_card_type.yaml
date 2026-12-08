@@ -834,3 +834,92 @@ scenarios:
           weight:
             type: "value"
             expected: 30.0
+
+  - name: "Report Card Type Defaults To Numeric Without Photo Slots"
+    steps:
+      - step: "Create a type without the assessment options"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "plain_type"
+        values:
+          name: "Mid-Term 50"
+          code: "RCTYPE50"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 0
+              - 0
+              - name: "UH 50"
+                code: "RCT50A"
+                category: "daily_test"
+                sequence: 10
+      - step: "Assert the defaults"
+        action: "assert"
+        target: "plain_type"
+        asserts:
+          assessment_mode:
+            type: "value"
+            expected: "numeric"
+          photo_slot_count:
+            type: "value"
+            expected: 0
+
+  - name: "Narrative Report Card Type Skips The Weight Check"
+    steps:
+      - step: "Create a narrative type without any weight"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "narrative_type"
+        values:
+          name: "Narrative 51"
+          code: "RCTYPE51"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+          photo_slot_count: 2
+      - step: "Assert the narrative type is saved"
+        action: "assert"
+        target: "narrative_type"
+        asserts:
+          id:
+            type: "value"
+            operator: "is_truthy"
+          assessment_mode:
+            type: "value"
+            expected: "narrative"
+          photo_slot_count:
+            type: "value"
+            expected: 2
+      - step: "Reject switching the narrative type back to numeric"
+        action: "write"
+        target: "narrative_type"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be 100%"
+        values:
+          assessment_mode: "numeric"
+      - step: "Reject a numeric type without any weight"
+        action: "create"
+        model: "school_report_card_type"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be 100%"
+        values:
+          name: "Numeric 52"
+          code: "RCTYPE52"
+          term_type: "mid_term"
+          assessment_mode: "numeric"
+          average_weight: 0.0
+      - step: "Reject a negative number of photo slots"
+        action: "create"
+        model: "school_report_card_type"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must not be negative"
+        values:
+          name: "Narrative 53"
+          code: "RCTYPE53"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+          photo_slot_count: -1

@@ -80,3 +80,14 @@ class TestUiSchoolReportCardType(HttpSavepointCase):
             "ssi_school_academic_school_report_card_type_archive",
             login="admin",
         )
+
+    def test_create_narrative(self):
+        """Run the create narrative tour for ``school_report_card_type``.
+
+        IK: docs/school_report_card_type/04-create-narrative.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_report_card_type_create_narrative",
+            login="admin",
+        )

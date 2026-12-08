@@ -348,4 +348,85 @@ odoo.define("ssi_school_academic.school_report_card_type_tour", function (requir
             ]
         )
     );
+    // IK: docs/school_report_card_type/04-create-narrative.md
+    tour.register(
+        "ssi_school_academic_school_report_card_type_create_narrative",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the Report Card Types menu.
+            openReportCardTypeList(),
+            [
+                // Flow 2 -- Click the New button. (14.0: "Create")
+                {
+                    content: "Click New",
+                    trigger: ".o_list_button_add",
+                    extra_trigger: ".o_list_view",
+                },
+                {
+                    content: "Form is open in edit mode",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 3 -- Fill in the required fields and the options.
+                {
+                    content: "Fill in the Name",
+                    trigger: ".o_field_widget[name='name']",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                    run: "text TOUR Narrative Report Card Type",
+                },
+                {
+                    content: "Fill in the Code",
+                    trigger: ".o_field_widget[name='code']",
+                    run: "text /",
+                },
+                {
+                    content: "Select the Term Type",
+                    trigger: "select.o_field_widget[name='term_type']",
+                    run: "text Mid-Term",
+                },
+                {
+                    content: "Select the Assessment Mode",
+                    trigger: "select.o_field_widget[name='assessment_mode']",
+                    run: "text Narrative",
+                },
+                {
+                    content: "Fill in the Activity Photo Slots",
+                    trigger: ".o_field_widget[name='photo_slot_count']",
+                    run: "text 2",
+                },
+
+                // Flow 4 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                },
+
+                // Post-Condition -- the type is saved without weights and
+                // the Calculation and Display tabs are hidden.
+                {
+                    content: "Record is saved",
+                    trigger:
+                        ".o_control_panel .breadcrumb-item.active:contains(TOUR Narrative Report Card Type)",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                {
+                    content: "The Calculation tab is hidden",
+                    trigger:
+                        ".o_form_view .o_notebook:not(:has(.nav-link:contains(Calculation):visible))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+            ]
+        )
+    );
 });
