@@ -15,15 +15,163 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate extracurricular letter grade\n"
+"Database ID: %s\n"
+"Problem: An activity with Letter Grade needs a letter grade table.\n"
+"Solution: Choose the Letter Grade Table or untick Letter Grade\n"
+msgstr ""
+"\n"
+"Konteks: Validasi nilai huruf ekstrakurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Kegiatan dengan Nilai Huruf memerlukan tabel nilai huruf.\n"
+"Solusi: Pilih Tabel Nilai Huruf atau hapus centang Nilai Huruf\n"
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate extracurricular participant\n"
+"Database ID: %s\n"
+"Problem: The letter grade is not a line of the letter grade table of\n"
+"the activity.\n"
+"Solution: Choose a letter grade of the table of the activity\n"
+msgstr ""
+"\n"
+"Konteks: Validasi peserta ekstrakurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Nilai huruf bukan merupakan baris dari tabel nilai huruf "
+"kegiatan.\n"
+"Solusi: Pilih nilai huruf dari tabel kegiatan\n"
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: A sub-criterion can be graded only once for a participant.\n"
+"Solution: Remove the line that grades the same sub-criterion again\n"
+msgstr ""
+"\n"
+"Konteks: Validasi kriteria peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Sub-kriteria hanya dapat dinilai satu kali untuk seorang "
+"peserta.\n"
+"Solusi: Hapus baris yang menilai sub-kriteria yang sama lagi\n"
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: The letter grade is not a line of the letter grade table of\n"
+"the activity.\n"
+"Solution: Choose a letter grade of the table of the activity\n"
+msgstr ""
+"\n"
+"Konteks: Validasi kriteria peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Nilai huruf bukan merupakan baris dari tabel nilai huruf "
+"kegiatan.\n"
+"Solusi: Pilih nilai huruf dari tabel kegiatan\n"
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: The sub-criterion does not belong to the extracurricular\n"
+"activity of the participant.\n"
+"Solution: Choose a sub-criterion of the activity of the participant\n"
+msgstr ""
+"\n"
+"Konteks: Validasi kriteria peserta\n"
+"ID Basis Data: %s\n"
+"Masalah: Sub-kriteria bukan milik kegiatan ekstrakurikuler peserta.\n"
+"Solusi: Pilih sub-kriteria dari kegiatan peserta\n"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__extracurricular_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__extracurricular_id
+msgid "# Extracurricular"
+msgstr "# Ekstrakurikuler"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__participant_id
+msgid "# Participant"
+msgstr "# Peserta"
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
+#, python-format
+msgid "%s in joining the %s activity"
+msgstr "%s dalam mengikuti kegiatan %s"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular
+msgid "Extracurricular"
+msgstr "Ekstrakurikuler"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_criterion
+msgid "Extracurricular Criterion"
+msgstr "Kriteria Ekstrakurikuler"
 
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_participant
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__participant_id
 msgid "Extracurricular Participant"
 msgstr "Peserta Ekstrakurikuler"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_participant_criterion
+msgid "Extracurricular Participant Criterion"
+msgstr "Kriteria Peserta Ekstrakurikuler"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__extracurricular_id
+msgid "Extracurricular activity this sub-criterion belongs to."
+msgstr "Kegiatan ekstrakurikuler tempat sub-kriteria ini berada."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__extracurricular_id
+msgid "Extracurricular line of the report card this grade belongs to."
+msgstr "Baris ekstrakurikuler pada raport tempat nilai ini berada."
 
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__participant_id
@@ -47,20 +195,152 @@ msgid "Good in joining the %s activity"
 msgstr "Baik dalam mengikuti kegiatan %s"
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__id
 msgid "ID"
 msgstr "ID"
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line____last_update
 msgid "Last Modified on"
 msgstr "Terakhir Diubah pada"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__use_letter_grade
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__predicate_line_id
+msgid "Letter Grade"
+msgstr "Nilai Huruf"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__predicate_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__letter_grade_predicate_id
+msgid "Letter Grade Table"
+msgstr "Tabel Nilai Huruf"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
+msgid "Letter Grade Used"
+msgstr "Nilai Huruf Digunakan"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__criterion_line_ids
+msgid ""
+"Letter grade of each sub-criterion of the activity. The coach adds one line "
+"per sub-criterion to grade."
+msgstr ""
+"Nilai huruf setiap sub-kriteria kegiatan. Pelatih menambahkan satu "
+"baris untuk setiap sub-kriteria yang dinilai."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__line_ids
+msgid "Letter grade of each sub-criterion, copied from the participation."
+msgstr "Nilai huruf setiap sub-kriteria, disalin dari keikutsertaan."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__predicate_line_id
+msgid ""
+"Letter grade of the activity, copied from the participation. Empty when the "
+"activity has no letter grade."
+msgstr ""
+"Nilai huruf kegiatan, disalin dari keikutsertaan. Kosong bila "
+"kegiatan tidak memakai nilai huruf."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__predicate_line_id
+msgid ""
+"Letter grade of the participant for this sub-criterion. Only the lines of "
+"the letter grade table of the activity are accepted."
+msgstr ""
+"Nilai huruf peserta untuk sub-kriteria ini. Hanya baris dari tabel "
+"nilai huruf kegiatan yang diterima."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__predicate_line_id
+msgid "Letter grade of the sub-criterion, copied from the participation."
+msgstr "Nilai huruf sub-kriteria, disalin dari keikutsertaan."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__letter_grade_predicate_id
+msgid ""
+"Letter grade table of the activity. It gives the letter grades offered on "
+"this participation."
+msgstr ""
+"Tabel nilai huruf kegiatan. Tabel ini menyediakan nilai huruf yang "
+"ditawarkan pada keikutsertaan ini."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__predicate_line_id
+msgid ""
+"Letter grade the coach gives to the student in the activity, chosen from the "
+"table of the activity. Filled in while the participation is open or done."
+msgstr ""
+"Nilai huruf yang diberikan pelatih kepada siswa dalam kegiatan, "
+"dipilih dari tabel kegiatan. Diisi selagi keikutsertaan berstatus "
+"berjalan atau selesai."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__name
+msgid "Name of the sub-criterion, copied from the activity."
+msgstr "Nama sub-kriteria, disalin dari kegiatan."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__name
+msgid "Name of the sub-criterion, e.g. Speaking."
+msgstr "Nama sub-kriteria, mis. Berbicara."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__sequence
+msgid "Order of the sub-criterion on the activity and on the report card."
+msgstr "Urutan sub-kriteria pada kegiatan dan pada raport."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__participant_id
+msgid "Participation this grade belongs to."
+msgstr "Keikutsertaan tempat nilai ini berada."
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
 #, python-format
 msgid "Poor in joining the %s activity"
 msgstr "Kurang dalam mengikuti kegiatan %s"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__predicate_id
+msgid ""
+"Predicate table that gives the letter grades of this activity. Only tables "
+"with the Special usage are offered. Required when Letter Grade is ticked."
+msgstr ""
+"Tabel predikat yang memberikan nilai huruf kegiatan ini. Hanya tabel "
+"dengan penggunaan Khusus yang ditawarkan. Wajib diisi bila Nilai "
+"Huruf dicentang."
 
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card
@@ -71,6 +351,74 @@ msgstr "Raport Sekolah"
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card_extracurricular
 msgid "School Report Card Extracurricular"
 msgstr "Ekstrakurikuler Raport Sekolah"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card_extracurricular_line
+msgid "School Report Card Extracurricular Line"
+msgstr "Baris Ekstrakurikuler Raport Sekolah"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__criterion_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_extracurricular.school_extracurricular_view_form_letter_grade
+msgid "Sub-Criteria"
+msgstr "Sub-Kriteria"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__criterion_line_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_extracurricular.school_extracurricular_participant_view_form_letter_grade
+msgid "Sub-Criteria Grades"
+msgstr "Nilai Sub-Kriteria"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__criterion_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__name
+msgid "Sub-Criterion"
+msgstr "Sub-Kriteria"
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__criterion_ids
+msgid ""
+"Sub-criteria graded separately for each participant, e.g. Speaking and "
+"Listening."
+msgstr ""
+"Sub-kriteria yang dinilai terpisah untuk setiap peserta, mis. "
+"Berbicara dan Menyimak."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__criterion_id
+msgid ""
+"Sub-criterion that is graded. Only the sub-criteria of the activity of the "
+"participant are offered."
+msgstr ""
+"Sub-kriteria yang dinilai. Hanya sub-kriteria dari kegiatan peserta "
+"yang ditawarkan."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
+msgid ""
+"Tells whether the activity is assessed with a letter grade. Taken from the "
+"activity."
+msgstr ""
+"Menunjukkan apakah kegiatan dinilai dengan nilai huruf. Diambil dari "
+"kegiatan."
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__use_letter_grade
+msgid ""
+"Tick it to assess the participants of this activity with a letter grade of "
+"the chosen table and one grade per sub-criterion. Leave it off to keep the "
+"four-level predicate."
+msgstr ""
+"Centang untuk menilai peserta kegiatan ini dengan nilai huruf dari "
+"tabel yang dipilih dan satu nilai per sub-kriteria. Biarkan tidak "
+"dicentang untuk tetap memakai predikat empat tingkat."
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
