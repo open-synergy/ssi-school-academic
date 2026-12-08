@@ -5575,3 +5575,356 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_code_name
 msgid "Student Code - Name"
 msgstr "Kode - Nama Siswa"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard\n"
+"Context: Save curriculum standard\n"
+"Database ID: %s\n"
+"Problem: Effective weeks must be at least 1.\n"
+"Solution: Enter a value of 1 or more\n"
+msgstr ""
+"\n"
+"Dokumen: Standar Kurikulum Sekolah\n"
+"Konteks: Simpan standar kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: Minggu efektif minimal 1.\n"
+"Solusi: Masukkan nilai 1 atau lebih\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard Line\n"
+"Context: Save curriculum standard line\n"
+"Database ID: %s\n"
+"Problem: The subject is already listed for this grade.\n"
+"Solution: Remove the duplicate line\n"
+msgstr ""
+"\n"
+"Dokumen: Baris Standar Kurikulum Sekolah\n"
+"Konteks: Simpan baris standar kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: Mata pelajaran sudah terdaftar untuk tingkat ini.\n"
+"Solusi: Hapus baris yang ganda\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard Line\n"
+"Context: Save curriculum standard line\n"
+"Database ID: %s\n"
+"Problem: The subject is not applicable to the grade.\n"
+"Solution: Choose a grade the subject is applicable to\n"
+msgstr ""
+"\n"
+"Dokumen: Baris Standar Kurikulum Sekolah\n"
+"Konteks: Simpan baris standar kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: Mata pelajaran tidak berlaku untuk tingkat ini.\n"
+"Solusi: Pilih tingkat yang berlaku untuk mata pelajaran\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard Line\n"
+"Context: Save curriculum standard line\n"
+"Database ID: %s\n"
+"Problem: Yearly hours cannot be negative.\n"
+"Solution: Enter a value of 0 or more\n"
+msgstr ""
+"\n"
+"Dokumen: Baris Standar Kurikulum Sekolah\n"
+"Konteks: Simpan baris standar kurikulum\n"
+"ID Basis Data: %s\n"
+"Masalah: JP per tahun tidak boleh negatif.\n"
+"Solusi: Masukkan nilai 0 atau lebih\n"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__fill_from_standard_ok
+msgid "Can Fill From Standard"
+msgstr "Dapat Isi dari Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_hours_status
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__co_curricular_hours_status
+msgid "Co-Curricular Status"
+msgstr "Status Kokurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__co_curricular_yearly_hours
+msgid ""
+"Co-curricular hours (JP) per year the standard prescribes. It cannot be "
+"negative."
+msgstr "JP kokurikuler per tahun yang ditetapkan standar. Tidak boleh negatif."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__co_curricular_weekly_hours
+msgid ""
+"Co-curricular yearly hours divided by the effective weeks of the standard, "
+"rounded half-up to a whole number."
+msgstr "JP kokurikuler per tahun dibagi minggu efektif standar, dibulatkan ke atas (setengah ke atas) menjadi bilangan bulat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_hours_status
+msgid ""
+"Co-curricular yearly hours of the line compared with the standard: Equal, "
+"Lower or Higher. Not in Standard when the standard has no line for the "
+"subject and grade. Empty when the curriculum has no standard."
+msgstr "JP kokurikuler per tahun pada baris dibandingkan dengan standar: Sama, Lebih Rendah, atau Lebih Tinggi. Tidak Ada di Standar bila standar tidak memiliki baris untuk mata pelajaran dan tingkat tersebut. Kosong bila kurikulum tidak memiliki standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_co_curricular_yearly_hours
+msgid "Co-curricular yearly hours the standard prescribes."
+msgstr "JP kokurikuler per tahun yang ditetapkan standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__standard_id
+#: model:res.groups,name:ssi_school_academic.school_curriculum_standard_group
+msgid "Curriculum Standard"
+msgstr "Standar Kurikulum"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_curriculum_standard_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_curriculum_standard_menu
+msgid "Curriculum Standards"
+msgstr "Standar Kurikulum"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__category
+msgid ""
+"Curriculum category of the subject in the standard. It is copied to the "
+"curriculum line when the line is filled from the standard."
+msgstr "Kategori kurikulum mata pelajaran dalam standar. Disalin ke baris kurikulum saat baris diisi dari standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__standard_id
+msgid "Curriculum standard this line belongs to."
+msgstr "Standar kurikulum tempat baris ini berada."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__curriculum_id
+msgid "Curriculum the summary row belongs to."
+msgstr "Kurikulum tempat baris ringkasan ini berada."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__co_curricular_hours_status__equal
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__intracurricular_hours_status__equal
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__co_curricular_hours_status__equal
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__intracurricular_hours_status__equal
+msgid "Equal"
+msgstr "Sama"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
+msgid "Fill from Standard"
+msgstr "Isi dari Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__grade_summary_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
+msgid "Grade Summary"
+msgstr "Ringkasan per Tingkat"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__grade_id
+msgid ""
+"Grade the subject is prescribed for. It must be one of the applicable grades "
+"of the subject."
+msgstr "Tingkat yang ditetapkan untuk mata pelajaran. Harus salah satu tingkat yang berlaku untuk mata pelajaran tersebut."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__grade_id
+msgid "Grade the totals are summed for."
+msgstr "Tingkat yang totalnya dijumlahkan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__co_curricular_hours_status__higher
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__intracurricular_hours_status__higher
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__co_curricular_hours_status__higher
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__intracurricular_hours_status__higher
+msgid "Higher"
+msgstr "Lebih Tinggi"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_hours_status
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__intracurricular_hours_status
+msgid "Intracurricular Status"
+msgstr "Status Intrakurikuler"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__intracurricular_yearly_hours
+msgid ""
+"Intracurricular hours (JP) per year the standard prescribes. It cannot be "
+"negative."
+msgstr "JP intrakurikuler per tahun yang ditetapkan standar. Tidak boleh negatif."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__intracurricular_weekly_hours
+msgid ""
+"Intracurricular yearly hours divided by the effective weeks of the standard, "
+"rounded half-up to a whole number."
+msgstr "JP intrakurikuler per tahun dibagi minggu efektif standar, dibulatkan ke atas (setengah ke atas) menjadi bilangan bulat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_hours_status
+msgid ""
+"Intracurricular yearly hours of the line compared with the standard: Equal, "
+"Lower or Higher. Not in Standard when the standard has no line for the "
+"subject and grade. Empty when the curriculum has no standard."
+msgstr "JP intrakurikuler per tahun pada baris dibandingkan dengan standar: Sama, Lebih Rendah, atau Lebih Tinggi. Tidak Ada di Standar bila standar tidak memiliki baris untuk mata pelajaran dan tingkat tersebut. Kosong bila kurikulum tidak memiliki standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_intracurricular_yearly_hours
+msgid "Intracurricular yearly hours the standard prescribes."
+msgstr "JP intrakurikuler per tahun yang ditetapkan standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_line_id
+msgid ""
+"Line of the curriculum standard with the same subject and grade. It is empty "
+"when the curriculum has no standard or the standard does not list the "
+"subject for the grade."
+msgstr "Baris standar kurikulum dengan mata pelajaran dan tingkat yang sama. Kosong bila kurikulum tidak memiliki standar atau standar tidak mencantumkan mata pelajaran untuk tingkat tersebut."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__co_curricular_hours_status__lower
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__intracurricular_hours_status__lower
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__co_curricular_hours_status__lower
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__intracurricular_hours_status__lower
+msgid "Lower"
+msgstr "Lebih Rendah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__co_curricular_hours_status__not_in_standard
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__intracurricular_hours_status__not_in_standard
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__co_curricular_hours_status__not_in_standard
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__intracurricular_hours_status__not_in_standard
+msgid "Not in Standard"
+msgstr "Tidak Ada di Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__effective_weeks
+msgid ""
+"Number of effective weeks the standard assumes in one academic year. It "
+"turns the yearly hours of the lines into weekly hours. It must be at least 1."
+msgstr "Jumlah minggu efektif yang diasumsikan standar dalam satu tahun ajaran. Angka ini mengubah JP per tahun pada baris menjadi JP per minggu. Minimal 1."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__standard_id
+msgid ""
+"Optional curriculum standard the yearly hours of the lines are compared "
+"with. The status of every line and grade always follows the current content "
+"of the standard."
+msgstr "Standar kurikulum opsional sebagai pembanding JP per tahun pada baris. Status setiap baris dan tingkat selalu mengikuti isi standar terkini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__fill_from_standard_ok
+msgid ""
+"Policy that determines whether the Fill from Standard button is visible."
+msgstr "Kebijakan yang menentukan apakah tombol Isi dari Standar terlihat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__regulation
+msgid "Reference of the regulation the standard is based on."
+msgstr "Rujukan regulasi yang menjadi dasar standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__regulation
+msgid "Regulation"
+msgstr "Regulasi"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_grade_summary
+msgid "School Curriculum Grade Summary"
+msgstr "Ringkasan Tingkat Kurikulum Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard
+msgid "School Curriculum Standard"
+msgstr "Standar Kurikulum Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_line
+msgid "School Curriculum Standard Line"
+msgstr "Baris Standar Kurikulum Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__standard_id
+msgid "Standard"
+msgstr "Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_co_curricular_yearly_hours
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__standard_co_curricular_yearly_hours
+msgid "Standard Co-Curricular Yearly Hours"
+msgstr "JP Kokurikuler per Tahun Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_intracurricular_yearly_hours
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__standard_intracurricular_yearly_hours
+msgid "Standard Intracurricular Yearly Hours"
+msgstr "JP Intrakurikuler per Tahun Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__standard_line_id
+msgid "Standard Line"
+msgstr "Baris Standar"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__subject_id
+msgid "Subject of the line. It must be applicable to the grade."
+msgstr "Mata pelajaran pada baris. Harus berlaku untuk tingkat tersebut."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_hours_status
+msgid ""
+"Total co-curricular yearly hours compared with the standard. Empty when the "
+"curriculum has no standard."
+msgstr "Total JP kokurikuler per tahun dibandingkan dengan standar. Kosong bila kurikulum tidak memiliki standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_yearly_hours
+msgid "Total co-curricular yearly hours of the curriculum lines of the grade."
+msgstr "Total JP kokurikuler per tahun pada baris kurikulum untuk tingkat ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_co_curricular_yearly_hours
+msgid "Total co-curricular yearly hours of the standard lines of the grade."
+msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_hours_status
+msgid ""
+"Total intracurricular yearly hours compared with the standard. Empty when "
+"the curriculum has no standard."
+msgstr "Total JP intrakurikuler per tahun dibandingkan dengan standar. Kosong bila kurikulum tidak memiliki standar."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_yearly_hours
+msgid ""
+"Total intracurricular yearly hours of the curriculum lines of the grade."
+msgstr "Total JP intrakurikuler per tahun pada baris kurikulum untuk tingkat ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_intracurricular_yearly_hours
+msgid "Total intracurricular yearly hours of the standard lines of the grade."
+msgstr "Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__grade_summary_ids
+msgid "Total yearly hours per grade compared with the curriculum standard."
+msgstr "Total JP per tahun per tingkat dibandingkan dengan standar kurikulum."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__line_ids
+msgid "Yearly hours per subject and grade prescribed by the standard."
+msgstr "JP per tahun per mata pelajaran dan tingkat yang ditetapkan standar."
