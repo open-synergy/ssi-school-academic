@@ -14,16 +14,134 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate extracurricular letter grade\n"
+"Database ID: %s\n"
+"Problem: An activity with Letter Grade needs a letter grade table.\n"
+"Solution: Choose the Letter Grade Table or untick Letter Grade\n"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate extracurricular participant\n"
+"Database ID: %s\n"
+"Problem: The letter grade is not a line of the letter grade table of\n"
+"the activity.\n"
+"Solution: Choose a letter grade of the table of the activity\n"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: A sub-criterion can be graded only once for a participant.\n"
+"Solution: Remove the line that grades the same sub-criterion again\n"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: The letter grade is not a line of the letter grade table of\n"
+"the activity.\n"
+"Solution: Choose a letter grade of the table of the activity\n"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_extracurricular_participant_criterion.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate participant criterion\n"
+"Database ID: %s\n"
+"Problem: The sub-criterion does not belong to the extracurricular\n"
+"activity of the participant.\n"
+"Solution: Choose a sub-criterion of the activity of the participant\n"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__extracurricular_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__extracurricular_id
+msgid "# Extracurricular"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__participant_id
+msgid "# Participant"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
+#, python-format
+msgid "%s in joining the %s activity"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__display_name
 msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular
+msgid "Extracurricular"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_criterion
+msgid "Extracurricular Criterion"
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_participant
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__participant_id
 msgid "Extracurricular Participant"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_participant_criterion
+msgid "Extracurricular Participant Criterion"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__extracurricular_id
+msgid "Extracurricular activity this sub-criterion belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__extracurricular_id
+msgid "Extracurricular line of the report card this grade belongs to."
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
@@ -46,23 +164,137 @@ msgid "Good in joining the %s activity"
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__id
 msgid "ID"
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line____last_update
 msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__use_letter_grade
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__predicate_line_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__predicate_line_id
+msgid "Letter Grade"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__predicate_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__letter_grade_predicate_id
+msgid "Letter Grade Table"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
+msgid "Letter Grade Used"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__criterion_line_ids
+msgid ""
+"Letter grade of each sub-criterion of the activity. The coach adds one line "
+"per sub-criterion to grade."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__line_ids
+msgid "Letter grade of each sub-criterion, copied from the participation."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__predicate_line_id
+msgid ""
+"Letter grade of the activity, copied from the participation. Empty when the "
+"activity has no letter grade."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__predicate_line_id
+msgid ""
+"Letter grade of the participant for this sub-criterion. Only the lines of "
+"the letter grade table of the activity are accepted."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__predicate_line_id
+msgid "Letter grade of the sub-criterion, copied from the participation."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__letter_grade_predicate_id
+msgid ""
+"Letter grade table of the activity. It gives the letter grades offered on "
+"this participation."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__predicate_line_id
+msgid ""
+"Letter grade the coach gives to the student in the activity, chosen from the"
+" table of the activity. Filled in while the participation is open or done."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__name
+msgid "Name of the sub-criterion, copied from the activity."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__name
+msgid "Name of the sub-criterion, e.g. Speaking."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__sequence
+msgid "Order of the sub-criterion on the activity and on the report card."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__participant_id
+msgid "Participation this grade belongs to."
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
 #: code:addons/ssi_school_academic_extracurricular/models/school_report_card.py:0
 #, python-format
 msgid "Poor in joining the %s activity"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__predicate_id
+msgid ""
+"Predicate table that gives the letter grades of this activity. Only tables "
+"with the Special usage are offered. Required when Letter Grade is ticked."
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
@@ -73,6 +305,65 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card_extracurricular
 msgid "School Report Card Extracurricular"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_report_card_extracurricular_line
+msgid "School Report Card Extracurricular Line"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__criterion_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_extracurricular.school_extracurricular_view_form_letter_grade
+msgid "Sub-Criteria"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__criterion_line_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular__line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_extracurricular.school_extracurricular_participant_view_form_letter_grade
+msgid "Sub-Criteria Grades"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__criterion_id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card_extracurricular_line__name
+msgid "Sub-Criterion"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__criterion_ids
+msgid ""
+"Sub-criteria graded separately for each participant, e.g. Speaking and "
+"Listening."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__criterion_id
+msgid ""
+"Sub-criterion that is graded. Only the sub-criteria of the activity of the "
+"participant are offered."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
+msgid ""
+"Tells whether the activity is assessed with a letter grade. Taken from the "
+"activity."
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular__use_letter_grade
+msgid ""
+"Tick it to assess the participants of this activity with a letter grade of "
+"the chosen table and one grade per sub-criterion. Leave it off to keep the "
+"four-level predicate."
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
