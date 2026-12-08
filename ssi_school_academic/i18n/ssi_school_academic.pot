@@ -572,6 +572,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular\n"
+"Context: Change predicate table\n"
+"Database ID: %s\n"
+"Problem: The assessments of this module already hold predicates of another predicate table.\n"
+"Solution: Keep the predicate table, or clear the predicates of the assessments first\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_co_curricular_assessment.py:0
 #, python-format
 msgid ""
@@ -605,6 +617,18 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The dimension is already listed in this assessment.\n"
 "Solution: Remove the duplicate line\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_score.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Score\n"
+"Context: Save assessment score\n"
+"Database ID: %s\n"
+"Problem: The predicate line is not a line of the predicate table of the co-curricular module.\n"
+"Solution: Choose a predicate of the predicate table of the module\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4240,12 +4264,20 @@ msgid "Predicate"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_line_id
+msgid "Predicate Line"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__line_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_predicate_view_form
 msgid "Predicate Lines"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__predicate_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__predicate_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_table_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__predicate_id
 msgid "Predicate Table"
 msgstr ""
@@ -4263,6 +4295,34 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__score_ids
 msgid "Predicate of every student in every dimension."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_line_id
+msgid ""
+"Predicate of the student in the dimension, taken from the predicate table of"
+" the module. Empty means the student is not graded in it."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_table_id
+msgid ""
+"Predicate table of the co-curricular module of the assessment. Empty means "
+"the four default predicates."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__predicate_id
+msgid ""
+"Predicate table of the selected Co-Curricular. Empty means the four default "
+"predicates."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__predicate_id
+msgid ""
+"Predicate table the assessments of this module are filled with. Leave it "
+"empty to use the four default predicates (Very Good, Good, Fair, Poor)."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4592,6 +4652,13 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__line_ids
 msgid "Rows"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__score_table_ids
+msgid ""
+"Same lines as Scores, filled with the predicates of the predicate table of "
+"the co-curricular module."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5240,6 +5307,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "Student %s"
 msgstr ""
@@ -5475,6 +5543,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_line__total
 msgid "Sum of the scored cells of the row."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__score_table_ids
+msgid "Table Scores"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6164,6 +6237,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
+msgid "is %(predicate)s in %(dimensions)s"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
 msgid "is fairly capable at %s"
 msgstr ""
 
@@ -6180,6 +6259,7 @@ msgid "is very good at %s"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "needs guidance in %s"
