@@ -447,7 +447,7 @@ odoo.define("ssi_school_academic.school_report_card_tour", function (require) {
                 },
                 {
                     content: "Click Create in the selection dialog",
-                    trigger: ".modal-footer .o_create_button",
+                    trigger: ".modal-footer button.btn-primary:contains(Create)",
                 },
                 {
                     content: "Fill in the Name of the photo",
