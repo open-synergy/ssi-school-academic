@@ -102,6 +102,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_co_curricular.py:0
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save activity photos\n"
+"Database ID: %s\n"
+"Problem: The photos exceed the activity photo slots of the report card type.\n"
+"Solution: Remove photos, or raise the activity photo slots of the type\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
 #, python-format
 msgid ""
@@ -297,6 +309,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: A report card type can print at most %s columns.\n"
 "Solution: Remove the extra printed columns\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_type.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate report card type\n"
+"Database ID: %s\n"
+"Problem: Activity photo slots must not be negative.\n"
+"Solution: Enter 0 to turn the photos off, or a positive number of slots\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1057,6 +1080,22 @@ msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__photo_slot_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__photo_slot_count
+msgid "Activity Photo Slots"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_co_curricular.py:0
+#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
+#, python-format
+msgid "Activity Photos"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__activity_state
@@ -1092,6 +1131,23 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
+msgid ""
+"Activity photos of this line. The caption of a photo is the description of "
+"its attachment. The number of photos is limited by the activity photo slots "
+"of the report card type."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__printable_photo_attachment_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__printable_photo_attachment_ids
+msgid ""
+"Activity photos that may be printed: all the photos of the line when the "
+"report card type has activity photo slots, none otherwise."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1197,6 +1253,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__arts
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_line__category__arts
 msgid "Arts"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__assessment_mode
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__assessment_mode
+msgid "Assessment Mode"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__assessment_mode
+msgid "Assessment mode of the selected Report Card Type."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1437,6 +1504,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
 msgid "Cancel"
 msgstr ""
 
@@ -1468,6 +1537,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__cancel
 msgid "Cancelled"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
+msgid "Caption"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2728,6 +2803,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__assessment_mode
+msgid ""
+"How the report card of this type is assessed: Numeric = scores weighted into"
+" a final score, Narrative = predicates and descriptions only, with no "
+"weights and no score columns."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_generate_score_sheet_from_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__id
@@ -3562,6 +3645,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card_type__assessment_mode__narrative
+msgid "Narrative"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "National Student ID (NISN)"
@@ -3723,6 +3811,21 @@ msgid "Number of Actions"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__photo_slot_count
+msgid ""
+"Number of activity photos a line may hold, from the selected Report Card "
+"Type. 0 means no photos."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__photo_slot_count
+msgid ""
+"Number of activity photos, with a caption each, that a subject line or a co-"
+"curricular line of the report card may hold. 0 turns the activity photos "
+"off."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__total_class
 msgid ""
 "Number of classes of the grade that take the subject. It must be at least 1."
@@ -3845,6 +3948,11 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_unread_counter
 msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card_type__assessment_mode__numeric
+msgid "Numeric"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4104,6 +4212,12 @@ msgid "Print Title"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__printable_photo_attachment_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__printable_photo_attachment_ids
+msgid "Printable Activity Photos"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__print_column_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_form
 msgid "Printed Columns"
@@ -4352,6 +4466,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger__line_ids
 msgid "Rows"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
+msgid "Save"
 msgstr ""
 
 #. module: ssi_school_academic
