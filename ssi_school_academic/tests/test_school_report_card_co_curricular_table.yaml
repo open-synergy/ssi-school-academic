@@ -590,7 +590,7 @@ scenarios:
           description:
             type: "value"
             expected:
-              "Student SRCC Student 1 is very good at Faith A and Citizenship B and
+              "Student SRCC Student 1 is very good in Faith A and Citizenship B and
               needs guidance in Critical C."
 
       - step: "Find the three score lines of the assessment"
@@ -715,7 +715,7 @@ scenarios:
           description:
             type: "value"
             expected:
-              "Student SRCC Student 1 is very good at Faith A, is good at Citizenship B
+              "Student SRCC Student 1 is very good in Faith A, is good in Citizenship B
               and needs guidance in Critical C."
 
   - name: "Co-Curricular Table - A module without a table keeps the old sentence"
