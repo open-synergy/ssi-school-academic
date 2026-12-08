@@ -30,6 +30,11 @@ the objectives of the subject, grade and academic term of the own main
 teaching lines only, and reads those, the objectives the teacher created,
 and the objectives chosen on a score sheet of the teacher. The validators of
 the score sheets and the Learning Objective group read every objective.
+A learning objective can be grouped under a Sub-Element, the master data of one
+subject and of the grades it is valid for (every grade when none is listed), and
+it has Indicators (IKTP), the lines of achievement indicators that follow the
+academic term of the learning outcome. A teacher manages the indicators of the
+objectives of the own teaching only.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. It is a transaction document: it is made in draft, confirmed,
@@ -88,6 +93,8 @@ Work Instruction
 * `Archive Score Component <docs/school_score_component/03-archive.html>`_
 * `Create Subject Outcome <docs/school_subject_outcome/01-create.html>`_
 * `Edit Subject Outcome <docs/school_subject_outcome/02-edit.html>`_
+* `Create Sub-Element <docs/school_subject_outcome_objective_group/01-create.html>`_
+* `Edit Sub-Element <docs/school_subject_outcome_objective_group/02-edit.html>`_
 * `Create Learning Objective <docs/school_subject_outcome_objective/01-create.html>`_
 * `Edit Learning Objective <docs/school_subject_outcome_objective/02-edit.html>`_
 * `Delete Learning Objective <docs/school_subject_outcome_objective/03-delete.html>`_
@@ -165,6 +172,11 @@ Usage
   lines are generated and when the scores are computed, but only when it is empty.
   The text stays editable. The **Refill Learning Objective** button overwrites it.
   Mid-term and final exams are not linked to learning objectives.
+* A **Sub-Element** is chosen on a learning objective, in its form or in the row of the
+  **Learning Objectives** tab of a learning outcome. Only the sub-elements of the subject
+  of the outcome, valid for its grade, are offered, and a sub-element of another subject or
+  grade is refused on save. The **Indicators** tab of a learning objective holds its
+  indicators, and they are deleted with the objective.
 * In the **Scores** tab of a score sheet, a **Score** cell that was never filled shows
   empty. Type ``0`` to enter a zero score: it counts in the average and the final score.
   Empty the cell to take the score back: an empty cell does not count.

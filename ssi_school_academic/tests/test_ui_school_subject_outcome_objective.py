@@ -21,7 +21,8 @@ class TestUiSchoolSubjectOutcomeObjective(HttpSavepointCase):
         term of the learning outcome, and the term is on progress. The
         teacher user is in the score sheet user group, so the tours run
         with the record rule of the teachers. Two objectives exist for
-        the edit and the delete tour.
+        the edit and the delete tour, and a sub-element of the subject
+        and the grade exists for the create tour.
         """
         super().setUpClass()
         env = cls.env
@@ -120,6 +121,14 @@ class TestUiSchoolSubjectOutcomeObjective(HttpSavepointCase):
                 "subject_id": subject.id,
                 "role": "main",
                 "weekly_hours": 2,
+            }
+        )
+        env["school_subject_outcome_objective_group"].create(
+            {
+                "name": "TOUR SSOO Sub Element",
+                "code": "/",
+                "subject_id": subject.id,
+                "grade_ids": [(6, 0, [grade.id])],
             }
         )
         outcome = env["school_subject_outcome"].create(

@@ -108,18 +108,72 @@ odoo.define("ssi_school_academic.school_subject_outcome_objective_tour", functio
                     run: "text TOUR SSOO new description",
                 },
 
-                // Flow 4 -- Click Save.
+                // Flow 4 -- Subject, Grade and Academic Term are filled in
+                // from the Learning Outcome. The gate also waits for the
+                // onchange that fills them, so the Sub-Element domain is ready.
+                {
+                    content: "The Subject is filled in from the Learning Outcome",
+                    trigger:
+                        ".o_field_widget[name='subject_id']:contains(TOUR SSOO Subject)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+
+                // Flow 5 -- Select the Sub-Element.
+                {
+                    content: "Select the Sub-Element",
+                    trigger: ".o_field_many2one[name='group_id'] input",
+                    run: "text TOUR SSOO Sub Element",
+                },
+                {
+                    content: "Pick the Sub-Element from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR SSOO Sub Element)",
+                    in_modal: false,
+                },
+
+                // Flow 6 -- Open the Indicators tab and add a line.
+                {
+                    content: "Open the Indicators tab",
+                    trigger: ".o_notebook .nav-link:contains(Indicators)",
+                },
+                {
+                    content: "Click Add a line",
+                    trigger:
+                        ".o_field_x2many[name='indicator_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Fill in the Code of the indicator",
+                    trigger: ".o_selected_row .o_field_widget[name='code']",
+                    run: "text TOUR IKTP 1",
+                },
+                {
+                    content: "Fill in the Description of the indicator",
+                    trigger: ".o_selected_row .o_field_widget[name='description']",
+                    run: "text TOUR indicator description",
+                },
+
+                // Flow 7 -- Click Save.
                 {
                     content: "Save the record",
                     trigger: ".o_form_button_save",
                 },
 
-                // Post-Condition -- the record is created.
+                // Post-Condition -- the record is created with its indicator.
                 {
                     content: "Record is saved",
                     trigger:
                         ".o_control_panel .breadcrumb-item.active:contains(TOUR SSOO TP NEW)",
                     extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                {
+                    content: "The indicator is listed",
+                    trigger:
+                        ".o_field_one2many[name='indicator_ids'] .o_data_row:contains(TOUR IKTP 1)",
                     run: function () {
                         // Assertion only; do not trigger the default click action.
                     },

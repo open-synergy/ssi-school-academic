@@ -37,6 +37,8 @@ from . import (  # noqa: F401
     school_subject_minimum_score,
     school_subject_outcome,
     school_subject_outcome_objective,
+    school_subject_outcome_objective_group,
+    school_subject_outcome_objective_indicator,
     school_teacher,
     school_teaching_assignment,
     school_teaching_assignment_line,

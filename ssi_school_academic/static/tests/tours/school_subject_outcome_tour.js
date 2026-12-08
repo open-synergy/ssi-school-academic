@@ -108,6 +108,17 @@ odoo.define("ssi_school_academic.school_subject_outcome_tour", function (require
                         ".o_field_x2many[name='objective_ids'] .o_field_x2many_list_row_add a",
                 },
                 {
+                    content: "Select the Sub-Element of the objective",
+                    trigger: ".o_selected_row .o_field_many2one[name='group_id'] input",
+                    run: "text TOUR SSO Sub Element",
+                },
+                {
+                    content: "Pick the Sub-Element from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR SSO Sub Element)",
+                    in_modal: false,
+                },
+                {
                     content: "Fill in the Code of the objective",
                     trigger: ".o_selected_row .o_field_widget[name='code']",
                     run: "text TOUR TP 1",

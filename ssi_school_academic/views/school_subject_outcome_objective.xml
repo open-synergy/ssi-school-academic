@@ -11,6 +11,7 @@
             <field name="code" />
             <field name="description" />
             <field name="outcome_id" />
+            <field name="group_id" />
             <field name="subject_id" />
             <field name="grade_id" />
             <field name="academic_term_id" />
@@ -24,6 +25,11 @@
                         name="group_by_outcome_id"
                         string="Learning Outcome"
                         context="{'group_by': 'outcome_id'}"
+                    />
+                <filter
+                        name="group_by_group_id"
+                        string="Sub-Element"
+                        context="{'group_by': 'group_id'}"
                     />
                 <filter
                         name="group_by_subject_id"
@@ -51,6 +57,7 @@
     <field name="arch" type="xml">
         <tree>
             <field name="outcome_id" />
+            <field name="group_id" />
             <field name="code" />
             <field name="description" />
             <field name="subject_id" />
@@ -71,11 +78,31 @@
                     <field name="sequence" />
                     <field name="code" />
                     <field name="description" />
+                    <field
+                            name="group_id"
+                            domain="[('subject_id', '=', subject_id), '|', ('grade_ids', '=', False), ('grade_ids', 'in', [grade_id])]"
+                        />
                     <field name="subject_id" />
                     <field name="grade_id" />
                     <field name="academic_term_id" />
                 </group>
                 <notebook>
+                    <page name="indicator" string="Indicators">
+                        <field name="indicator_ids" nolabel="1">
+                            <tree editable="bottom">
+                                <field name="sequence" widget="handle" />
+                                <field name="code" />
+                                <field name="description" />
+                            </tree>
+                            <form>
+                                <group name="indicator_group_1">
+                                    <field name="sequence" />
+                                    <field name="code" />
+                                    <field name="description" />
+                                </group>
+                            </form>
+                        </field>
+                    </page>
                     <page name="component" string="Score Sheet Components">
                         <field name="score_sheet_component_ids" nolabel="1" />
                     </page>

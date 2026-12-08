@@ -28,6 +28,9 @@
      semester).
 4. Open the **Learning Objectives** tab.
 5. Click **Add a line** for each learning objective (TP), and fill in the line:
+   - **Sub-Element**: Select the sub-element that groups the objective. Only the
+     sub-elements of the subject and the grade of this outcome are offered. It is
+     optional.
    - **Code** _(required)_: Enter the short code of the objective, for example "TP 1".
    - **Description** _(required)_: Enter the sentence printed on the report card.
    - **Sequence**: Drag the line to set the order of the objectives.
