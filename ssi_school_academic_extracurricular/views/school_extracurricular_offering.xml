@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+<record id="school_extracurricular_offering_view_form_letter_grade" model="ir.ui.view">
+    <field name="name">school_extracurricular_offering form - letter grade</field>
+    <field name="model">school_extracurricular_offering</field>
+    <field
+            name="inherit_id"
+            ref="ssi_school_extracurricular.school_extracurricular_offering_view_form"
+        />
+    <field name="arch" type="xml">
+        <data>
+            <xpath
+                    expr="//field[@name='participant_ids']/tree/field[@name='predicate']"
+                    position="attributes"
+                >
+                <attribute
+                        name="attrs"
+                    >{'invisible': [('use_letter_grade', '=', True)]}</attribute>
+            </xpath>
+            <xpath
+                    expr="//field[@name='participant_ids']/tree/field[@name='predicate']"
+                    position="before"
+                >
+                <field name="use_letter_grade" invisible="1" />
+                <field name="letter_grade_predicate_id" invisible="1" />
+            </xpath>
+            <xpath
+                    expr="//field[@name='participant_ids']/tree/field[@name='predicate']"
+                    position="after"
+                >
+                <field
+                        name="predicate_line_id"
+                        attrs="{'invisible': [('use_letter_grade', '=', False)]}"
+                        options="{'no_create': True}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>

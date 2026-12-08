@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+<record id="school_report_card_view_form_extracurricular" model="ir.ui.view">
+    <field name="name">school_report_card form - extracurricular letter grade</field>
+    <field name="model">school_report_card</field>
+    <field name="inherit_id" ref="ssi_school_academic.school_report_card_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath
+                    expr="//field[@name='extracurricular_ids']/tree/field[@name='description']"
+                    position="after"
+                >
+                <field name="predicate_line_id" />
+            </xpath>
+            <xpath
+                    expr="//field[@name='extracurricular_ids']/form/group"
+                    position="inside"
+                >
+                <field name="predicate_line_id" />
+            </xpath>
+            <xpath
+                    expr="//field[@name='extracurricular_ids']/form/group"
+                    position="after"
+                >
+                <field name="line_ids" colspan="4" nolabel="1">
+                    <tree editable="bottom">
+                        <field name="name" />
+                        <field name="predicate_line_id" />
+                    </tree>
+                    <form>
+                        <group col="2">
+                            <field name="name" />
+                            <field name="predicate_line_id" />
+                        </group>
+                    </form>
+                </field>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>

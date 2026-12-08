@@ -84,7 +84,7 @@ class SchoolReportCard(models.Model):  # pylint: disable=too-few-public-methods
 
         Extension point: only the participations of the student of the
         report card in its academic term, open or done and already
-        assessed with a predicate, are taken.
+        assessed with a predicate or a letter grade, are taken.
 
         :return: domain for ``school_extracurricular_participant``
         """
@@ -93,34 +93,74 @@ class SchoolReportCard(models.Model):  # pylint: disable=too-few-public-methods
             ("student_id", "=", self.student_id.id),
             ("academic_term_id", "=", self.academic_term_id.id),
             ("state", "in", ["open", "done"]),
+            "|",
             ("predicate", "!=", False),
+            ("predicate_line_id", "!=", False),
         ]
 
     def _prepare_extracurricular_values(self, participant):
         """Build the values of one extracurricular line.
 
-        The description is a sentence made from the predicate and the
-        name of the activity. The note of the coach, when filled, is
-        added after the sentence.
+        The description is a sentence made from the letter grade, or
+        from the predicate when there is no letter grade, and the name
+        of the activity. The note of the coach, when filled, is added
+        after the sentence. With a letter grade, the letter grade and
+        the grades of the sub-criteria are copied too.
 
         :param participant: the ``school_extracurricular_participant``
         :return: dict of ``school_report_card_extracurricular`` values
         """
         self.ensure_one()
-        sentences = {
-            "very_good": _("Very good in joining the %s activity"),
-            "good": _("Good in joining the %s activity"),
-            "fair": _("Fair in joining the %s activity"),
-            "poor": _("Poor in joining the %s activity"),
-        }
         activity = participant.extracurricular_id.name
-        description = sentences[participant.predicate] % activity
+        line = participant.predicate_line_id
+        if line:
+            description = _("%s in joining the %s activity") % (
+                line.description or line.name,
+                activity,
+            )
+        else:
+            sentences = {
+                "very_good": _("Very good in joining the %s activity"),
+                "good": _("Good in joining the %s activity"),
+                "fair": _("Fair in joining the %s activity"),
+                "poor": _("Poor in joining the %s activity"),
+            }
+            description = sentences[participant.predicate] % activity
         note = (participant.note or "").strip()
         if note:
             description = "%s. %s" % (description, note)
-        return {
+        values = {
             "report_card_id": self.id,
             "name": activity,
             "description": description,
             "participant_id": participant.id,
         }
+        if line:
+            values["predicate_line_id"] = line.id
+            values["line_ids"] = self._prepare_extracurricular_line_values(participant)
+        return values
+
+    def _prepare_extracurricular_line_values(self, participant):
+        """Build the commands that copy the sub-criteria grades.
+
+        One line is made per grade of the participation, ordered by the
+        sequence of the sub-criterion.
+
+        :param participant: the ``school_extracurricular_participant``
+        :return: list of ``create`` commands for ``line_ids``
+        """
+        self.ensure_one()
+        grades = participant.criterion_line_ids.sorted(
+            key=lambda grade: (grade.criterion_id.sequence, grade.id)
+        )
+        return [
+            (
+                0,
+                0,
+                {
+                    "name": grade.criterion_id.name,
+                    "predicate_line_id": grade.predicate_line_id.id,
+                },
+            )
+            for grade in grades
+        ]

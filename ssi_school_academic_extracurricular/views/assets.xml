@@ -13,6 +13,10 @@
                 type="text/javascript"
                 src="/ssi_school_academic_extracurricular/static/tests/tours/school_report_card_tour.js"
             />
+            <script
+                type="text/javascript"
+                src="/ssi_school_academic_extracurricular/static/tests/tours/school_extracurricular_letter_grade_tour.js"
+            />
         </xpath>
     </template>
 </odoo>

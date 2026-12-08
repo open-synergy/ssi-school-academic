@@ -17,9 +17,29 @@ kept. The line of a participation is also added to the draft report
 card as soon as the coach fills in its predicate, without waiting for
 Compute Scores; lines that already exist are never changed or doubled.
 
+An extracurricular activity can also turn on **Letter Grade**. It then
+takes a letter grade table (a predicate table with the usage Special) and
+a list of sub-criteria, for example Speaking and Listening. The coach
+gives each participant one letter grade and one grade per sub-criterion
+on the participation, next to the four-level predicate, which is hidden
+for such an activity. The report card line made from that participation
+keeps a copy of the letter grade and of the grades of the sub-criteria,
+shown as one table under the line. An activity that leaves Letter Grade
+off behaves exactly as before.
+
 
 Work Instruction
 =================
+
+Extracurricular
+---------------
+
+* `Edit Extracurricular <docs/school_extracurricular/02-edit.html>`_
+
+Extracurricular Offering
+------------------------
+
+* `Assess Extracurricular Participants <docs/school_extracurricular_offering/15-assess-participants.html>`_
 
 Report Card
 ---------------
