@@ -391,4 +391,72 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
             },
         ])
     );
+
+    // IK: docs/school_co_curricular_assessment/08-enter-table-predicates.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_enter_table_predicates",
+        {test: true, url: "/web"},
+        [].concat(openList(), openRecord("TOUR SCA Module TBLSCORES"), [
+            {
+                content: "Click Edit",
+                trigger: ".o_form_button_edit",
+                extra_trigger: ".o_form_view.o_form_readonly",
+            },
+            {
+                content: "Form is in edit mode",
+                trigger: ".o_form_view.o_form_editable",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                // The default Scores tab is hidden for a module with a
+                // table, so only the table tab is visible.
+                content: "Open the Scores tab",
+                trigger: ".o_notebook .nav-link:visible:contains(Scores)",
+            },
+            {
+                content: "The matrix has a column for the first dimension",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_table_ids'] thead th:contains(Faith and Piety)",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Choose the table line in the first dimension cell",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_table_ids'] .o_data_row:contains(TOUR SCA Student) td.o_data_cell:first .o_field_many2one[name='predicate_line_id'] input",
+                run: "text BSB",
+            },
+            {
+                content: "Pick it from the dropdown",
+                trigger: ".ui-autocomplete .ui-menu-item a:contains(BSB)",
+                in_modal: false,
+            },
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+            },
+            {
+                // Post-Condition: the fixture lines start without a
+                // table line, so BSB can only be shown once saved.
+                content: "The saved table line is shown in the cell",
+                trigger:
+                    ".o_field_x2many_2d_matrix[name='score_table_ids'] .o_data_row:contains(TOUR SCA Student) td.o_data_cell:first .o_field_widget[name='predicate_line_id']:contains(BSB)",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Status is still Draft",
+                trigger:
+                    ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ])
+    );
 });

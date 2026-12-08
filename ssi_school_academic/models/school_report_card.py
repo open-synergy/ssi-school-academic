@@ -646,6 +646,17 @@ Solution: Restart the document before running this action
         :rtype: str
         """
         self.ensure_one()
+        if assessment.co_curricular_id.predicate_id:
+            scores = assessment.score_ids.filtered(
+                lambda r: r.enrollment_id == self.enrollment_id and r.predicate_line_id
+            )
+            clauses = self._get_co_curricular_table_clauses(assessment, scores)
+            if not clauses:
+                return self._get_co_curricular_fallback()
+            return "%s %s." % (
+                _("Student %s") % (self.student_id.name,),
+                self._join_texts(clauses),
+            )
         phrases = [
             ("very_good", _("is very good at %s")),
             ("good", _("is good at %s")),
@@ -674,6 +685,60 @@ Solution: Restart the document before running this action
             _("Student %s") % (self.student_id.name,),
             self._join_texts(clauses),
         )
+
+    def _get_co_curricular_table_clauses(self, assessment, scores):
+        """Build the clauses of a student from a predicate table.
+
+        The scores are grouped by predicate line, from the highest
+        minimum score to the lowest. A line that does not need
+        improvement gives the clause "is <description> in <dimensions>".
+        The lines that need improvement are merged into one last clause
+        "needs guidance in <dimensions>".
+
+        :param assessment: assessment that is done.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :param scores: score lines of the student that have a predicate
+            line.
+        :type scores: recordset of ``school_co_curricular_assessment_score``
+        :return: the clauses, empty when there is no score.
+        :rtype: list of str
+        """
+        self.ensure_one()
+        descriptions = {
+            line.dimension_id: line.description or line.dimension_id.name
+            for line in assessment.dimension_ids
+        }
+
+        def _texts(lines_scores):
+            """Return the dimension texts of the scores in sequence."""
+            dimensions = lines_scores.mapped("dimension_id").sorted(
+                key=lambda r: (r.sequence, r.id)
+            )
+            return [descriptions.get(d) or d.name for d in dimensions]
+
+        clauses = []
+        guidance = scores.browse()
+        lines = scores.mapped("predicate_line_id").sorted(
+            key=lambda r: (-r.min_score, r.id)
+        )
+        for line in lines:
+            line_scores = scores.filtered(lambda r: r.predicate_line_id == line)
+            if line.needs_improvement:
+                guidance |= line_scores
+                continue
+            predicate = (line.description or "").strip().lower() or line.name
+            clauses.append(
+                _("is %(predicate)s in %(dimensions)s")
+                % {
+                    "predicate": predicate,
+                    "dimensions": self._join_texts(_texts(line_scores)),
+                }
+            )
+        if guidance:
+            clauses.append(
+                _("needs guidance in %s") % self._join_texts(_texts(guidance))
+            )
+        return clauses
 
     def _join_texts(self, texts):
         """Join texts with a comma and the word and before the last.

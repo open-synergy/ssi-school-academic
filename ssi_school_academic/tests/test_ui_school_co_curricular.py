@@ -43,7 +43,18 @@ class TestUiSchoolCoCurricular(HttpSavepointCase):
                 "year_id": year.id,
             }
         )
-        for name in ("Edit", "Archive"):
+        cls.env["school_score_predicate"].create(
+            {
+                "name": "TOUR SCM Predicate",
+                "code": "/",
+                "usage": "special",
+                "line_ids": [
+                    (0, 0, {"name": "BSB", "min_score": 90.0}),
+                    (0, 0, {"name": "MB", "min_score": 0.0}),
+                ],
+            }
+        )
+        for name in ("Edit", "Archive", "Table"):
             cls.env["school_co_curricular"].create(
                 {
                     "name": "TOUR SCM %s" % name,
@@ -85,5 +96,16 @@ class TestUiSchoolCoCurricular(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_co_curricular_archive",
+            login="admin",
+        )
+
+    def test_set_predicate_table(self):
+        """Run the set predicate table tour for ``school_co_curricular``.
+
+        IK: docs/school_co_curricular/04-set-predicate-table.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_co_curricular_set_predicate_table",
             login="admin",
         )

@@ -154,6 +154,7 @@ Work Instruction
 * `Create Co-Curricular <docs/school_co_curricular/01-create.html>`_
 * `Edit Co-Curricular <docs/school_co_curricular/02-edit.html>`_
 * `Archive Co-Curricular <docs/school_co_curricular/03-archive.html>`_
+* `Set Predicate Table of Co-Curricular <docs/school_co_curricular/04-set-predicate-table.html>`_
 * `Create School Co-Curricular Assessment <docs/school_co_curricular_assessment/01-create.html>`_
 * `Generate Lines of School Co-Curricular Assessment <docs/school_co_curricular_assessment/02-generate-lines.html>`_
 * `Confirm School Co-Curricular Assessment <docs/school_co_curricular_assessment/03-confirm.html>`_
@@ -161,6 +162,7 @@ Work Instruction
 * `Reject School Co-Curricular Assessment <docs/school_co_curricular_assessment/05-reject.html>`_
 * `Cancel School Co-Curricular Assessment <docs/school_co_curricular_assessment/06-cancel.html>`_
 * `Enter Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/07-enter-predicates.html>`_
+* `Enter Table Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/08-enter-table-predicates.html>`_
 
 
 Installation
@@ -248,6 +250,14 @@ Usage
   cells are locked in any other status. A cell exists only where a score line exists,
   so use **Generate Lines** to create the full set of lines first. The matrix never
   adds or removes a line.
+* A **Co-Curricular** module can select a **Predicate Table** (usage **Special**), for
+  example one with the three predicates BSB, BSH and MB. The assessments of the module
+  then show a **Scores** tab where each cell is chosen from the lines of that table, and
+  the co-curricular sentence of the report card is built from the description of the
+  chosen lines, the highest minimum score first, with the lines that need improvement
+  in one last clause. Without a table the four default predicates and their sentence
+  are unchanged. The table cannot be replaced once a score of the module holds a line
+  of the old table.
 * To show the Print wizard of the SSI document form, configure the
   **Print Document Type** in the user interface; it is not part of this module.
 * A **Curriculum** keeps one **Effective Weeks** value in its header (36 by default).

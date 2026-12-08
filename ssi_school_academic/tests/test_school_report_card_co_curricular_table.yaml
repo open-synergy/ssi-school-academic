@@ -1,0 +1,814 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code is generated per replay and aliases never carry over.
+# The fixture is the one of test_school_report_card_co_curricular.yaml
+# plus two predicate tables and three table modules.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the score component"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "SRCC UH"
+        code: "EVAL: 'SRCCCP%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+    - step: "Create the Mid-Term report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "mid_type"
+      values:
+        name: "SRCC Mid-Term"
+        code: "EVAL: 'SRCCRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 100.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+    - step: "Create the Final report card type"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "final_type"
+      values:
+        name: "SRCC Final"
+        code: "EVAL: 'SRCCRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "final"
+        average_weight: 100.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SRCC Grade Type"
+        code: "EVAL: 'SRCCGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SRCC School"
+        code: "EVAL: 'SRCCSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SRCC Academic Year"
+        code: "EVAL: 'SRCCAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "SRCC Term"
+        code: "EVAL: 'SRCCTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SRCC Grade"
+        code: "EVAL: 'SRCCGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the first grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_1"
+      values:
+        name: "SRCC Class 1"
+        code: "EVAL: 'SRCCCA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the second grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_2"
+      values:
+        name: "SRCC Class 2"
+        code: "EVAL: 'SRCCCB%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the mid co-curricular module"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_mid"
+      values:
+        name: "SRCC Mid Module"
+        code: "EVAL: 'SRCCCM%d' % env['school_co_curricular'].search_count([])"
+        theme: "SRCC Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "mid_term"
+    - step: "Create the final co-curricular module"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_final"
+      values:
+        name: "SRCC Final Module"
+        code: "EVAL: 'SRCCCM%d' % env['school_co_curricular'].search_count([])"
+        theme: "SRCC Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "final"
+    - step: "Create the home address partner of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner_1"
+      values:
+        name: "SRCC Teacher 1 Home Address"
+    - step:
+        "Create the user of teacher 1, in the assessment user and homeroom teacher
+        groups"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user_1"
+      values:
+        name: "SRCC Teacher User 1"
+        login: "EVAL: 'srcc_teacher_1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_co_curricular_assessment_user_group"
+              - "REF:
+                ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group"
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "SRCC Teacher Employee 1"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner_1.id"
+        user_id: "REC: teacher_user_1.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "SRCC Teacher 1"
+        code: "EVAL: 'SRCCTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the home address partner of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner_2"
+      values:
+        name: "SRCC Teacher 2 Home Address"
+    - step:
+        "Create the user of teacher 2, in the assessment user and homeroom teacher
+        groups"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user_2"
+      values:
+        name: "SRCC Teacher User 2"
+        login: "EVAL: 'srcc_teacher_2_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_co_curricular_assessment_user_group"
+              - "REF:
+                ssi_school_academic.school_co_curricular_assessment_homeroom_teacher_group"
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "SRCC Teacher Employee 2"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner_2.id"
+        user_id: "REC: teacher_user_2.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "SRCC Teacher 2"
+        code: "EVAL: 'SRCCTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create homeroom 1 led by teacher 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        teacher_id: "REC: teacher_1.id"
+    - step: "Create homeroom 2 led by teacher 2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_2.id"
+        teacher_id: "REC: teacher_2.id"
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "SRCC Student Contact 1"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "SRCC Student 1"
+        code: "EVAL: 'SRCCST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 1 in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 1, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "SRCC Student Contact 2"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "SRCC Student 2"
+        code: "EVAL: 'SRCCST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 2 in homeroom 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 2, which opens it"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create predicate table A with three lines"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "table_a"
+      values:
+        name: "SRCC Table A"
+        code: "/"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "BSB"
+              description: "Very Good"
+              min_score: 90.0
+          - - 0
+            - 0
+            - name: "BSH"
+              description: "Good"
+              min_score: 70.0
+          - - 0
+            - 0
+            - name: "MB"
+              description: "Needs Help"
+              min_score: 0.0
+              needs_improvement: true
+    - step: "Create predicate table B with one line"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "table_b"
+      values:
+        name: "SRCC Table B"
+        code: "/"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "X"
+              description: "Other"
+              min_score: 50.0
+    - step: "Find the BSB line"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table_a.id"]
+        - ["name", "=", "BSB"]
+      save_as: "line_bsb"
+      expect_count: 1
+    - step: "Find the BSH line"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table_a.id"]
+        - ["name", "=", "BSH"]
+      save_as: "line_bsh"
+      expect_count: 1
+    - step: "Find the MB line"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table_a.id"]
+        - ["name", "=", "MB"]
+      save_as: "line_mb"
+      expect_count: 1
+    - step: "Find the line of table B"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: table_b.id"]
+      save_as: "line_x"
+      expect_count: 1
+    - step: "Create the mid-term module that uses table A"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_t_mid"
+      values:
+        name: "SRCC Table Mid Module"
+        code: "EVAL: 'SRCCTM%d' % env['school_co_curricular'].search_count([])"
+        theme: "SRCC Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "mid_term"
+        predicate_id: "REC: table_a.id"
+    - step: "Create the second mid-term module that uses table A"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_t_err"
+      values:
+        name: "SRCC Table Error Module"
+        code: "EVAL: 'SRCCTE%d' % env['school_co_curricular'].search_count([])"
+        theme: "SRCC Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "mid_term"
+        predicate_id: "REC: table_a.id"
+    - step: "Create the final module that uses table A"
+      action: "create"
+      model: "school_co_curricular"
+      save_as: "module_t_final"
+      values:
+        name: "SRCC Table Final Module"
+        code: "EVAL: 'SRCCTF%d' % env['school_co_curricular'].search_count([])"
+        theme: "SRCC Theme"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+        term_type: "final"
+        predicate_id: "REC: table_a.id"
+
+scenarios:
+  - name: "Co-Curricular Table - A line of another table is rejected"
+    steps:
+      - step: "Create an assessment whose score holds a line of table B"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_t_err.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+          score_table_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate_line_id: "REC: line_x.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a line of the predicate table"
+
+      - step: "Create the draft assessment with a line of table A"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment_ok"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_t_err.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+          score_table_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate_line_id: "REC: line_bsb.id"
+
+      - step: "Find the score of the assessment"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: assessment_ok.id"]
+        save_as: "score_ok"
+        expect_count: 1
+
+      - step: "A line of table B written on the score is rejected"
+        action: "write"
+        target: "score_ok"
+        values:
+          predicate_line_id: "REC: line_x.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a line of the predicate table"
+
+  - name: "Co-Curricular Table - The sentence follows the table, then it locks"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_t_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+          dimension_ids:
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                description: "Faith A"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_citizenship"
+                description: "Citizenship B"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF:
+                  ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+                description: "Critical C"
+          score_table_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate_line_id: "REC: line_bsb.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_citizenship"
+                predicate_line_id: "REC: line_bsb.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF:
+                  ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+                predicate_line_id: "REC: line_mb.id"
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assessment, which finishes it"
+        action: "call"
+        target: "assessment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card of enrollment_1"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card_1"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores of the report card"
+        action: "call"
+        target: "card_1"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "One co-curricular line is written for the assessment"
+        action: "search"
+        model: "school_report_card_co_curricular"
+        domain:
+          - ["report_card_id", "=", "REC: card_1.id"]
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "co_curricular_1"
+        expect_count: 1
+
+      - step: "The sentence follows the table, and the improvement line comes last"
+        action: "assert"
+        target: "co_curricular_1"
+        asserts:
+          description:
+            type: "value"
+            expected:
+              "Student SRCC Student 1 is very good at Faith A and Citizenship B and
+              needs guidance in Critical C."
+
+      - step: "Find the three score lines of the assessment"
+        action: "search"
+        model: "school_co_curricular_assessment_score"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "scores_done"
+        expect_count: 3
+
+      - step: "A table line cannot be changed once the assessment is done"
+        action: "write"
+        target: "scores_done"
+        values:
+          predicate_line_id: "REC: line_bsh.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "The table of a module with filled scores cannot be replaced"
+        action: "write"
+        target: "module_t_mid"
+        values:
+          predicate_id: "REC: table_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "another predicate table"
+
+  - name: "Co-Curricular Table - A done assessment adds a table line to a draft card"
+    steps:
+      - step: "Create the report card of enrollment_1"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card_1"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: final_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_t_final.id"
+          date: 2026-12-12
+          user_id: "REF: base.user_admin"
+          dimension_ids:
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                description: "Faith A"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_citizenship"
+                description: "Citizenship B"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF:
+                  ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+                description: "Critical C"
+          score_table_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate_line_id: "REC: line_bsb.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_citizenship"
+                predicate_line_id: "REC: line_bsh.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                dimension_id:
+                  "REF:
+                  ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+                predicate_line_id: "REC: line_mb.id"
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assessment, which finishes it"
+        action: "call"
+        target: "assessment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "The line of the assessment carries the table sentence"
+        action: "search"
+        model: "school_report_card_co_curricular"
+        domain:
+          - ["report_card_id", "=", "REC: card_1.id"]
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "co_curricular_auto"
+        expect_count: 1
+
+      - step: "The sentence follows the table"
+        action: "assert"
+        target: "co_curricular_auto"
+        asserts:
+          description:
+            type: "value"
+            expected:
+              "Student SRCC Student 1 is very good at Faith A, is good at Citizenship B
+              and needs guidance in Critical C."
+
+  - name: "Co-Curricular Table - A module without a table keeps the old sentence"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "final"
+          co_curricular_id: "REC: module_final.id"
+          date: 2026-12-13
+          user_id: "REF: base.user_admin"
+          dimension_ids:
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                description: "Faith A"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_citizenship"
+                description: "Citizenship B"
+            - - 0
+              - 0
+              - dimension_id:
+                  "REF:
+                  ssi_school_academic.school_co_curricular_dimension_critical_reasoning"
+                description: "Critical C"
+          score_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_2.id"
+                dimension_id:
+                  "REF: ssi_school_academic.school_co_curricular_dimension_faith_piety"
+                predicate: "very_good"
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assessment, which finishes it"
+        action: "call"
+        target: "assessment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card of enrollment_2"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card_2"
+        values:
+          enrollment_id: "REC: enrollment_2.id"
+          type_id: "REC: final_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores of the report card"
+        action: "call"
+        target: "card_2"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Find the co-curricular line of the assessment"
+        action: "search"
+        model: "school_report_card_co_curricular"
+        domain:
+          - ["report_card_id", "=", "REC: card_2.id"]
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "co_curricular_plain"
+        expect_count: 1
+
+      - step: "The old sentence of the Selection is written"
+        action: "assert"
+        target: "co_curricular_plain"
+        asserts:
+          description:
+            type: "value"
+            expected: "Student SRCC Student 2 is very good at Faith A."

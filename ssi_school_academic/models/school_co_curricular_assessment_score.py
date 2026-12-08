@@ -69,6 +69,24 @@ class SchoolCoCurricularAssessmentScore(models.Model):
         "student is not graded in it.",
     )
 
+    predicate_table_id = fields.Many2one(
+        string="Predicate Table",
+        comodel_name="school_score_predicate",
+        related="assessment_id.co_curricular_id.predicate_id",
+        compute_sudo=True,
+        readonly=True,
+        help="Predicate table of the co-curricular module of the "
+        "assessment. Empty means the four default predicates.",
+    )
+    predicate_line_id = fields.Many2one(
+        string="Predicate Line",
+        comodel_name="school_score_predicate_line",
+        ondelete="restrict",
+        help="Predicate of the student in the dimension, taken from the "
+        "predicate table of the module. Empty means the student is not "
+        "graded in it.",
+    )
+
     @api.depends("student_id", "student_id.code", "student_id.name")
     def _compute_student_code_name(self):
         """Compute the row label of the scores matrix.
@@ -110,7 +128,13 @@ class SchoolCoCurricularAssessmentScore(models.Model):
         :raises ValidationError: when a field is written on a line of
             an assessment that is not draft.
         """
-        fields_ = ["assessment_id", "enrollment_id", "dimension_id", "predicate"]
+        fields_ = [
+            "assessment_id",
+            "enrollment_id",
+            "dimension_id",
+            "predicate",
+            "predicate_line_id",
+        ]
         if any(field in vals for field in fields_):
             self._check_draft_assessment()
         return super().write(vals)
@@ -162,3 +186,42 @@ Solution: Remove the duplicate line
                     % (record.id,)
                 )
                 raise ValidationError(error_message)
+
+    @api.constrains("predicate_line_id", "assessment_id")
+    def _check_predicate_line_table(self):
+        """Check that the predicate line belongs to the module table.
+
+        :raises ValidationError: when ``_check_predicate_line_table_condition``
+            returns False.
+        """
+        for record in self.sudo():
+            if not record._check_predicate_line_table_condition():
+                error_message = (
+                    _(
+                        """
+Document: School Co-Curricular Assessment Score
+Context: Save assessment score
+Database ID: %s
+Problem: The predicate line is not a line of the predicate table of the \
+co-curricular module.
+Solution: Choose a predicate of the predicate table of the module
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_predicate_line_table_condition(self):
+        """Tell whether the predicate line is of the module table.
+
+        Extension point: override to allow other lines without
+        touching the error message.
+
+        :return: True when no line is chosen or the table of the line
+            is the table of the module; never raises.
+        :rtype: bool
+        """
+        self.ensure_one()
+        if not self.predicate_line_id:
+            return True
+        return self.predicate_line_id.predicate_id == self.predicate_table_id

@@ -275,4 +275,61 @@ odoo.define("ssi_school_academic.school_co_curricular_tour", function (require) 
             ]
         )
     );
+
+    // IK: docs/school_co_curricular/04-set-predicate-table.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_set_predicate_table",
+        {
+            test: true,
+            url: "/web",
+        },
+        [].concat(
+            // Flow 1 -- Open the menu.
+            openList(),
+            // Flow 2 -- Find and open the record to change.
+            openRecord("TOUR SCM Table"),
+            [
+                {
+                    content: "Click the Edit button",
+                    trigger: ".o_form_button_edit",
+                },
+                {
+                    content: "Form is now editable",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                // Flow 3 -- Select the Predicate Table.
+                {
+                    content: "Select the Predicate Table",
+                    trigger: ".o_field_many2one[name='predicate_id'] input",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                    run: "text TOUR SCM Predicate",
+                },
+                {
+                    content: "Pick it from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR SCM Predicate)",
+                    in_modal: false,
+                },
+
+                // Flow 4 -- Click Save.
+                {
+                    content: "Save the record",
+                    trigger: ".o_form_button_save",
+                },
+
+                // Post-Condition -- the record keeps the table.
+                {
+                    content: "The Predicate Table is shown",
+                    trigger:
+                        ".o_form_view.o_form_readonly .o_field_widget[name='predicate_id']:contains(TOUR SCM Predicate)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+            ]
+        )
+    );
 });
