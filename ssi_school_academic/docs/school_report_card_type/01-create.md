@@ -23,6 +23,12 @@
    - **Auto-Create on Enrollment Open**: Check it so that a draft report card of this
      type is created for every enrollment that has a homeroom when the enrollment is
      opened. Leave it unchecked to create the report cards by hand.
+   - **Applicable Schools**: Optionally select the schools whose enrollments get the
+     draft report card. Leave it empty to apply to all schools. Shown only when
+     **Auto-Create on Enrollment Open** is checked.
+   - **Applicable Grades**: Optionally select the grades whose enrollments get the draft
+     report card. Leave it empty to apply to all grades. Shown only when **Auto-Create
+     on Enrollment Open** is checked.
 4. On the **Calculation** tab, set how the final score is calculated:
    - **Averaged Components**: Select the components whose scores are averaged (e.g. "UH
      1" and "Tugas 1").
@@ -47,10 +53,11 @@
 
 - A new Report Card Type record is created and active.
 - When **Auto-Create on Enrollment Open** is checked, opening an enrollment that has a
-  homeroom creates a draft report card of this type for it, with one line per subject of
-  the grade and no score, and cancelling the enrollment cancels that report card while
-  it is still draft. An enrollment without a homeroom gets none, and a type that already
-  has a live report card for the enrollment does not get a second one.
+  homeroom and matches the **Applicable Schools** and **Applicable Grades** (empty means
+  all) creates a draft report card of this type for it, with one line per subject of the
+  grade and no score, and cancelling the enrollment cancels that report card while it is
+  still draft. An enrollment without a homeroom gets none, and a type that already has a
+  live report card for the enrollment does not get a second one.
 - The Mid-Term report card of this type prints exactly the **Printed Columns** lines, in
   order, plus the final score.
 - Saving is rejected with an error message when the average weight plus the line weights

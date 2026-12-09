@@ -20,7 +20,9 @@ class SchoolEnrollment(models.Model):
         """Create the draft report cards of the types set to auto-create.
 
         Post-open hook: does nothing without a homeroom. Every active
-        report card type checked as auto-create, and without a live
+        report card type checked as auto-create, matching the school and
+        grade of the enrollment (see
+        ``_get_report_card_type_criteria``), and without a live
         report card for this enrollment, gets a draft report card with
         one line per subject and no score.
 
@@ -30,7 +32,7 @@ class SchoolEnrollment(models.Model):
         if not self.homeroom_id:
             return
         report_card_types = self.env["school_report_card_type"].search(
-            [("auto_create_on_enrollment_open", "=", True)]
+            self._get_report_card_type_criteria()
         )
         live_types = (
             self.env["school_report_card"]
@@ -50,6 +52,27 @@ class SchoolEnrollment(models.Model):
                 }
             )
             report_card._generate_subject_lines()
+
+    def _get_report_card_type_criteria(self):
+        """Build the domain of the report card types to auto-create.
+
+        Extension point: override to change which types match an
+        enrollment. A type with no applicable school, or no applicable
+        grade, matches every school, or every grade.
+
+        :return: search domain on ``school_report_card_type``.
+        :rtype: list
+        """
+        self.ensure_one()
+        return [
+            ("auto_create_on_enrollment_open", "=", True),
+            "|",
+            ("school_ids", "=", False),
+            ("school_ids", "in", self.school_id.ids),
+            "|",
+            ("grade_ids", "=", False),
+            ("grade_ids", "in", self.grade_id.ids),
+        ]
 
     @ssi_decorator.post_cancel_action()
     def _50_cancel_draft_report_card(self):

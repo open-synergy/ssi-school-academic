@@ -13,7 +13,8 @@ class TestUiSchoolReportCardType(HttpSavepointCase):
     def setUpClass(cls):
         """Create the records required by the tours.
 
-        Pre-Condition IK: the Score Components exist, and the Report
+        Pre-Condition IK: the Score Components, the School and the Grade
+        exist, and the Report
         Card Types edited or archived by the tours already exist with a
         valid configuration.
         """
@@ -27,6 +28,15 @@ class TestUiSchoolReportCardType(HttpSavepointCase):
         )
         cls.component_pts = component_model.create(
             {"name": "TOUR RCT PTS", "code": "/", "category": "mid_term_exam"}
+        )
+        grade_type = cls.env["school_grade_type"].create(
+            {"name": "TOUR RCT Grade Type", "code": "/"}
+        )
+        cls.env["school"].create(
+            {"name": "TOUR RCT School", "code": "/", "grade_type_id": grade_type.id}
+        )
+        cls.env["school_grade"].create(
+            {"name": "TOUR RCT Grade", "code": "/", "type_id": grade_type.id}
         )
         type_model = cls.env["school_report_card_type"]
         for name in ("TOUR Report Card Type Edit", "TOUR Report Card Type Archive"):

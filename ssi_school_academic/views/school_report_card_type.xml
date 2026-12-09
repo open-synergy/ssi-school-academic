@@ -52,6 +52,16 @@
             <xpath expr="//field[@name='code']" position="after">
                 <field name="term_type" />
                 <field name="auto_create_on_enrollment_open" />
+                <field
+                        name="school_ids"
+                        widget="many2many_tags"
+                        attrs="{'invisible': [('auto_create_on_enrollment_open', '=', False)]}"
+                    />
+                <field
+                        name="grade_ids"
+                        widget="many2many_tags"
+                        attrs="{'invisible': [('auto_create_on_enrollment_open', '=', False)]}"
+                    />
                 <field name="assessment_mode" />
                 <field name="photo_slot_count" />
             </xpath>

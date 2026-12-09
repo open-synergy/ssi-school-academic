@@ -216,8 +216,9 @@ Usage
   score, without empty columns. A component can be printed once per type. The final
   score is not changed: components that are not printed still count in it.
 * Check **Auto-Create on Enrollment Open** on a **Report Card Type** to get a draft
-  report card of that type for every enrollment that has a homeroom as soon as the
-  enrollment is opened, whether through its approval, the start button or the open of
+  report card of that type for every enrollment that has a homeroom and matches the
+  type's **Applicable Schools** and **Applicable Grades** (empty means all schools or
+  all grades) as soon as the enrollment is opened, whether through its approval, the start button or the open of
   several enrollments at once. The report card has one line per subject of the grade
   and no score; the scores stay empty until you click **Compute Scores**. An enrollment
   without a homeroom gets none, and a type that already has a live report card for the
