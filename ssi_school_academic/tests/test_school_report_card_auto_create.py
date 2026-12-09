@@ -17,7 +17,8 @@ class TestSchoolReportCardAutoCreate(
     score, that an enrollment without a homeroom gets none, that a live
     report card is not doubled, that an unchecked type creates nothing,
     that the cancel of the enrollment cancels the draft report card and
-    keeps the done one, and the open of several enrollments at once.
+    keeps the done one, the open of several enrollments at once, and
+    the school and grade filters of the report card type.
     """
 
     def test_report_card_auto_create(self):

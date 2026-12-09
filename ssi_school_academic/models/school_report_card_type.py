@@ -42,9 +42,35 @@ class SchoolReportCardType(models.Model):
         help=(
             "When checked, a draft report card of this type is created, "
             "with one line per subject of the grade and no score, for "
-            "every enrollment that has a homeroom when the enrollment is "
-            "opened. The draft report card is cancelled with the "
-            "enrollment. The scores stay empty until Compute Scores."
+            "every enrollment that has a homeroom and matches the "
+            "Applicable Schools and Applicable Grades (empty = all) when "
+            "the enrollment is opened. The draft report card is "
+            "cancelled with the enrollment. The scores stay empty until "
+            "Compute Scores."
+        ),
+    )
+    school_ids = fields.Many2many(
+        string="Applicable Schools",
+        comodel_name="school",
+        relation="rel_school_report_card_type_2_school",
+        column1="type_id",
+        column2="school_id",
+        help=(
+            "Schools whose enrollments get a draft report card of this "
+            "type. Leave empty to apply to all schools. Only used by the "
+            "automatic creation on enrollment open."
+        ),
+    )
+    grade_ids = fields.Many2many(
+        string="Applicable Grades",
+        comodel_name="school_grade",
+        relation="rel_school_report_card_type_2_grade",
+        column1="type_id",
+        column2="grade_id",
+        help=(
+            "Grades whose enrollments get a draft report card of this "
+            "type. Leave empty to apply to all grades. Only used by the "
+            "automatic creation on enrollment open."
         ),
     )
     assessment_mode = fields.Selection(

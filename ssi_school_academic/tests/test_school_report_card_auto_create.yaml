@@ -628,3 +628,292 @@ scenarios:
           - ["state", "=", "draft"]
         save_as: "cards"
         expect_count: 2
+
+  - name: "Report Card Auto Create - A type without filters creates a report card"
+    steps:
+      - step: "Create the report card type Open No Filter"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_open"
+        values:
+          name: "SRAC Open No Filter"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "One draft report card exists for the unfiltered type"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_open.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_open"
+        expect_count: 1
+
+  - name: "Report Card Auto Create - The school filter limits the enrollments"
+    steps:
+      - step: "Create the second school"
+        action: "create"
+        model: "school"
+        save_as: "school_2"
+        values:
+          name: "SRAC School 2"
+          code: "EVAL: 'SRACSC%d' % env['school'].search_count([])"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Create the report card type Other School"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_other"
+        values:
+          name: "SRAC Other School"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+          school_ids:
+            - - 6
+              - 0
+              - - "REC: school_2.id"
+
+      - step: "Create the report card type Same School"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_same"
+        values:
+          name: "SRAC Same School"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+          school_ids:
+            - - 6
+              - 0
+              - - "REC: school.id"
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No report card for the type of another school"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_other.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_other"
+        expect_count: 0
+
+      - step: "One report card for the type of the same school"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_same.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_same"
+        expect_count: 1
+
+  - name: "Report Card Auto Create - The grade filter limits the enrollments"
+    steps:
+      - step: "Create the second grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_2"
+        values:
+          name: "SRAC Grade 2"
+          code: "EVAL: 'SRACGR%d' % env['school_grade'].search_count([])"
+          type_id: "REC: grade_type.id"
+
+      - step: "Create the report card type Other Grade"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_other"
+        values:
+          name: "SRAC Other Grade"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_2.id"
+
+      - step: "Create the report card type Same Grade"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_same"
+        values:
+          name: "SRAC Same Grade"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade.id"
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No report card for the type of another grade"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_other.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_other"
+        expect_count: 0
+
+      - step: "One report card for the type of the same grade"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_same.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_same"
+        expect_count: 1
+
+  - name: "Report Card Auto Create - Both filters must match the enrollment"
+    steps:
+      - step: "Create the second grade"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_2"
+        values:
+          name: "SRAC Grade 2"
+          code: "EVAL: 'SRACGR%d' % env['school_grade'].search_count([])"
+          type_id: "REC: grade_type.id"
+
+      - step: "Create the report card type Mixed Filters"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_mixed"
+        values:
+          name: "SRAC Mixed Filters"
+          code: "EVAL: 'SRACRT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          average_weight: 100.0
+          average_component_ids:
+            - - 6
+              - 0
+              - - "REC: component.id"
+          auto_create_on_enrollment_open: true
+          school_ids:
+            - - 6
+              - 0
+              - - "REC: school.id"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_2.id"
+
+      - step: "Confirm the enrollment of student 1"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the enrollment of student 1, which opens it"
+        action: "call"
+        target: "enrollment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "No report card when the school matches but the grade does not"
+        action: "search"
+        model: "school_report_card"
+        domain:
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+          - ["type_id", "=", "REC: type_mixed.id"]
+          - ["state", "=", "draft"]
+        save_as: "card_type_mixed"
+        expect_count: 0

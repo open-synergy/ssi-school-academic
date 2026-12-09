@@ -115,6 +115,46 @@ odoo.define("ssi_school_academic.school_report_card_type_tour", function (requir
                         ".o_field_widget[name='auto_create_on_enrollment_open'] input",
                     run: "click",
                 },
+                {
+                    content: "Select the Applicable School",
+                    trigger: ".o_field_many2manytags[name='school_ids'] input",
+                    run: "text TOUR RCT School",
+                },
+                {
+                    content: "Pick the Applicable School from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR RCT School)",
+                    in_modal: false,
+                },
+                {
+                    // Gate: wait until the tag badge is rendered.
+                    content: "Applicable School tag is rendered",
+                    trigger:
+                        ".o_field_many2manytags[name='school_ids'] .o_badge_text:contains(TOUR RCT School)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                {
+                    content: "Select the Applicable Grade",
+                    trigger: ".o_field_many2manytags[name='grade_ids'] input",
+                    run: "text TOUR RCT Grade",
+                },
+                {
+                    content: "Pick the Applicable Grade from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR RCT Grade)",
+                    in_modal: false,
+                },
+                {
+                    // Gate: wait until the tag badge is rendered.
+                    content: "Applicable Grade tag is rendered",
+                    trigger:
+                        ".o_field_many2manytags[name='grade_ids'] .o_badge_text:contains(TOUR RCT Grade)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
 
                 // Flow 4 -- On the Calculation tab, set the average. The
                 // Calculation page is the first page of the notebook, so it is
