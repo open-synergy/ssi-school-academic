@@ -3460,15 +3460,44 @@ msgstr "Bobot, dalam persen, komponen terhadap nilai akhir."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__auto_create_on_enrollment_open
 msgid ""
-"When checked, a draft report card of this type is created, with one line per"
-" subject of the grade and no score, for every enrollment that has a homeroom"
-" when the enrollment is opened. The draft report card is cancelled with the "
+"When checked, a draft report card of this type is created, with one line per "
+"subject of the grade and no score, for every enrollment that has a homeroom "
+"and matches the Applicable Schools and Applicable Grades (empty = all) when "
+"the enrollment is opened. The draft report card is cancelled with the "
 "enrollment. The scores stay empty until Compute Scores."
 msgstr ""
 "Jika dicentang, raport draf jenis ini dibuat, dengan satu baris per mata "
 "pelajaran pada tingkat dan tanpa nilai, untuk setiap pendaftaran yang "
-"memiliki rombel saat pendaftaran dibuka. Raport draf dibatalkan bersama "
-"pendaftarannya. Nilai tetap kosong sampai Hitung Nilai dijalankan."
+"memiliki rombel dan sesuai dengan Sekolah yang Berlaku serta Tingkat yang "
+"Berlaku (kosong = semua) saat pendaftaran dibuka. Raport draf dibatalkan "
+"bersama pendaftarannya. Nilai tetap kosong sampai Hitung Nilai dijalankan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__school_ids
+msgid "Applicable Schools"
+msgstr "Sekolah yang Berlaku"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__grade_ids
+msgid ""
+"Grades whose enrollments get a draft report card of this type. Leave empty "
+"to apply to all grades. Only used by the automatic creation on enrollment "
+"open."
+msgstr ""
+"Tingkat yang pendaftarannya mendapat raport draf jenis ini. Kosongkan untuk "
+"berlaku bagi semua tingkat. Hanya dipakai pada pembuatan otomatis saat "
+"pendaftaran dibuka."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__school_ids
+msgid ""
+"Schools whose enrollments get a draft report card of this type. Leave empty "
+"to apply to all schools. Only used by the automatic creation on enrollment "
+"open."
+msgstr ""
+"Sekolah yang pendaftarannya mendapat raport draf jenis ini. Kosongkan untuk "
+"berlaku bagi semua sekolah. Hanya dipakai pada pembuatan otomatis saat "
+"pendaftaran dibuka."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
