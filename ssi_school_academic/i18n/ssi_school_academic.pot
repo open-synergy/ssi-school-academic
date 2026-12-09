@@ -1267,9 +1267,15 @@ msgid "Applicability"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__grade_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__grade_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__grade_ids
 msgid "Applicable Grades"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__school_ids
+msgid "Applicable Schools"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2808,6 +2814,14 @@ msgstr ""
 msgid ""
 "Grades this subject is taught on. A minimum score can only be set for one of"
 " these grades."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__grade_ids
+msgid ""
+"Grades whose enrollments get a draft report card of this type. Leave empty "
+"to apply to all grades. Only used by the automatic creation on enrollment "
+"open."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4886,6 +4900,14 @@ msgid "School the curriculum is run in."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__school_ids
+msgid ""
+"Schools whose enrollments get a draft report card of this type. Leave empty "
+"to apply to all schools. Only used by the automatic creation on enrollment "
+"open."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__score
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line_score__score
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__score
@@ -6200,7 +6222,8 @@ msgstr ""
 msgid ""
 "When checked, a draft report card of this type is created, with one line per"
 " subject of the grade and no score, for every enrollment that has a homeroom"
-" when the enrollment is opened. The draft report card is cancelled with the "
+" and matches the Applicable Schools and Applicable Grades (empty = all) when"
+" the enrollment is opened. The draft report card is cancelled with the "
 "enrollment. The scores stay empty until Compute Scores."
 msgstr ""
 
