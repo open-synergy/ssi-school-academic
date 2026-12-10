@@ -426,16 +426,16 @@ odoo.define("ssi_school_academic.school_report_card_tour", function (require) {
             // Flow 2 -- Open the record to fill.
             openRecord("TOUR SRC Type PHOTO"),
             [
-                // Flow 3 -- Open the Subjects tab.
+                // Flow 3 -- Open the Co-Curricular tab.
                 {
-                    content: "Open the Subjects tab",
-                    trigger: ".o_notebook .nav-link:contains(Subjects)",
+                    content: "Open the Co-Curricular tab",
+                    trigger: ".o_notebook .nav-link:contains(Co-Curricular)",
                 },
                 // Flow 4 -- Click the Activity Photos button of the line.
                 {
                     content: "Click the Activity Photos button of the line",
                     trigger:
-                        ".o_field_one2many[name='line_ids'] .o_data_row:contains(TOUR SRC Subject) button[name='action_open_activity_photos']",
+                        ".o_field_one2many[name='co_curricular_ids'] .o_data_row:contains(TOUR SRC Theme) button[name='action_open_activity_photos']",
                 },
                 // Flow 5 -- Add a line, click Create and fill in the line. The
                 // Photo upload is a file chooser that a tour cannot drive, so

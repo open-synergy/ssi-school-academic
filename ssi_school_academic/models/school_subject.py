@@ -54,10 +54,10 @@ class SchoolSubject(models.Model):
         default=False,
         help=(
             "Tick it to let the subject teacher choose the predicate and "
-            "write the description directly on the report card line, "
-            "without a score sheet. No score sheet is created for such a "
-            "subject, and Compute Scores and Refill Learning Objective "
-            "keep what the teacher entered."
+            "write the description of each student directly on the "
+            "student row of the score sheet, without score lines. The "
+            "report card copies them when Compute Scores runs, and "
+            "Refill Learning Objective keeps them."
         ),
     )
     predicate_id = fields.Many2one(

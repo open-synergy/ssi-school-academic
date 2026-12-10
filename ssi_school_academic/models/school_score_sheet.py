@@ -27,6 +27,10 @@ class SchoolScoreSheet(models.Model):
     are open.
     The scores are entered in a student by component grid, which asks
     this model for its calculated columns and for the minimum score.
+    The sheet also has one student row per enrollment, for every
+    subject: the activity photos and, for a subject that is entered
+    directly, the predicate and the description. The report card copies
+    them when its scores are computed.
     """
 
     _name = "school_score_sheet"
@@ -257,6 +261,37 @@ class SchoolScoreSheet(models.Model):
             ],
         },
         help="Score lines, one per enrollment and per score component.",
+    )
+    is_direct_input = fields.Boolean(
+        string="Direct Input",
+        related="subject_id.direct_input",
+        readonly=True,
+        help="Ticked when the subject is entered directly: the sheet "
+        "has no score lines, and the teacher chooses the predicate and "
+        "writes the description of each student instead.",
+    )
+    student_line_ids = fields.One2many(
+        string="Students",
+        comodel_name="school_score_sheet_student",
+        inverse_name="sheet_id",
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        help="One row per student of the class, for every subject: the "
+        "activity photos with a caption each and, for a subject that is "
+        "entered directly, the predicate and the description.",
+    )
+    photo_slot_count = fields.Integer(
+        string="Activity Photo Slots",
+        compute="_compute_photo_slot_count",
+        store=False,
+        compute_sudo=True,
+        help="Number of activity photos a student row may hold. It is "
+        "the highest slot count of the active report card types that "
+        "apply to the grade of the sheet. 0 means no photos.",
     )
     component_ids = fields.One2many(
         string="Components",
@@ -564,6 +599,17 @@ Solution: Search with the operator in, =, not in or !=
             result = lines
         self.teaching_assignment_line_id = result
 
+    @api.depends("grade_id")
+    def _compute_photo_slot_count(self):
+        """Compute the activity photo slots of the sheet.
+
+        Asks the report card type for the slots of the grade of the
+        sheet, so the limit follows the type configuration.
+        """
+        type_model = self.env["school_report_card_type"]
+        for record in self:
+            record.photo_slot_count = type_model._get_photo_slot_count(record.grade_id)
+
     @api.depends(
         "subject_id",
         "grade_id",
@@ -664,7 +710,9 @@ Solution: Open the existing score sheet, or cancel it before creating a new one
 
         Replaces every line of the sheet with one line per open
         enrollment and per active score component, and adds a column
-        record for each score component that has none yet. It is
+        record for each score component that has none yet. A subject
+        that is entered directly gets no score line. Every open
+        enrollment also gets a student row when it has none. It is
         refused while a column is locked. The button is shown
         according to the ``generate_lines_ok`` policy.
 
@@ -716,12 +764,38 @@ Solution: Unlock every column before generating the lines
         components = self.env["school_score_component"].search(
             self._get_component_domain(), order="sequence, id"
         )
+        if self.is_direct_input:
+            components = components.browse()
         values = []
         for enrollment in enrollments:
             for component in components:
                 values.append(self._prepare_line_values(enrollment, component))
         self.env["school_score_sheet_line"].create(values)
         self._upsert_component_records()
+        self._upsert_student_lines()
+
+    def _upsert_student_lines(self):
+        """Add the student rows of the enrollments that have none.
+
+        A row is added for each enrollment taken by
+        ``_get_enrollment_domain`` that has no row on the sheet yet.
+        The rows that exist are kept as they are, with their photos,
+        predicate and description, so generating the lines again never
+        removes what the teacher entered.
+
+        :return: nothing
+        """
+        for record in self:
+            enrollments = self.env["school_enrollment"].search(
+                record._get_enrollment_domain()
+            )
+            existing = record.student_line_ids.mapped("enrollment_id")
+            self.env["school_score_sheet_student"].create(
+                [
+                    {"sheet_id": record.id, "enrollment_id": enrollment.id}
+                    for enrollment in enrollments - existing
+                ]
+            )
 
     def _upsert_component_records(self):
         """Add a column record for each component that has lines.

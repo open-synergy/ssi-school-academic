@@ -109,6 +109,7 @@
         "views/school_report_card_type.xml",
         "views/school_score_predicate.xml",
         "views/school_score_sheet.xml",
+        "views/school_score_sheet_student.xml",
         "views/school_report_card.xml",
         "views/school_report_card_main_subject.xml",
         "views/school.xml",

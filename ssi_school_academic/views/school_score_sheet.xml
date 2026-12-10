@@ -106,7 +106,13 @@
                 <field name="teacher_id" />
             </xpath>
             <xpath expr="//page[1]" position="before">
-                <page name="score" string="Scores">
+                <page
+                        name="score"
+                        string="Scores"
+                        attrs="{'invisible': [('is_direct_input', '=', True)]}"
+                    >
+                    <field name="is_direct_input" invisible="1" />
+                    <field name="photo_slot_count" invisible="1" />
                     <field name="minimum_score" invisible="1" />
                     <field name="line_ids" colspan="4" nolabel="1" widget="score_grid">
                         <tree editable="bottom">
@@ -145,7 +151,11 @@
                 </page>
             </xpath>
             <xpath expr="//page[@name='score']" position="after">
-                <page name="column" string="Columns">
+                <page
+                        name="column"
+                        string="Columns"
+                        attrs="{'invisible': [('is_direct_input', '=', True)]}"
+                    >
                     <field name="column_ids" colspan="4" nolabel="1">
                         <tree create="0" delete="0" editable="bottom">
                             <field name="component_id" />
@@ -173,7 +183,11 @@
                         </form>
                     </field>
                 </page>
-                <page name="objective" string="Learning Objectives">
+                <page
+                        name="objective"
+                        string="Learning Objectives"
+                        attrs="{'invisible': [('is_direct_input', '=', True)]}"
+                    >
                     <field name="component_ids" colspan="4" nolabel="1">
                         <tree editable="bottom" create="0">
                             <field name="component_id" />
@@ -192,6 +206,77 @@
                                         domain="[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id)]"
                                     />
                             </group>
+                        </form>
+                    </field>
+                </page>
+                <page
+                        name="student"
+                        string="Students"
+                        attrs="{'invisible': [('is_direct_input', '=', False), ('photo_slot_count', '=', 0)]}"
+                    >
+                    <field name="student_line_ids" colspan="4" nolabel="1">
+                        <tree create="0" delete="0">
+                            <field name="is_direct_input" invisible="1" />
+                            <field name="student_id" />
+                            <field
+                                    name="predicate_line_id"
+                                    attrs="{'column_invisible': [('parent.is_direct_input', '=', False)]}"
+                                />
+                            <field
+                                    name="description"
+                                    attrs="{'column_invisible': [('parent.is_direct_input', '=', False)]}"
+                                />
+                            <field
+                                    name="photo_count"
+                                    attrs="{'column_invisible': [('parent.photo_slot_count', '=', 0)]}"
+                                />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="enrollment_id" readonly="1" />
+                                <field name="student_id" />
+                                <field name="is_direct_input" invisible="1" />
+                                <field
+                                        name="allowed_predicate_line_ids"
+                                        invisible="1"
+                                    />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('id', 'in', allowed_predicate_line_ids)]"
+                                        attrs="{'invisible': [('is_direct_input', '=', False)]}"
+                                    />
+                                <field
+                                        name="description"
+                                        attrs="{'invisible': [('is_direct_input', '=', False)]}"
+                                    />
+                            </group>
+                            <field
+                                    name="photo_attachment_ids"
+                                    nolabel="1"
+                                    context="{'default_res_model': 'school_score_sheet_student'}"
+                                    attrs="{'invisible': [('parent.photo_slot_count', '=', 0)]}"
+                                >
+                                <tree>
+                                    <field
+                                            name="datas"
+                                            widget="image"
+                                            options="{'size': [60, 60]}"
+                                        />
+                                    <field name="name" />
+                                    <field name="description" string="Caption" />
+                                </tree>
+                                <form>
+                                    <group name="photo_attachment_group_1">
+                                        <field
+                                                name="datas"
+                                                widget="image"
+                                                filename="name"
+                                            />
+                                        <field name="name" />
+                                        <field name="description" string="Caption" />
+                                    </group>
+                                </form>
+                            </field>
                         </form>
                     </field>
                 </page>

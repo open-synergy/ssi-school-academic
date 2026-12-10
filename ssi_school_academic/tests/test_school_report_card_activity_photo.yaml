@@ -341,15 +341,39 @@ scenarios:
           name: "photo_2.png"
           description: "Second caption"
           datas: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
-      - step: "Write two photos on the subject line"
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Create the student row of the first student on the sheet"
+        action: "create"
+        model: "school_score_sheet_student"
+        save_as: "student_row"
+        values:
+          sheet_id: "REC: sheet.id"
+          enrollment_id: "REC: enrollment_1.id"
+      - step: "Write two photos on the student row of the sheet"
         action: "write"
-        target: "line"
+        target: "student_row"
         values:
           photo_attachment_ids:
-            - - 6
+            - - 0
               - 0
-              - - "REC: photo_1.id"
-                - "REC: photo_2.id"
+              - name: "photo_1.png"
+                description: "First caption"
+                res_model: "school_score_sheet_student"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                description: "Second caption"
+                res_model: "school_score_sheet_student"
       - step: "Write two photos on the co-curricular line"
         action: "write"
         target: "co_line"
@@ -359,12 +383,18 @@ scenarios:
               - 0
               - - "REC: photo_1.id"
                 - "REC: photo_2.id"
-      - step: "Assert the photos and the related options of the card"
+      - step: "Compute the scores, which copies the photos to the lines"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "Assert the copied photos and the related options of the card"
         action: "assert"
         target: "line"
         asserts:
           photo_attachment_ids:
-            type: "m2m"
+            type: "o2m"
             check: "count"
             expected_count: 2
           printable_photo_attachment_ids:
@@ -456,11 +486,18 @@ scenarios:
           message_contains: "exceed the activity photo slots"
         values:
           photo_attachment_ids:
-            - - 6
+            - - 0
               - 0
-              - - "REC: photo_1.id"
-                - "REC: photo_2.id"
-                - "REC: photo_3.id"
+              - name: "photo_1.png"
+                res_model: "school_report_card_line"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                res_model: "school_report_card_line"
+            - - 0
+              - 0
+              - name: "photo_3.png"
+                res_model: "school_report_card_line"
       - step: "Reject three photos on the co-curricular line"
         action: "write"
         target: "co_line"
@@ -505,29 +542,21 @@ scenarios:
         values:
           report_card_id: "REC: card.id"
           subject_id: "REC: subject.id"
-      - step: "Create the first photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_1"
-        values:
-          name: "photo_1.png"
-          description: "First caption"
-      - step: "Create the second photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_2"
-        values:
-          name: "photo_2.png"
-          description: "Second caption"
       - step: "Write two photos on the subject line"
         action: "write"
         target: "line"
         values:
           photo_attachment_ids:
-            - - 6
+            - - 0
               - 0
-              - - "REC: photo_1.id"
-                - "REC: photo_2.id"
+              - name: "photo_1.png"
+                description: "First caption"
+                res_model: "school_report_card_line"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                description: "Second caption"
+                res_model: "school_report_card_line"
       - step: "Assert both photos are printable"
         action: "assert"
         target: "line"

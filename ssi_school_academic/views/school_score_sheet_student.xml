@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_score_sheet_student_view_form" model="ir.ui.view">
+    <field name="name">school_score_sheet_student - form</field>
+    <field name="model">school_score_sheet_student</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="student_group_1" col="2">
+                <field name="enrollment_id" />
+                <field name="student_id" />
+                <field name="is_direct_input" invisible="1" />
+                <field name="allowed_predicate_line_ids" invisible="1" />
+                <field
+                        name="predicate_line_id"
+                        domain="[('id', 'in', allowed_predicate_line_ids)]"
+                        attrs="{'invisible': [('is_direct_input', '=', False)]}"
+                    />
+                <field
+                        name="description"
+                        attrs="{'invisible': [('is_direct_input', '=', False)]}"
+                    />
+                <field name="photo_count" />
+            </group>
+        </form>
+    </field>
+</record>
+</odoo>
