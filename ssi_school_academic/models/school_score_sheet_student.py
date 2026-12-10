@@ -84,6 +84,7 @@ class SchoolScoreSheetStudent(models.Model):
         comodel_name="ir.attachment",
         inverse_name="res_id",
         domain=[("res_model", "=", "school_score_sheet_student")],
+        context={"default_res_model": "school_score_sheet_student"},
         help="Activity photos of the student. The caption of a photo "
         "is the description of its attachment. The number of photos "
         "is limited by the activity photo slots of the sheet.",

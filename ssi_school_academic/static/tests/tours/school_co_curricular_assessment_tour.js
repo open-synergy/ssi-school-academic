@@ -574,6 +574,15 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
                         // Assertion only; do not trigger the default click.
                     },
                 },
+                // Post-Condition -- the photo is kept on the student row.
+                {
+                    content: "The student row counts the photo",
+                    trigger:
+                        ".o_field_one2many[name='student_ids'] .o_data_row:contains(TOUR SCA Student) .o_list_number:contains(1)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
             ]
         )
     );

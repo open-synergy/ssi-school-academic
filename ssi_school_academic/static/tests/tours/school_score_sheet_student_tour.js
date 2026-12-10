@@ -222,7 +222,18 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
                 },
             ],
             // Flow 9 -- Click Save.
-            saveSheet()
+            saveSheet(),
+            [
+                // Post-Condition -- the photo is kept on the student row.
+                {
+                    content: "The student row counts the photo",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOUR SSD Student) .o_list_number:contains(1)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
         )
     );
 });

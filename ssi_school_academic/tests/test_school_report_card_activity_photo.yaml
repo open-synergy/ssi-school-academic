@@ -524,3 +524,200 @@ scenarios:
             type: "m2m"
             check: "count"
             expected_count: 0
+
+  - name: "School Report Card - Photos added without a model are bound to the row"
+    steps:
+      - step: "Create the subject of the sheet, taught in the grade"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_a"
+        values:
+          name: "SRC Photo Subject subject_a"
+          code: "EVAL: 'SRPPA%d' % env['school_subject'].search_count([])"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade.id"
+          minimum_score_ids:
+            - - 0
+              - 0
+              - grade_id: "REC: grade.id"
+                minimum_score: 70.0
+      - step: "Create the narrative type with two photo slots"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "photo_type"
+        values:
+          name: "SRP Narrative Type"
+          code: "EVAL: 'SRPNT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+          photo_slot_count: 2
+      - step: "Create the report card of the first student"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: photo_type.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+      - step: "Create the subject line"
+        action: "create"
+        model: "school_report_card_line"
+        save_as: "line"
+        values:
+          report_card_id: "REC: card.id"
+          subject_id: "REC: subject_a.id"
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject_a.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Create the student row of the first student on the sheet"
+        action: "create"
+        model: "school_score_sheet_student"
+        save_as: "student_row"
+        values:
+          sheet_id: "REC: sheet.id"
+          enrollment_id: "REC: enrollment_1.id"
+      - step: "Write two photos through the sheet, as the client does, without a model"
+        action: "write"
+        target: "sheet"
+        values:
+          student_line_ids:
+            - - 1
+              - "EVAL: registry['student_row'].id"
+              - photo_attachment_ids:
+                  - - 0
+                    - 0
+                    - name: "photo_1.png"
+                      description: "First caption"
+                  - - 0
+                    - 0
+                    - name: "photo_2.png"
+                      description: "Second caption"
+      - step: "The row counts both photos"
+        action: "assert"
+        target: "student_row"
+        asserts:
+          photo_count:
+            type: "value"
+            expected: 2
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "The photos are bound to the row"
+        action: "search"
+        model: "ir.attachment"
+        domain:
+          - ["res_model", "=", "school_score_sheet_student"]
+          - ["res_id", "=", "REC: student_row.id"]
+        save_as: "bound_photos"
+        expect_count: 2
+      - step: "A third photo above the two slots is rejected"
+        action: "write"
+        target: "sheet"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "exceed the activity photo slots"
+        values:
+          student_line_ids:
+            - - 1
+              - "EVAL: registry['student_row'].id"
+              - photo_attachment_ids:
+                  - - 0
+                    - 0
+                    - name: "photo_3.png"
+      - step: "Compute the scores, which copies the photos to the lines"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The line of the report card got both photos"
+        action: "assert"
+        target: "line"
+        asserts:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "School Report Card - A photo with an explicit model keeps that model"
+    steps:
+      - step: "Create the narrative type with two photo slots"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "photo_type"
+        values:
+          name: "SRP Narrative Type"
+          code: "EVAL: 'SRPNT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+          photo_slot_count: 2
+      - step: "Create the subject of the sheet, taught in the grade"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_b"
+        values:
+          name: "SRC Photo Subject subject_b"
+          code: "EVAL: 'SRPPB%d' % env['school_subject'].search_count([])"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade.id"
+          minimum_score_ids:
+            - - 0
+              - 0
+              - grade_id: "REC: grade.id"
+                minimum_score: 70.0
+      - step: "Create the score sheet of the subject"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject_b.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Create the student row of the first student on the sheet"
+        action: "create"
+        model: "school_score_sheet_student"
+        save_as: "student_row"
+        values:
+          sheet_id: "REC: sheet.id"
+          enrollment_id: "REC: enrollment_1.id"
+      - step: "Write a photo with another model through the sheet"
+        action: "write"
+        target: "sheet"
+        values:
+          student_line_ids:
+            - - 1
+              - "EVAL: registry['student_row'].id"
+              - photo_attachment_ids:
+                  - - 0
+                    - 0
+                    - name: "photo_other.png"
+                      res_model: "res.partner"
+      - step: "The explicit model is kept"
+        action: "search"
+        model: "ir.attachment"
+        domain:
+          - ["name", "=", "photo_other.png"]
+          - ["res_model", "=", "res.partner"]
+          - ["res_id", "=", "REC: student_row.id"]
+        save_as: "other_photo"
+        expect_count: 1
