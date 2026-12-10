@@ -1119,3 +1119,141 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 1
+
+  - name:
+      "Report Card Co-Curricular Auto - Photos added without a model are bound to the
+      row and copied"
+    steps:
+      - step: "Give the mid-term report card type two photo slots"
+        action: "write"
+        target: "mid_type"
+        values:
+          photo_slot_count: 2
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the lines, which adds the student rows"
+        action: "call"
+        target: "assessment"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Get the student row of student 1"
+        action: "search"
+        model: "school_co_curricular_assessment_student"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step:
+          "Write two photos through the assessment, as the client does, without a model"
+        action: "write"
+        target: "assessment"
+        values:
+          student_ids:
+            - - 1
+              - "EVAL: registry['row_1'].id"
+              - photo_attachment_ids:
+                  - - 0
+                    - 0
+                    - name: "photo_a.png"
+                      description: "Caption A"
+                  - - 0
+                    - 0
+                    - name: "photo_b.png"
+                      description: "Caption B"
+      - step: "The row counts both photos"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          photo_count:
+            type: "value"
+            expected: 2
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "The photos are bound to the row"
+        action: "search"
+        model: "ir.attachment"
+        domain:
+          - ["res_model", "=", "school_co_curricular_assessment_student"]
+          - ["res_id", "=", "REC: row_1.id"]
+        save_as: "bound_photos"
+        expect_count: 2
+      - step: "A third photo above the two slots is rejected"
+        action: "write"
+        target: "assessment"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "exceed the activity photo slots"
+        values:
+          student_ids:
+            - - 1
+              - "EVAL: registry['row_1'].id"
+              - photo_attachment_ids:
+                  - - 0
+                    - 0
+                    - name: "photo_c.png"
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve the assessment, which finishes it"
+        action: "call"
+        target: "assessment"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Create the draft mid-term report card of student 1"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card_1"
+        values:
+          enrollment_id: "REC: enrollment_1.id"
+          type_id: "REC: mid_type.id"
+          user_id: "REF: base.user_admin"
+      - step: "Compute the scores, which writes the line of the assessment"
+        action: "call"
+        target: "card_1"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Get the line of the assessment"
+        action: "search"
+        model: "school_report_card_co_curricular"
+        domain:
+          - ["report_card_id", "=", "REC: card_1.id"]
+          - ["assessment_id", "=", "REC: assessment.id"]
+        save_as: "line_1"
+        expect_count: 1
+      - step: "Both photos of the row are copied to the line"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
