@@ -99,6 +99,11 @@ setup:
         code: "EVAL: 'SSCSST%d' % env['school_curriculum_standard'].search_count([])"
         effective_weeks: 36
 
+    - step: "Get the category Mandatory"
+      action: "ref"
+      xml_id: "ssi_school_academic.school_subject_category_mandatory"
+      save_as: "cat_mandatory"
+
     - step: "Create the standard line of subject A in grade 1"
       action: "create"
       model: "school_curriculum_standard_line"
@@ -107,7 +112,7 @@ setup:
         standard_id: "REC: std.id"
         subject_id: "REC: subject_a.id"
         grade_id: "REC: grade_1.id"
-        category: "mandatory"
+        category_id: "REC: cat_mandatory.id"
         intracurricular_yearly_hours: 108
         co_curricular_yearly_hours: 36
 
@@ -532,9 +537,9 @@ scenarios:
           co_curricular_yearly_hours:
             type: "value"
             expected: 36
-          category:
-            type: "value"
-            expected: "mandatory"
+          category_id:
+            type: "m2o"
+            expected: "REC: cat_mandatory"
           minutes_per_hour:
             type: "value"
             expected: 45

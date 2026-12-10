@@ -201,9 +201,18 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
                     in_modal: false,
                 },
                 {
-                    content: "Select the Category",
-                    trigger: ".o_selected_row select.o_field_widget[name='category']",
+                    content: "Fill in the Category",
+                    trigger:
+                        ".o_selected_row .o_field_many2one[name='category_id'] input",
                     run: "text Mandatory",
+                },
+                {
+                    // "Mandatory Service" also matches; "Mandatory" has the
+                    // lower sequence and is listed first.
+                    content: "Pick the Category from the dropdown",
+                    trigger:
+                        ".ui-autocomplete:visible .ui-menu-item a:contains(Mandatory):first",
+                    in_modal: false,
                 },
                 {
                     content: "Fill in the Intracurricular Yearly Hours",

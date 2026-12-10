@@ -275,7 +275,7 @@ class SchoolCurriculum(models.Model):
             "curriculum_id": self.id,
             "subject_id": standard_line.subject_id.id,
             "grade_id": standard_line.grade_id.id,
-            "category": standard_line.category,
+            "category_id": standard_line.category_id.id,
             "intracurricular_yearly_hours": (
                 standard_line.intracurricular_yearly_hours
             ),

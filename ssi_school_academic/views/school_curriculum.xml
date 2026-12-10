@@ -86,7 +86,7 @@
                         <tree editable="bottom">
                             <field name="subject_id" options="{'no_create': True}" />
                             <field name="grade_id" options="{'no_create': True}" />
-                            <field name="category" />
+                            <field name="category_id" options="{'no_create': True}" />
                             <field name="intracurricular_yearly_hours" />
                             <field name="co_curricular_yearly_hours" />
                             <field
@@ -131,7 +131,10 @@
                             <group name="line_group_1">
                                 <field name="subject_id" />
                                 <field name="grade_id" />
-                                <field name="category" />
+                                <field
+                                        name="category_id"
+                                        options="{'no_create': True}"
+                                    />
                                 <field name="intracurricular_yearly_hours" />
                                 <field name="co_curricular_yearly_hours" />
                                 <field name="standard_intracurricular_yearly_hours" />

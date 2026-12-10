@@ -1,0 +1,238 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create a user without the Subject Category group"
+      action: "create"
+      model: "res.users"
+      save_as: "plain_user"
+      values:
+        name: "SSC Plain User"
+        login: "EVAL: 'ssc_plain_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+
+scenarios:
+  - name: "Subject Category - The five categories shipped with the module"
+    steps:
+      - step: "Get the category mandatory"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_mandatory"
+        save_as: "cat_mandatory"
+
+      - step: "The category mandatory has its name, code and sequence"
+        action: "assert"
+        target: "cat_mandatory"
+        asserts:
+          name:
+            type: "value"
+            expected: "Mandatory"
+          code:
+            type: "value"
+            expected: "MANDATORY"
+          sequence:
+            type: "value"
+            expected: 10
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Get the category arts"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_arts"
+        save_as: "cat_arts"
+
+      - step: "The category arts has its name, code and sequence"
+        action: "assert"
+        target: "cat_arts"
+        asserts:
+          name:
+            type: "value"
+            expected: "Arts"
+          code:
+            type: "value"
+            expected: "ARTS"
+          sequence:
+            type: "value"
+            expected: 20
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Get the category local_content"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_local_content"
+        save_as: "cat_local_content"
+
+      - step: "The category local_content has its name, code and sequence"
+        action: "assert"
+        target: "cat_local_content"
+        asserts:
+          name:
+            type: "value"
+            expected: "Local Content"
+          code:
+            type: "value"
+            expected: "LOCAL_CONTENT"
+          sequence:
+            type: "value"
+            expected: 30
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Get the category elective"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_elective"
+        save_as: "cat_elective"
+
+      - step: "The category elective has its name, code and sequence"
+        action: "assert"
+        target: "cat_elective"
+        asserts:
+          name:
+            type: "value"
+            expected: "Elective"
+          code:
+            type: "value"
+            expected: "ELECTIVE"
+          sequence:
+            type: "value"
+            expected: 40
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Get the category mandatory_service"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_mandatory_service"
+        save_as: "cat_mandatory_service"
+
+      - step: "The category mandatory_service has its name, code and sequence"
+        action: "assert"
+        target: "cat_mandatory_service"
+        asserts:
+          name:
+            type: "value"
+            expected: "Mandatory Service"
+          code:
+            type: "value"
+            expected: "MANDATORY_SERVICE"
+          sequence:
+            type: "value"
+            expected: 50
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Exactly the five categories are listed in the order of the sequence"
+        action: "search"
+        model: "school_subject_category"
+        domain:
+          - [
+              "code",
+              "in",
+              ["MANDATORY", "ARTS", "LOCAL_CONTENT", "ELECTIVE", "MANDATORY_SERVICE"],
+            ]
+        order: "sequence, id"
+        save_as: "shipped"
+        expect_count: 5
+
+  - name: "Subject Category - A school adds, changes and archives its own category"
+    steps:
+      - step: "Create a category without a sequence"
+        action: "create"
+        model: "school_subject_category"
+        save_as: "own"
+        values:
+          name: "SSC Own Category"
+          code: "SSC OWN"
+
+      - step: "The sequence defaults to 10 and the category is active"
+        action: "assert"
+        target: "own"
+        asserts:
+          sequence:
+            type: "value"
+            expected: 10
+          active:
+            type: "value"
+            expected: true
+
+      - step: "Change the name and the sequence"
+        action: "write"
+        target: "own"
+        values:
+          name: "SSC Own Category Changed"
+          sequence: 95
+
+      - step: "The category has the new name and sequence"
+        action: "assert"
+        target: "own"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSC Own Category Changed"
+          sequence:
+            type: "value"
+            expected: 95
+
+      - step: "The category is found by the default search"
+        action: "search"
+        model: "school_subject_category"
+        domain:
+          - ["code", "=", "SSC OWN"]
+        save_as: "found_active"
+        expect_count: 1
+
+      - step: "Archive the category"
+        action: "write"
+        target: "own"
+        values:
+          active: false
+
+      - step: "The archived category is not found by the default search"
+        action: "search"
+        model: "school_subject_category"
+        domain:
+          - ["code", "=", "SSC OWN"]
+        save_as: "found_archived"
+        expect_count: 0
+
+  - name: "Subject Category - A user without the group only reads"
+    steps:
+      - step: "The user without the group cannot create a category"
+        action: "create"
+        model: "school_subject_category"
+        as_user: "plain_user"
+        values:
+          name: "SSC Denied"
+          code: "SSC DENIED"
+        expect_error:
+          type: "AccessError"
+
+      - step: "Get the category arts"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_arts"
+        save_as: "cat_arts"
+
+      - step: "The user without the group cannot change a category"
+        action: "write"
+        target: "cat_arts"
+        as_user: "plain_user"
+        values:
+          name: "SSC Denied Change"
+        expect_error:
+          type: "AccessError"
+
+      - step: "The user without the group can read the category"
+        action: "assert"
+        target: "cat_arts"
+        as_user: "plain_user"
+        asserts:
+          name:
+            type: "value"
+            expected: "Arts"

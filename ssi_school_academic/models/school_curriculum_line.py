@@ -47,15 +47,10 @@ class SchoolCurriculumLine(models.Model):
         help="Grade the subject is taught in. It must be one of the "
         "applicable grades of the subject.",
     )
-    category = fields.Selection(
+    category_id = fields.Many2one(
         string="Category",
-        selection=[
-            ("mandatory", "Mandatory"),
-            ("arts", "Arts"),
-            ("local_content", "Local Content"),
-            ("elective", "Elective"),
-            ("mandatory_service", "Mandatory Service"),
-        ],
+        comodel_name="school_subject_category",
+        ondelete="restrict",
         help="Curriculum category of the subject in this curriculum. "
         "It is independent of the subject group of the subject.",
     )
@@ -340,7 +335,7 @@ class SchoolCurriculumLine(models.Model):
         :raises ValidationError: when an editable field is written on
             a line of a curriculum that is not draft.
         """
-        editable = ["curriculum_id", "subject_id", "grade_id", "category"]
+        editable = ["curriculum_id", "subject_id", "grade_id", "category_id"]
         editable += ["intracurricular_yearly_hours", "co_curricular_yearly_hours"]
         editable += ["minutes_per_hour", "total_class"]
         if any(field in vals for field in editable):
