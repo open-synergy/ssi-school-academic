@@ -43,15 +43,10 @@ class SchoolCurriculumStandardLine(models.Model):
         help="Grade the subject is prescribed for. It must be one of "
         "the applicable grades of the subject.",
     )
-    category = fields.Selection(
+    category_id = fields.Many2one(
         string="Category",
-        selection=[
-            ("mandatory", "Mandatory"),
-            ("arts", "Arts"),
-            ("local_content", "Local Content"),
-            ("elective", "Elective"),
-            ("mandatory_service", "Mandatory Service"),
-        ],
+        comodel_name="school_subject_category",
+        ondelete="restrict",
         help="Curriculum category of the subject in the standard. It "
         "is copied to the curriculum line when the line is filled "
         "from the standard.",

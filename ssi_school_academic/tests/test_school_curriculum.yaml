@@ -283,6 +283,11 @@ scenarios:
           effective_end: 2027-06-30
           user_id: "REF: base.user_admin"
 
+      - step: "Get the category Mandatory"
+        action: "ref"
+        xml_id: "ssi_school_academic.school_subject_category_mandatory"
+        save_as: "cat_mandatory"
+
       - step: "Line A: intra 108, co-curricular 36 yearly hours, 3 classes"
         action: "create"
         model: "school_curriculum_line"
@@ -291,7 +296,7 @@ scenarios:
           curriculum_id: "REC: curriculum.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_1.id"
-          category: "mandatory"
+          category_id: "REC: cat_mandatory.id"
           intracurricular_yearly_hours: 108
           co_curricular_yearly_hours: 36
           total_class: 3
@@ -335,9 +340,9 @@ scenarios:
           total_time:
             type: "value"
             expected: 12
-          category:
-            type: "value"
-            expected: "mandatory"
+          category_id:
+            type: "m2o"
+            expected: "REC: cat_mandatory"
 
       - step: "90 over 36 weeks is 2.5 and is rounded half-up to 3"
         action: "assert"

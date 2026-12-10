@@ -96,7 +96,7 @@ class TestSchoolCurriculumMigration(YamlTransactionCase):
         return script
 
     def _plant_old_columns(self):
-        """Drop the yearly columns and set the old weekly hours.
+        """Drop the yearly columns, add the old category and set the hours.
 
         :return: None
         """
@@ -106,6 +106,11 @@ class TestSchoolCurriculumMigration(YamlTransactionCase):
             "ALTER TABLE school_curriculum_line "
             "DROP COLUMN intracurricular_yearly_hours, "
             "DROP COLUMN co_curricular_yearly_hours"
+        )
+        # The old selection column no longer exists on a new database.
+        cr.execute(
+            "ALTER TABLE school_curriculum_line "
+            "ADD COLUMN IF NOT EXISTS category varchar"
         )
         cr.execute(
             "UPDATE school_curriculum_line "

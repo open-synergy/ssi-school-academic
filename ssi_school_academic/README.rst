@@ -91,6 +91,9 @@ Work Instruction
 * `Edit Subject <docs/school_subject/02-edit.html>`_
 * `Archive Subject <docs/school_subject/03-archive.html>`_
 * `Set Subject Report Card Entry <docs/school_subject/04-set-direct-input.html>`_
+* `Create Subject Category <docs/school_subject_category/01-create.html>`_
+* `Edit Subject Category <docs/school_subject_category/02-edit.html>`_
+* `Archive Subject Category <docs/school_subject_category/03-archive.html>`_
 * `Create Curriculum Standard <docs/school_curriculum_standard/01-create.html>`_
 * `Edit Curriculum Standard <docs/school_curriculum_standard/02-edit.html>`_
 * `Archive Curriculum Standard <docs/school_curriculum_standard/03-archive.html>`_
@@ -264,13 +267,19 @@ Usage
 * A **Curriculum** keeps one **Effective Weeks** value in its header (36 by default).
   A grade that runs another number of weeks, for example 32 for the final grade, uses
   a separate curriculum. Each line holds the **Intracurricular Yearly Hours** and the
-  **Co-Curricular Yearly Hours** (JP per year), a **Category** of the curriculum and
-  the **Minutes per Hour**. The weekly hours of each part are the yearly hours divided
+  **Co-Curricular Yearly Hours** (JP per year), a **Category** chosen from
+  the **Subject Categories** and the **Minutes per Hour**. The weekly hours of each part are the yearly hours divided
   by the effective weeks, rounded half-up to a whole number (2.5 becomes 3), and the
   **Weekly Hours** of the line is the sum of the two rounded parts. The **Minutes per
   Hour** is copied from the **Minutes per Hour** of the grade when the grade is chosen
   on the line; it is read-only on the line, and a later change of the
   grade does not touch lines that already exist.
+* A **Subject Category** (menu **Subject Categories** under Configuration, Subject &
+  Scoring) is master data kept by the school: a code, a name, a sequence, and it can be
+  archived. The module ships five categories (Mandatory, Arts, Local Content, Elective
+  and Mandatory Service). The category is global and does not belong to an operating
+  unit. The lines of a curriculum and of a curriculum standard choose it; **Fill from
+  Standard** copies it from the standard line.
 * A **Curriculum Standard** (menu **Curriculum Standards** under Configuration) is master
   data that lists, per subject and grade, the **Intracurricular Yearly Hours** and the
   **Co-Curricular Yearly Hours** a regulation prescribes, with its own **Effective
@@ -297,6 +306,10 @@ Known issues / Roadmap
   matrix only after **Generate Lines** is run again.
 * The **Category** of the existing curriculum lines is emptied by the upgrade, because
   the old values (General, Vocational) are not curriculum categories. Fill it again.
+* The upgrade to 14.0.1.34.0 turns the old fixed **Category** of the curriculum lines
+  and of the curriculum standard lines into the matching **Subject Category** record;
+  an empty category stays empty and a value that matches none of the five records is
+  left empty. The old ``category`` column is kept in the database as a legacy column.
 
 Bug Tracker
 ===========

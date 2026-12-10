@@ -213,7 +213,7 @@ odoo.define("ssi_school_academic.school_curriculum_standard_tour", function (req
                     trigger: ".o_notebook .nav-link:contains(Lines)",
                 },
                 {
-                    // Columns: subject_id (0), grade_id (1), category (2),
+                    // Columns: subject_id (0), grade_id (1), category_id (2),
                     // intracurricular_yearly_hours (3); a 14.0 <td> has no
                     // name attribute.
                     content: "Click the Intracurricular Yearly Hours cell",

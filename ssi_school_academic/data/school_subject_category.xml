@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<data noupdate="1">
+<record id="school_subject_category_mandatory" model="school_subject_category">
+    <field name="name">Mandatory</field>
+    <field name="code">MANDATORY</field>
+    <field name="sequence">10</field>
+</record>
+<record id="school_subject_category_arts" model="school_subject_category">
+    <field name="name">Arts</field>
+    <field name="code">ARTS</field>
+    <field name="sequence">20</field>
+</record>
+<record id="school_subject_category_local_content" model="school_subject_category">
+    <field name="name">Local Content</field>
+    <field name="code">LOCAL_CONTENT</field>
+    <field name="sequence">30</field>
+</record>
+<record id="school_subject_category_elective" model="school_subject_category">
+    <field name="name">Elective</field>
+    <field name="code">ELECTIVE</field>
+    <field name="sequence">40</field>
+</record>
+<record id="school_subject_category_mandatory_service" model="school_subject_category">
+    <field name="name">Mandatory Service</field>
+    <field name="code">MANDATORY_SERVICE</field>
+    <field name="sequence">50</field>
+</record>
+</data>
+</odoo>
