@@ -219,3 +219,31 @@ class TestSchoolSubjectCategoryMigration(YamlTransactionCase):
         names = self._read_category_ids(LINE_TABLE, self.lines)
         self.assertEqual(names[0], "school_subject_category_elective")
         self.assertEqual(names[1], "school_subject_category_mandatory_service")
+
+    def test_post_without_legacy_column_changes_nothing(self):
+        """Skip the tables that have no legacy category column.
+
+        Pure Python because of P10 and L-01: the script must be loaded
+        from its file and the legacy column dropped with SQL, which
+        ``EVAL:`` cannot do. The pre script does not run, so a database
+        that never had the old column reaches the post script. It must
+        raise nothing and leave ``category_id`` as it is.
+        """
+        cr = self.env.cr
+        legacy = openupgrade.get_legacy_name("category")
+        chosen = self.env.ref("ssi_school_academic.school_subject_category_elective")
+        self.lines[0].category_id = chosen
+        self.lines[0].flush()
+        for table in (LINE_TABLE, STANDARD_LINE_TABLE):
+            cr.execute('ALTER TABLE %s DROP COLUMN IF EXISTS "%s"' % (table, legacy))
+            self.assertFalse(openupgrade.column_exists(cr, table, legacy))
+        self._run("post-migrate.py")
+        names = self._read_category_ids(LINE_TABLE, self.lines)
+        self.assertEqual(
+            names,
+            ["school_subject_category_elective", None, None, None],
+        )
+        self.assertEqual(
+            self._read_category_ids(STANDARD_LINE_TABLE, self.standard_lines),
+            [None, None, None, None],
+        )
