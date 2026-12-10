@@ -31,7 +31,7 @@
    - **Description**: Check the text that the predicate proposed, and edit it when
      needed. The literal **{nickname}** of the template is replaced by the nickname of
      the student, or by the name of the student when there is no nickname.
-7. Click **Save & Close**.
+7. Click **Save**.
 8. Repeat steps 5 to 7 for every student.
 9. Click the **Save** button.
 

@@ -28,7 +28,7 @@
    - **Caption**: Enter the caption printed under the photo.
    - **Photo**: Upload the picture file.
 7. Click **Save & Close**.
-8. Click **Save & Close** in the student row dialog.
+8. Click **Save** in the student row dialog.
 9. Click the **Save** button.
 
 ## Post-Condition

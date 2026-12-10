@@ -7,6 +7,25 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
 
     var tour = require("web_tour.tour");
 
+    // Save button of a dialog: "Save" for a record that exists, "Save &
+    // Close" for a new one (view_dialogs.js).
+    function clickDialogSaveStep(content) {
+        return {
+            content: content,
+            trigger: ".modal-footer button.btn-primary",
+            run: function () {
+                var $btn = $(".modal:visible")
+                    .last()
+                    .find(".modal-footer button.btn-primary")
+                    .filter(function () {
+                        var text = $(this).text().trim();
+                        return text === "Save & Close" || text === "Save";
+                    });
+                $btn[0].click();
+            },
+        };
+    }
+
     // Shared navigation block, Flow step 1 of the IK in
     // docs/school_score_sheet/: "Open the School > Classroom > Score
     // Sheets menu."
@@ -128,11 +147,8 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
                     trigger: ".o_field_widget[name='description']",
                     run: "text Written by the teacher.",
                 },
-                // Flow 7 -- Click Save & Close.
-                {
-                    content: "Click Save & Close",
-                    trigger: ".modal-footer .btn-primary:contains(Save & Close)",
-                },
+                // Flow 7 -- Click Save.
+                clickDialogSaveStep("Click Save of the student row"),
                 {
                     content: "The dialog is closed",
                     trigger: "body:not(:has(.modal))",
@@ -195,11 +211,8 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
                         // Assertion only; do not trigger the default click.
                     },
                 },
-                // Flow 8 -- Click Save & Close of the student row dialog.
-                {
-                    content: "Click Save & Close of the student row",
-                    trigger: ".modal-footer .btn-primary:contains(Save & Close)",
-                },
+                // Flow 8 -- Click Save of the student row dialog.
+                clickDialogSaveStep("Click Save of the student row"),
                 {
                     content: "The dialog is closed",
                     trigger: "body:not(:has(.modal))",

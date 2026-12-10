@@ -739,12 +739,12 @@ scenarios:
         action: "assert"
         target: "line_e"
         asserts:
-          predicate_line_id.name:
+          predicate_line_id:
             type: "value"
-            expected: false
+            operator: "is_falsy"
           learning_objective:
             type: "value"
-            expected: false
+            operator: "is_falsy"
           photo_attachment_ids:
             type: "o2m"
             check: "count"
