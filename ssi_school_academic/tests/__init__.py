@@ -11,6 +11,7 @@ from . import (  # noqa: F401
     test_school_curriculum,
     test_school_curriculum_standard,
     test_school_curriculum_migration,
+    test_school_description_template_predicate,
     test_school_grade,
     test_school_report_card,
     test_school_report_card_activity_photo,

@@ -81,3 +81,39 @@ Solution: Remove or merge the description templates of the same predicate
             ("id", "!=", self.id),
         ]
         return self.search_count(criteria) == 0
+
+    @api.constrains("subject_id", "predicate_line_id")
+    def _check_template_predicate_table(self):
+        """Reject a predicate outside the predicate table of the subject.
+
+        :raises ValidationError: when
+            ``_check_template_predicate_table_condition`` returns
+            False.
+        """
+        for record in self.sudo():
+            if not record._check_template_predicate_table_condition():
+                error_message = (
+                    _(
+                        """
+Context: Validate description template
+Database ID: %s
+Problem: The predicate does not belong to the predicate table of the subject
+Solution: Remove the description templates of the previous predicate table first
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    def _check_template_predicate_table_condition(self):
+        """Tell whether the predicate belongs to the table of the subject.
+
+        Extension point: override to relax the rule without touching
+        the error message.
+
+        :return: True when the predicate is among the allowed
+            description predicates of the subject; never raises.
+        """
+        self.ensure_one()
+        allowed = self.subject_id.allowed_description_predicate_line_ids
+        return self.predicate_line_id in allowed

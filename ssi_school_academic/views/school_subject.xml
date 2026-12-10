@@ -63,17 +63,27 @@
                         <field name="direct_input" />
                     </group>
                     <field
+                            name="allowed_description_predicate_line_ids"
+                            invisible="1"
+                        />
+                    <field
                             name="description_template_ids"
                             nolabel="1"
                             attrs="{'invisible': [('direct_input', '=', False)]}"
                         >
                         <tree editable="bottom">
-                            <field name="predicate_line_id" />
+                            <field
+                                    name="predicate_line_id"
+                                    domain="[('id', 'in', parent.allowed_description_predicate_line_ids)]"
+                                />
                             <field name="description" />
                         </tree>
                         <form>
                             <group name="description_template_group_1">
-                                <field name="predicate_line_id" />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('id', 'in', parent.allowed_description_predicate_line_ids)]"
+                                    />
                                 <field name="description" />
                             </group>
                         </form>

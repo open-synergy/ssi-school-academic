@@ -1,0 +1,298 @@
+# T-01: the `setup:` block replays before every scenario, so every unique
+# code is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "DTPT Grade Type"
+        code: "EVAL: 'DTPTGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create grade A"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_a"
+      values:
+        name: "DTPT Grade A"
+        code: "EVAL: 'DTPTGA%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create grade B, without any Grade predicate table"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_b"
+      values:
+        name: "DTPT Grade B"
+        code: "EVAL: 'DTPTGB%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the Grade table"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "grade_table"
+      values:
+        name: "DTPT Grade table"
+        code: "EVAL: 'DTPTGP%d' % env['school_score_predicate'].search_count([])"
+        usage: "grade"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_a.id"
+        line_ids:
+          - - 0
+            - 0
+            - name: "GA"
+              min_score: 80.0
+          - - 0
+            - 0
+            - name: "GB"
+              min_score: 0.0
+    - step: "Create the Special table"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "special_table"
+      values:
+        name: "DTPT Special table"
+        code: "EVAL: 'DTPTSP%d' % env['school_score_predicate'].search_count([])"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "SA"
+              min_score: 80.0
+          - - 0
+            - 0
+            - name: "SB"
+              min_score: 0.0
+          - - 0
+            - 0
+            - name: "SC"
+              min_score: 50.0
+    - step: "Create the Other special table"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "special_table_2"
+      values:
+        name: "DTPT Other special table"
+        code: "EVAL: 'DTPTS2%d' % env['school_score_predicate'].search_count([])"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "TA"
+              min_score: 80.0
+          - - 0
+            - 0
+            - name: "TB"
+              min_score: 0.0
+    - step: "Find the predicate GA of grade_table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: grade_table.id"]
+        - ["name", "=", "GA"]
+      save_as: "line_ga"
+      expect_count: 1
+    - step: "Find the predicate SA of special_table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: special_table.id"]
+        - ["name", "=", "SA"]
+      save_as: "line_sa"
+      expect_count: 1
+    - step: "Find the predicate TA of special_table_2"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: special_table_2.id"]
+        - ["name", "=", "TA"]
+      save_as: "line_ta"
+      expect_count: 1
+    - step: "Create Subject with special table"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_s"
+      values:
+        name: "DTPT Subject with special table"
+        code: "EVAL: 'DTPTSS%d' % env['school_subject'].search_count([])"
+        direct_input: true
+        predicate_id: "REC: special_table.id"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_a.id"
+    - step: "Create Subject without table"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_g"
+      values:
+        name: "DTPT Subject without table"
+        code: "EVAL: 'DTPTSG%d' % env['school_subject'].search_count([])"
+        direct_input: true
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_a.id"
+    - step: "Create Subject on grade B"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "DTPT Subject on grade B"
+        code: "EVAL: 'DTPTSB%d' % env['school_subject'].search_count([])"
+        direct_input: true
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_b.id"
+
+scenarios:
+  - name:
+      "Description Predicate - The allowed predicates follow the table of the subject"
+    steps:
+      - step: "A subject with a special table allows its lines only"
+        action: "assert"
+        target: "subject_s"
+        asserts:
+          allowed_description_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 3
+      - step: "A subject without a table allows the lines of the Grade table"
+        action: "assert"
+        target: "subject_g"
+        asserts:
+          allowed_description_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 2
+      - step: "A subject on a grade without any table allows nothing"
+        action: "assert"
+        target: "subject_b"
+        asserts:
+          allowed_description_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+      - step: "Create a template with a predicate of the special table"
+        action: "create"
+        model: "school_report_card_description_template"
+        save_as: "template_ok"
+        values:
+          subject_id: "REC: subject_s.id"
+          predicate_line_id: "REC: line_sa.id"
+          description: "{nickname} is very good."
+      - step:
+          "Create a template with a predicate of the Grade table on a subject without
+          table"
+        action: "create"
+        model: "school_report_card_description_template"
+        save_as: "template_g"
+        values:
+          subject_id: "REC: subject_g.id"
+          predicate_line_id: "REC: line_ga.id"
+          description: "{nickname} is good."
+      - step: "The subject keeps its template"
+        action: "assert"
+        target: "subject_s"
+        asserts:
+          description_template_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "Description Predicate - A template of another table is rejected"
+    steps:
+      - step:
+          "A predicate of the Grade table is refused on a subject with a special table"
+        action: "create"
+        model: "school_report_card_description_template"
+        values:
+          subject_id: "REC: subject_s.id"
+          predicate_line_id: "REC: line_ga.id"
+          description: "{nickname} is good."
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+      - step: "A predicate of a special table is refused on a subject without table"
+        action: "create"
+        model: "school_report_card_description_template"
+        values:
+          subject_id: "REC: subject_g.id"
+          predicate_line_id: "REC: line_sa.id"
+          description: "{nickname} is good."
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+      - step: "Any predicate is refused on a subject without an applicable table"
+        action: "create"
+        model: "school_report_card_description_template"
+        values:
+          subject_id: "REC: subject_b.id"
+          predicate_line_id: "REC: line_ga.id"
+          description: "{nickname} is good."
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+
+  - name:
+      "Description Predicate - Changing the table of a subject with templates is
+      rejected"
+    steps:
+      - step: "Create a template of the special table"
+        action: "create"
+        model: "school_report_card_description_template"
+        values:
+          subject_id: "REC: subject_s.id"
+          predicate_line_id: "REC: line_sa.id"
+          description: "{nickname} is very good."
+      - step: "Create a template of the Grade table on a subject without table"
+        action: "create"
+        model: "school_report_card_description_template"
+        values:
+          subject_id: "REC: subject_g.id"
+          predicate_line_id: "REC: line_ga.id"
+          description: "{nickname} is good."
+      - step: "Switching the predicate table is refused while the template stays"
+        action: "write"
+        target: "subject_s"
+        values:
+          predicate_id: "REC: special_table_2.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+      - step:
+          "Giving a table to a subject whose template is on the Grade table is refused"
+        action: "write"
+        target: "subject_g"
+        values:
+          predicate_id: "REC: special_table.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+      - step: "Moving the subject to a grade without a table is refused"
+        action: "write"
+        target: "subject_g"
+        values:
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade_b.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "does not belong to the predicate table of the subject"
+      - step: "Changing a table without templates is allowed"
+        action: "write"
+        target: "subject_b"
+        values:
+          predicate_id: "REC: special_table_2.id"
+      - step: "The new table is saved"
+        action: "assert"
+        target: "subject_b"
+        asserts:
+          predicate_id:
+            type: "m2o"
+            expected: "REC: special_table_2"
