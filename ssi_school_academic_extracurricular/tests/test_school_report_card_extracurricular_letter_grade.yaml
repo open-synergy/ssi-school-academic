@@ -739,3 +739,84 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 1
+
+  - name: "Letter Grade - The offering follows the Letter Grade option of the activity"
+    steps:
+      - step: "The offering of the letter grade activity uses letter grades"
+        action: "assert"
+        target: "offering_speaking"
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: true
+
+      - step: "The offering of the plain activity does not"
+        action: "assert"
+        target: "offering_plain"
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: false
+
+      - step: "Turn the option off on the activity of the Speaking Club"
+        action: "write"
+        target: "ext_speaking"
+        values:
+          use_letter_grade: false
+          predicate_id: false
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: false
+
+      - step: "The offering of the Speaking Club follows the activity"
+        action: "assert"
+        target: "offering_speaking"
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: false
+
+      - step: "Turn the option back on for the activity of the Speaking Club"
+        action: "write"
+        target: "ext_speaking"
+        values:
+          use_letter_grade: true
+          predicate_id: "REC: table.id"
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: true
+
+      - step: "The offering of the Speaking Club follows the activity again"
+        action: "assert"
+        target: "offering_speaking"
+        asserts:
+          use_letter_grade:
+            type: "value"
+            expected: true
+
+  - name: "Letter Grade - A grade of another table is still refused"
+    steps:
+      - step: "Create the open participation p1"
+        action: "create"
+        model: "school_extracurricular_participant"
+        save_as: "p1"
+        values:
+          offering_id: "REC: offering_speaking.id"
+          student_id: "REC: student.id"
+          enrollment_id: "REC: enrollment.id"
+          billing_mode: "free"
+          product_id: "REC: product.id"
+          uom_quantity: 1.0
+          price_unit: 0.0
+          state: "open"
+
+      - step: "A letter grade outside the table of the activity is refused"
+        action: "write"
+        target: "p1"
+        values:
+          predicate_line_id: "REC: grade_x.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not a line of the letter grade table"
