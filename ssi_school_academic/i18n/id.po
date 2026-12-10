@@ -666,6 +666,11 @@ msgid "All"
 msgstr "Semua"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
+msgid "Allowed Description Predicates"
+msgstr "Predikat Deskripsi yang Diizinkan"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_policy_template_ids
@@ -936,9 +941,10 @@ msgid "Cancelled"
 msgstr "Dibatalkan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__category_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__category_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__category
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_component_view_search
-#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__category
 msgid "Category"
 msgstr "Kategori"
 
@@ -2492,6 +2498,11 @@ msgstr ""
 "dipilih oleh guru mata pelajaran dan dipertahankan saat nilai dihitung."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
+msgid "Predicates a description template of this subject can use. They are the lines of the predicate table of the subject; without one, the lines of the active Grade tables that include a grade of the subject."
+msgstr "Predikat yang dapat dipakai templat deskripsi mata pelajaran ini. Predikat tersebut adalah baris tabel predikat mata pelajaran; bila tidak ada, baris tabel Nilai aktif yang memuat nilai mata pelajaran ini."
+
+#. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
 msgid "Print"
 msgstr "Cetak"
@@ -2804,6 +2815,11 @@ msgid "School Subject"
 msgstr "Mata Pelajaran Sekolah"
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_subject_category
+msgid "School Subject Category"
+msgstr "Kategori Mata Pelajaran Sekolah"
+
+#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_subject_minimum_score
 msgid "School Subject Minimum Score"
 msgstr "KKM Mata Pelajaran Sekolah"
@@ -2933,8 +2949,11 @@ msgstr "Semester"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__sequence
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type_print_column__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__sequence
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__sequence
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__sequence
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__sequence
 msgid "Sequence"
 msgstr "Urutan"
 
@@ -3087,6 +3106,17 @@ msgstr "Baris siswa pada leger."
 #, python-format
 msgid "Subject"
 msgstr "Mata Pelajaran"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_subject_category_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_subject_category_menu
+msgid "Subject Categories"
+msgstr "Kategori Mata Pelajaran"
+
+#. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_subject_category_group
+msgid "Subject Category"
+msgstr "Kategori Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__subject_group
@@ -4558,7 +4588,7 @@ msgid "Grade the subject is taught in. It must be one of the applicable grades o
 msgstr "Tingkat tempat mata pelajaran diajarkan. Harus salah satu tingkat yang berlaku untuk mata pelajaran."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__category
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__category_id
 msgid ""
 "Curriculum category of the subject in this curriculum. It is independent of "
 "the subject group of the subject."
@@ -5475,7 +5505,7 @@ msgstr ""
 "Solusi: Masukkan nilai 0 atau lebih\n"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__arts
+#: model:school_subject_category,name:ssi_school_academic.school_subject_category_arts
 msgid "Arts"
 msgstr "Seni"
 
@@ -5529,7 +5559,7 @@ msgid "Effective Weeks"
 msgstr "Minggu Efektif"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__elective
+#: model:school_subject_category,name:ssi_school_academic.school_subject_category_elective
 msgid "Elective"
 msgstr "Pilihan"
 
@@ -5573,17 +5603,17 @@ msgstr ""
 "di kemudian hari tidak memengaruhinya."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__local_content
+#: model:school_subject_category,name:ssi_school_academic.school_subject_category_local_content
 msgid "Local Content"
 msgstr "Muatan Lokal"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory
+#: model:school_subject_category,name:ssi_school_academic.school_subject_category_mandatory
 msgid "Mandatory"
 msgstr "Wajib"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__category__mandatory_service
+#: model:school_subject_category,name:ssi_school_academic.school_subject_category_mandatory_service
 msgid "Mandatory Service"
 msgstr "Layanan Wajib"
 
@@ -5732,7 +5762,7 @@ msgid "Curriculum Standards"
 msgstr "Standar Kurikulum"
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__category
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__category_id
 msgid ""
 "Curriculum category of the subject in the standard. It is copied to the "
 "curriculum line when the line is filled from the standard."
@@ -5858,6 +5888,11 @@ msgid ""
 "with. The status of every line and grade always follows the current content "
 "of the standard."
 msgstr "Standar kurikulum opsional sebagai pembanding JP per tahun pada baris. Status setiap baris dan tingkat selalu mengikuti isi standar terkini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__sequence
+msgid "Order of the category in the lists. A lower number is listed first."
+msgstr "Urutan kategori dalam daftar. Angka yang lebih kecil ditampilkan lebih dulu."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__fill_from_standard_ok
@@ -6032,6 +6067,22 @@ msgstr ""
 "Masalah: Setiap predikat hanya boleh memiliki satu templat deskripsi per "
 "mata pelajaran.\n"
 "Solusi: Hapus atau gabungkan templat deskripsi dari predikat yang sama\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_description_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate description template\n"
+"Database ID: %s\n"
+"Problem: The predicate does not belong to the predicate table of the subject\n"
+"Solution: Remove the description templates of the previous predicate table first\n"
+msgstr ""
+"\n"
+"Konteks: Validasi templat deskripsi\n"
+"ID Basis Data: %s\n"
+"Masalah: Predikat tidak termasuk dalam tabel predikat mata pelajaran\n"
+"Solusi: Hapus terlebih dahulu templat deskripsi dari tabel predikat sebelumnya\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_type.py:0
