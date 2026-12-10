@@ -34,10 +34,11 @@ class TestExtracurricularOfferingLetterGradeView(
         view = self.env["school_extracurricular_offering"].fields_view_get(
             view_type="form"
         )
-        arch = etree.fromstring(view["arch"])
-        nodes = arch.xpath(
-            "//field[@name='participant_ids']/tree/field[@name='%s']" % field_name
-        )
+        # In Odoo 14 ``fields_view_get`` moves the sub-view of an x2many
+        # out of the main architecture, into the field description.
+        sub_view = view["fields"]["participant_ids"]["views"]["tree"]
+        arch = etree.fromstring(sub_view["arch"])
+        nodes = arch.xpath("//field[@name='%s']" % field_name)
         self.assertEqual(len(nodes), 1)
         return json.loads(nodes[0].get("modifiers"))
 
