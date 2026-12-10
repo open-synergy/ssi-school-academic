@@ -744,6 +744,11 @@ msgstr ""
 "secara manual."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__assessment_id
+msgid "Assessment this row belongs to."
+msgstr "Penilaian tempat baris ini berada."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_component__category__assignment
 msgid "Assignment"
 msgstr "Tugas"
@@ -1248,6 +1253,17 @@ msgid "Description"
 msgstr "Deskripsi"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__description
+msgid ""
+"Description of the student. Choosing a predicate proposes the text of "
+"the description template of the subject; the text can still be edited "
+"by hand. It is only used by a subject that is entered directly."
+msgstr ""
+"Deskripsi siswa. Memilih predikat mengusulkan teks templat deskripsi "
+"mata pelajaran; teks tetap dapat diedit manual. Hanya dipakai oleh "
+"mata pelajaran yang diisi langsung."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__description
 msgid "Description of what the student did in the theme."
 msgstr "Deskripsi kegiatan yang dilakukan siswa pada tema."
@@ -1325,6 +1341,24 @@ msgstr "Draf"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__enrollment_id
 msgid "Enrollment"
 msgstr "Pendaftaran"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__enrollment_id
+msgid ""
+"Enrollment of the student of this row. A sheet has one row per "
+"enrollment."
+msgstr ""
+"Pendaftaran siswa pada baris ini. Satu lembar memiliki satu baris per "
+"pendaftaran."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__enrollment_id
+msgid ""
+"Enrollment of the student of this row. An assessment has one row per "
+"enrollment."
+msgstr ""
+"Pendaftaran siswa pada baris ini. Satu penilaian memiliki satu baris "
+"per pendaftaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_line__enrollment_id
@@ -2349,6 +2383,27 @@ msgid "Number of unread messages"
 msgstr "Jumlah pesan yang belum dibaca"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__student_line_ids
+msgid ""
+"One row per student of the class, for every subject: the activity "
+"photos with a caption each and, for a subject that is entered "
+"directly, the predicate and the description."
+msgstr ""
+"Satu baris per siswa pada kelas, untuk setiap mata pelajaran: foto "
+"kegiatan dengan satu keterangan per foto dan, untuk mata pelajaran "
+"yang diisi langsung, predikat dan deskripsi."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__student_ids
+msgid ""
+"One row per student of the homeroom: the activity photos with a "
+"caption each. They are copied to the report card of the student when "
+"the assessment is done."
+msgstr ""
+"Satu baris per siswa pada rombel: foto kegiatan dengan satu keterangan "
+"per foto. Foto disalin ke raport siswa saat penilaian selesai."
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
 #, python-format
 msgid ""
@@ -2427,6 +2482,12 @@ msgid "Phase"
 msgstr "Fase"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__photo_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_count
+msgid "Photos"
+msgstr "Foto"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__policy_template_id
@@ -2487,20 +2548,30 @@ msgstr "Tabel predikat tempat baris ini berada."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__predicate_line_id
 msgid ""
-"Predicate the final score earns in the predicate table of the subject, or of "
-"the grade when the subject has none. It is empty when no table applies. On a "
-"direct input subject it is chosen by the subject teacher and kept when the "
-"scores are computed."
+"Predicate the final score earns in the predicate table of the subject, "
+"or of the grade when the subject has none. It is empty when no table "
+"applies. On a direct input subject it is copied from the student row "
+"of the score sheet when the scores are computed."
 msgstr ""
-"Predikat yang diperoleh nilai akhir pada tabel predikat mata pelajaran, atau "
-"tabel predikat tingkat bila mata pelajaran tidak memilikinya. Kosong bila "
-"tidak ada tabel yang berlaku. Pada mata pelajaran input langsung, predikat "
-"dipilih oleh guru mata pelajaran dan dipertahankan saat nilai dihitung."
+"Predikat yang diperoleh nilai akhir pada tabel predikat mata "
+"pelajaran, atau tabel predikat tingkat bila mata pelajaran tidak "
+"memilikinya. Kosong bila tidak ada tabel yang berlaku. Pada mata "
+"pelajaran input langsung, predikat disalin dari baris siswa pada "
+"lembar nilai saat nilai dihitung."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
 msgid "Predicates a description template of this subject can use. They are the lines of the predicate table of the subject; without one, the lines of the active Grade tables that include a grade of the subject."
 msgstr "Predikat yang dapat dipakai templat deskripsi mata pelajaran ini. Predikat tersebut adalah baris tabel predikat mata pelajaran; bila tidak ada, baris tabel Nilai aktif yang memuat nilai mata pelajaran ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__allowed_predicate_line_ids
+msgid ""
+"Predicates the teacher can choose: the predicates a description "
+"template of the subject can use."
+msgstr ""
+"Predikat yang dapat dipilih guru: predikat yang dapat dipakai oleh "
+"templat deskripsi mata pelajaran."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
@@ -2805,6 +2876,11 @@ msgid "School Score Sheet Line"
 msgstr "Baris Lembar Nilai Sekolah"
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_score_sheet_student
+msgid "School Score Sheet Student"
+msgstr "Siswa Lembar Nilai Sekolah"
+
+#. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_score_sheet_action
 msgid "School Score Sheets"
 msgstr "Lembar Nilai Sekolah"
@@ -2943,6 +3019,30 @@ msgstr "Nilai"
 #, python-format
 msgid "Semester"
 msgstr "Semester"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__learning_objective
+msgid ""
+"Sentences about the learning objectives of the student. It is filled "
+"from the learning objectives of the daily tests and assignments that "
+"were scored: the average score of each objective earns a predicate, "
+"and one sentence is written per predicate, from the highest. The "
+"predicates marked as needing improvement share one last sentence. The "
+"text can still be edited by hand. Computing the scores only fills an "
+"empty text; the Refill Learning Objective button overwrites it. A "
+"direct input subject is never filled by either: its text is the "
+"description of the student row on the score sheet, copied when the "
+"scores are computed."
+msgstr ""
+"Kalimat tentang tujuan pembelajaran siswa. Diisi dari tujuan "
+"pembelajaran pada ulangan harian dan tugas yang dinilai: nilai "
+"rata-rata tiap tujuan memperoleh predikat, dan satu kalimat ditulis "
+"per predikat, dari yang tertinggi. Predikat yang ditandai perlu "
+"peningkatan berbagi satu kalimat terakhir. Teks tetap dapat diedit "
+"manual. Hitung nilai hanya mengisi teks yang kosong; tombol Isi Ulang "
+"Tujuan Pembelajaran menimpanya. Mata pelajaran input langsung tidak "
+"pernah diisi oleh keduanya: teksnya adalah deskripsi baris siswa pada "
+"lembar nilai, disalin saat nilai dihitung."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_cell__sequence
@@ -3799,11 +3899,6 @@ msgid "Policy that determines whether the Refill Learning Objective button is vi
 msgstr "Kebijakan yang menentukan apakah tombol Isi Ulang Tujuan Pembelajaran terlihat."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__learning_objective
-msgid "Sentences about the learning objectives of the student. It is filled from the learning objectives of the daily tests and assignments that were scored: the average score of each objective earns a predicate, and one sentence is written per predicate, from the highest. The predicates marked as needing improvement share one last sentence. The text can still be edited by hand. Computing the scores only fills an empty text; the Refill Learning Objective button overwrites it. A direct input subject is never filled by either: its text is proposed from the description template when the teacher chooses a predicate."
-msgstr "Kalimat tentang tujuan pembelajaran siswa. Diisi dari tujuan pembelajaran pada ulangan harian dan tugas yang dinilai: nilai rata-rata tiap tujuan memperoleh predikat, dan satu kalimat ditulis per predikat, dari yang tertinggi. Predikat yang ditandai perlu peningkatan berbagi satu kalimat terakhir. Teks tetap dapat diedit manual. Hitung nilai hanya mengisi teks yang kosong; tombol Isi Ulang Tujuan Pembelajaran menimpanya. Mata pelajaran input langsung tidak pernah diisi oleh keduanya: teksnya diusulkan dari templat deskripsi saat guru memilih predikat."
-
-#. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_subject_outcome_action
 #: model:ir.ui.menu,name:ssi_school_academic.school_subject_outcome_menu
 msgid "Subject Outcomes"
@@ -4095,6 +4190,23 @@ msgstr ""
 "Solusi: Ubah baris yang ada, jangan menambah baris baru\n"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet student\n"
+"Database ID: %s\n"
+"Problem: An enrollment may only appear once per score sheet.\n"
+"Solution: Remove the duplicate student row\n"
+msgstr ""
+"\n"
+"Konteks: Simpan siswa lembar nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: Satu pendaftaran hanya boleh muncul satu kali per lembar "
+"nilai.\n"
+"Solusi: Hapus baris siswa duplikat\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
 #, python-format
 msgid ""
@@ -4315,6 +4427,11 @@ msgstr ""
 "yang dilewati beserta alasannya."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__sheet_id
+msgid "Score sheet this row belongs to."
+msgstr "Lembar nilai tempat baris ini berada."
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
 #, python-format
 msgid "Score sheets created: %s"
@@ -4436,6 +4553,12 @@ msgid "Skipped %s: the assignment is not in progress."
 msgstr "%s dilewati: pembelajaran guru tidak sedang berjalan."
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
+#, python-format
+msgid "Skipped %s: the line needs no score sheet."
+msgstr "%s dilewati: baris tidak memerlukan lembar nilai."
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
 #, python-format
 msgid "Skipped %s: the subject already has a main teacher."
@@ -4493,6 +4616,39 @@ msgstr ""
 "tingkat, dan periode akademik tujuan ini. Periode akademik harus sedang "
 "berjalan, dan pembelajaran guru tidak boleh dibatalkan. Guru hanya "
 "mengelola tujuan yang dicentang."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_direct_input
+msgid ""
+"Ticked when the subject is entered directly: the predicate and the "
+"description are chosen by the subject teacher on the score sheet and "
+"copied here when the scores are computed, instead of computed from "
+"scores."
+msgstr ""
+"Tercentang bila mata pelajaran diisi langsung: predikat dan deskripsi "
+"dipilih oleh guru mata pelajaran pada lembar nilai dan disalin ke sini "
+"saat nilai dihitung, bukan dihitung dari nilai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__is_direct_input
+msgid ""
+"Ticked when the subject is entered directly: the sheet has no score "
+"lines, and the teacher chooses the predicate and writes the "
+"description of each student instead."
+msgstr ""
+"Tercentang bila mata pelajaran diisi langsung: lembar tidak memiliki "
+"baris nilai, dan guru memilih predikat serta menulis deskripsi tiap "
+"siswa."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__is_direct_input
+msgid ""
+"Ticked when the subject of the sheet is entered directly: the "
+"predicate and the description are chosen here instead of computed from "
+"scores."
+msgstr ""
+"Tercentang bila mata pelajaran lembar diisi langsung: predikat dan "
+"deskripsi dipilih di sini, bukan dihitung dari nilai."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__title
@@ -4763,6 +4919,19 @@ msgid "Needs Improvement"
 msgstr "Perlu Peningkatan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject__direct_input
+msgid ""
+"Tick it to let the subject teacher choose the predicate and write the "
+"description of each student directly on the student row of the score "
+"sheet, without score lines. The report card copies them when Compute "
+"Scores runs, and Refill Learning Objective keeps them."
+msgstr ""
+"Centang agar guru mata pelajaran memilih predikat dan menulis "
+"deskripsi tiap siswa langsung pada baris siswa di lembar nilai, tanpa "
+"baris nilai. Raport menyalinnya saat Hitung Nilai dijalankan, dan Isi "
+"Ulang Tujuan Pembelajaran mempertahankannya."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate_line__needs_improvement
 msgid "Tick it when this predicate means the student still needs improvement. On the report card, the learning objectives that earn such a predicate are written together in one last sentence, instead of one sentence per predicate."
 msgstr "Centang bila predikat ini berarti siswa masih perlu peningkatan. Pada raport, tujuan pembelajaran yang memperoleh predikat seperti itu ditulis bersama dalam satu kalimat terakhir, bukan satu kalimat per predikat."
@@ -4877,6 +5046,11 @@ msgstr ""
 "ID Basis Data: -\n"
 "Masalah: Operator %s dengan nilai %s tidak didukung pada Pengajaran Saya.\n"
 "Solusi: Cari dengan = atau != dan nilai True atau False\n"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_student
+msgid "School Co-Curricular Assessment Student"
+msgstr "Siswa Penilaian Kokurikuler Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_co_curricular_dimension
@@ -6016,6 +6190,40 @@ msgstr ""
 "Solusi: Hapus foto, atau naikkan slot foto kegiatan pada jenis raport\n"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_student.py:0
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save activity photos\n"
+"Database ID: %s\n"
+"Problem: The photos exceed the activity photo slots of the report card "
+"types.\n"
+"Solution: Remove photos, or raise the activity photo slots of the type\n"
+msgstr ""
+"\n"
+"Konteks: Simpan foto kegiatan\n"
+"ID Basis Data: %s\n"
+"Masalah: Jumlah foto melebihi slot foto kegiatan pada jenis raport.\n"
+"Solusi: Hapus foto, atau naikkan slot foto kegiatan pada jenis raport\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save co-curricular assessment student\n"
+"Database ID: %s\n"
+"Problem: An enrollment may only appear once per assessment.\n"
+"Solution: Remove the duplicate student row\n"
+msgstr ""
+"\n"
+"Konteks: Simpan siswa penilaian kokurikuler\n"
+"ID Basis Data: %s\n"
+"Masalah: Satu pendaftaran hanya boleh muncul satu kali per penilaian.\n"
+"Solusi: Hapus baris siswa duplikat\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
 #, python-format
 msgid ""
@@ -6034,22 +6242,6 @@ msgstr ""
 "capaian pembelajaran.\n"
 "Solusi: Pilih sub elemen dari mata pelajaran yang sama, yang berlaku untuk "
 "tingkat capaian pembelajaran\n"
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Search report card line by my teaching\n"
-"Database ID: -\n"
-"Problem: The operator %s with the value %s is not supported on My Teaching.\n"
-"Solution: Search with = or != and the value True or False\n"
-msgstr ""
-"\n"
-"Konteks: Cari baris raport berdasarkan pengajaran saya\n"
-"ID Basis Data: -\n"
-"Masalah: Operator %s dengan nilai %s tidak didukung pada Pengajaran Saya.\n"
-"Solusi: Cari dengan = atau != dan nilai True atau False\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_description_template.py:0
@@ -6193,15 +6385,52 @@ msgid "Activity Photos"
 msgstr "Foto Kegiatan"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__photo_attachment_ids
+msgid ""
+"Activity photos of the student. The caption of a photo is the "
+"description of its attachment. The number of photos is limited by the "
+"activity photo slots of the assessment."
+msgstr ""
+"Foto kegiatan siswa. Keterangan foto adalah deskripsi lampirannya. "
+"Jumlah foto dibatasi oleh slot foto kegiatan pada penilaian."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_attachment_ids
+msgid ""
+"Activity photos of the student. The caption of a photo is the "
+"description of its attachment. The number of photos is limited by the "
+"activity photo slots of the sheet."
+msgstr ""
+"Foto kegiatan siswa. Keterangan foto adalah deskripsi lampirannya. "
+"Jumlah foto dibatasi oleh slot foto kegiatan pada lembar."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
+msgid ""
+"Activity photos of this line. They are copies of the photos of the "
+"student row on the co-curricular assessment, made when the line is "
+"made from the assessment. The caption of a photo is the description of "
+"its attachment. The number of photos is limited by the activity photo "
+"slots of the report card type."
+msgstr ""
+"Foto kegiatan pada baris ini. Foto-foto ini adalah salinan foto pada "
+"baris siswa di penilaian kokurikuler, dibuat saat baris dibuat dari "
+"penilaian. Keterangan foto adalah deskripsi lampirannya. Jumlah foto "
+"dibatasi oleh slot foto kegiatan pada jenis raport."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
 msgid ""
-"Activity photos of this line. The caption of a photo is the description of "
-"its attachment. The number of photos is limited by the activity photo slots "
-"of the report card type."
+"Activity photos of this line. They are copies of the photos of the "
+"student row on the score sheet of the subject, made when the scores of "
+"the report card are computed. The caption of a photo is the "
+"description of its attachment. The number of photos is limited by the "
+"activity photo slots of the report card type."
 msgstr ""
-"Foto kegiatan pada baris ini. Keterangan foto adalah deskripsi lampirannya. "
-"Jumlah foto dibatasi oleh slot foto kegiatan pada jenis raport."
+"Foto kegiatan pada baris ini. Foto-foto ini adalah salinan foto pada "
+"baris siswa di lembar nilai mata pelajaran, dibuat saat nilai raport "
+"dihitung. Keterangan foto adalah deskripsi lampirannya. Jumlah foto "
+"dibatasi oleh slot foto kegiatan pada jenis raport."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__printable_photo_attachment_ids
@@ -6350,6 +6579,34 @@ msgstr ""
 "yang dipilih. 0 berarti tanpa foto."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__photo_slot_count
+msgid ""
+"Number of activity photos a student row may hold. It is the highest "
+"slot count of the active report card types of the term type that apply "
+"to the grade of the assessment. 0 means no photos."
+msgstr ""
+"Jumlah foto kegiatan yang boleh dimiliki satu baris siswa. Nilainya "
+"adalah jumlah slot tertinggi dari jenis raport aktif pada tipe periode "
+"yang berlaku untuk tingkat penilaian. 0 berarti tidak ada foto."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__photo_slot_count
+msgid ""
+"Number of activity photos a student row may hold. It is the highest "
+"slot count of the active report card types that apply to the grade of "
+"the sheet. 0 means no photos."
+msgstr ""
+"Jumlah foto kegiatan yang boleh dimiliki satu baris siswa. Nilainya "
+"adalah jumlah slot tertinggi dari jenis raport aktif yang berlaku "
+"untuk tingkat lembar. 0 berarti tidak ada foto."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__photo_count
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_count
+msgid "Number of activity photos of the row."
+msgstr "Jumlah foto kegiatan pada baris."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__photo_slot_count
 msgid ""
 "Number of activity photos, with a caption each, that a subject line or a co-"
@@ -6390,6 +6647,16 @@ msgid ""
 msgstr ""
 "Predikat siswa pada dimensi, diambil dari tabel predikat modul. Kosong "
 "berarti siswa tidak dinilai pada dimensi tersebut."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__predicate_line_id
+msgid ""
+"Predicate of the student, chosen by the teacher. It is only used by a "
+"subject that is entered directly, and it is copied to the report card "
+"when the scores are computed."
+msgstr ""
+"Predikat siswa, dipilih oleh guru. Hanya dipakai oleh mata pelajaran "
+"yang diisi langsung, dan disalin ke raport saat nilai dihitung."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_table_id
@@ -6454,12 +6721,6 @@ msgstr ""
 "modul kokurikuler."
 
 #. module: ssi_school_academic
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
-msgid "Save"
-msgstr "Simpan"
-
-#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_report_card_description_template
 msgid "School Report Card Description Template"
 msgstr "Templat Deskripsi Raport Sekolah"
@@ -6478,12 +6739,6 @@ msgstr "Indikator Tujuan Capaian Mata Pelajaran Sekolah"
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_indicator__code
 msgid "Short code of the indicator, for example 1.4.a."
 msgstr "Kode singkat indikator, misalnya 1.4.a."
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
-#, python-format
-msgid "Skipped %s: the subject is entered directly on the report card."
-msgstr "%s dilewati: mata pelajaran diisi langsung pada raport."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_predicate__usage__special
@@ -6519,6 +6774,13 @@ msgstr ""
 "header raport."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__student_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__student_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Students"
+msgstr "Siswa"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__group_id
 #: model:res.groups,name:ssi_school_academic.school_subject_outcome_objective_group_group
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
@@ -6542,12 +6804,6 @@ msgstr ""
 "mencantumkan tingkat."
 
 #. module: ssi_school_academic
-#: model:ir.actions.act_window,name:ssi_school_academic.school_report_card_line_entry_action
-#: model:ir.ui.menu,name:ssi_school_academic.school_report_card_line_entry_menu
-msgid "Subject Report Card Entry"
-msgstr "Entri Raport Mata Pelajaran"
-
-#. module: ssi_school_academic
 #: model:res.groups,name:ssi_school_academic.school_report_card_subject_teacher_group
 msgid "Subject Teacher"
 msgstr "Guru Mata Pelajaran"
@@ -6566,40 +6822,6 @@ msgstr "Mata pelajaran tempat templat deskripsi ini berada."
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__score_table_ids
 msgid "Table Scores"
 msgstr "Nilai Tabel"
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_subject__direct_input
-msgid ""
-"Tick it to let the subject teacher choose the predicate and write the "
-"description directly on the report card line, without a score sheet. No "
-"score sheet is created for such a subject, and Compute Scores and Refill "
-"Learning Objective keep what the teacher entered."
-msgstr ""
-"Centang agar guru mata pelajaran memilih predikat dan menulis deskripsi "
-"langsung pada baris raport, tanpa lembar nilai. Tidak ada lembar nilai yang "
-"dibuat untuk mata pelajaran seperti itu, dan Hitung Nilai serta Isi Ulang "
-"Tujuan Pembelajaran mempertahankan isian guru."
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_my_teaching
-msgid ""
-"Ticked when the logged in user is the main teacher of the subject, homeroom "
-"and academic term of this line, through a teaching assignment that is open. "
-"A teacher enters only the direct input lines that are ticked."
-msgstr ""
-"Tercentang bila pengguna yang masuk adalah guru utama dari mata pelajaran, "
-"rombel, dan periode akademik baris ini, melalui penugasan mengajar yang "
-"terbuka. Guru hanya mengisi baris input langsung yang tercentang."
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_direct_input
-msgid ""
-"Ticked when the subject is entered directly on the report card: the "
-"predicate and the description are chosen by the subject teacher instead of "
-"computed from a score sheet."
-msgstr ""
-"Tercentang bila mata pelajaran diisi langsung pada raport: predikat dan "
-"deskripsi dipilih oleh guru mata pelajaran, bukan dihitung dari lembar nilai."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__usage
