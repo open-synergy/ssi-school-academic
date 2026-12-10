@@ -81,6 +81,56 @@ class SchoolSubject(models.Model):
         ),
     )
 
+    allowed_description_predicate_line_ids = fields.Many2many(
+        string="Allowed Description Predicates",
+        comodel_name="school_score_predicate_line",
+        compute="_compute_allowed_description_predicate_line_ids",
+        compute_sudo=True,
+        help=(
+            "Predicates a description template of this subject can use. "
+            "They are the lines of the predicate table of the subject; "
+            "without one, the lines of the active Grade tables that "
+            "include a grade of the subject."
+        ),
+    )
+
+    @api.depends("predicate_id", "predicate_id.line_ids", "grade_ids")
+    def _compute_allowed_description_predicate_line_ids(self):
+        """Compute the predicates the description templates can use.
+
+        Takes the lines of the predicate table of the subject. Without
+        a table, takes the lines of every active Grade table that
+        shares a grade with the subject, as a report card line does.
+        """
+        for record in self:
+            if record.predicate_id:
+                result = record.predicate_id.line_ids
+            else:
+                tables = self.env["school_score_predicate"].search(
+                    [
+                        ("active", "=", True),
+                        ("usage", "=", "grade"),
+                        ("grade_ids", "in", record.grade_ids.ids),
+                    ]
+                )
+                result = tables.mapped("line_ids")
+            record.allowed_description_predicate_line_ids = result
+
+    @api.constrains("predicate_id", "grade_ids")
+    def _check_description_template_predicate_table(self):
+        """Reject a change that leaves a template on another table.
+
+        Re-runs the predicate table check of every description
+        template, so changing the predicate table or the grades of a
+        subject that still has templates of the previous table is
+        refused.
+
+        :raises ValidationError: when a description template uses a
+            predicate outside the predicate table of the subject.
+        """
+        for record in self.sudo():
+            record.description_template_ids._check_template_predicate_table()
+
     @api.constrains("grade_ids")
     def _check_minimum_score_grade_ids(self):
         """Reject removing a grade that still has a minimum score.
