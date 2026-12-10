@@ -114,6 +114,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save activity photos\n"
+"Database ID: %s\n"
+"Problem: The photos exceed the activity photo slots of the report card types.\n"
+"Solution: Remove photos, or raise the activity photo slots of the type\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
 #, python-format
 msgid ""
@@ -224,6 +235,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet student\n"
+"Database ID: %s\n"
+"Problem: An enrollment may only appear once per score sheet.\n"
+"Solution: Remove the duplicate student row\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
 #, python-format
 msgid ""
@@ -273,17 +295,6 @@ msgstr ""
 msgid ""
 "\n"
 "Context: Search objective by my teaching\n"
-"Database ID: -\n"
-"Problem: The operator %s with the value %s is not supported on My Teaching.\n"
-"Solution: Search with = or != and the value True or False\n"
-msgstr ""
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Search report card line by my teaching\n"
 "Database ID: -\n"
 "Problem: The operator %s with the value %s is not supported on My Teaching.\n"
 "Solution: Search with = or != and the value True or False\n"
@@ -1163,14 +1174,15 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__photo_slot_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__photo_slot_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__photo_slot_count
 msgid "Activity Photo Slots"
 msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_co_curricular.py:0
-#: code:addons/ssi_school_academic/models/school_report_card_line.py:0
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_attachment_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 #, python-format
 msgid "Activity Photos"
@@ -1217,12 +1229,29 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_attachment_ids
+msgid ""
+"Activity photos of the student. The caption of a photo is the description of"
+" its attachment. The number of photos is limited by the activity photo slots"
+" of the sheet."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
 msgid ""
 "Activity photos of this line. The caption of a photo is the description of "
 "its attachment. The number of photos is limited by the activity photo slots "
 "of the report card type."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
+msgid ""
+"Activity photos of this line. They are copies of the photos of the student "
+"row on the score sheet of the subject, made when the scores of the report "
+"card are computed. The caption of a photo is the description of its "
+"attachment. The number of photos is limited by the activity photo slots of "
+"the report card type."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1269,6 +1298,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__allowed_predicate_line_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__allowed_predicate_line_ids
 msgid "Allowed Predicates"
 msgstr ""
 
@@ -1604,7 +1634,6 @@ msgstr ""
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
 msgid "Cancel"
 msgstr ""
 
@@ -1640,7 +1669,9 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid "Caption"
 msgstr ""
 
@@ -2031,6 +2062,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__create_uid
@@ -2075,6 +2107,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__create_date
@@ -2224,6 +2257,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_description_template__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_extracurricular__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__description
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__description
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__description
 #, python-format
@@ -2247,6 +2281,14 @@ msgid ""
 " the report card names the objective with it, after the spaces at both ends "
 "and one dot at the end are removed, so write it as a phrase that fits in a "
 "sentence."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__description
+msgid ""
+"Description of the student. Choosing a predicate proposes the text of the "
+"description template of the subject; the text can still be edited by hand. "
+"It is only used by a subject that is entered directly."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2299,6 +2341,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__is_direct_input
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__is_direct_input
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__is_direct_input
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__direct_input
 msgid "Direct Input"
 msgstr ""
@@ -2345,6 +2389,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__display_name
@@ -2420,7 +2465,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__enrollment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__enrollment_id
 msgid "Enrollment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__enrollment_id
+msgid ""
+"Enrollment of the student of this row. A sheet has one row per enrollment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2856,7 +2908,6 @@ msgstr ""
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_entry_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_main_subject_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_search
@@ -2909,7 +2960,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__homeroom_id
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_entry_view_search
 msgid "Homeroom"
 msgstr ""
 
@@ -3009,6 +3059,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__id
@@ -3283,6 +3334,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category____last_update
@@ -3329,6 +3381,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__write_uid
@@ -3373,6 +3426,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__write_date
@@ -3776,7 +3830,6 @@ msgid "My Activity Deadline"
 msgstr ""
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__is_my_teaching
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__is_my_teaching
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 msgid "My Teaching"
@@ -4004,6 +4057,19 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__photo_slot_count
+msgid ""
+"Number of activity photos a student row may hold. It is the highest slot "
+"count of the active report card types that apply to the grade of the sheet. "
+"0 means no photos."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_count
+msgid "Number of activity photos of the row."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__photo_slot_count
 msgid ""
 "Number of activity photos, with a caption each, that a subject line or a co-"
@@ -4152,6 +4218,14 @@ msgid "On Progress"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__student_line_ids
+msgid ""
+"One row per student of the class, for every subject: the activity photos "
+"with a caption each and, for a subject that is entered directly, the "
+"predicate and the description."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
 #, python-format
 msgid ""
@@ -4263,6 +4337,11 @@ msgid "Phase"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_count
+msgid "Photos"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__policy_template_id
@@ -4331,6 +4410,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_description_template__predicate_line_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__predicate_line_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__predicate_line_id
 msgid "Predicate"
 msgstr ""
 
@@ -4376,6 +4456,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__predicate_line_id
+msgid ""
+"Predicate of the student, chosen by the teacher. It is only used by a "
+"subject that is entered directly, and it is copied to the report card when "
+"the scores are computed."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_table_id
 msgid ""
 "Predicate table of the co-curricular module of the assessment. Empty means "
@@ -4411,8 +4499,8 @@ msgstr ""
 msgid ""
 "Predicate the final score earns in the predicate table of the subject, or of"
 " the grade when the subject has none. It is empty when no table applies. On "
-"a direct input subject it is chosen by the subject teacher and kept when the"
-" scores are computed."
+"a direct input subject it is copied from the student row of the score sheet "
+"when the scores are computed."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4428,6 +4516,13 @@ msgstr ""
 msgid ""
 "Predicates of the predicate table that applies to this line. They are the "
 "only predicates the teacher can choose."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__allowed_predicate_line_ids
+msgid ""
+"Predicates the teacher can choose: the predicates a description template of "
+"the subject can use."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4743,7 +4838,6 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_photo_view_form
 msgid "Save"
 msgstr ""
 
@@ -4914,6 +5008,11 @@ msgid "School Score Sheet Line"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_score_sheet_student
+msgid "School Score Sheet Student"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_score_sheet_action
 msgid "School Score Sheets"
 msgstr ""
@@ -5027,6 +5126,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_component__sheet_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__sheet_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__sheet_id
 msgid "Score Sheet"
 msgstr ""
 
@@ -5130,6 +5230,11 @@ msgid "Score sheet this line belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__sheet_id
+msgid "Score sheet this row belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
 #, python-format
 msgid "Score sheets created: %s"
@@ -5169,8 +5274,8 @@ msgid ""
 "improvement share one last sentence. The text can still be edited by hand. "
 "Computing the scores only fills an empty text; the Refill Learning Objective"
 " button overwrites it. A direct input subject is never filled by either: its"
-" text is proposed from the description template when the teacher chooses a "
-"predicate."
+" text is the description of the student row on the score sheet, copied when "
+"the scores are computed."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5271,15 +5376,15 @@ msgid "Skipped %s: the assignment is not in progress."
 msgstr ""
 
 #. module: ssi_school_academic
-#: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
+#: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
 #, python-format
-msgid "Skipped %s: the subject already has a main teacher."
+msgid "Skipped %s: the line needs no score sheet."
 msgstr ""
 
 #. module: ssi_school_academic
-#: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
+#: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
 #, python-format
-msgid "Skipped %s: the subject is entered directly on the report card."
+msgid "Skipped %s: the subject already has a main teacher."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5396,6 +5501,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__student_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__student_id
 #, python-format
 msgid "Student"
 msgstr ""
@@ -5461,12 +5567,19 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_line__student_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__student_id
 msgid "Student of the selected Enrollment."
 msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger__line_ids
 msgid "Student rows of the ledger."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__student_line_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Students"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5502,7 +5615,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__subject_id
 #: model:res.groups,name:ssi_school_academic.school_subject_group
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_entry_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_group_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
@@ -5543,12 +5655,6 @@ msgstr ""
 #: model:ir.actions.act_window,name:ssi_school_academic.school_subject_outcome_action
 #: model:ir.ui.menu,name:ssi_school_academic.school_subject_outcome_menu
 msgid "Subject Outcomes"
-msgstr ""
-
-#. module: ssi_school_academic
-#: model:ir.actions.act_window,name:ssi_school_academic.school_report_card_line_entry_action
-#: model:ir.ui.menu,name:ssi_school_academic.school_report_card_line_entry_menu
-msgid "Subject Report Card Entry"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5876,9 +5982,9 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__direct_input
 msgid ""
 "Tick it to let the subject teacher choose the predicate and write the "
-"description directly on the report card line, without a score sheet. No "
-"score sheet is created for such a subject, and Compute Scores and Refill "
-"Learning Objective keep what the teacher entered."
+"description of each student directly on the student row of the score sheet, "
+"without score lines. The report card copies them when Compute Scores runs, "
+"and Refill Learning Objective keeps them."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5900,19 +6006,26 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_my_teaching
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_direct_input
 msgid ""
-"Ticked when the logged in user is the main teacher of the subject, homeroom "
-"and academic term of this line, through a teaching assignment that is open. "
-"A teacher enters only the direct input lines that are ticked."
+"Ticked when the subject is entered directly: the predicate and the "
+"description are chosen by the subject teacher on the score sheet and copied "
+"here when the scores are computed, instead of computed from scores."
 msgstr ""
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_direct_input
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__is_direct_input
 msgid ""
-"Ticked when the subject is entered directly on the report card: the "
-"predicate and the description are chosen by the subject teacher instead of "
-"computed from a score sheet."
+"Ticked when the subject is entered directly: the sheet has no score lines, "
+"and the teacher chooses the predicate and writes the description of each "
+"student instead."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__is_direct_input
+msgid ""
+"Ticked when the subject of the sheet is entered directly: the predicate and "
+"the description are chosen here instead of computed from scores."
 msgstr ""
 
 #. module: ssi_school_academic
