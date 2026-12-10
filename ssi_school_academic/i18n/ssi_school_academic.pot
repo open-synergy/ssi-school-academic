@@ -312,6 +312,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_description_template.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate description template\n"
+"Database ID: %s\n"
+"Problem: The predicate does not belong to the predicate table of the subject\n"
+"Solution: Remove the description templates of the previous predicate table first\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_type.py:0
 #, python-format
 msgid ""
@@ -1235,6 +1246,11 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_all_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_all_group
 msgid "All"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
+msgid "Allowed Description Predicates"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4397,6 +4413,14 @@ msgid ""
 " the grade when the subject has none. It is empty when no table applies. On "
 "a direct input subject it is chosen by the subject teacher and kept when the"
 " scores are computed."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
+msgid ""
+"Predicates a description template of this subject can use. They are the "
+"lines of the predicate table of the subject; without one, the lines of the "
+"active Grade tables that include a grade of the subject."
 msgstr ""
 
 #. module: ssi_school_academic
