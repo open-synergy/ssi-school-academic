@@ -140,6 +140,8 @@ Work Instruction
 * `Choose Learning Objectives of School Score Sheet <docs/school_score_sheet/09-choose-objectives.html>`_
 * `Lock Column of School Score Sheet <docs/school_score_sheet/10-lock-column.html>`_
 * `Unlock Column of School Score Sheet <docs/school_score_sheet/11-unlock-column.html>`_
+* `Enter Direct Input of School Score Sheet <docs/school_score_sheet/12-enter-direct-input.html>`_
+* `Fill Activity Photos of School Score Sheet <docs/school_score_sheet/13-fill-activity-photos.html>`_
 * `Create School Report Card <docs/school_report_card/01-create.html>`_
 * `Generate Lines of School Report Card <docs/school_report_card/02-generate-lines.html>`_
 * `Compute Scores of School Report Card <docs/school_report_card/03-compute-scores.html>`_
@@ -150,7 +152,6 @@ Work Instruction
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
 * `Fill Activity Photos of School Report Card <docs/school_report_card/10-fill-activity-photos.html>`_
-* `Enter Direct Input Report Card Line <docs/school_report_card_line/01-enter-direct-input.html>`_
 * `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
 * `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
 * `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_
@@ -189,16 +190,20 @@ Usage
   grade and is only used by the subjects that select it in the **Predicate Table**
   field of their **Report Card** tab.
 * Tick **Direct Input** on a **Subject** when its predicate and description are
-  entered by the subject teacher directly on the report card line, without a score sheet.
-  The **Generate Score Sheets** wizard skips such a subject. The **Description
-  Templates** of the subject propose the description of each predicate; write
-  ``{nickname}`` where the nickname of the student must appear (the name is used when
-  the student has no nickname).
-* Add a user to the **Subject Teacher** group to let that user fill the
-  **School > Classroom > Subject Report Card Entry** list. The user sees and changes only
-  the direct input lines of the subjects taught as main teacher under an open teaching
-  assignment, while the report card is draft. Homeroom teachers inherit this group, but
-  they cannot change the direct input lines of other teachers' subjects.
+  entered by the subject teacher directly on the **Students** tab of the score sheet,
+  without score lines. The **Generate Score Sheets** wizard still makes the sheet of such
+  a subject, and **Compute Scores** copies the predicate and the description to the report
+  card line. The **Description Templates** of the subject propose the description of each
+  predicate; write ``{nickname}`` where the nickname of the student must appear (the name
+  is used when the student has no nickname).
+* Every score sheet has a **Students** tab with one row per open enrollment, made when the
+  lines are generated. The activity photos of a student are added on that row, up to the
+  highest **Activity Photo Slots** of the report card types of the grade. **Compute
+  Scores** copies the photos to the line of the subject on the report card. The photos of
+  a co-curricular line are still added on the report card.
+* The **Subject Teacher** group no longer opens a report card entry list: the teacher
+  enters a direct input subject on the score sheet, and nobody can change a direct input
+  line of the report card by hand.
 * The **Learning Objective Achievement** of a report card line is filled when the
   lines are generated and when the scores are computed, but only when it is empty.
   The text stays editable. The **Refill Learning Objective** button overwrites it.

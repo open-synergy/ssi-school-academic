@@ -227,6 +227,28 @@ Solution: Adjust the average weight and the component weights to total 100%%
         total = self.average_weight + sum(self.weight_ids.mapped("weight"))
         return float_compare(total, 100.0, precision_digits=2) == 0
 
+    @api.model
+    def _get_photo_slot_count(self, grade, term_type=False):
+        """Return the activity photo slots a grade may use.
+
+        The slots are the highest ``photo_slot_count`` of the active
+        report card types whose Applicable Grades are empty or hold the
+        grade. The types are read as the superuser, because a teacher
+        may not read the report card types.
+
+        :param grade: the ``school_grade`` record
+        :param term_type: only the types of this term type are taken
+            (``mid_term`` or ``final``); every type when False
+        :return: the number of slots, 0 when no type applies
+        :rtype: int
+        """
+        domain = [("active", "=", True)] + (
+            [("term_type", "=", term_type)] if term_type else []
+        )
+        types = self.sudo().search(domain)
+        types = types.filtered(lambda t: not t.grade_ids or grade in t.grade_ids)
+        return max(types.mapped("photo_slot_count") or [0])
+
     @api.constrains("photo_slot_count")
     def _check_photo_slot_count(self):
         """Reject a negative number of activity photo slots.

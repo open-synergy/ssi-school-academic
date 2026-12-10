@@ -158,7 +158,7 @@ class TestUiSchoolReportCard(HttpSavepointCase):
         cls._create_card("CANCEL")
 
         # ── Activity photos tour: a Draft narrative report card whose
-        # type has two photo slots, with one subject line ──
+        # type has two photo slots, with one co-curricular line ──
         photo_type = cls.env["school_report_card_type"].create(
             {
                 "name": "TOUR SRC Type PHOTO",
@@ -177,8 +177,9 @@ class TestUiSchoolReportCard(HttpSavepointCase):
                 "user_id": cls.admin.id,
             }
         )
-        cls.env["school_report_card_line"].create(
-            {"report_card_id": photo_card.id, "subject_id": cls.subject.id}
+        photo_card.co_curricular_ids.unlink()
+        cls.env["school_report_card_co_curricular"].create(
+            {"report_card_id": photo_card.id, "theme": "TOUR SRC Theme"}
         )
 
     @classmethod

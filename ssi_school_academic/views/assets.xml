@@ -90,7 +90,7 @@
             />
             <script
                 type="text/javascript"
-                src="/ssi_school_academic/static/tests/tours/school_report_card_line_tour.js"
+                src="/ssi_school_academic/static/tests/tours/school_score_sheet_student_tour.js"
             />
             <script
                 type="text/javascript"

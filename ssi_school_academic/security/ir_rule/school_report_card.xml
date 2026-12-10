@@ -80,31 +80,13 @@
     <field name="perm_create" eval="0" />
 </record>
 
-<record id="school_report_card_line_subject_teacher_rule" model="ir.rule">
-    <field name="name">School Report Card Line - Subject Teacher</field>
-    <field name="model_id" ref="model_school_report_card_line" />
-    <field
-            name="groups"
-            eval="[(4, ref('school_report_card_subject_teacher_group'))]"
-        />
-    <field name="domain_force">[
-      ('is_my_teaching','=',True),
-      ('is_direct_input','=',True),
-      ('report_card_state','=','draft'),
-    ]</field>
-    <field name="perm_unlink" eval="0" />
-    <field name="perm_write" eval="1" />
-    <field name="perm_read" eval="0" />
-    <field name="perm_create" eval="0" />
-</record>
-
 <record id="school_report_card_line_company_rule" model="ir.rule">
     <field name="name">School Report Card Line - Responsible to company data</field>
     <field name="model_id" ref="model_school_report_card_line" />
     <field name="groups" eval="[(4, ref('school_report_card_company_group'))]" />
     <field
             name="domain_force"
-        >[('report_card_id.company_id','=',user.company_id.id)]</field>
+        >[('report_card_id.company_id','=',user.company_id.id),('is_direct_input','=',False)]</field>
     <field name="perm_unlink" eval="0" />
     <field name="perm_write" eval="1" />
     <field name="perm_read" eval="0" />
@@ -119,7 +101,7 @@
     <field name="groups" eval="[(4, ref('school_report_card_company_child_group'))]" />
     <field
             name="domain_force"
-        >[('report_card_id.company_id','in',user.company_ids.ids)]</field>
+        >[('report_card_id.company_id','in',user.company_ids.ids),('is_direct_input','=',False)]</field>
     <field name="perm_unlink" eval="0" />
     <field name="perm_write" eval="1" />
     <field name="perm_read" eval="0" />
@@ -130,7 +112,7 @@
     <field name="name">School Report Card Line - All</field>
     <field name="model_id" ref="model_school_report_card_line" />
     <field name="groups" eval="[(4, ref('school_report_card_all_group'))]" />
-    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="domain_force">[('is_direct_input','=',False)]</field>
     <field name="perm_unlink" eval="0" />
     <field name="perm_write" eval="1" />
     <field name="perm_read" eval="0" />

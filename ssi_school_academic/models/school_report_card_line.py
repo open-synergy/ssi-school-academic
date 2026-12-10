@@ -3,8 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
-from odoo.osv import expression
+from odoo.exceptions import ValidationError
 
 
 class SchoolReportCardLine(models.Model):
@@ -81,16 +80,17 @@ class SchoolReportCardLine(models.Model):
         help="Predicate the final score earns in the predicate table of "
         "the subject, or of the grade when the subject has none. It is "
         "empty when no table applies. On a direct input subject it is "
-        "chosen by the subject teacher and kept when the scores are "
-        "computed.",
+        "copied from the student row of the score sheet when the "
+        "scores are computed.",
     )
     is_direct_input = fields.Boolean(
         string="Direct Input",
         related="subject_id.direct_input",
         readonly=True,
-        help="Ticked when the subject is entered directly on the report "
-        "card: the predicate and the description are chosen by the "
-        "subject teacher instead of computed from a score sheet.",
+        help="Ticked when the subject is entered directly: the "
+        "predicate and the description are chosen by the subject "
+        "teacher on the score sheet and copied here when the scores "
+        "are computed, instead of computed from scores.",
     )
     allowed_predicate_line_ids = fields.Many2many(
         string="Allowed Predicates",
@@ -139,16 +139,6 @@ class SchoolReportCardLine(models.Model):
         help="Status of the report card. The subject teacher can only "
         "enter a direct input subject while it is draft.",
     )
-    is_my_teaching = fields.Boolean(
-        string="My Teaching",
-        compute="_compute_is_my_teaching",
-        search="_search_is_my_teaching",
-        store=False,
-        help="Ticked when the logged in user is the main teacher of the "
-        "subject, homeroom and academic term of this line, through a "
-        "teaching assignment that is open. A teacher enters only the "
-        "direct input lines that are ticked.",
-    )
     score_ids = fields.One2many(
         string="Component Scores",
         comodel_name="school_report_card_line_score",
@@ -169,19 +159,22 @@ class SchoolReportCardLine(models.Model):
         "edited by hand. Computing the scores only fills an empty "
         "text; the Refill Learning Objective button overwrites it. A "
         "direct input subject is never filled by either: its text is "
-        "proposed from the description template when the teacher "
-        "chooses a predicate.",
+        "the description of the student row on the score sheet, "
+        "copied when the scores are computed.",
     )
 
-    photo_attachment_ids = fields.Many2many(
+    photo_attachment_ids = fields.One2many(
         string="Activity Photos",
         comodel_name="ir.attachment",
-        relation="rel_school_report_card_line_2_attachment",
-        column1="line_id",
-        column2="attachment_id",
-        help="Activity photos of this line. The caption of a photo is "
-        "the description of its attachment. The number of photos is "
-        "limited by the activity photo slots of the report card type.",
+        inverse_name="res_id",
+        domain=[("res_model", "=", "school_report_card_line")],
+        readonly=True,
+        help="Activity photos of this line. They are copies of the "
+        "photos of the student row on the score sheet of the subject, "
+        "made when the scores of the report card are computed. The "
+        "caption of a photo is the description of its attachment. The "
+        "number of photos is limited by the activity photo slots of the "
+        "report card type.",
     )
     printable_photo_attachment_ids = fields.Many2many(
         string="Printable Activity Photos",
@@ -244,36 +237,6 @@ Solution: Remove photos, or raise the activity photo slots of the type
         self.ensure_one()
         slots = self.report_card_id.photo_slot_count
         return len(self.photo_attachment_ids) <= slots
-
-    def action_open_activity_photos(self):
-        """Open the activity photos of this line in a dialog.
-
-        :return: an ``ir.actions.act_window`` dict opening the form of
-            this line, with its activity photos, in a dialog.
-        """
-        for record in self.sudo():
-            result = record._open_activity_photos()
-        return result
-
-    def _open_activity_photos(self):
-        """Build the window action of the activity photos form.
-
-        :return: an ``ir.actions.act_window`` dict with ``target`` set
-            to ``new`` that opens this line on the photos form view.
-        """
-        self.ensure_one()
-        view = self.env.ref(
-            "ssi_school_academic.school_report_card_line_photo_view_form"
-        )
-        return {
-            "type": "ir.actions.act_window",
-            "name": _("Activity Photos"),
-            "res_model": self._name,
-            "res_id": self.id,
-            "view_mode": "form",
-            "views": [(view.id, "form")],
-            "target": "new",
-        }
 
     @api.depends(
         "subject_id",
@@ -354,137 +317,6 @@ Solution: Remove photos, or raise the activity photo slots of the type
             table = record._get_predicate_table()
             record.allowed_predicate_line_ids = table.line_ids
 
-    @api.model
-    def _get_my_teaching_lines(self):
-        """Return the teaching lines that give the user the direct input.
-
-        A line counts when the user is the teacher of its assignment,
-        the role is main and the assignment is open. A done assignment
-        no longer counts, because assignments are set to done after the
-        report cards are released.
-
-        :return: a ``school_teaching_assignment_line`` recordset
-        """
-        return (
-            self.env["school_teaching_assignment_line"]
-            .sudo()
-            .search(
-                [
-                    ("role", "=", "main"),
-                    ("assignment_id.state", "=", "open"),
-                    ("teacher_id.employee_id.user_id", "=", self.env.uid),
-                ]
-            )
-        )
-
-    @api.depends("subject_id", "homeroom_id", "academic_term_id")
-    @api.depends_context("uid")
-    def _compute_is_my_teaching(self):
-        """Compute whether the logged in user teaches the line.
-
-        The line is matched with the main lines of the user on subject,
-        homeroom and academic term. The result depends on the logged in
-        user, so the field is not stored. The scope of each record is
-        read as superuser.
-        """
-        scopes = {
-            (line.subject_id.id, line.homeroom_id.id, line.academic_term_id.id)
-            for line in self._get_my_teaching_lines()
-        }
-        for record in self:
-            scoped = record.sudo()
-            result = (
-                scoped.subject_id.id,
-                scoped.homeroom_id.id,
-                scoped.academic_term_id.id,
-            ) in scopes
-            record.is_my_teaching = result
-
-    @api.model
-    def _search_is_my_teaching(self, operator, value):
-        """Search the lines the logged in user teaches.
-
-        Used by the record rule and the menu domain of the subject
-        teacher. Only ``=`` and ``!=`` with a boolean value are
-        supported.
-
-        :param operator: search operator on ``is_my_teaching``
-        :param value: ``True`` or ``False``
-        :return: domain on the subject, homeroom and term, or on ``id``
-        :raises UserError: when the operator or the value is not
-            supported.
-        """
-        if operator not in ("=", "!=") or not isinstance(value, bool):
-            error_message = (
-                _(
-                    """
-Context: Search report card line by my teaching
-Database ID: -
-Problem: The operator %s with the value %s is not supported on My Teaching.
-Solution: Search with = or != and the value True or False
-"""
-                )
-                % (operator, value)
-            )
-            raise UserError(error_message)
-        positive = (operator == "=") == value
-        scopes = {
-            (line.subject_id.id, line.homeroom_id.id, line.academic_term_id.id)
-            for line in self._get_my_teaching_lines()
-        }
-        domains = [
-            [
-                ("subject_id", "=", subject_id),
-                ("homeroom_id", "=", homeroom_id),
-                ("academic_term_id", "=", term_id),
-            ]
-            for subject_id, homeroom_id, term_id in sorted(scopes)
-        ]
-        if positive:
-            result = expression.OR(domains) if domains else [("id", "=", 0)]
-        else:
-            matched = self.browse()
-            if domains:
-                matched = self.sudo().search(expression.OR(domains))
-            result = [("id", "not in", matched.ids)]
-        return result
-
-    def _get_template_description(self):
-        """Return the description template text of the chosen predicate.
-
-        The literal ``{nickname}`` is replaced by the nickname of the
-        student, or by the name of the student when there is no
-        nickname.
-
-        :return: the description, or an empty string when the subject
-            has no template for the predicate.
-        :rtype: str
-        """
-        self.ensure_one()
-        scoped = self.sudo()
-        template = scoped.subject_id.description_template_ids.filtered(
-            lambda t: t.predicate_line_id == scoped.predicate_line_id
-        )[:1]
-        if not template:
-            return ""
-        student = scoped.student_id
-        nickname = student.contact_id.nickname or student.name or ""
-        return (template.description or "").replace("{nickname}", nickname)
-
-    @api.onchange("predicate_line_id")
-    def onchange_learning_objective(self):
-        """Fill the description from the template of the predicate.
-
-        Only a direct input subject with a template for the chosen
-        predicate is filled; the text can still be edited by hand.
-        """
-        for record in self:
-            if not record.is_direct_input:
-                continue
-            text = record._get_template_description()
-            if text:
-                record.learning_objective = text
-
     @api.constrains("report_card_id", "subject_id")
     def _check_unique_subject(self):
         """Check that a subject appears once per report card.
@@ -554,6 +386,84 @@ Solution: Remove the duplicate line
             .search(self._get_scored_line_domain())
         )
         return {line.component_id.id: line.score for line in lines}
+
+    def _get_student_line(self):
+        """Find the student row of the score sheet for this line.
+
+        The row is taken from the score sheets that are not cancelled,
+        for the same enrollment, subject and academic term as this
+        line. The sheets are owned by their teachers, so they are read
+        as superuser.
+
+        :return: the student row, or an empty recordset when none
+        :rtype: recordset of ``school_score_sheet_student``
+        """
+        self.ensure_one()
+        card = self.report_card_id
+        return (
+            self.env["school_score_sheet_student"]
+            .sudo()
+            .search(
+                [
+                    ("sheet_id.state", "!=", "cancel"),
+                    ("sheet_id.subject_id", "=", self.subject_id.id),
+                    ("sheet_id.academic_term_id", "=", card.academic_term_id.id),
+                    ("enrollment_id", "=", card.enrollment_id.id),
+                ],
+                order="id",
+                limit=1,
+            )
+        )
+
+    def _get_student_line_photos(self, student_line):
+        """Return the photos of a student row that the line copies.
+
+        Extension point: other modules filter the photos further, for
+        example by consent.
+
+        :param student_line: the ``school_score_sheet_student`` record
+        :return: the photos of the row, in the order they were added
+        :rtype: recordset of ``ir.attachment``
+        """
+        self.ensure_one()
+        return student_line.photo_attachment_ids.sorted("id")
+
+    def _copy_student_line(self):
+        """Copy the student row of the score sheet to this line.
+
+        The photos of the line are replaced by copies of the photos of
+        the row, up to the activity photo slots of the report card
+        type. A direct input subject also gets the predicate and the
+        description of the row; when there is no row, both are emptied.
+        The numeric scores are never touched.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        student_line = self._get_student_line()
+        line = self.sudo()
+        line.photo_attachment_ids.unlink()
+        if student_line:
+            slots = line.report_card_id.photo_slot_count
+            photos = line._get_student_line_photos(student_line)[:slots]
+            for photo in photos:
+                self.env["ir.attachment"].sudo().create(
+                    {
+                        "name": photo.name,
+                        "description": photo.description,
+                        "mimetype": photo.mimetype,
+                        "datas": photo.datas,
+                        "res_model": line._name,
+                        "res_id": line.id,
+                    }
+                )
+        if line.is_direct_input:
+            line.write(
+                {
+                    "predicate_line_id": student_line.predicate_line_id.id,
+                    "learning_objective": student_line.description or False,
+                }
+            )
 
     def _get_printed_component_scores(self):
         """Return the copied scores of the line, for the print.

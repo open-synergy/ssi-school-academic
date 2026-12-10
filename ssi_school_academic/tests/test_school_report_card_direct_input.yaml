@@ -169,6 +169,7 @@ setup:
           - - 6
             - 0
             - - "REC: component_1.id"
+        photo_slot_count: 2
         weight_ids:
           - - 0
             - 0
@@ -186,6 +187,7 @@ setup:
             - 0
             - - "REF: base.group_user"
               - "REF: ssi_school_academic.school_report_card_subject_teacher_group"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
     - step: "Create the home address partner of the subject teacher"
       action: "create"
       model: "res.partner"
@@ -391,6 +393,61 @@ setup:
         state:
           type: "value"
           expected: "open"
+    - step: "The opening of the assignment made the score sheet of subject D"
+      action: "search"
+      model: "school_score_sheet"
+      domain:
+        - ["subject_id", "=", "REC: subject_d.id"]
+      save_as: "sheet_d"
+      expect_count: 1
+    - step: "Find the student row of the enrollment on the sheet of subject D"
+      action: "search"
+      model: "school_score_sheet_student"
+      domain:
+        - ["sheet_id", "=", "REC: sheet_d.id"]
+        - ["enrollment_id", "=", "REC: enrollment_1.id"]
+      save_as: "student_d"
+      expect_count: 1
+    - step: "Create the score sheet of the scored subject M, with two locked scores"
+      action: "create"
+      model: "school_score_sheet"
+      save_as: "sheet_m"
+      values:
+        academic_term_id: "REC: academic_term.id"
+        grade_class_id: "REC: grade_class.id"
+        subject_id: "REC: subject_m.id"
+        teacher_id: "REC: teacher_s.id"
+        date: 2026-08-10
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - enrollment_id: "REC: enrollment_1.id"
+              component_id: "REC: component_1.id"
+              score: 90.0
+          - - 0
+            - 0
+            - enrollment_id: "REC: enrollment_1.id"
+              component_id: "REC: component_pts.id"
+              score: 80.0
+    - step: "Find the columns of the score sheet of subject M"
+      action: "search"
+      model: "school_score_sheet_component"
+      domain:
+        - ["sheet_id", "=", "REC: sheet_m.id"]
+      save_as: "columns_m"
+    - step: "Lock every column of the score sheet of subject M"
+      action: "call"
+      target: "columns_m"
+      method: "action_lock_column"
+      as_user: "base.user_admin"
+    - step: "Create the student row of the enrollment on the sheet of subject M"
+      action: "create"
+      model: "school_score_sheet_student"
+      save_as: "student_m"
+      values:
+        sheet_id: "REC: sheet_m.id"
+        enrollment_id: "REC: enrollment_1.id"
 
 scenarios:
   - name: "Direct Input - A subject table gives the predicate of the line"
@@ -412,58 +469,154 @@ scenarios:
             type: "value"
             expected: "RCDI Special Table"
 
-  - name: "Direct Input - The entered predicate and text survive the actions"
+  - name: "Direct Input - The sheet of a direct input subject has no score line"
     steps:
-      - step: "The teacher enters a predicate and a text on subject D"
-        action: "write"
-        target: "line_d"
+      - step: "The sheet of subject D is flagged and holds one student row"
+        action: "assert"
+        target: "sheet_d"
+        asserts:
+          is_direct_input:
+            type: "value"
+            expected: true
+          photo_slot_count:
+            type: "value"
+            expected: 2
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+          student_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "The sheet of subject M is not flagged and holds one student row"
+        action: "assert"
+        target: "sheet_m"
+        asserts:
+          is_direct_input:
+            type: "value"
+            expected: false
+          student_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "The student row of subject D has the student of the enrollment"
+        action: "assert"
+        target: "student_d"
+        asserts:
+          student_id:
+            type: "m2o"
+            expected: "REC: student_1"
+          is_direct_input:
+            type: "value"
+            expected: true
+
+  - name: "Direct Input - Generate Lines keeps the photos of the student row"
+    steps:
+      - step: "Add a photo to the student row of subject D"
+        action: "create"
+        model: "ir.attachment"
         values:
-          predicate_line_id: "REC: line_bsh.id"
-          learning_objective: "Typed by the teacher."
-      - step: "Compute the scores of the report card"
+          name: "photo_keep.png"
+          description: "Kept caption"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+      - step: "Generate the lines of the sheet of subject D again"
         action: "call"
-        target: "card"
-        method: "action_compute_scores"
+        target: "sheet_d"
+        method: "action_generate_lines"
         as_user: "base.user_admin"
         refresh: true
-      - step: "The predicate and the text are kept after Compute Scores"
-        action: "assert"
-        target: "line_d"
         asserts:
-          predicate_line_id.name:
-            type: "value"
-            expected: "BSH"
-          learning_objective:
-            type: "value"
-            expected: "Typed by the teacher."
-      - step: "Refill the learning objective of the report card"
-        action: "call"
-        target: "card"
-        method: "action_refill_learning_objective"
-        as_user: "base.user_admin"
-        refresh: true
-      - step: "The predicate and the text are kept after Refill"
+          student_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "The photo of the student row is still there"
         action: "assert"
-        target: "line_d"
+        target: "student_d"
         asserts:
-          predicate_line_id.name:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          photo_count:
             type: "value"
-            expected: "BSH"
-          learning_objective:
-            type: "value"
-            expected: "Typed by the teacher."
+            expected: 1
+
+  - name: "Direct Input - The student row rejects a duplicate and extra photos"
+    steps:
+      - step: "A second row of the same enrollment is rejected"
+        action: "create"
+        model: "school_score_sheet_student"
+        values:
+          sheet_id: "REC: sheet_d.id"
+          enrollment_id: "REC: enrollment_1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only appear once"
+      - step: "Three photos above the two slots are rejected"
+        action: "write"
+        target: "student_d"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "exceed the activity photo slots"
+        values:
+          photo_attachment_ids:
+            - - 0
+              - 0
+              - name: "photo_1.png"
+                description: "First caption"
+                res_model: "school_score_sheet_student"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                description: "Second caption"
+                res_model: "school_score_sheet_student"
+            - - 0
+              - 0
+              - name: "photo_3.png"
+                description: "Third caption"
+                res_model: "school_score_sheet_student"
+      - step: "Two photos fit in the two slots"
+        action: "write"
+        target: "student_d"
+        values:
+          photo_attachment_ids:
+            - - 0
+              - 0
+              - name: "photo_1.png"
+                description: "First caption"
+                res_model: "school_score_sheet_student"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                description: "Second caption"
+                res_model: "school_score_sheet_student"
+      - step: "The two photos belong to the student row"
+        action: "assert"
+        target: "student_d"
+        asserts:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
 
   - name: "Direct Input - Choosing a predicate fills the description with the nickname"
     steps:
-      - step: "Choose the predicate BSB on the line of subject D"
+      - step: "Choose the predicate BSB on the student row of subject D"
         action: "form"
-        target: "line_d"
+        target: "student_d"
         save: false
         ops:
           - set:
               predicate_line_id: "REC: line_bsb"
           - assert:
-              learning_objective:
+              description:
                 type: "value"
                 operator: "contains"
                 expected: "Dodo is very good."
@@ -475,105 +628,307 @@ scenarios:
         target: "contact_1"
         values:
           nickname: false
-      - step: "Choose the predicate BSB on the line of subject D"
+      - step: "Choose the predicate BSB on the student row of subject D"
         action: "form"
-        target: "line_d"
+        target: "student_d"
         save: false
         ops:
           - set:
               predicate_line_id: "REC: line_bsb"
           - assert:
-              learning_objective:
+              description:
                 type: "value"
                 operator: "contains"
                 expected: "RCDI Student One is very good."
 
-  - name: "Direct Input - No score sheet is made for a direct input subject"
+  - name: "Direct Input - A predicate without a template leaves the description"
     steps:
-      - step: "Open the generate wizard on the assignment"
-        action: "create"
-        model: "generate_score_sheet_from_teaching_assignment"
-        save_as: "wizard"
-        values:
-          assignment_ids:
-            - - 6
-              - 0
-              - - "REC: assignment.id"
-      - step: "Run the wizard"
-        action: "call"
-        target: "wizard"
-        method: "action_generate"
-        asserts:
-          result_note:
-            type: "value"
-            operator: "contains"
-            expected: "entered directly"
-      - step: "No score sheet exists for subject D"
-        action: "search"
-        model: "school_score_sheet"
-        domain:
-          - ["subject_id", "=", "REC: subject_d.id"]
-        save_as: "sheets"
-        expect_count: 0
-
-  - name: "Direct Input - The subject teacher enters only the own subject"
-    steps:
-      - step: "The subject teacher writes the text of subject D"
+      - step: "Write a text on the student row of subject D"
         action: "write"
-        target: "line_d"
+        target: "student_d"
+        values:
+          description: "Own text."
+      - step: "Choose the predicate BSH, which has no template"
+        action: "form"
+        target: "student_d"
+        save: false
+        ops:
+          - set:
+              predicate_line_id: "REC: line_bsh"
+          - assert:
+              description:
+                type: "value"
+                expected: "Own text."
+
+  - name: "Direct Input - Compute Scores copies the student rows to the lines"
+    steps:
+      - step: "The teacher enters a predicate and a text on the student row of D"
+        action: "write"
+        target: "student_d"
         as_user: "user_s"
         values:
-          learning_objective: "Entered by the subject teacher."
-      - step: "The text is saved"
+          predicate_line_id: "REC: line_bsh.id"
+          description: "Typed by the teacher."
+      - step: "Add two photos to the student row of subject D"
+        action: "write"
+        target: "student_d"
+        as_user: "user_s"
+        values:
+          photo_attachment_ids:
+            - - 0
+              - 0
+              - name: "photo_1.png"
+                description: "First caption"
+                res_model: "school_score_sheet_student"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                description: "Second caption"
+                res_model: "school_score_sheet_student"
+      - step: "Add one photo to the student row of subject M"
+        action: "write"
+        target: "student_m"
+        values:
+          photo_attachment_ids:
+            - - 0
+              - 0
+              - name: "photo_m.png"
+                description: "Scored caption"
+                res_model: "school_score_sheet_student"
+      - step: "Subject E has no sheet, so its line holds an old text"
+        action: "write"
+        target: "line_e"
+        values:
+          predicate_line_id: "REC: line_bsh.id"
+          learning_objective: "Old text."
+      - step: "Compute the scores of the report card"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The direct input line got the predicate, the text and the photos"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          predicate_line_id.name:
+            type: "value"
+            expected: "BSH"
+          learning_objective:
+            type: "value"
+            expected: "Typed by the teacher."
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "The scored line keeps its numeric score and got the photo"
+        action: "assert"
+        target: "line_m"
+        asserts:
+          is_scored:
+            type: "value"
+            expected: true
+          final_score:
+            type: "value"
+            expected: 87.0
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+      - step: "A direct input line without a student row is emptied"
+        action: "assert"
+        target: "line_e"
+        asserts:
+          predicate_line_id:
+            type: "value"
+            operator: "is_falsy"
+          learning_objective:
+            type: "value"
+            operator: "is_falsy"
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+      - step: "The copied photo keeps its caption"
+        action: "search"
+        model: "ir.attachment"
+        domain:
+          - ["res_model", "=", "school_report_card_line"]
+          - ["res_id", "=", "REC: line_d.id"]
+          - ["description", "=", "First caption"]
+        save_as: "copied_photo"
+        expect_count: 1
+      - step: "Refill the learning objective of the report card"
+        action: "call"
+        target: "card"
+        method: "action_refill_learning_objective"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The text of the direct input line is kept after Refill"
         action: "assert"
         target: "line_d"
         asserts:
           learning_objective:
             type: "value"
-            expected: "Entered by the subject teacher."
-      - step: "The subject teacher finds only the own line"
-        action: "search"
-        model: "school_report_card_line"
-        as_user: "user_s"
-        domain:
-          - ["report_card_id", "=", "REC: card.id"]
-          - ["is_my_teaching", "=", true]
-        save_as: "my_lines"
-        expect_count: 1
-      - step: "The subject teacher cannot write another direct input subject"
-        action: "write"
-        target: "line_e"
-        as_user: "user_s"
-        values:
-          learning_objective: "Not allowed."
-        expect_error:
-          type: "AccessError"
-          message_contains: "security restrictions"
+            expected: "Typed by the teacher."
 
-  - name: "Direct Input - A done assignment no longer gives access"
+  - name: "Direct Input - Computing again replaces the copies and caps the photos"
     steps:
-      - step: "Finish the assignment"
+      - step: "Add a first photo to the student row of subject D"
+        action: "create"
+        model: "ir.attachment"
+        values:
+          name: "photo_a.png"
+          description: "Caption A"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+      - step: "Add a second photo to the student row of subject D"
+        action: "create"
+        model: "ir.attachment"
+        values:
+          name: "photo_b.png"
+          description: "Caption B"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+      - step: "Add a third photo, above the two slots, with no check"
+        action: "create"
+        model: "ir.attachment"
+        values:
+          name: "photo_c.png"
+          description: "Caption C"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+      - step: "Compute the scores of the report card"
         action: "call"
-        target: "assignment"
-        method: "action_done"
+        target: "card"
+        method: "action_compute_scores"
         as_user: "base.user_admin"
         refresh: true
+      - step: "Only the first two photos are copied"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Compute the scores of the report card again"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The copies are replaced, not added to"
+        action: "assert"
+        target: "line_d"
+        asserts:
+          photo_attachment_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "The third photo is not copied"
+        action: "search"
+        model: "ir.attachment"
+        domain:
+          - ["res_model", "=", "school_report_card_line"]
+          - ["res_id", "=", "REC: line_d.id"]
+          - ["description", "=", "Caption C"]
+        save_as: "third_copy"
+        expect_count: 0
+
+  - name: "Direct Input - A cancelled sheet is ignored by Compute Scores"
+    steps:
+      - step: "The teacher enters a text on the student row of subject D"
+        action: "write"
+        target: "student_d"
+        values:
+          description: "On a cancelled sheet."
+      - step: "Create the cancel reason"
+        action: "create"
+        model: "base.cancel_reason"
+        save_as: "cancel_reason"
+        values:
+          name: "RCDI Cancel Reason"
+          code: "EVAL: 'RCDICR%d' % env['base.cancel_reason'].search_count([])"
+      - step: "Cancel the sheet of subject D via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "sheet_d"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
         asserts:
           state:
             type: "value"
-            expected: "done"
-      - step: "The subject teacher cannot write the line any more"
-        action: "write"
+            expected: "cancel"
+      - step: "Compute the scores of the report card"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+      - step: "The line of subject D got nothing from the cancelled sheet"
+        action: "assert"
         target: "line_d"
+        asserts:
+          learning_objective:
+            type: "value"
+            expected: false
+
+  - name: "Direct Input - Access of the teacher and of the report card users"
+    steps:
+      - step: "The subject teacher writes the own student row"
+        action: "write"
+        target: "student_d"
         as_user: "user_s"
         values:
-          learning_objective: "Too late."
+          description: "Entered by the subject teacher."
+      - step: "The text is saved"
+        action: "assert"
+        target: "student_d"
+        asserts:
+          description:
+            type: "value"
+            expected: "Entered by the subject teacher."
+      - step: "The homeroom teacher cannot write the student row"
+        action: "write"
+        target: "student_d"
+        as_user: "user_w"
+        values:
+          description: "Not allowed."
         expect_error:
           type: "AccessError"
-          message_contains: "security restrictions"
-
-  - name: "Direct Input - The homeroom teacher reads but cannot write the line"
-    steps:
+          message_contains: "not allowed to modify"
+      - step: "The subject teacher adds a photo to the own student row"
+        action: "create"
+        model: "ir.attachment"
+        as_user: "user_s"
+        values:
+          name: "photo_access.png"
+          description: "Access caption"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+      - step: "The subject teacher reads the photo back"
+        action: "search"
+        model: "ir.attachment"
+        as_user: "user_s"
+        domain:
+          - ["res_model", "=", "school_score_sheet_student"]
+          - ["res_id", "=", "REC: student_d.id"]
+        save_as: "photos_read"
+        expect_count: 1
+      - step: "The homeroom teacher cannot add a photo to the student row"
+        action: "create"
+        model: "ir.attachment"
+        as_user: "user_w"
+        values:
+          name: "photo_denied.png"
+          res_model: "school_score_sheet_student"
+          res_id: "REC: student_d.id"
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to modify"
       - step: "The homeroom teacher cannot write a direct input line"
         action: "write"
         target: "line_d"
@@ -596,16 +951,12 @@ scenarios:
           learning_objective:
             type: "value"
             expected: "Written by the homeroom teacher."
-      - step: "A user of the All group can write a direct input line"
+      - step: "A user of the All group cannot write a direct input line either"
         action: "write"
         target: "line_d"
         as_user: "user_m"
         values:
-          learning_objective: "Written by the All group."
-      - step: "The text of the direct input line is saved"
-        action: "assert"
-        target: "line_d"
-        asserts:
-          learning_objective:
-            type: "value"
-            expected: "Written by the All group."
+          learning_objective: "Not allowed."
+        expect_error:
+          type: "AccessError"
+          message_contains: "security restrictions"

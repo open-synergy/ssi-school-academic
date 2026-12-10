@@ -508,8 +508,11 @@ Solution: Restart the document before running this action
         sheets and copied to each line, which the print reads. A line
         without any entered score is left not scored, with an empty
         final score and no copy, instead of getting a computed zero. The
-        learning objective text is filled for the lines that have none;
-        a text that is already there is never overwritten.
+        activity photos of every line, and the predicate and the
+        description of a direct input subject, are copied from the
+        student row of the score sheet. The learning objective text is
+        filled for the other lines that have none; a text that is
+        already there is never overwritten.
 
         :raises UserError: when the report card is not in draft state.
         :return: nothing
@@ -536,6 +539,8 @@ Solution: Restart the document before running this action
                         "score_ids": line._prepare_score_commands({}),
                     }
                 )
+        for line in self.line_ids:
+            line._copy_student_line()
         self.line_ids._refill_learning_objective(False)
         self._fill_co_curricular()
 

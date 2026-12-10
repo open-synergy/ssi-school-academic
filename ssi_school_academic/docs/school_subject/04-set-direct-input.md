@@ -23,7 +23,8 @@
    - **Predicate Table**: Select a Special Score Predicate table to use it instead of
      the table of the Grade. Leave it empty to keep using the table of the Grade.
    - **Direct Input**: Tick it when the teacher enters the predicate and the description
-     directly on the report card line, without a score sheet.
+     of each student directly on the student row of the score sheet, without score
+     lines.
 5. When **Direct Input** is ticked, in **Description Templates** click **Add a line**
    and fill in the line:
    - **Predicate** _(required)_: Select a predicate of the table.
@@ -34,7 +35,10 @@
 ## Post-Condition
 
 - The record is updated with the new values.
-- A Subject with **Direct Input** ticked gets no score sheet from the **Generate Score
-  Sheets** wizard. Its report card lines are filled by the teacher.
+- A Subject with **Direct Input** ticked still gets a score sheet from the **Generate
+  Score Sheets** wizard, but the sheet has no score line: the teacher chooses the
+  predicate and writes the description on the **Students** tab (see
+  `docs/school_score_sheet/12-enter-direct-input.md`). **Compute Scores** copies them to
+  the report card line.
 - Each Predicate has at most one Description Template in a Subject, otherwise saving is
   rejected with an error message.
