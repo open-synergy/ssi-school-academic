@@ -114,6 +114,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_student.py:0
 #: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
 #, python-format
 msgid ""
@@ -122,6 +123,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The photos exceed the activity photo slots of the report card types.\n"
 "Solution: Remove photos, or raise the activity photo slots of the type\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save co-curricular assessment student\n"
+"Database ID: %s\n"
+"Problem: An enrollment may only appear once per assessment.\n"
+"Solution: Remove the duplicate student row\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -842,6 +854,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__assessment_id
 msgid "# Assessment"
 msgstr ""
 
@@ -1172,6 +1185,7 @@ msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__photo_slot_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__photo_slot_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__photo_slot_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__photo_slot_count
@@ -1179,12 +1193,11 @@ msgid "Activity Photo Slots"
 msgstr ""
 
 #. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_report_card_co_curricular.py:0
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__photo_attachment_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__photo_attachment_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_attachment_ids
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
-#, python-format
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
 msgid "Activity Photos"
 msgstr ""
 
@@ -1229,6 +1242,14 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__photo_attachment_ids
+msgid ""
+"Activity photos of the student. The caption of a photo is the description of"
+" its attachment. The number of photos is limited by the activity photo slots"
+" of the assessment."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_attachment_ids
 msgid ""
 "Activity photos of the student. The caption of a photo is the description of"
@@ -1239,9 +1260,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__photo_attachment_ids
 msgid ""
-"Activity photos of this line. The caption of a photo is the description of "
-"its attachment. The number of photos is limited by the activity photo slots "
-"of the report card type."
+"Activity photos of this line. They are copies of the photos of the student "
+"row on the co-curricular assessment, made when the line is made from the "
+"assessment. The caption of a photo is the description of its attachment. The"
+" number of photos is limited by the activity photo slots of the report card "
+"type."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1404,6 +1427,11 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_co_curricular__assessment_id
 msgid ""
 "Assessment this line was written from. Empty for a line written by hand."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__assessment_id
+msgid "Assessment this row belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1633,7 +1661,6 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
 msgid "Cancel"
 msgstr ""
 
@@ -1668,7 +1695,7 @@ msgid "Cancelled"
 msgstr ""
 
 #. module: ssi_school_academic
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_line_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
@@ -2041,6 +2068,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_uid
@@ -2086,6 +2114,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_date
@@ -2364,6 +2393,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__display_name
@@ -2463,6 +2493,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__enrollment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__enrollment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__enrollment_id
@@ -2473,6 +2504,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__enrollment_id
 msgid ""
 "Enrollment of the student of this row. A sheet has one row per enrollment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__enrollment_id
+msgid ""
+"Enrollment of the student of this row. An assessment has one row per "
+"enrollment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3034,6 +3072,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__id
@@ -3309,6 +3348,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary____last_update
@@ -3360,6 +3400,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_uid
@@ -3405,6 +3446,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_date
@@ -4057,6 +4099,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__photo_slot_count
+msgid ""
+"Number of activity photos a student row may hold. It is the highest slot "
+"count of the active report card types of the term type that apply to the "
+"grade of the assessment. 0 means no photos."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__photo_slot_count
 msgid ""
 "Number of activity photos a student row may hold. It is the highest slot "
@@ -4065,6 +4115,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__photo_count
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__photo_count
 msgid "Number of activity photos of the row."
 msgstr ""
@@ -4226,6 +4277,14 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__student_ids
+msgid ""
+"One row per student of the homeroom: the activity photos with a caption "
+"each. They are copied to the report card of the student when the assessment "
+"is done."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
 #, python-format
 msgid ""
@@ -4337,6 +4396,7 @@ msgid "Phase"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__photo_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_count
 msgid "Photos"
 msgstr ""
@@ -4837,11 +4897,6 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
-#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_co_curricular_photo_view_form
-msgid "Save"
-msgstr ""
-
-#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__school_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_search
@@ -4868,6 +4923,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_score
 msgid "School Co-Curricular Assessment Score"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_student
+msgid "School Co-Curricular Assessment Student"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5498,6 +5558,7 @@ msgstr ""
 #: code:addons/ssi_school_academic/static/src/js/score_grid_renderer.js:0
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__student_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__student_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_line__student_id
@@ -5565,6 +5626,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__student_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_student__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_line__student_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__student_id
@@ -5577,6 +5639,7 @@ msgid "Student rows of the ledger."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__student_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__student_line_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid "Students"
