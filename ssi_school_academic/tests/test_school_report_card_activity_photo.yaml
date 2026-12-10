@@ -318,29 +318,6 @@ scenarios:
         values:
           report_card_id: "REC: card.id"
           subject_id: "REC: subject.id"
-      - step: "Create the co-curricular line"
-        action: "create"
-        model: "school_report_card_co_curricular"
-        save_as: "co_line"
-        values:
-          report_card_id: "REC: card.id"
-          theme: "SRP Theme"
-      - step: "Create the first photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_1"
-        values:
-          name: "photo_1.png"
-          description: "First caption"
-          datas: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
-      - step: "Create the second photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_2"
-        values:
-          name: "photo_2.png"
-          description: "Second caption"
-          datas: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
       - step: "Create the score sheet of the subject"
         action: "create"
         model: "school_score_sheet"
@@ -374,15 +351,6 @@ scenarios:
               - name: "photo_2.png"
                 description: "Second caption"
                 res_model: "school_score_sheet_student"
-      - step: "Write two photos on the co-curricular line"
-        action: "write"
-        target: "co_line"
-        values:
-          photo_attachment_ids:
-            - - 6
-              - 0
-              - - "REC: photo_1.id"
-                - "REC: photo_2.id"
       - step: "Compute the scores, which copies the photos to the lines"
         action: "call"
         target: "card"
@@ -398,14 +366,6 @@ scenarios:
             check: "count"
             expected_count: 2
           printable_photo_attachment_ids:
-            type: "m2m"
-            check: "count"
-            expected_count: 2
-      - step: "Assert the co-curricular photos"
-        action: "assert"
-        target: "co_line"
-        asserts:
-          photo_attachment_ids:
             type: "m2m"
             check: "count"
             expected_count: 2
@@ -457,27 +417,6 @@ scenarios:
         values:
           report_card_id: "REC: card.id"
           theme: "SRP Theme"
-      - step: "Create the first photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_1"
-        values:
-          name: "photo_1.png"
-          description: "First caption"
-      - step: "Create the second photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_2"
-        values:
-          name: "photo_2.png"
-          description: "Second caption"
-      - step: "Create the third photo"
-        action: "create"
-        model: "ir.attachment"
-        save_as: "photo_3"
-        values:
-          name: "photo_3.png"
-          description: "Third caption"
       - step: "Reject three photos on the subject line"
         action: "write"
         target: "line"
@@ -506,11 +445,18 @@ scenarios:
           message_contains: "exceed the activity photo slots"
         values:
           photo_attachment_ids:
-            - - 6
+            - - 0
               - 0
-              - - "REC: photo_1.id"
-                - "REC: photo_2.id"
-                - "REC: photo_3.id"
+              - name: "photo_1.png"
+                res_model: "school_report_card_co_curricular"
+            - - 0
+              - 0
+              - name: "photo_2.png"
+                res_model: "school_report_card_co_curricular"
+            - - 0
+              - 0
+              - name: "photo_3.png"
+                res_model: "school_report_card_co_curricular"
 
   - name: "School Report Card - Printable photos follow the slots"
     steps:

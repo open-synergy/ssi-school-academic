@@ -16,7 +16,10 @@ class TestSchoolCoCurricularAssessment(
     The scenarios generate the lines, reject a second assessment of
     the same homeroom, term type and module, run the confirm and
     approve workflow and lock the lines, and check that a homeroom
-    teacher reaches only the assessments of the own homeroom.
+    teacher reaches only the assessments of the own homeroom. They also
+    check that the person in charge adds the activity photos of a
+    student row, up to the photo slots, and that the rows are locked
+    outside draft.
     """
 
     def test_assessment(self):

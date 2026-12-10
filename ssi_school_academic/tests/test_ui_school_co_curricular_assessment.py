@@ -20,7 +20,7 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         scenario. The unique key of a live assessment is its homeroom,
         term type and co-curricular module, so every scenario owns a
         dedicated module (suffixed CREATE, GENERATE, CONFIRM, APPROVE,
-        REJECT, CANCEL, ENTER, TBLSCORES). No suffix is a prefix of
+        REJECT, CANCEL, ENTER, TBLSCORES, PHOTO). No suffix is a prefix of
         another, so the list always shows one uniquely named row per
         scenario.
         """
@@ -125,6 +125,23 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         assessment = cls._create_assessment("TBLSCORES")
         assessment.co_curricular_id.predicate_id = table
         assessment.action_generate_lines()
+
+        # ── Fill Activity Photos tour: a Draft assessment with its rows ──
+        # The Activity Photos tab only shows when a report card type of the
+        # term type and the grade has photo slots, and the student rows are
+        # made by Generate Lines, so both are made here, not by the tour.
+        cls.env["school_report_card_type"].create(
+            {
+                "name": "TOUR SCA Photo Type",
+                "code": "/",
+                "term_type": "mid_term",
+                "assessment_mode": "narrative",
+                "average_weight": 0.0,
+                "photo_slot_count": 2,
+                "grade_ids": [(6, 0, [cls.grade.id])],
+            }
+        )
+        cls._create_assessment("PHOTO").action_generate_lines()
 
     @classmethod
     def _advance(cls, record):
@@ -303,5 +320,16 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_co_curricular_assessment_enter_table_predicates",
+            login="admin",
+        )
+
+    def test_fill_activity_photos(self):
+        """Run the fill activity photos tour for the assessment.
+
+        IK: docs/school_co_curricular_assessment/09-fill-activity-photos.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_co_curricular_assessment_fill_activity_photos",
             login="admin",
         )

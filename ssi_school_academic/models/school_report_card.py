@@ -569,16 +569,19 @@ Solution: Restart the document before running this action
                 ],
                 order="id",
             )
-        values = [self._prepare_co_curricular_values(a) for a in assessments]
-        if not values:
-            values = [
+        for assessment in assessments:
+            co_line = self.env["school_report_card_co_curricular"].create(
+                self._prepare_co_curricular_values(assessment)
+            )
+            self._copy_co_curricular_photos(co_line, assessment)
+        if not assessments:
+            self.env["school_report_card_co_curricular"].create(
                 {
                     "report_card_id": self.id,
                     "theme": "-",
                     "description": self._get_co_curricular_fallback(),
                 }
-            ]
-        self.env["school_report_card_co_curricular"].create(values)
+            )
 
     def _prepare_co_curricular_values(self, assessment):
         """Prepare the co-curricular line of one assessment.
@@ -623,7 +626,81 @@ Solution: Restart the document before running this action
         self.co_curricular_ids.filtered(
             lambda r: r.theme == "-" and not r.assessment_id
         ).unlink()
-        self.env["school_report_card_co_curricular"].create(values)
+        co_line = self.env["school_report_card_co_curricular"].create(values)
+        self._copy_co_curricular_photos(co_line, assessment)
+
+    def _get_co_curricular_student_row(self, assessment):
+        """Find the student row of an assessment for this report card.
+
+        The assessment is owned by its person in charge, so the row is
+        read as superuser.
+
+        :param assessment: assessment that is done.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :return: the row of the enrollment of this report card, or an
+            empty recordset when the assessment has none.
+        :rtype: recordset of ``school_co_curricular_assessment_student``
+        """
+        self.ensure_one()
+        return (
+            self.env["school_co_curricular_assessment_student"]
+            .sudo()
+            .search(
+                [
+                    ("assessment_id", "=", assessment.id),
+                    ("enrollment_id", "=", self.enrollment_id.id),
+                ],
+                limit=1,
+            )
+        )
+
+    def _get_co_curricular_photos(self, student_row):
+        """Return the photos of a student row that a line copies.
+
+        Extension point: other modules filter the photos further, for
+        example by consent.
+
+        :param student_row: the student row of the assessment.
+        :type student_row: recordset of
+            ``school_co_curricular_assessment_student``
+        :return: the photos of the row, in the order they were added
+        :rtype: recordset of ``ir.attachment``
+        """
+        self.ensure_one()
+        return student_row.photo_attachment_ids.sorted("id")
+
+    def _copy_co_curricular_photos(self, co_line, assessment):
+        """Copy the photos of the student row to a co-curricular line.
+
+        The photos are copied as attachments bound to the line, up to
+        the activity photo slots of the report card type. Nothing is
+        copied when the assessment has no row for the student. The
+        photos the line already holds are replaced.
+
+        :param co_line: the line made from the assessment.
+        :type co_line: recordset of ``school_report_card_co_curricular``
+        :param assessment: assessment the line was made from.
+        :type assessment: recordset of ``school_co_curricular_assessment``
+        :return: nothing
+        """
+        self.ensure_one()
+        line = co_line.sudo()
+        line.photo_attachment_ids.unlink()
+        student_row = self._get_co_curricular_student_row(assessment)
+        if not student_row:
+            return
+        slots = self.photo_slot_count
+        for photo in self._get_co_curricular_photos(student_row)[:slots]:
+            self.env["ir.attachment"].sudo().create(
+                {
+                    "name": photo.name,
+                    "description": photo.description,
+                    "mimetype": photo.mimetype,
+                    "datas": photo.datas,
+                    "res_model": line._name,
+                    "res_id": line.id,
+                }
+            )
 
     def _get_co_curricular_fallback(self):
         """Return the sentence of a student without an assessment.

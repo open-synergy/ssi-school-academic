@@ -38,5 +38,7 @@
   unless the weights total 100%.
 - Saving is rejected with an error message when **Activity Photo Slots** is negative.
 - With **Activity Photo Slots** above 0, the subject lines and the co-curricular lines
-  of a report card of this type show an **Activity Photos** button (see
-  `school_report_card/10-fill-activity-photos`).
+  of a report card of this type hold that many photos. They are copies of the photos
+  entered on the score sheet (see `school_score_sheet/13-fill-activity-photos`) and on
+  the co-curricular assessment (see
+  `school_co_curricular_assessment/09-fill-activity-photos`).

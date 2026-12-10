@@ -157,31 +157,6 @@ class TestUiSchoolReportCard(HttpSavepointCase):
         # ── Cancel tour: a Draft report card ──
         cls._create_card("CANCEL")
 
-        # ── Activity photos tour: a Draft narrative report card whose
-        # type has two photo slots, with one co-curricular line ──
-        photo_type = cls.env["school_report_card_type"].create(
-            {
-                "name": "TOUR SRC Type PHOTO",
-                "code": "/",
-                "term_type": "mid_term",
-                "assessment_mode": "narrative",
-                "average_weight": 0.0,
-                "photo_slot_count": 2,
-            }
-        )
-        photo_card = cls.env["school_report_card"].create(
-            {
-                "enrollment_id": cls.enrollment.id,
-                "type_id": photo_type.id,
-                "print_date": "2026-12-20",
-                "user_id": cls.admin.id,
-            }
-        )
-        photo_card.co_curricular_ids.unlink()
-        cls.env["school_report_card_co_curricular"].create(
-            {"report_card_id": photo_card.id, "theme": "TOUR SRC Theme"}
-        )
-
     @classmethod
     def _create_open_enrollment(cls, school, year):
         """Create a student and open its enrollment through its workflow.
@@ -472,16 +447,5 @@ class TestUiSchoolReportCard(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_report_card_cancel",
-            login="admin",
-        )
-
-    def test_fill_activity_photos(self):
-        """Run the fill activity photos tour for ``school_report_card``.
-
-        IK: docs/school_report_card/10-fill-activity-photos.md
-        """
-        self.start_tour(
-            "/web",
-            "ssi_school_academic_school_report_card_fill_activity_photos",
             login="admin",
         )

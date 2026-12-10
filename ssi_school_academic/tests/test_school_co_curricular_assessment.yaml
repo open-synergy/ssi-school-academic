@@ -952,3 +952,188 @@ scenarios:
             type: "value"
             operator: "not_equals"
             expected: "EVAL: registry['matrix_score_2'].student_code_name"
+
+  - name: "Co-Curricular Assessment - The person in charge adds photos per student"
+    steps:
+      - step: "Create the report card type with two photo slots"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "photo_type"
+        values:
+          name: "SCA Photo Type"
+          code: "EVAL: 'SCAPT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+          photo_slot_count: 2
+
+      - step: "Create the assessment of homeroom 1, owned by teacher 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REC: teacher_user_1.id"
+
+      - step: "Generate the lines"
+        action: "call"
+        target: "assessment"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "One student row per open enrollment"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          student_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "Get the student row of student 1"
+        action: "search"
+        model: "school_co_curricular_assessment_student"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["enrollment_id", "=", "REC: enrollment_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+
+      - step: "Get the student row of student 2"
+        action: "search"
+        model: "school_co_curricular_assessment_student"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["enrollment_id", "=", "REC: enrollment_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+
+      - step: "Teacher 1 adds a first photo with a caption to the row of student 1"
+        action: "create"
+        model: "ir.attachment"
+        as_user: "teacher_user_1"
+        values:
+          name: "sca_photo_1.png"
+          description: "First caption"
+          res_model: "school_co_curricular_assessment_student"
+          res_id: "REC: row_1.id"
+
+      - step: "Teacher 1 adds a second photo to the row of student 1"
+        action: "create"
+        model: "ir.attachment"
+        as_user: "teacher_user_1"
+        values:
+          name: "sca_photo_2.png"
+          description: "Second caption"
+          res_model: "school_co_curricular_assessment_student"
+          res_id: "REC: row_1.id"
+
+      - step: "Teacher 1 reads the photos of the row without an access error"
+        action: "search"
+        model: "ir.attachment"
+        as_user: "teacher_user_1"
+        domain:
+          - ["res_model", "=", "school_co_curricular_assessment_student"]
+          - ["res_id", "=", "REC: row_1.id"]
+        save_as: "read_photos"
+        expect_count: 2
+
+      - step: "The row of student 1 counts both photos"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          photo_count:
+            type: "value"
+            expected: 2
+
+      - step: "Three photos on the row of student 2 are above the slots"
+        action: "write"
+        target: "row_2"
+        as_user: "teacher_user_1"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "exceed the activity photo slots"
+        values:
+          photo_attachment_ids:
+            - - 0
+              - 0
+              - name: "sca_photo_a.png"
+                res_model: "school_co_curricular_assessment_student"
+            - - 0
+              - 0
+              - name: "sca_photo_b.png"
+                res_model: "school_co_curricular_assessment_student"
+            - - 0
+              - 0
+              - name: "sca_photo_c.png"
+                res_model: "school_co_curricular_assessment_student"
+
+      - step: "Teacher 2 does not read the assessment of homeroom 1"
+        action: "search"
+        model: "school_co_curricular_assessment"
+        as_user: "teacher_user_2"
+        domain:
+          - ["id", "=", "REC: assessment.id"]
+        save_as: "found_other"
+        expect_count: 0
+
+      - step: "An enrollment cannot have two rows on the same assessment"
+        action: "create"
+        model: "school_co_curricular_assessment_student"
+        values:
+          assessment_id: "REC: assessment.id"
+          enrollment_id: "REC: enrollment_1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only appear once"
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "A student row cannot be changed once the assessment is confirmed"
+        action: "write"
+        target: "row_1"
+        values:
+          enrollment_id: "REC: enrollment_2.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A student row cannot be deleted once the assessment is confirmed"
+        action: "unlink"
+        target: "row_1"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A student row cannot be added once the assessment is confirmed"
+        action: "create"
+        model: "school_co_curricular_assessment_student"
+        values:
+          assessment_id: "REC: assessment.id"
+          enrollment_id: "REC: enrollment_1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "The photos of the row are kept"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          photo_count:
+            type: "value"
+            expected: 2
