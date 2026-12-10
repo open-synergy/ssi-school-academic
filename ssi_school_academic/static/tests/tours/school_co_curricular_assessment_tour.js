@@ -72,6 +72,25 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
         ];
     }
 
+    // Save button of a dialog: "Save" for a record that exists, "Save &
+    // Close" for a new one (view_dialogs.js).
+    function clickDialogSaveStep(content) {
+        return {
+            content: content,
+            trigger: ".modal-footer button.btn-primary",
+            run: function () {
+                var $btn = $(".modal:visible")
+                    .last()
+                    .find(".modal-footer button.btn-primary")
+                    .filter(function () {
+                        var text = $(this).text().trim();
+                        return text === "Save & Close" || text === "Save";
+                    });
+                $btn[0].click();
+            },
+        };
+    }
+
     // IK: docs/school_co_curricular_assessment/01-create.md
     tour.register(
         "ssi_school_academic_school_co_curricular_assessment_create",
@@ -458,5 +477,104 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
                 },
             },
         ])
+    );
+
+    // IK: docs/school_co_curricular_assessment/09-fill-activity-photos.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_fill_activity_photos",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Co-Curricular Assessments menu.
+            openList(),
+            // Flow 2 -- Open the record to fill.
+            openRecord("TOUR SCA Module PHOTO"),
+            [
+                // Flow 3 -- Click the Edit button.
+                {
+                    content: "Click Edit",
+                    trigger: ".o_form_button_edit",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                },
+                {
+                    content: "Form is in edit mode",
+                    trigger: ".o_form_view.o_form_editable",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 4 -- Open the Activity Photos tab.
+                {
+                    content: "Open the Activity Photos tab",
+                    trigger: ".o_notebook .nav-link:contains(Activity Photos)",
+                },
+                // Flow 5 -- Click the row of the student.
+                {
+                    content: "Click the row of the student",
+                    trigger:
+                        ".o_field_one2many[name='student_ids'] .o_data_row:contains(TOUR SCA Student) .o_data_cell:first",
+                },
+                // Flow 6 -- Add a line and fill it in. The Photo upload is a
+                // file chooser that a tour cannot drive, so the tour fills in
+                // the Name and the Caption only.
+                {
+                    content: "Click Add a line in the student row dialog",
+                    trigger:
+                        ".o_field_one2many[name='photo_attachment_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Fill in the Name of the photo",
+                    trigger: ".o_form_view .o_field_widget[name='name']",
+                    run: "text TOUR SCA Photo",
+                },
+                {
+                    content: "Fill in the Caption of the photo",
+                    trigger: ".o_form_view .o_field_widget[name='description']",
+                    run: "text TOUR SCA Photo Caption",
+                },
+                // Flow 7 -- Click Save & Close of the new photo.
+                {
+                    content: "Click Save & Close of the photo",
+                    trigger: ".modal-footer .btn-primary:contains(Save & Close)",
+                },
+                {
+                    content: "The photo is a line of the student row dialog",
+                    trigger:
+                        ".o_field_one2many[name='photo_attachment_ids'] .o_data_row:contains(TOUR SCA Photo)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 8 -- Click Save of the student row dialog, which holds
+                // a record that already exists.
+                clickDialogSaveStep("Click Save of the student row"),
+                {
+                    content: "The dialog is closed",
+                    trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 9 -- Click the Save button.
+                {
+                    content: "Click the Save button",
+                    trigger: ".o_form_button_save",
+                },
+                {
+                    content: "The record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "Status is still Draft",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
     );
 });

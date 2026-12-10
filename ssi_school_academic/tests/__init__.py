@@ -8,6 +8,7 @@ from . import (  # noqa: F401
     test_school_co_curricular,
     test_school_co_curricular_assessment,
     test_school_co_curricular_dimension,
+    test_school_co_curricular_photo_migration,
     test_school_curriculum,
     test_school_curriculum_standard,
     test_school_curriculum_migration,

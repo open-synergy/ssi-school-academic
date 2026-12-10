@@ -84,6 +84,7 @@ class SchoolCoCurricularAssessment(models.Model):
         "dimension_ids",
         "score_ids",
         "score_table_ids",
+        "student_ids",
     ]
 
     # Redeclare the state selection so that the translation entries of
@@ -215,6 +216,27 @@ class SchoolCoCurricularAssessment(models.Model):
         help="Same lines as Scores, filled with the predicates of the "
         "predicate table of the co-curricular module.",
     )
+    student_ids = fields.One2many(
+        string="Students",
+        comodel_name="school_co_curricular_assessment_student",
+        inverse_name="assessment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=False,
+        help="One row per student of the homeroom: the activity photos "
+        "with a caption each. They are copied to the report card of "
+        "the student when the assessment is done.",
+    )
+    photo_slot_count = fields.Integer(
+        string="Activity Photo Slots",
+        compute="_compute_photo_slot_count",
+        store=False,
+        compute_sudo=True,
+        help="Number of activity photos a student row may hold. It is "
+        "the highest slot count of the active report card types of the "
+        "term type that apply to the grade of the assessment. 0 means "
+        "no photos.",
+    )
     predicate_id = fields.Many2one(
         string="Predicate Table",
         comodel_name="school_score_predicate",
@@ -231,6 +253,20 @@ class SchoolCoCurricularAssessment(models.Model):
         compute_sudo=True,
         help="Policy that determines whether the Generate Lines button " "is visible.",
     )
+
+    @api.depends("grade_id", "term_type")
+    def _compute_photo_slot_count(self):
+        """Compute the activity photo slots of the assessment.
+
+        Asks the report card type for the slots of the grade and the
+        term type of the assessment, so the limit follows the type
+        configuration.
+        """
+        type_model = self.env["school_report_card_type"]
+        for record in self:
+            record.photo_slot_count = type_model._get_photo_slot_count(
+                record.grade_id, record.term_type
+            )
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
@@ -293,8 +329,9 @@ Solution: Restart the document before changing it
         """Fill the dimension lines and the score lines.
 
         Replaces every dimension line with one line per active
-        dimension, and every score line with one line per open
-        enrollment of the homeroom and per dimension. The button is
+        dimension, every score line with one line per open
+        enrollment of the homeroom and per dimension, and every
+        student row with one row per open enrollment. The button is
         shown according to the ``generate_lines_ok`` policy.
 
         :return: nothing
@@ -303,7 +340,7 @@ Solution: Restart the document before changing it
             record._generate_lines()
 
     def _generate_lines(self):
-        """Replace the dimension lines and the score lines.
+        """Replace the dimension lines, the score lines and the rows.
 
         :raises ValidationError: when the assessment is not draft.
         :return: nothing
@@ -317,6 +354,7 @@ Solution: Restart the document before changing it
         )
         self.dimension_ids.unlink()
         self.score_ids.unlink()
+        self.student_ids.unlink()
         self.env["school_co_curricular_assessment_dimension"].create(
             [
                 {"assessment_id": self.id, "dimension_id": dimension.id}
@@ -334,6 +372,34 @@ Solution: Restart the document before changing it
                 for dimension in dimensions
             ]
         )
+        self.env["school_co_curricular_assessment_student"].create(
+            [
+                {"assessment_id": self.id, "enrollment_id": enrollment.id}
+                for enrollment in enrollments
+            ]
+        )
+
+    def _upsert_student_lines(self):
+        """Add the student rows of the enrollments that have none.
+
+        A row is added for each open enrollment of the homeroom that
+        has no row on the assessment yet. The rows that exist are kept
+        as they are, with their photos, so it never removes what the
+        person in charge entered.
+
+        :return: nothing
+        """
+        for record in self:
+            enrollments = record.homeroom_id.enrollment_ids.filtered(
+                lambda r: r.state == "open"
+            )
+            existing = record.student_ids.mapped("enrollment_id")
+            self.env["school_co_curricular_assessment_student"].create(
+                [
+                    {"assessment_id": record.id, "enrollment_id": enrollment.id}
+                    for enrollment in enrollments - existing
+                ]
+            )
 
     @ssi_decorator.post_done_action()
     def _50_add_report_card_co_curricular(self):

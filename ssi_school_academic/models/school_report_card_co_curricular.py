@@ -41,15 +41,18 @@ class SchoolReportCardCoCurricular(models.Model):
         help="Assessment this line was written from. Empty for a line "
         "written by hand.",
     )
-    photo_attachment_ids = fields.Many2many(
+    photo_attachment_ids = fields.One2many(
         string="Activity Photos",
         comodel_name="ir.attachment",
-        relation="rel_school_report_card_co_curricular_2_attachment",
-        column1="co_curricular_id",
-        column2="attachment_id",
-        help="Activity photos of this line. The caption of a photo is "
-        "the description of its attachment. The number of photos is "
-        "limited by the activity photo slots of the report card type.",
+        inverse_name="res_id",
+        domain=[("res_model", "=", "school_report_card_co_curricular")],
+        readonly=True,
+        help="Activity photos of this line. They are copies of the "
+        "photos of the student row on the co-curricular assessment, "
+        "made when the line is made from the assessment. The caption "
+        "of a photo is the description of its attachment. The number "
+        "of photos is limited by the activity photo slots of the "
+        "report card type.",
     )
     printable_photo_attachment_ids = fields.Many2many(
         string="Printable Activity Photos",
@@ -112,33 +115,3 @@ Solution: Remove photos, or raise the activity photo slots of the type
         self.ensure_one()
         slots = self.report_card_id.photo_slot_count
         return len(self.photo_attachment_ids) <= slots
-
-    def action_open_activity_photos(self):
-        """Open the activity photos of this line in a dialog.
-
-        :return: an ``ir.actions.act_window`` dict opening the form of
-            this line, with its activity photos, in a dialog.
-        """
-        for record in self.sudo():
-            result = record._open_activity_photos()
-        return result
-
-    def _open_activity_photos(self):
-        """Build the window action of the activity photos form.
-
-        :return: an ``ir.actions.act_window`` dict with ``target`` set
-            to ``new`` that opens this line on the photos form view.
-        """
-        self.ensure_one()
-        view = self.env.ref(
-            "ssi_school_academic.school_report_card_co_curricular_photo_view_form"
-        )
-        return {
-            "type": "ir.actions.act_window",
-            "name": _("Activity Photos"),
-            "res_model": self._name,
-            "res_id": self.id,
-            "view_mode": "form",
-            "views": [(view.id, "form")],
-            "target": "new",
-        }

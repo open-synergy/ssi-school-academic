@@ -72,6 +72,7 @@
                 <field name="term_type" />
                 <field name="co_curricular_id" />
                 <field name="predicate_id" invisible="1" />
+                <field name="photo_slot_count" invisible="1" />
             </xpath>
             <xpath expr="//header" position="inside">
                 <button
@@ -172,6 +173,52 @@
                                         domain="[('predicate_id', '=', predicate_table_id)]"
                                     />
                             </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+            <xpath expr="//page[@name='score_table']" position="after">
+                <page
+                        name="student"
+                        string="Activity Photos"
+                        attrs="{'invisible': [('photo_slot_count', '=', 0)]}"
+                    >
+                    <field name="student_ids" colspan="4" nolabel="1">
+                        <tree create="0" delete="0">
+                            <field name="student_id" />
+                            <field name="photo_count" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="enrollment_id" readonly="1" />
+                                <field name="student_id" />
+                            </group>
+                            <field
+                                    name="photo_attachment_ids"
+                                    nolabel="1"
+                                    context="{'default_res_model': 'school_co_curricular_assessment_student'}"
+                                >
+                                <tree>
+                                    <field
+                                            name="datas"
+                                            widget="image"
+                                            options="{'size': [60, 60]}"
+                                        />
+                                    <field name="name" />
+                                    <field name="description" string="Caption" />
+                                </tree>
+                                <form>
+                                    <group name="photo_attachment_group_1">
+                                        <field
+                                                name="datas"
+                                                widget="image"
+                                                filename="name"
+                                            />
+                                        <field name="name" />
+                                        <field name="description" string="Caption" />
+                                    </group>
+                                </form>
+                            </field>
                         </form>
                     </field>
                 </page>

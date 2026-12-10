@@ -60,4 +60,24 @@
     <field name="perm_write" eval="1" />
     <field name="perm_unlink" eval="1" />
 </record>
+<record id="school_co_curricular_assessment_student_all_access" model="ir.model.access">
+    <field name="name">school_co_curricular_assessment_student - all</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment_student" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record
+        id="school_co_curricular_assessment_student_user_access"
+        model="ir.model.access"
+    >
+    <field name="name">school_co_curricular_assessment_student - user</field>
+    <field name="model_id" ref="model_school_co_curricular_assessment_student" />
+    <field name="group_id" ref="school_co_curricular_assessment_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
 </odoo>

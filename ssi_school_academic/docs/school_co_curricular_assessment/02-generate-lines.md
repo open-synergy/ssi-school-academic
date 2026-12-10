@@ -33,4 +33,6 @@
 - Every score line is replaced by new lines: one line per open enrollment of the
   homeroom and per dimension. The **Predicate** of each line is empty, ready to be
   chosen.
+- Every student row is replaced by new rows: one row per open enrollment of the
+  homeroom, ready to receive the activity photos (see `09-fill-activity-photos`).
 - Status stays **Draft**.

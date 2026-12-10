@@ -151,7 +151,6 @@ Work Instruction
 * `Cancel School Report Card <docs/school_report_card/07-cancel.html>`_
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
-* `Fill Activity Photos of School Report Card <docs/school_report_card/10-fill-activity-photos.html>`_
 * `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
 * `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
 * `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_
@@ -167,6 +166,7 @@ Work Instruction
 * `Cancel School Co-Curricular Assessment <docs/school_co_curricular_assessment/06-cancel.html>`_
 * `Enter Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/07-enter-predicates.html>`_
 * `Enter Table Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/08-enter-table-predicates.html>`_
+* `Fill Activity Photos of School Co-Curricular Assessment <docs/school_co_curricular_assessment/09-fill-activity-photos.html>`_
 
 
 Installation
@@ -199,8 +199,13 @@ Usage
 * Every score sheet has a **Students** tab with one row per open enrollment, made when the
   lines are generated. The activity photos of a student are added on that row, up to the
   highest **Activity Photo Slots** of the report card types of the grade. **Compute
-  Scores** copies the photos to the line of the subject on the report card. The photos of
-  a co-curricular line are still added on the report card.
+  Scores** copies the photos to the line of the subject on the report card.
+* Every co-curricular assessment has an **Activity Photos** tab with one row per open
+  enrollment, made when the lines are generated. The person in charge adds the activity
+  photos of a student on that row while the assessment is draft, up to the highest
+  **Activity Photo Slots** of the report card types of the term type and the grade. When
+  the line of the assessment is made on the report card of the student, the photos are
+  copied to it; the photos of a co-curricular line cannot be changed on the report card.
 * The **Subject Teacher** group no longer opens a report card entry list: the teacher
   enters a direct input subject on the score sheet, and nobody can change a direct input
   line of the report card by hand.

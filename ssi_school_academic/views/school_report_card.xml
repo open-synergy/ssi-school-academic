@@ -194,19 +194,38 @@
                         <tree editable="bottom">
                             <field name="theme" />
                             <field name="description" />
-                            <button
-                                    name="action_open_activity_photos"
-                                    type="object"
-                                    icon="fa-camera"
-                                    string="Activity Photos"
-                                    attrs="{'column_invisible': [('parent.photo_slot_count', '=', 0)]}"
-                                />
                         </tree>
                         <form>
                             <group col="2">
                                 <field name="theme" />
                                 <field name="description" />
                             </group>
+                            <field
+                                    name="photo_attachment_ids"
+                                    nolabel="1"
+                                    attrs="{'invisible': [('parent.photo_slot_count', '=', 0)]}"
+                                >
+                                <tree>
+                                    <field
+                                            name="datas"
+                                            widget="image"
+                                            options="{'size': [60, 60]}"
+                                        />
+                                    <field name="name" />
+                                    <field name="description" string="Caption" />
+                                </tree>
+                                <form>
+                                    <group name="photo_attachment_group_1">
+                                        <field
+                                                name="datas"
+                                                widget="image"
+                                                filename="name"
+                                            />
+                                        <field name="name" />
+                                        <field name="description" string="Caption" />
+                                    </group>
+                                </form>
+                            </field>
                         </form>
                     </field>
                 </page>
@@ -303,37 +322,6 @@
                     </group>
                 </form>
             </field>
-        </form>
-    </field>
-</record>
-
-<record id="school_report_card_co_curricular_photo_view_form" model="ir.ui.view">
-    <field name="name">school_report_card_co_curricular - activity photos form</field>
-    <field name="model">school_report_card_co_curricular</field>
-    <field name="priority" eval="99" />
-    <field name="arch" type="xml">
-        <form>
-            <group name="photo_group_1">
-                <field name="theme" readonly="1" />
-            </group>
-            <field name="photo_attachment_ids" nolabel="1">
-                <tree editable="bottom">
-                    <field name="datas" widget="image" options="{'size': [60, 60]}" />
-                    <field name="name" />
-                    <field name="description" string="Caption" />
-                </tree>
-                <form>
-                    <group name="photo_attachment_group_1">
-                        <field name="datas" widget="image" filename="name" />
-                        <field name="name" />
-                        <field name="description" string="Caption" />
-                    </group>
-                </form>
-            </field>
-            <footer>
-                <button string="Save" special="save" class="btn-primary" />
-                <button string="Cancel" special="cancel" class="btn-secondary" />
-            </footer>
         </form>
     </field>
 </record>
