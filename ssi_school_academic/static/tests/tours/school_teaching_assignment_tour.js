@@ -476,9 +476,9 @@ odoo.define("ssi_school_academic.school_teaching_assignment_tour", function (req
                 in_modal: false,
             },
             {
-                // The Source Term offers every assignment of that term. A draft
-                // assignment is displayed by its database id (``*<id>``), so
-                // the badge is only checked for its presence.
+                // The Source Term offers the On Progress and Done assignments of
+                // that term; the fixture assignment is On Progress. Its badge
+                // text is not matched, so it is only checked for its presence.
                 content: "The assignments of the source term are offered",
                 trigger: ".o_field_many2manytags[name='assignment_ids'] .o_badge_text",
                 run: function () {
