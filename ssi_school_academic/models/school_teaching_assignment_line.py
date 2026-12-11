@@ -311,7 +311,8 @@ Solution: Cancel or delete the score sheet first
 
         The lines of every assignment are compared, so two different
         teachers cannot both be the main teacher of the same homeroom,
-        subject and academic term.
+        subject and academic term. Lines of a terminated assignment
+        are ignored, on both sides of the comparison.
 
         :raises ValidationError: when another main line exists for the
             same homeroom, subject and academic term.
@@ -319,12 +320,15 @@ Solution: Cancel or delete the score sheet first
         for record in self:
             if record.role != "main":
                 continue
+            if record.assignment_id.state == "terminate":
+                continue
             domain = [
                 ("id", "!=", record.id),
                 ("role", "=", "main"),
                 ("homeroom_id", "=", record.homeroom_id.id),
                 ("subject_id", "=", record.subject_id.id),
                 ("academic_term_id", "=", record.academic_term_id.id),
+                ("assignment_id.state", "!=", "terminate"),
             ]
             if self.sudo().search_count(domain):
                 error_message = (
@@ -344,15 +348,21 @@ Solution: Set the role to assistant, or change the line of the other teacher
     def _check_unique_teacher_subject(self):
         """Check that a teacher teaches a subject of a homeroom once.
 
+        Lines of a terminated assignment are ignored, on both sides of
+        the comparison.
+
         :raises ValidationError: when the same teacher has another line
             for the same homeroom and subject.
         """
         for record in self:
+            if record.assignment_id.state == "terminate":
+                continue
             domain = [
                 ("id", "!=", record.id),
                 ("teacher_id", "=", record.teacher_id.id),
                 ("homeroom_id", "=", record.homeroom_id.id),
                 ("subject_id", "=", record.subject_id.id),
+                ("assignment_id.state", "!=", "terminate"),
             ]
             if self.sudo().search_count(domain):
                 error_message = (

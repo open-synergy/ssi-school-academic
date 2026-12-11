@@ -332,14 +332,21 @@ class SchoolTeachingAssignment(models.Model):
     def _check_unique_teacher_term(self):
         """Check that a teacher has one assignment per academic term.
 
-        :raises ValidationError: when another assignment exists for the
-            same teacher and academic term.
+        Terminated assignments are ignored, on both sides of the
+        comparison: a terminated assignment is final, so it does not
+        prevent a replacement in the same term.
+
+        :raises ValidationError: when another non-terminated assignment
+            exists for the same teacher and academic term.
         """
         for record in self:
+            if record.state == "terminate":
+                continue
             domain = [
                 ("id", "!=", record.id),
                 ("teacher_id", "=", record.teacher_id.id),
                 ("academic_term_id", "=", record.academic_term_id.id),
+                ("state", "!=", "terminate"),
             ]
             if self.search_count(domain):
                 error_message = (
