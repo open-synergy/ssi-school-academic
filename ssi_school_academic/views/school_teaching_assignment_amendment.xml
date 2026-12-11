@@ -81,6 +81,7 @@
                             <field
                                     name="homeroom_id"
                                     domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                    context="{'teaching_assignment_label': True}"
                                     attrs="{'readonly': [('type', '!=', 'add')]}"
                                 />
                             <field name="grade_id" invisible="1" />
@@ -114,6 +115,7 @@
                                 <field
                                         name="homeroom_id"
                                         domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                        context="{'teaching_assignment_label': True}"
                                         attrs="{'readonly': [('type', '!=', 'add')]}"
                                     />
                                 <field name="grade_id" invisible="1" />

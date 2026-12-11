@@ -72,7 +72,10 @@ odoo.define("ssi_school_academic.school_teaching_assignment_amendment_tour", fun
             },
             {
                 content: "Pick the " + fieldName + " from the dropdown",
-                trigger: ".ui-autocomplete .ui-menu-item a:contains(" + text + ")",
+                trigger:
+                    ".ui-autocomplete .ui-menu-item:not(.o_m2o_dropdown_option) a:contains(" +
+                    text +
+                    ")",
                 in_modal: false,
             },
         ];
@@ -88,7 +91,10 @@ odoo.define("ssi_school_academic.school_teaching_assignment_amendment_tour", fun
             },
             {
                 content: "Pick the " + fieldName + " of the line from the dropdown",
-                trigger: ".ui-autocomplete .ui-menu-item a:contains(" + text + ")",
+                trigger:
+                    ".ui-autocomplete .ui-menu-item:not(.o_m2o_dropdown_option) a:contains(" +
+                    text +
+                    ")",
                 in_modal: false,
             },
         ];
