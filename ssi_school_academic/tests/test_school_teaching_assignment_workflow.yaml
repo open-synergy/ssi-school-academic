@@ -1015,22 +1015,6 @@ scenarios:
 
   - name: "Teaching Assignment Workflow - Lines of other assignments still block"
     steps:
-      - step: "Create the draft assignment of teacher 2"
-        action: "create"
-        model: "school_teaching_assignment"
-        save_as: "asg_t2"
-        values:
-          teacher_id: "REC: teacher_2.id"
-          academic_term_id: "REC: term.id"
-      - step: "Main line of teacher 2 in class X"
-        action: "create"
-        model: "school_teaching_assignment_line"
-        values:
-          assignment_id: "REC: asg_t2.id"
-          homeroom_id: "REC: homeroom_x.id"
-          subject_id: "REC: subject_a.id"
-          role: "main"
-          weekly_hours: 4
       - step: "Create the assignment A of teacher 1"
         action: "create"
         model: "school_teaching_assignment"
@@ -1075,6 +1059,22 @@ scenarios:
           state:
             type: "value"
             expected: "terminate"
+      - step: "Create the draft assignment of teacher 2"
+        action: "create"
+        model: "school_teaching_assignment"
+        save_as: "asg_t2"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          academic_term_id: "REC: term.id"
+      - step: "Main line of teacher 2 in class X"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: asg_t2.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: subject_a.id"
+          role: "main"
+          weekly_hours: 4
       - step: "Create the replacement assignment B of teacher 1"
         action: "create"
         model: "school_teaching_assignment"
