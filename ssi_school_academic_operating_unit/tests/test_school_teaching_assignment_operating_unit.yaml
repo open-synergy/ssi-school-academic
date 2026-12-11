@@ -770,6 +770,26 @@ scenarios:
           role: "main"
           weekly_hours: 4
 
+      - step: "Confirm the source assignment so that it can be opened"
+        action: "call"
+        target: "header"
+        method: "action_confirm"
+        as_user: "user_admin_b"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Open the source assignment: only an open one is copied"
+        action: "call"
+        target: "header"
+        method: "action_approve_approval"
+        as_user: "user_admin_b"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
       - step: "Open the copy wizard as the admin whose default unit is B"
         action: "create"
         model: "copy_teaching_assignment_from_previous_term"
