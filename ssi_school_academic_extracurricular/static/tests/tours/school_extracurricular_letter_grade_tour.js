@@ -190,13 +190,27 @@ odoo.define(
                     extra_trigger: ".o_form_view.o_form_editable",
                 },
 
-                // Delta - the Letter Grade cell replaces the Predicate cell.
-                // Cells of the row: 0 Student Code, 1 Student, 2 Class,
-                // 3 Predicate (empty for this activity), 4 Letter Grade.
+                // Delta - the Letter Grade column replaces the Predicate
+                // column, which is hidden with its header.
+                {
+                    content: "The Participants table has no Predicate column",
+                    trigger:
+                        ".o_field_widget[name='participant_ids'] .o_list_table:not(:has(th[data-name='predicate']))",
+                    extra_trigger:
+                        ".o_field_widget[name='participant_ids'] th[data-name='predicate_line_id']",
+                    run: function () {
+                        // Assertion only; do not trigger the default click action.
+                    },
+                },
+                // A list cell has no name attribute in 14.0, so the cell is
+                // anchored on its index. The visible columns of the row are
+                // 0 Student Code, 1 Student, 2 Class, 3 Letter Grade; the
+                // Predicate column and the invisible helper fields are not
+                // rendered for this activity.
                 {
                     content: "Click the Letter Grade cell of the Participant row",
                     trigger:
-                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOURELG-STUDENT) .o_data_cell:eq(4)",
+                        ".o_field_widget[name='participant_ids'] .o_data_row:contains(TOURELG-STUDENT) .o_data_cell:eq(3)",
                 },
                 {
                     content: "Type the Letter Grade",

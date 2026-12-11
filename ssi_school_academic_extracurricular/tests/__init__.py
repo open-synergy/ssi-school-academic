@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from . import (  # noqa: F401
+    test_extracurricular_offering_letter_grade_view,
     test_school_report_card_extracurricular,
     test_school_report_card_extracurricular_auto,
     test_school_report_card_extracurricular_letter_grade,
