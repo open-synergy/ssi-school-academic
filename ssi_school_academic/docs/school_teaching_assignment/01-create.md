@@ -47,7 +47,9 @@
 - **Main Weekly Hours**, **Assistant Weekly Hours** and **Total Weekly Hours** show the
   sum of the weekly hours of the lines per role and in total.
 - Saving is rejected when the teacher already has an assignment in the same academic
-  term (edit or restart that assignment instead), when the subject of the homeroom
-  already has another main teacher, when the teacher already teaches the subject in the
-  homeroom, or when the subject is not taught in the Grade of the homeroom.
+  term that is not **Terminated** (edit or restart that assignment instead; a
+  **Terminated** assignment does not block a replacement), when the subject of the
+  homeroom already has another main teacher, when the teacher already teaches the
+  subject in the homeroom (lines of a **Terminated** assignment are ignored by both
+  checks), or when the subject is not taught in the Grade of the homeroom.
 - The **Teaching Assignments** tab of the homeroom lists the line.
