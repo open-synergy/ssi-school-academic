@@ -45,7 +45,8 @@ A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. It is a transaction document: it is made in draft, confirmed,
 approved and thereby opened, and then finished or terminated, and its lines can
-only be changed in draft. When it opens, a draft score sheet is made for every
+only be changed in draft. While it is open its lines change only through a
+teaching assignment amendment, see below. When it opens, a draft score sheet is made for every
 main line of a teacher who has a user, and when it is terminated the draft
 score sheets of its lines are cancelled. The assignments of a term can be
 copied to the next term, a new score sheet of a teacher is filled with the
@@ -62,6 +63,17 @@ Child Companies* and *All* limit the assignments a user reaches. The former
 group *Teaching Assignment* is kept for compatibility only: it implies the
 *User* and *All* groups, so a user who had it keeps the same access. A
 teacher still reads only the own assignments.
+A teaching assignment amendment changes the lines of an assignment that is open,
+without a restart or a termination, so the score sheets keep their scores. Each
+line of the amendment adds a line, changes the role and weekly hours of a line,
+or ends a line. The amendment is confirmed and approved like any document, and
+reaches done by itself once approved; only then are the lines changed. A line
+that is ended stays for the record, but it is no longer counted in the weekly
+hours, the uniqueness of the teacher, the choice of a score sheet line and the
+copy of the assignments. The draft and rejected score sheets of an ended line
+move to the teacher of the main line that replaces it, once the assignment of
+that line is open; a confirmed or done score sheet stays with the former
+teacher. Changing the lines of an open assignment directly stays refused.
 The co-curricular part of the report card is assessed on eight dimensions
 that the module ships (Faith and Piety, Citizenship, Critical Reasoning,
 Creativity, Collaboration, Independence, Health and Communication). A school
@@ -122,6 +134,17 @@ Work Instruction
 * `Cancel Teaching Assignment <docs/school_teaching_assignment/11-cancel.html>`_
 * `Restart Teaching Assignment <docs/school_teaching_assignment/12-restart.html>`_
 * `Restart Approval of Teaching Assignment <docs/school_teaching_assignment/13-restart-approval.html>`_
+* `Create Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/01-create.html>`_
+* `Edit Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/02-edit.html>`_
+* `Delete Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/03-delete.html>`_
+* `Confirm Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/04-confirm.html>`_
+* `Approve Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/05-approve.html>`_
+* `Reject Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/06-reject.html>`_
+* `Cancel Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/10-cancel.html>`_
+* `Restart Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/12-restart.html>`_
+* `Reset Number of Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/13-reset-number.html>`_
+* `Restart Approval of Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/14-restart-approval.html>`_
+* `Reload Template Policy of Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/15-reload-template-policy.html>`_
 * `Create Report Card Main Subject <docs/school_report_card_main_subject/01-create.html>`_
 * `Edit Report Card Main Subject <docs/school_report_card_main_subject/02-edit.html>`_
 * `Archive Report Card Main Subject <docs/school_report_card_main_subject/03-archive.html>`_

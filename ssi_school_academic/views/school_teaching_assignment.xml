@@ -58,6 +58,21 @@
     <field name="mode">primary</field>
     <field name="arch" type="xml">
         <data>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                        name="%(school_teaching_assignment_amendment_action)d"
+                        type="action"
+                        class="oe_stat_button"
+                        icon="fa-pencil-square-o"
+                        context="{'search_default_assignment_id': active_id}"
+                    >
+                    <field
+                            name="amendment_count"
+                            widget="statinfo"
+                            string="Amendments"
+                        />
+                </button>
+            </xpath>
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="teacher_id" options="{'no_create': True}" />
                 <field name="academic_term_id" options="{'no_create': True}" />
@@ -68,7 +83,7 @@
             <xpath expr="//page[1]" position="before">
                 <page name="line" string="Lines">
                     <field name="line_ids" nolabel="1">
-                        <tree editable="bottom">
+                        <tree editable="bottom" decoration-muted="ended">
                             <field
                                     name="homeroom_id"
                                     domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
@@ -82,6 +97,7 @@
                                 />
                             <field name="role" />
                             <field name="weekly_hours" />
+                            <field name="ended" />
                         </tree>
                         <form>
                             <group name="line_group_1">
@@ -98,6 +114,7 @@
                                     />
                                 <field name="role" />
                                 <field name="weekly_hours" />
+                                <field name="ended" />
                             </group>
                         </form>
                     </field>

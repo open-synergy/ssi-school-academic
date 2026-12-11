@@ -159,7 +159,7 @@ Solution: Choose only open or done teaching assignments of the source term
                 self._prepare_assignment_values(source, self.target_term_id)
             )
             count_header += 1
-            for line in source.line_ids:
+            for line in source.line_ids.filtered(lambda r: not r.ended):
                 homerooms = self.env["school_homeroom"].search(
                     self._get_target_homeroom_criteria(line)
                 )

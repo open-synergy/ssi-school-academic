@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<!-- Workflow and data ownership categories of the School Teaching
+     Assignment Amendment document, chained under the shared ssi_school parents. -->
+<record
+        id="school_teaching_assignment_amendment_workflow_module_category"
+        model="ir.module.category"
+    >
+    <field name="name">School Teaching Assignment Amendment</field>
+    <field name="parent_id" ref="ssi_school.school_workflow_module_category" />
+    <field name="sequence">6</field>
+</record>
+
+<record
+        id="school_teaching_assignment_amendment_data_ownership_module_category"
+        model="ir.module.category"
+    >
+    <field name="name">School Teaching Assignment Amendment</field>
+    <field name="parent_id" ref="ssi_school.school_data_ownership_module_category" />
+    <field name="sequence">6</field>
+</record>
+</odoo>

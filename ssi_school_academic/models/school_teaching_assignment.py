@@ -16,7 +16,8 @@ class SchoolTeachingAssignment(models.Model):
     thereby opened, and then finished or terminated. Its lines list the
     homerooms the teacher teaches, the subject of each homeroom, the
     role of the teacher (main or assistant) and the weekly hours, and
-    they can only be changed while the assignment is in draft. When the
+    they can only be changed while the assignment is in draft, or
+    later through an approved amendment. When the
     assignment opens, a draft score sheet is made for every main line
     of a teacher who has a user; when it is terminated, the draft score
     sheets of its lines are cancelled. Only one assignment may exist
@@ -144,6 +145,20 @@ class SchoolTeachingAssignment(models.Model):
         help="Homerooms and subjects the teacher teaches in the term, "
         "each with the role of the teacher and the weekly hours. They "
         "can only be changed while the assignment is in draft.",
+    )
+    amendment_ids = fields.One2many(
+        string="Amendments",
+        comodel_name="school_teaching_assignment_amendment",
+        inverse_name="assignment_id",
+        readonly=True,
+        copy=False,
+        help="Amendments that add, change or end the lines of this "
+        "teaching assignment while it is open.",
+    )
+    amendment_count = fields.Integer(
+        string="Amendment Count",
+        compute="_compute_amendment_count",
+        help="Number of amendments of this teaching assignment.",
     )
     main_weekly_hours = fields.Integer(
         string="Main Weekly Hours",
@@ -306,20 +321,27 @@ class SchoolTeachingAssignment(models.Model):
             [("state", "=", "open")], limit=1
         )
 
+    @api.depends("amendment_ids")
+    def _compute_amendment_count(self):
+        """Count the amendments of the teaching assignment."""
+        for record in self:
+            record.amendment_count = len(record.amendment_ids)
+
     @api.depends(
         "line_ids.role",
         "line_ids.weekly_hours",
+        "line_ids.ended",
     )
     def _compute_weekly_hours(self):
         """Sum the weekly hours of the lines per role and in total.
 
         The main and the assistant hours add the lines of that role,
-        and the total adds every line.
+        and the total adds every line. A line that is ended is left out.
         """
         for record in self:
             main_hours = 0
             assistant_hours = 0
-            for line in record.line_ids:
+            for line in record.line_ids.filtered(lambda r: not r.ended):
                 if line.role == "main":
                     main_hours += line.weekly_hours
                 else:
