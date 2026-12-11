@@ -105,6 +105,7 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_offering__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__display_name
@@ -121,6 +122,11 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_criterion
 msgid "Extracurricular Criterion"
+msgstr ""
+
+#. module: ssi_school_academic_extracurricular
+#: model:ir.model,name:ssi_school_academic_extracurricular.model_school_extracurricular_offering
+msgid "Extracurricular Offering"
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
@@ -166,6 +172,7 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion__id
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_offering__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion__id
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card__id
@@ -177,6 +184,7 @@ msgstr ""
 #. module: ssi_school_academic_extracurricular
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_criterion____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_offering____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant_criterion____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_report_card____last_update
@@ -215,6 +223,7 @@ msgid "Letter Grade Table"
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_offering__use_letter_grade
 #: model:ir.model.fields,field_description:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
 msgid "Letter Grade Used"
 msgstr ""
@@ -352,6 +361,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic_extracurricular
+#: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_offering__use_letter_grade
 #: model:ir.model.fields,help:ssi_school_academic_extracurricular.field_school_extracurricular_participant__use_letter_grade
 msgid ""
 "Tells whether the activity is assessed with a letter grade. Taken from the "
