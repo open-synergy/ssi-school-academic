@@ -4481,11 +4481,13 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__assignment_ids
 msgid ""
-"Teaching assignments to copy. All the assignments of the source term are "
-"offered when the source term is chosen."
+"Teaching assignments to copy. Only the assignments of the source term that "
+"are on progress or done are offered when the source term is chosen, and only"
+" those are accepted."
 msgstr ""
-"Pembelajaran guru yang disalin. Seluruh pembelajaran guru pada periode "
-"asal ditawarkan saat periode asal dipilih."
+"Pembelajaran guru yang disalin. Hanya pembelajaran guru pada periode asal "
+"yang berstatus Dalam Proses atau Selesai yang ditawarkan saat periode asal "
+"dipilih, dan hanya itu yang diterima."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__result_note
@@ -4533,6 +4535,24 @@ msgstr ""
 "ID Basis Data: %s\n"
 "Masalah: Periode tujuan sama dengan periode asal.\n"
 "Solusi: Pilih periode tujuan yang berbeda dari periode asal\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Copy teaching assignment\n"
+"Database ID: %s\n"
+"Problem: These teaching assignments are not on progress or done in the source term: %s\n"
+"Solution: Choose only open or done teaching assignments of the source term\n"
+msgstr ""
+"\n"
+"Konteks: Salin pembelajaran guru\n"
+"ID Basis Data: %s\n"
+"Masalah: Pembelajaran guru berikut tidak berstatus Dalam Proses atau Selesai "
+"pada periode asal: %s\n"
+"Solusi: Pilih hanya pembelajaran guru pada periode asal yang berstatus Dalam "
+"Proses atau Selesai\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
