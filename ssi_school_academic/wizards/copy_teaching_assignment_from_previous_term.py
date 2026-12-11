@@ -10,8 +10,11 @@ class CopyTeachingAssignmentFromPreviousTerm(models.TransientModel):
     """Copies the teaching assignments of one term to another term.
 
     The user picks a source term, a target term and the assignments to
-    copy. For every assignment the wizard creates the assignment of the
-    same teacher in the target term, unless the teacher already has one.
+    copy. Only the assignments of the source term that are on progress
+    or done are offered and accepted, whether they are chosen in the
+    form or sent by code. For every assignment the wizard creates the
+    assignment of the same teacher in the target term, unless the
+    teacher already has one.
     Every line is moved to the homeroom of the target term that has the
     same grade class; the role, the subject and the weekly hours are
     copied. A line is skipped when the target term has no such homeroom
@@ -44,8 +47,9 @@ class CopyTeachingAssignmentFromPreviousTerm(models.TransientModel):
         relation="copy_teaching_assignment_rel",
         column1="wizard_id",
         column2="assignment_id",
-        help="Teaching assignments to copy. All the assignments of the "
-        "source term are offered when the source term is chosen.",
+        help="Teaching assignments to copy. Only the assignments of the "
+        "source term that are on progress or done are offered when the "
+        "source term is chosen, and only those are accepted.",
     )
     result_note = fields.Text(
         string="Result",
@@ -75,9 +79,38 @@ Solution: Choose a target term that differs from the source term
                 )
                 raise ValidationError(error_message)
 
+    @api.constrains("source_term_id", "assignment_ids")
+    def _check_source_assignment(self):
+        """Check that every assignment is a valid one of the source term.
+
+        An assignment is valid when it belongs to the source term and is
+        on progress or done, see ``_get_source_assignment_criteria``.
+
+        :raises ValidationError: when an assignment belongs to another
+            term or has another status.
+        """
+        for record in self.sudo():
+            criteria = record._get_source_assignment_criteria()
+            invalid = record.assignment_ids - record.assignment_ids.filtered_domain(
+                criteria
+            )
+            if invalid:
+                error_message = (
+                    _(
+                        """
+Context: Copy teaching assignment
+Database ID: %s
+Problem: These teaching assignments are not on progress or done in the source term: %s
+Solution: Choose only open or done teaching assignments of the source term
+"""
+                    )
+                    % (record.id, ", ".join(invalid.mapped("display_name")))
+                )
+                raise ValidationError(error_message)
+
     @api.onchange("source_term_id")
     def onchange_assignment_ids(self):
-        """Offer every assignment of the source term.
+        """Offer the open and done assignments of the source term.
 
         The choice is replaced each time the source term changes, so
         the assignments of a previous source term never stay.
@@ -85,7 +118,7 @@ Solution: Choose a target term that differs from the source term
         self.assignment_ids = False
         if self.source_term_id:
             self.assignment_ids = self.env["school_teaching_assignment"].search(
-                [("academic_term_id", "=", self.source_term_id.id)]
+                self._get_source_assignment_criteria()
             )
 
     def action_copy(self):
@@ -167,6 +200,21 @@ Solution: Choose a target term that differs from the source term
             "view_mode": "form",
             "target": "new",
         }
+
+    def _get_source_assignment_criteria(self):
+        """Return the domain of the assignments the wizard accepts.
+
+        Extension point: assignments of the source term that are on
+        progress or done. Both the offer of the onchange and the check
+        of the chosen assignments use it.
+
+        :return: domain for ``school_teaching_assignment``
+        """
+        self.ensure_one()
+        return [
+            ("academic_term_id", "=", self.source_term_id.id),
+            ("state", "in", ["open", "done"]),
+        ]
 
     def _get_target_homeroom_criteria(self, line):
         """Return the domain of the homerooms a line can move to.

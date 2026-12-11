@@ -8,7 +8,8 @@
 
 ## Pre-Condition
 
-- **Record:** The Teaching Assignments of the source term exist, in any status.
+- **Record:** The Teaching Assignments of the source term exist and are in **On
+  Progress** or **Done** status. Assignments in any other status are not offered.
 - **Data:** The homerooms of the target term exist, with the same grade classes as the
   lines to copy.
 - **Access:** User is in group `User` (School Teaching Assignment) and in a data
@@ -21,8 +22,9 @@
    menu. A dialog opens.
 2. Fill in the required fields:
    - **Source Term** _(required)_: Select the term whose assignments are copied. Every
-     assignment of that term is offered in **Teaching Assignments**; remove from there
-     the ones that must not be copied.
+     **On Progress** and **Done** assignment of that term is offered in **Teaching
+     Assignments**; remove from there the ones that must not be copied. Only the
+     assignments of that term in these two statuses can be chosen there.
    - **Target Term** _(required)_: Select the term the assignments are copied to. It
      must differ from the source term.
 3. Click the **Copy** button.

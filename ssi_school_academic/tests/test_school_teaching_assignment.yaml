@@ -933,6 +933,50 @@ scenarios:
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_2.id"
 
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Confirm the assignment of teacher 2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
       - step: "Open the copy wizard"
         action: "create"
         model: "copy_teaching_assignment_from_previous_term"
@@ -1072,6 +1116,28 @@ scenarios:
           role: "main"
           weekly_hours: 4
 
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
       - step: "Open the copy wizard"
         action: "create"
         model: "copy_teaching_assignment_from_previous_term"
@@ -1121,6 +1187,50 @@ scenarios:
         values:
           teacher_id: "REC: teacher_2.id"
           academic_term_id: "REC: term_1.id"
+
+      - step: "Confirm the assignment of teacher 1"
+        action: "call"
+        target: "header_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 1, which opens it"
+        action: "call"
+        target: "header_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Confirm the assignment of teacher 2"
+        action: "call"
+        target: "header_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the assignment of teacher 2, which opens it"
+        action: "call"
+        target: "header_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
 
       - step: "Choosing the source term fills the assignments"
         action: "form"

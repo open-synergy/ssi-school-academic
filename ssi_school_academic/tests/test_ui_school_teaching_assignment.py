@@ -219,8 +219,8 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
         sheets.with_context(bypass_policy_check=True).action_cancel()
 
         # Pre-Condition 04-copy-from-previous-term.md: two terms, an
-        # assignment in the first one, and the homeroom of the same class
-        # in both terms.
+        # assignment in the first one that is On Progress, and the
+        # homeroom of the same class in both terms.
         copy = cls._create_structure("TC")
         term_a = cls._create_term(
             copy["year"], "TOUR TC Term A", "2026-07-01", "2026-12-31"
@@ -247,6 +247,9 @@ class TestUiSchoolTeachingAssignment(HttpSavepointCase):
                 "weekly_hours": 2,
             }
         )
+        # Only On Progress and Done assignments are offered by the wizard.
+        cls._run_transition(header_copy, "action_confirm")
+        cls._run_transition(header_copy, "action_approve_approval")
 
         # Pre-Condition 05-delete.md: Draft, no score sheet.
         cls._create_assignment("TD")

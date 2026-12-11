@@ -11,7 +11,11 @@
             <group name="group_1" colspan="4" col="2">
                 <field name="source_term_id" />
                 <field name="target_term_id" />
-                <field name="assignment_ids" widget="many2many_tags" />
+                <field
+                        name="assignment_ids"
+                        widget="many2many_tags"
+                        domain="[('academic_term_id', '=', source_term_id), ('state', 'in', ['open', 'done'])]"
+                    />
                 <field
                         name="result_note"
                         attrs="{'invisible': [('result_note', '=', False)]}"
