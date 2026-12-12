@@ -186,6 +186,14 @@ odoo.define("ssi_school_academic.school_teaching_assignment_amendment_tour", fun
             pickLineMany2one("subject_id", "TOUR Create Subject"),
             [
                 {
+                    // The Role has no default, and Add Line needs it. In
+                    // 14.0 the selection is a <select> that carries the
+                    // o_field_widget class itself.
+                    content: "Select the Role of the line",
+                    trigger: ".o_selected_row select.o_field_widget[name='role']",
+                    run: "text Main",
+                },
+                {
                     content: "Fill in the Weekly Hours of the line",
                     trigger: ".o_selected_row .o_field_widget[name='weekly_hours']",
                     run: "text 3",
