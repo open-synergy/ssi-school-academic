@@ -6853,3 +6853,343 @@ msgstr "Penggunaan"
 #, python-format
 msgid "is %(predicate)s in %(dimensions)s"
 msgstr "sudah %(predicate)s dalam %(dimensions)s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm/Done teaching assignment amendment\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: %s\n"
+msgstr ""
+"\n"
+"Konteks: Konfirmasi/Selesaikan perubahan pembelajaran guru\n"
+"ID Basis Data: %s\n"
+"Masalah: %s\n"
+"Solusi: %s\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment amendment line\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fill in the fields of the operation, and target each line once\n"
+msgstr ""
+"\n"
+"Konteks: Simpan baris perubahan pembelajaran guru\n"
+"ID Basis Data: %s\n"
+"Masalah: %s\n"
+"Solusi: Isi kolom sesuai operasi, dan targetkan setiap baris satu kali\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "<li>%s: %s</li>"
+msgstr "<li>%s: %s</li>"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "A line of the assignment is targeted only once."
+msgstr "Satu baris pembelajaran hanya dapat ditargetkan satu kali."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__add
+msgid "Add Line"
+msgstr "Tambah Baris"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Add Line needs the homeroom, subject and role."
+msgstr "Tambah Baris memerlukan rombel, mata pelajaran, dan peran."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__type
+msgid ""
+"Add a line, change the role or weekly hours of a line, or end a line of the "
+"teaching assignment."
+msgstr ""
+"Tambah baris, ubah peran atau JP per minggu suatu baris, atau akhiri suatu "
+"baris pada pembelajaran guru."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Add at least one line before continuing"
+msgstr "Tambahkan setidaknya satu baris sebelum melanjutkan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__amendment_id
+msgid "Amendment"
+msgstr "Perubahan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__amendment_count
+msgid "Amendment Count"
+msgstr "Jumlah Perubahan"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "Amendment Detail"
+msgstr "Detail Perubahan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__amendment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_view_form
+msgid "Amendments"
+msgstr "Perubahan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__amendment_ids
+msgid ""
+"Amendments that add, change or end the lines of this teaching assignment "
+"while it is open."
+msgstr ""
+"Perubahan yang menambah, mengubah, atau mengakhiri baris pembelajaran guru "
+"ini selagi masih berjalan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_line_id
+msgid "Assignment Line"
+msgstr "Baris Pembelajaran Guru"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__change
+msgid "Change Line"
+msgstr "Ubah Baris"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Change Line and End Line need an assignment line."
+msgstr "Ubah Baris dan Akhiri Baris memerlukan baris pembelajaran guru."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Change Line needs the new role."
+msgstr "Ubah Baris memerlukan peran baru."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__created_line_id
+msgid "Created Line"
+msgstr "Baris yang Dibuat"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_role
+msgid "Current Role"
+msgstr "Peran Saat Ini"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
+msgid "Current Weekly Hours"
+msgstr "JP per Minggu Saat Ini"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__date
+msgid "Date this amendment document was created."
+msgstr "Tanggal dokumen perubahan ini dibuat."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Document has no line"
+msgstr "Dokumen tidak memiliki baris"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__end
+msgid "End Line"
+msgstr "Akhiri Baris"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__ended
+msgid "Ended"
+msgstr "Berakhir"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__homeroom_id
+msgid "Homeroom of the line that is added."
+msgstr "Rombel dari baris yang ditambahkan."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Line '%s' does not belong to Teaching Assignment '%s'"
+msgstr "Baris '%s' bukan milik Pembelajaran Guru '%s'"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Line '%s' is already ended"
+msgstr "Baris '%s' sudah berakhir"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "New Value"
+msgstr "Nilai Baru"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__amendment_count
+msgid "Number of amendments of this teaching assignment."
+msgstr "Jumlah perubahan pembelajaran guru ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__type
+msgid "Operation"
+msgstr "Operasi"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__note
+msgid "Optional free-form explanation for this amendment."
+msgstr "Penjelasan bebas (opsional) untuk perubahan ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__role
+msgid ""
+"Role of the teacher in the line that is added, or the new role of the line "
+"that is changed."
+msgstr ""
+"Peran guru pada baris yang ditambahkan, atau peran baru dari baris yang "
+"diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_role
+msgid "Role the targeted line has now."
+msgstr "Peran yang dimiliki baris target saat ini."
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_amendment
+#: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_amendment_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_amendment_workflow_module_category
+msgid "School Teaching Assignment Amendment"
+msgstr "Perubahan Pembelajaran Guru Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_amendment_line
+msgid "School Teaching Assignment Amendment Line"
+msgstr "Baris Perubahan Pembelajaran Guru Sekolah"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a line of the same teaching assignment"
+msgstr "Pilih baris dari pembelajaran guru yang sama"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a line that is not ended"
+msgstr "Pilih baris yang belum berakhir"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a teaching assignment that is on progress"
+msgstr "Pilih pembelajaran guru yang berstatus Dalam Proses"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__ended
+msgid ""
+"Set when an amendment ends the line. An ended line stays for the record but "
+"no longer counts for the weekly hours, the uniqueness checks, the score "
+"sheet choice and the copy of the assignment."
+msgstr ""
+"Terisi saat suatu perubahan mengakhiri baris. Baris yang berakhir tetap "
+"tersimpan sebagai catatan, tetapi tidak lagi dihitung untuk JP per minggu, "
+"pemeriksaan keunikan, pilihan lembar nilai, dan salinan pembelajaran guru."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__subject_id
+msgid "Subject of the line that is added."
+msgstr "Mata pelajaran dari baris yang ditambahkan."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "Target"
+msgstr "Target"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Teaching Assignment '%s' is not on progress"
+msgstr "Pembelajaran Guru '%s' tidak berstatus Dalam Proses"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_teaching_assignment_amendment_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_teaching_assignment_amendment_menu
+msgid "Teaching Assignment Amendments"
+msgstr "Perubahan Pembelajaran Guru"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Teaching assignment amendment %s applied the following:<ul>%s</ul>"
+msgstr "Perubahan pembelajaran guru %s menerapkan hal berikut:<ul>%s</ul>"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__academic_term_id
+msgid "The academic term of the amended teaching assignment."
+msgstr "Periode akademik dari pembelajaran guru yang diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__amendment_id
+msgid "The amendment document that owns this line."
+msgstr "Dokumen perubahan pemilik baris ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__line_ids
+msgid "The changes this amendment applies on Done."
+msgstr "Perubahan yang diterapkan oleh dokumen ini saat Selesai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__created_line_id
+msgid "The line made in the teaching assignment when the amendment is done."
+msgstr "Baris yang dibuat pada pembelajaran guru saat perubahan diselesaikan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_line_id
+msgid ""
+"The line of the teaching assignment that is changed or ended. It is not used "
+"when a line is added."
+msgstr ""
+"Baris pembelajaran guru yang diubah atau diakhiri. Tidak dipakai saat baris "
+"ditambahkan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__teacher_id
+msgid "The teacher of the amended teaching assignment."
+msgstr "Guru dari pembelajaran guru yang diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_id
+msgid "The teaching assignment of the amendment."
+msgstr "Pembelajaran guru yang diubah oleh dokumen ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__assignment_id
+msgid ""
+"The teaching assignment that is on progress and whose lines are amended. One "
+"document amends exactly one teaching assignment."
+msgstr ""
+"Pembelajaran guru yang berstatus Dalam Proses dan baris-barisnya diubah. "
+"Satu dokumen mengubah tepat satu pembelajaran guru."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__weekly_hours
+msgid ""
+"Weekly hours of the line that is added, or the new weekly hours of the line "
+"that is changed."
+msgstr ""
+"JP per minggu dari baris yang ditambahkan, atau JP per minggu baru dari "
+"baris yang diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
+msgid "Weekly hours the targeted line has now."
+msgstr "JP per minggu yang dimiliki baris target saat ini."
