@@ -383,7 +383,7 @@ class SchoolScoreSheet(models.Model):
         """Return the domain of the lines a teacher may make sheets for.
 
         Extension point: the main lines of the teacher in the academic
-        term of the sheet.
+        term of the sheet, without the lines that are ended.
 
         :param teacher: the ``school_teacher`` record
         :return: domain for ``school_teaching_assignment_line``
@@ -393,6 +393,7 @@ class SchoolScoreSheet(models.Model):
             ("role", "=", "main"),
             ("teacher_id", "=", teacher.id),
             ("academic_term_id", "=", self.academic_term_id.id),
+            ("ended", "=", False),
         ]
 
     def _get_allowed_teaching_assignment_lines(self):

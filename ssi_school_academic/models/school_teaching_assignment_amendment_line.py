@@ -1,0 +1,197 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+
+class SchoolTeachingAssignmentAmendmentLine(models.Model):
+    """Represents one change applied by a teaching assignment amendment.
+
+    ``type`` selects the operation:
+
+    * ``add`` -- a new line is created in the assignment, with the
+      homeroom, subject, role and weekly hours of this line.
+    * ``change`` -- the role and the weekly hours of
+      ``assignment_line_id`` become the role and hours of this line.
+    * ``end`` -- ``assignment_line_id`` is ended: it stays for the
+      record but no longer counts.
+
+    ``_check_type_requirements`` enforces the fields each type needs.
+    """
+
+    _name = "school_teaching_assignment_amendment_line"
+    _description = "School Teaching Assignment Amendment Line"
+    _order = "amendment_id, id"
+
+    amendment_id = fields.Many2one(
+        string="Amendment",
+        comodel_name="school_teaching_assignment_amendment",
+        required=True,
+        ondelete="cascade",
+        help="The amendment document that owns this line.",
+    )
+    assignment_id = fields.Many2one(
+        string="Teaching Assignment",
+        comodel_name="school_teaching_assignment",
+        related="amendment_id.assignment_id",
+        store=True,
+        readonly=True,
+        compute_sudo=True,
+        help="The teaching assignment of the amendment.",
+    )
+    type = fields.Selection(
+        string="Operation",
+        selection=[
+            ("add", "Add Line"),
+            ("change", "Change Line"),
+            ("end", "End Line"),
+        ],
+        required=True,
+        default="add",
+        help="Add a line, change the role or weekly hours of a line, "
+        "or end a line of the teaching assignment.",
+    )
+    assignment_line_id = fields.Many2one(
+        string="Assignment Line",
+        comodel_name="school_teaching_assignment_line",
+        ondelete="restrict",
+        domain="[('assignment_id', '=', assignment_id), ('ended', '=', False)]",
+        help="The line of the teaching assignment that is changed or "
+        "ended. It is not used when a line is added.",
+    )
+    current_role = fields.Selection(
+        string="Current Role",
+        related="assignment_line_id.role",
+        readonly=True,
+        help="Role the targeted line has now.",
+    )
+    current_weekly_hours = fields.Integer(
+        string="Current Weekly Hours",
+        related="assignment_line_id.weekly_hours",
+        readonly=True,
+        help="Weekly hours the targeted line has now.",
+    )
+    homeroom_id = fields.Many2one(
+        string="Class Group",
+        comodel_name="school_homeroom",
+        ondelete="restrict",
+        domain="[('state', '!=', 'cancel')]",
+        help="Homeroom of the line that is added.",
+    )
+    grade_id = fields.Many2one(
+        string="Grade",
+        comodel_name="school_grade",
+        related="homeroom_id.grade_id",
+        readonly=True,
+        help="Grade of the selected Homeroom. It decides which "
+        "subjects can be chosen.",
+    )
+    subject_id = fields.Many2one(
+        string="Subject",
+        comodel_name="school_subject",
+        ondelete="restrict",
+        domain="[('grade_ids', '=', grade_id)]",
+        help="Subject of the line that is added.",
+    )
+    role = fields.Selection(
+        string="Role",
+        selection=[
+            ("main", "Main"),
+            ("assistant", "Assistant"),
+        ],
+        help="Role of the teacher in the line that is added, or the "
+        "new role of the line that is changed.",
+    )
+    weekly_hours = fields.Integer(
+        string="Weekly Hours",
+        help="Weekly hours of the line that is added, or the new "
+        "weekly hours of the line that is changed.",
+    )
+    created_line_id = fields.Many2one(
+        string="Created Line",
+        comodel_name="school_teaching_assignment_line",
+        readonly=True,
+        copy=False,
+        ondelete="set null",
+        help="The line made in the teaching assignment when the " "amendment is done.",
+    )
+
+    def _prepare_added_line_values(self):
+        """Build the values of the line that an ``add`` line creates.
+
+        :return: dict of ``school_teaching_assignment_line`` values
+        """
+        self.ensure_one()
+        return {
+            "assignment_id": self.assignment_id.id,
+            "homeroom_id": self.homeroom_id.id,
+            "subject_id": self.subject_id.id,
+            "role": self.role,
+            "weekly_hours": self.weekly_hours,
+        }
+
+    def _prepare_change_values(self):
+        """Build the values a ``change`` line writes on its target.
+
+        :return: dict with the role and the weekly hours
+        """
+        self.ensure_one()
+        return {
+            "role": self.role,
+            "weekly_hours": self.weekly_hours,
+        }
+
+    @api.constrains(
+        "type",
+        "assignment_line_id",
+        "homeroom_id",
+        "subject_id",
+        "role",
+        "amendment_id",
+    )
+    def _check_type_requirements(self):
+        """Check the fields each operation needs.
+
+        An ``add`` line needs the homeroom, the subject and the role.
+        A ``change`` line needs the targeted line and the new role.
+        An ``end`` line needs the targeted line. A line of the
+        assignment is targeted at most once per amendment.
+
+        :raises ValidationError: when a field is missing or a target
+            is used twice.
+        """
+        for record in self:
+            problem = False
+            if record.type == "add":
+                if not (record.homeroom_id and record.subject_id and record.role):
+                    problem = _("Add Line needs the homeroom, subject and role.")
+            elif not record.assignment_line_id:
+                problem = _("Change Line and End Line need an assignment line.")
+            elif record.type == "change" and not record.role:
+                problem = _("Change Line needs the new role.")
+            elif (
+                self.search_count(
+                    [
+                        ("id", "!=", record.id),
+                        ("amendment_id", "=", record.amendment_id.id),
+                        ("assignment_line_id", "=", record.assignment_line_id.id),
+                    ]
+                )
+                > 0
+            ):
+                problem = _("A line of the assignment is targeted only once.")
+            if problem:
+                error_message = (
+                    _(
+                        """
+Context: Save teaching assignment amendment line
+Database ID: %s
+Problem: %s
+Solution: Fill in the fields of the operation, and target each line once
+"""
+                    )
+                    % (record.id, problem)
+                )
+                raise ValidationError(error_message)

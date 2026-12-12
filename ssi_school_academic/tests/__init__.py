@@ -40,6 +40,7 @@ from . import (  # noqa: F401
     test_school_subject_outcome_objective_group,
     test_school_subject_outcome_objective_indicator,
     test_school_teaching_assignment,
+    test_school_teaching_assignment_amendment,
     test_school_teaching_assignment_access,
     test_school_teaching_assignment_group,
     test_school_teaching_assignment_delete,
@@ -70,4 +71,5 @@ from . import (  # noqa: F401
     test_ui_school_subject_outcome_objective,
     test_ui_school_subject_outcome_objective_group,
     test_ui_school_teaching_assignment,
+    test_ui_school_teaching_assignment_amendment,
 )

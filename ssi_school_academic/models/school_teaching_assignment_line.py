@@ -101,6 +101,16 @@ class SchoolTeachingAssignmentLine(models.Model):
         help="Number of lesson hours (JP) the teacher teaches the "
         "subject in this homeroom per week.",
     )
+    ended = fields.Boolean(
+        string="Ended",
+        readonly=True,
+        copy=False,
+        default=False,
+        help="Set when an amendment ends the line. An ended line stays "
+        "for the record but no longer counts for the weekly hours, "
+        "the uniqueness checks, the score sheet choice and the copy "
+        "of the assignment.",
+    )
     score_sheet_ids = fields.One2many(
         string="Score Sheets",
         comodel_name="school_score_sheet",
@@ -146,20 +156,25 @@ class SchoolTeachingAssignmentLine(models.Model):
         superuser too, because a record rule of the employee, for
         example one per operating unit, may hide the employee of the
         teacher from a user of the teaching assignment.
-        A sheet that is not draft is never touched.
+        A line that is ended never takes a sheet. A sheet that belongs
+        to an ended line is taken only by a main line of an assignment
+        that is open, and then it may be draft or rejected; before
+        that it stays with the previous teacher. A sheet that is
+        confirmed or done is never touched.
         """
         sheet_model = self.env["school_score_sheet"].sudo()
-        for record in self.filtered(lambda r: r.role == "main"):
+        for record in self.filtered(lambda r: r.role == "main" and not r.ended):
             teacher = record.assignment_id.teacher_id
             user = teacher.sudo().employee_id.user_id
             sheets = sheet_model.search(
                 [
-                    ("state", "=", "draft"),
+                    ("state", "in", ["draft", "reject"]),
                     ("academic_term_id", "=", record.academic_term_id.id),
                     ("grade_class_id", "=", record.grade_class_id.id),
                     ("subject_id", "=", record.subject_id.id),
                 ]
             )
+            sheets = sheets.filtered(lambda s, r=record: r._can_take_sheet(s))
             sheets = sheets.filtered(
                 lambda s, t=teacher, r=record, u=user: s.teacher_id != t
                 or s.teaching_assignment_line_id != r
@@ -174,13 +189,36 @@ class SchoolTeachingAssignmentLine(models.Model):
                     vals["user_id"] = user.id
                 sheets.write(vals)
 
+    def _can_take_sheet(self, sheet):
+        """Tell whether the line may take over a score sheet.
+
+        A draft sheet whose line is not ended is always taken. A
+        sheet whose line is ended is taken only when this line belongs
+        to an open assignment, and it may then be draft or rejected.
+        A rejected sheet whose line is not ended is never taken.
+
+        :param sheet: the ``school_score_sheet`` record, as superuser
+        :return: True when the line takes the sheet
+        :rtype: bool
+        """
+        self.ensure_one()
+        if sheet.teaching_assignment_line_id.ended:
+            return self.assignment_id.state == "open"
+        return sheet.state == "draft"
+
     def _check_assignment_draft(self, assignments):
         """Refuse a change of lines whose assignment is not draft.
+
+        The check is skipped when the context has
+        ``bypass_addendum_lock``, which only the amendment of the
+        teaching assignment sets after its approval.
 
         :param assignments: ``school_teaching_assignment`` records the
             lines belong to.
         :raises UserError: when one assignment is not in draft state.
         """
+        if self.env.context.get("bypass_addendum_lock"):
+            return
         for assignment in assignments.filtered(lambda r: r.state != "draft"):
             error_message = (
                 _(
@@ -305,20 +343,20 @@ Solution: Cancel or delete the score sheet first
         sheets.write({"teaching_assignment_line_id": False})
         return super().unlink()
 
-    @api.constrains("role", "homeroom_id", "subject_id", "academic_term_id")
+    @api.constrains("role", "homeroom_id", "subject_id", "academic_term_id", "ended")
     def _check_unique_main_teacher(self):
         """Check that a subject of a homeroom has one main teacher.
 
         The lines of every assignment are compared, so two different
         teachers cannot both be the main teacher of the same homeroom,
         subject and academic term. Lines of a terminated assignment
-        are ignored, on both sides of the comparison.
+        and ended lines are ignored, on both sides of the comparison.
 
         :raises ValidationError: when another main line exists for the
             same homeroom, subject and academic term.
         """
         for record in self:
-            if record.role != "main":
+            if record.role != "main" or record.ended:
                 continue
             if record.assignment_id.state == "terminate":
                 continue
@@ -329,6 +367,7 @@ Solution: Cancel or delete the score sheet first
                 ("subject_id", "=", record.subject_id.id),
                 ("academic_term_id", "=", record.academic_term_id.id),
                 ("assignment_id.state", "!=", "terminate"),
+                ("ended", "=", False),
             ]
             if self.sudo().search_count(domain):
                 error_message = (
@@ -344,18 +383,18 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("teacher_id", "homeroom_id", "subject_id")
+    @api.constrains("teacher_id", "homeroom_id", "subject_id", "ended")
     def _check_unique_teacher_subject(self):
         """Check that a teacher teaches a subject of a homeroom once.
 
-        Lines of a terminated assignment are ignored, on both sides of
-        the comparison.
+        Lines of a terminated assignment and ended lines are ignored,
+        on both sides of the comparison.
 
         :raises ValidationError: when the same teacher has another line
             for the same homeroom and subject.
         """
         for record in self:
-            if record.assignment_id.state == "terminate":
+            if record.ended or record.assignment_id.state == "terminate":
                 continue
             domain = [
                 ("id", "!=", record.id),
@@ -363,6 +402,7 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 ("homeroom_id", "=", record.homeroom_id.id),
                 ("subject_id", "=", record.subject_id.id),
                 ("assignment_id.state", "!=", "terminate"),
+                ("ended", "=", False),
             ]
             if self.sudo().search_count(domain):
                 error_message = (

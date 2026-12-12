@@ -137,14 +137,14 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
         Extension point: override to skip the lines of subjects that
         are scored without a score sheet. Every subject needs one,
         because the score sheet holds the activity photos and the
-        direct input of the subject.
+        direct input of the subject. A line that is ended needs none.
 
         :param line: the ``school_teaching_assignment_line`` record
-        :return: True; never raises.
+        :return: False for an ended line, True otherwise; never raises.
         :rtype: bool
         """
         self.ensure_one()
-        return True
+        return not line.ended
 
     def _get_existing_sheet_criteria(self, line):
         """Return the domain of the score sheets that block a line.
