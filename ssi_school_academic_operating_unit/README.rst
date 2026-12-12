@@ -8,8 +8,9 @@ School Academic - Operating Unit
 
 Operating Unit support for SSI School Academic module.
 Adds operating unit access control for the transactional models
-school_curriculum, school_score_sheet and school_report_card, and for
-the master data school_teaching_assignment. The score sheets made by the generate wizard
+school_curriculum, school_score_sheet and school_report_card, for
+the master data school_teaching_assignment, and for the amendment of a
+teaching assignment, which follows the operating units of the assignment. The score sheets made by the generate wizard
 and the assignments made by the copy wizard carry the operating unit of
 the teaching assignment they come from.
 
@@ -36,6 +37,11 @@ Teaching Assignment
 ---------------------
 
 * `Create Teaching Assignment <docs/school_teaching_assignment/01-create.html>`_
+
+Teaching Assignment Amendment
+-------------------------------
+
+* `Create Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/01-create.html>`_
 
 
 Bug Tracker
