@@ -287,6 +287,24 @@ class SchoolAssessmentJournal(models.Model):
         res += policy_field
         return res
 
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Create journals and fill the teacher from the homeroom.
+
+        Odoo 14 computes a stored field only after the INSERT, so the
+        required ``teacher_id`` is filled here when it is not given.
+
+        :param list vals_list: values of the journals to create.
+        :return: the new journals
+        :rtype: school_assessment_journal
+        """
+        homeroom_model = self.env["school_homeroom"]
+        for vals in vals_list:
+            if not vals.get("teacher_id") and vals.get("homeroom_id"):
+                homeroom = homeroom_model.browse(vals["homeroom_id"])
+                vals["teacher_id"] = homeroom.teacher_id.id
+        return super().create(vals_list)
+
     def write(self, vals):
         """Write the journal and refuse changes outside draft.
 
