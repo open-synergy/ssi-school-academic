@@ -1061,3 +1061,118 @@ scenarios:
           note:
             type: "value"
             expected: "Coordinator note"
+
+  - name:
+      "Assessment Journal - Lines are deleted in draft and the load is refused once
+      confirmed"
+    steps:
+      - step: "Create the journal with two lines, one with its own date"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "character"
+                date: 2026-12-09
+                note: "kept"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_2.id"
+                note_type: "special"
+                note: "removed"
+
+      - step: "Get the line of student 1"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "line_1"
+        expect_count: 1
+
+      - step: "The line keeps the date it was given"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          date:
+            type: "value"
+            expected: "EVAL: date(2026, 12, 9)"
+
+      - step: "Get the line of student 2"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "line_2"
+        expect_count: 1
+
+      - step: "A line of a draft journal is deleted"
+        action: "call"
+        target: "line_2"
+        method: "unlink"
+
+      - step: "Only one line is left"
+        action: "assert"
+        target: "journal"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Confirm the journal"
+        action: "call"
+        target: "journal"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The students cannot be loaded once the journal is confirmed"
+        action: "call"
+        target: "journal"
+        method: "action_load_homeroom_students"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be deleted once the journal is confirmed"
+        action: "call"
+        target: "line_1"
+        method: "unlink"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be added once the journal is confirmed"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_3.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be changed once the journal is confirmed"
+        action: "write"
+        target: "line_1"
+        values:
+          note: "late"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
