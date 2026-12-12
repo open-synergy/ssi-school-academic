@@ -5,6 +5,8 @@
 from . import (  # noqa: F401
     test_print_report_card_ledger,
     test_school,
+    test_school_assessment_journal,
+    test_school_assessment_journal_report,
     test_school_co_curricular,
     test_school_co_curricular_assessment,
     test_school_co_curricular_dimension,
@@ -53,6 +55,7 @@ from . import (  # noqa: F401
     test_school_teaching_assignment_workflow,
     test_school_score_sheet_teaching_assignment,
     test_ui_print_report_card_ledger,
+    test_ui_school_assessment_journal,
     test_ui_school_co_curricular,
     test_ui_school_co_curricular_assessment,
     test_ui_school_co_curricular_dimension,

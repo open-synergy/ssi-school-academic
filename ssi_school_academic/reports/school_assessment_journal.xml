@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="report_school_assessment_journal_weekly" model="ir.actions.report">
+    <field name="name">Weekly Report</field>
+    <field name="model">school_assessment_journal</field>
+    <field name="report_type">qweb-pdf</field>
+    <field
+            name="report_name"
+        >ssi_school_academic.report_school_assessment_journal_weekly_pdf</field>
+    <field
+            name="report_file"
+        >ssi_school_academic.report_school_assessment_journal_weekly_pdf</field>
+    <field name="binding_model_id" ref="model_school_assessment_journal" />
+    <field name="binding_type">report</field>
+    <field
+            name="print_report_name"
+        >'Weekly Report - %s' % (object.homeroom_id.name or '')</field>
+    <field
+            name="groups_id"
+            eval="[(4, ref('ssi_school_academic.school_assessment_journal_viewer_group'))]"
+        />
+</record>
+
+<template id="report_school_assessment_journal_weekly_document">
+    <t t-call="web.external_layout">
+        <div class="page">
+            <h4 class="text-center">Weekly Report</h4>
+            <table class="table table-sm table-borderless">
+                <tr>
+                    <td style="width: 20%;">Homeroom</td>
+                    <td>
+                        <span t-field="doc.homeroom_id.name" />
+                    </td>
+                    <td style="width: 20%;">Academic Term</td>
+                    <td>
+                        <span t-field="doc.academic_term_id.name" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Homeroom Teacher</td>
+                    <td>
+                        <span t-field="doc.teacher_id.name" />
+                    </td>
+                    <td>Period</td>
+                    <td>
+                        <span t-field="doc.date_start" />
+ -
+                        <span t-field="doc.date_end" />
+                    </td>
+                </tr>
+                <tr>
+                    <td>Topic</td>
+                    <td>
+                        <span t-field="doc.topic" />
+                    </td>
+                    <td>Sub Topic</td>
+                    <td>
+                        <span t-field="doc.sub_topic" />
+                    </td>
+                </tr>
+            </table>
+            <h5>Next Week Plan &amp; Follow-up</h5>
+            <p>
+                <span t-field="doc.next_week_plan" />
+            </p>
+            <table class="table table-sm table-bordered" style="font-size: 11px;">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Note Type</th>
+                        <th>Learning Objective</th>
+                        <th>Indicator</th>
+                        <th>Achievement Level</th>
+                        <th>Anecdotal Note</th>
+                        <th>Photo Caption</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="doc.line_ids" t-as="line">
+                        <tr>
+                            <td>
+                                <span t-field="line.student_id.name" />
+                            </td>
+                            <td>
+                                <span t-field="line.note_type" />
+                            </td>
+                            <td>
+                                <span t-field="line.objective_id.code" />
+                            </td>
+                            <td>
+                                <span t-field="line.indicator_id.code" />
+                            </td>
+                            <td>
+                                <span t-field="line.predicate_line_id.name" />
+                            </td>
+                            <td>
+                                <span t-field="line.note" />
+                            </td>
+                            <td>
+                                <span t-field="line.photo_caption" />
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</template>
+
+<template id="report_school_assessment_journal_weekly_pdf">
+    <t t-foreach="docs" t-as="doc">
+        <t
+                t-call="ssi_school_academic.report_school_assessment_journal_weekly_document"
+            />
+    </t>
+</template>
+</odoo>

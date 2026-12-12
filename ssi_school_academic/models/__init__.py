@@ -4,6 +4,8 @@
 
 from . import (  # noqa: F401
     school,
+    school_assessment_journal,
+    school_assessment_journal_line,
     school_co_curricular,
     school_co_curricular_assessment,
     school_co_curricular_assessment_dimension,
