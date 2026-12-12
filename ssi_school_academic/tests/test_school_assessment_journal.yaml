@@ -1,0 +1,1063 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SAJ Grade Type"
+        code: "EVAL: 'SAJGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SAJ School"
+        code: "EVAL: 'SAJSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "SAJ Academic Year"
+        code: "EVAL: 'SAJAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the academic term open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "SAJ Term"
+        code: "EVAL: 'SAJTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SAJ Grade"
+        code: "EVAL: 'SAJGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the first grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_1"
+      values:
+        name: "SAJ Class 1"
+        code: "EVAL: 'SAJCA%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the second grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class_2"
+      values:
+        name: "SAJ Class 2"
+        code: "EVAL: 'SAJCB%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create the subject"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "SAJ Subject"
+        code: "EVAL: 'SAJSB%d' % env['school_subject'].search_count([])"
+    - step: "Create the learning outcome"
+      action: "create"
+      model: "school_subject_outcome"
+      save_as: "outcome"
+      values:
+        name: "SAJ Outcome"
+        code: "/"
+        subject_id: "REC: subject.id"
+        grade_id: "REC: grade.id"
+        academic_term_id: "REC: academic_term.id"
+    - step: "Create the first learning objective with one indicator"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "objective_1"
+      values:
+        outcome_id: "REC: outcome.id"
+        code:
+          "EVAL: 'SAJTP%d' % env['school_subject_outcome_objective'].search_count([])"
+        description: "First objective"
+        indicator_ids:
+          - - 0
+            - 0
+            - code: "SAJ.1.a"
+              description: "First indicator"
+    - step: "Create the second learning objective with one indicator"
+      action: "create"
+      model: "school_subject_outcome_objective"
+      save_as: "objective_2"
+      values:
+        outcome_id: "REC: outcome.id"
+        code:
+          "EVAL: 'SAJTQ%d' % env['school_subject_outcome_objective'].search_count([])"
+        description: "Second objective"
+        indicator_ids:
+          - - 0
+            - 0
+            - code: "SAJ.2.a"
+              description: "Second indicator"
+    - step: "Get the indicator of the first objective"
+      action: "search"
+      model: "school_subject_outcome_objective_indicator"
+      domain:
+        - ["objective_id", "=", "REC: objective_1.id"]
+      save_as: "indicator_1"
+      expect_count: 1
+    - step: "Get the indicator of the second objective"
+      action: "search"
+      model: "school_subject_outcome_objective_indicator"
+      domain:
+        - ["objective_id", "=", "REC: objective_2.id"]
+      save_as: "indicator_2"
+      expect_count: 1
+    - step: "Create the predicate table of the grade"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "predicate"
+      values:
+        name: "SAJ Predicate"
+        code: "/"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+        line_ids:
+          - - 0
+            - 0
+            - name: "A"
+              description: "Very Good"
+              min_score: 90.0
+          - - 0
+            - 0
+            - name: "B"
+              description: "Good"
+              min_score: 0.0
+    - step: "Get the first line of the predicate table of the grade"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: predicate.id"]
+        - ["name", "=", "A"]
+      save_as: "predicate_line"
+      expect_count: 1
+    - step: "Create another predicate table, not of the grade"
+      action: "create"
+      model: "school_score_predicate"
+      save_as: "predicate_other"
+      values:
+        name: "SAJ Other Predicate"
+        code: "/"
+        usage: "special"
+        line_ids:
+          - - 0
+            - 0
+            - name: "X"
+              description: "Other"
+              min_score: 0.0
+    - step: "Get the line of the other predicate table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: predicate_other.id"]
+      save_as: "predicate_line_other"
+      expect_count: 1
+    - step: "Create the home address partner of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "w1_partner"
+      values:
+        name: "SAJ teacher 1 Home Address"
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "w1_user"
+      values:
+        name: "SAJ teacher 1 User"
+        login: "EVAL: 'saj_w1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_assessment_journal_user_group"
+              - "REF:
+                ssi_school_academic.school_assessment_journal_homeroom_teacher_group"
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "w1_employee"
+      values:
+        name: "SAJ teacher 1 Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: w1_partner.id"
+        user_id: "REC: w1_user.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "w1"
+      values:
+        name: "SAJ teacher 1"
+        code: "EVAL: 'SAJT1%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: w1_employee.id"
+    - step: "Create the home address partner of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "w2_partner"
+      values:
+        name: "SAJ teacher 2 Home Address"
+    - step: "Create the user of teacher 2"
+      action: "create"
+      model: "res.users"
+      save_as: "w2_user"
+      values:
+        name: "SAJ teacher 2 User"
+        login: "EVAL: 'saj_w2_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_assessment_journal_user_group"
+              - "REF:
+                ssi_school_academic.school_assessment_journal_homeroom_teacher_group"
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "w2_employee"
+      values:
+        name: "SAJ teacher 2 Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: w2_partner.id"
+        user_id: "REC: w2_user.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "w2"
+      values:
+        name: "SAJ teacher 2"
+        code: "EVAL: 'SAJT2%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: w2_employee.id"
+    - step: "Create the home address partner of subject teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "g_partner"
+      values:
+        name: "SAJ subject teacher Home Address"
+    - step: "Create the user of subject teacher"
+      action: "create"
+      model: "res.users"
+      save_as: "g_user"
+      values:
+        name: "SAJ subject teacher User"
+        login: "EVAL: 'saj_g_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_assessment_journal_user_group"
+    - step: "Create the home address partner of coordinator"
+      action: "create"
+      model: "res.partner"
+      save_as: "k_partner"
+      values:
+        name: "SAJ coordinator Home Address"
+    - step: "Create the user of coordinator"
+      action: "create"
+      model: "res.users"
+      save_as: "k_user"
+      values:
+        name: "SAJ coordinator User"
+        login: "EVAL: 'saj_k_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_assessment_journal_coordinator_group"
+    - step: "Create homeroom 1 led by teacher 1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        teacher_id: "REC: w1.id"
+    - step: "Create homeroom 2 led by teacher 2"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_2.id"
+        teacher_id: "REC: w2.id"
+    - step: "Create the contact of student 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_1"
+      values:
+        name: "SAJ Student Contact 1"
+    - step: "Create student 1"
+      action: "create"
+      model: "school_student"
+      save_as: "student_1"
+      values:
+        name: "SAJ Student 1"
+        code: "EVAL: 'SAJST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_1.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 1"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_1.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 1"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 1, which opens it"
+      action: "call"
+      target: "enrollment_1"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_2"
+      values:
+        name: "SAJ Student Contact 2"
+    - step: "Create student 2"
+      action: "create"
+      model: "school_student"
+      save_as: "student_2"
+      values:
+        name: "SAJ Student 2"
+        code: "EVAL: 'SAJST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_2.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 2"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_2"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_2.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 2"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 2, which opens it"
+      action: "call"
+      target: "enrollment_2"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_3"
+      values:
+        name: "SAJ Student Contact 3"
+    - step: "Create student 3"
+      action: "create"
+      model: "school_student"
+      save_as: "student_3"
+      values:
+        name: "SAJ Student 3"
+        code: "EVAL: 'SAJST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_3.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 3"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_3"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_1.id"
+        homeroom_id: "REC: homeroom_1.id"
+        student_id: "REC: student_3.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 3"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 3, which opens it"
+      action: "call"
+      target: "enrollment_3"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the contact of student 4"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact_4"
+      values:
+        name: "SAJ Student Contact 4"
+    - step: "Create student 4"
+      action: "create"
+      model: "school_student"
+      save_as: "student_4"
+      values:
+        name: "SAJ Student 4"
+        code: "EVAL: 'SAJST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact_4.id"
+        school_id: "REC: school.id"
+    - step: "Create the enrollment of student 4"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment_4"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class_2.id"
+        homeroom_id: "REC: homeroom_2.id"
+        student_id: "REC: student_4.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+    - step: "Confirm the enrollment of student 4"
+      action: "call"
+      target: "enrollment_4"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+    - step: "Approve the enrollment of student 4, which opens it"
+      action: "call"
+      target: "enrollment_4"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create the cancel reason"
+      action: "create"
+      model: "base.cancel_reason"
+      save_as: "cancel_reason"
+      values:
+        name: "SAJ Cancel Reason"
+        code: "EVAL: 'SAJCR%d' % env['base.cancel_reason'].search_count([])"
+
+scenarios:
+  - name: "Assessment Journal - Load homeroom students is idempotent"
+    steps:
+      - step: "Create the journal journal of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+
+      - step: "The scope and the teacher are taken from the homeroom"
+        action: "assert"
+        target: "journal"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+          grade_class_id:
+            type: "m2o"
+            expected: "REC: grade_class_1"
+          teacher_id:
+            type: "m2o"
+            expected: "REC: w1"
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Load the homeroom students"
+        action: "call"
+        target: "journal"
+        method: "action_load_homeroom_students"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "One line per open student of the homeroom"
+        action: "assert"
+        target: "journal"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+      - step: "Get the line of student 1"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "line_1"
+        expect_count: 1
+
+      - step: "The new line has the default note type and the start date"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          note_type:
+            type: "value"
+            expected: "achievement"
+          date:
+            type: "value"
+            expected: "EVAL: date(2026, 12, 7)"
+
+      - step: "Fill the note of student 1"
+        action: "write"
+        target: "line_1"
+        values:
+          note: "kept note"
+
+      - step: "Load the homeroom students again"
+        action: "call"
+        target: "journal"
+        method: "action_load_homeroom_students"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "No line is added and the filled line is unchanged"
+        action: "assert"
+        target: "journal"
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+      - step: "The note is kept"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          note:
+            type: "value"
+            expected: "kept note"
+
+      - step: "The student of the other homeroom has no line"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+          - ["student_id", "=", "REC: student_4.id"]
+        save_as: "line_other"
+        expect_count: 0
+
+  - name: "Assessment Journal - Confirm, approve and lock"
+    steps:
+      - step: "Create the journal journal of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "character"
+                note: "shares toys"
+                predicate_line_id: "REC: predicate_line.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_2.id"
+                note_type: "special"
+                note: "was ill"
+
+      - step: "Confirm the journal; lines without an objective pass"
+        action: "call"
+        target: "journal"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The topic cannot be changed while the journal waits for approval"
+        action: "write"
+        target: "journal"
+        values:
+          topic: "Changed"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "Approve the journal, which finishes it"
+        action: "call"
+        target: "journal"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+          name:
+            type: "value"
+            operator: "not_equals"
+            expected: "/"
+
+      - step: "Get the line of student 2"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "line_2"
+        expect_count: 1
+
+      - step: "A line cannot be changed once the journal is done"
+        action: "write"
+        target: "line_2"
+        values:
+          note: "late"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be deleted once the journal is done"
+        action: "call"
+        target: "line_2"
+        method: "unlink"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A line cannot be added once the journal is done"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_3.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "The note is unchanged"
+        action: "assert"
+        target: "line_2"
+        asserts:
+          note:
+            type: "value"
+            expected: "was ill"
+
+  - name:
+      "Assessment Journal - An achievement line needs a learning objective on confirm"
+    steps:
+      - step: "Create the journal journal of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                note: "counts to ten"
+
+      - step: "The draft with an empty achievement line is saved; confirm is refused"
+        action: "call"
+        target: "journal"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Learning objective is required"
+
+      - step: "Get the achievement line"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal.id"]
+        save_as: "line"
+        expect_count: 1
+
+      - step: "Fill the objective, the indicator and the achievement level"
+        action: "write"
+        target: "line"
+        values:
+          objective_id: "REC: objective_1.id"
+          indicator_id: "REC: indicator_1.id"
+          predicate_line_id: "REC: predicate_line.id"
+
+      - step: "Confirm the journal"
+        action: "call"
+        target: "journal"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+  - name: "Assessment Journal - Reject, restart and cancel"
+    steps:
+      - step: "Create the journal journal of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "character"
+                note: "shares toys"
+
+      - step: "Confirm the journal"
+        action: "call"
+        target: "journal"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Reject the journal"
+        action: "call"
+        target: "journal"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+
+      - step: "Restart the rejected journal"
+        action: "call"
+        target: "journal"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+      - step: "Cancel the draft journal via the wizard"
+        action: "wizard"
+        model: "base.select_cancel_reason"
+        target: "journal"
+        as_user: "base.user_admin"
+        values:
+          cancel_reason_id: "REC: cancel_reason.id"
+        method: "action_confirm"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+
+  - name: "Assessment Journal - Invalid dates and lines are refused"
+    steps:
+      - step: "The end date before the start date is refused"
+        action: "create"
+        model: "school_assessment_journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-11
+          date_end: 2026-12-07
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "end date is before"
+
+      - step: "Create the journal journal of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+
+      - step: "An enrollment of another homeroom is refused"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_4.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the homeroom"
+
+      - step: "An indicator of another objective is refused"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_1.id"
+          indicator_id: "REC: indicator_2.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the learning objective"
+
+      - step: "An achievement level of another predicate table is refused"
+        action: "create"
+        model: "school_assessment_journal_line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          predicate_line_id: "REC: predicate_line_other.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the predicate table"
+
+      - step: "A valid line is accepted"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_1.id"
+          indicator_id: "REC: indicator_1.id"
+          predicate_line_id: "REC: predicate_line.id"
+
+      - step: "The line took the start date of the journal"
+        action: "assert"
+        target: "line"
+        asserts:
+          date:
+            type: "value"
+            expected: "EVAL: date(2026, 12, 7)"
+
+  - name: "Assessment Journal - The record rules isolate the journals"
+    steps:
+      - step: "Create the journal journal_1 of homeroom_1"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal_1"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the journal journal_2 of homeroom_2"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal_2"
+        values:
+          homeroom_id: "REC: homeroom_2.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+
+      - step: "Load the students of journal 1"
+        action: "call"
+        target: "journal_1"
+        method: "action_load_homeroom_students"
+        as_user: "base.user_admin"
+
+      - step: "Get a line of journal 1"
+        action: "search"
+        model: "school_assessment_journal_line"
+        domain:
+          - ["journal_id", "=", "REC: journal_1.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "line_1"
+        expect_count: 1
+
+      - step: "Teacher 1 finds the journal of the own homeroom"
+        action: "search"
+        model: "school_assessment_journal"
+        as_user: "w1_user"
+        domain:
+          - ["id", "=", "REC: journal_1.id"]
+        save_as: "found_own"
+        expect_count: 1
+
+      - step: "Teacher 1 finds the lines of the own journal"
+        action: "search"
+        model: "school_assessment_journal_line"
+        as_user: "w1_user"
+        domain:
+          - ["journal_id", "=", "REC: journal_1.id"]
+        save_as: "lines_own"
+        expect_count: 3
+
+      - step: "Teacher 2 of another homeroom finds no journal of homeroom 1"
+        action: "search"
+        model: "school_assessment_journal"
+        as_user: "w2_user"
+        domain:
+          - ["id", "=", "REC: journal_1.id"]
+        save_as: "found_w2"
+        expect_count: 0
+
+      - step: "Teacher 2 finds no line of journal 1"
+        action: "search"
+        model: "school_assessment_journal_line"
+        as_user: "w2_user"
+        domain:
+          - ["journal_id", "=", "REC: journal_1.id"]
+        save_as: "lines_w2"
+        expect_count: 0
+
+      - step: "The subject teacher finds no journal of homeroom 1"
+        action: "search"
+        model: "school_assessment_journal"
+        as_user: "g_user"
+        domain:
+          - ["id", "=", "REC: journal_1.id"]
+        save_as: "found_g"
+        expect_count: 0
+
+      - step: "The subject teacher cannot read a line of journal 1"
+        action: "call"
+        target: "line_1"
+        method: "read"
+        as_user: "g_user"
+        expect_error:
+          type: "AccessError"
+
+      - step: "The coordinator finds the journal of homeroom 1"
+        action: "search"
+        model: "school_assessment_journal"
+        as_user: "k_user"
+        domain:
+          - ["id", "=", "REC: journal_1.id"]
+        save_as: "found_k_1"
+        expect_count: 1
+
+      - step: "The coordinator finds the journal of homeroom 2"
+        action: "search"
+        model: "school_assessment_journal"
+        as_user: "k_user"
+        domain:
+          - ["id", "=", "REC: journal_2.id"]
+        save_as: "found_k_2"
+        expect_count: 1
+
+      - step: "The coordinator changes the sub topic of journal 2"
+        action: "write"
+        target: "journal_2"
+        as_user: "k_user"
+        values:
+          sub_topic: "Coordinator edit"
+
+      - step: "The sub topic is changed"
+        action: "assert"
+        target: "journal_2"
+        asserts:
+          sub_topic:
+            type: "value"
+            expected: "Coordinator edit"
+
+      - step: "The coordinator changes a line of journal 1"
+        action: "write"
+        target: "line_1"
+        as_user: "k_user"
+        values:
+          note: "Coordinator note"
+
+      - step: "The line is changed"
+        action: "assert"
+        target: "line_1"
+        asserts:
+          note:
+            type: "value"
+            expected: "Coordinator note"

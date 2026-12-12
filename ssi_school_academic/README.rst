@@ -41,6 +41,13 @@ subject and of the grades it is valid for (every grade when none is listed), and
 it has Indicators (IKTP), the lines of achievement indicators that follow the
 academic term of the learning outcome. A teacher manages the indicators of the
 objectives of the own teaching only.
+An assessment journal keeps the weekly observation notes of a homeroom: the
+homeroom teacher loads the open students of the homeroom, then writes per student
+and per day an anecdotal note of the type Achievement, Character or Special, with
+the learning objective and indicator of an Achievement note, the achievement level
+from the predicate table of the grade, and photos with a caption. The journal also
+holds the topic of the week and the next week plan, goes through confirm and
+approval, is locked once confirmed, and is printed as the Weekly Report PDF.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. It is a transaction document: it is made in draft, confirmed,
@@ -190,6 +197,14 @@ Work Instruction
 * `Enter Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/07-enter-predicates.html>`_
 * `Enter Table Predicates of School Co-Curricular Assessment <docs/school_co_curricular_assessment/08-enter-table-predicates.html>`_
 * `Fill Activity Photos of School Co-Curricular Assessment <docs/school_co_curricular_assessment/09-fill-activity-photos.html>`_
+* `Create School Assessment Journal <docs/school_assessment_journal/01-create.html>`_
+* `Load Homeroom Students into School Assessment Journal <docs/school_assessment_journal/02-load-homeroom-students.html>`_
+* `Confirm School Assessment Journal <docs/school_assessment_journal/03-confirm.html>`_
+* `Approve School Assessment Journal <docs/school_assessment_journal/04-approve.html>`_
+* `Reject School Assessment Journal <docs/school_assessment_journal/05-reject.html>`_
+* `Cancel School Assessment Journal <docs/school_assessment_journal/06-cancel.html>`_
+* `Restart School Assessment Journal <docs/school_assessment_journal/07-restart.html>`_
+* `Print Weekly Report of School Assessment Journal <docs/school_assessment_journal/08-print-weekly-report.html>`_
 
 
 Installation
@@ -260,6 +275,15 @@ Usage
   without a homeroom gets none, and a type that already has a live report card for the
   enrollment does not get a second one. When the enrollment is cancelled, its draft
   report cards are cancelled too; a confirmed or done report card is left as it is.
+* An **Assessment Journal** belongs to one homeroom and one week. **Load Homeroom
+  Students** adds a line for every open student of the homeroom that has none yet and
+  keeps the lines already written, so it can be clicked again. A line of the
+  **Achievement** note type needs a **Learning Objective** before the journal is
+  confirmed; **Character** and **Special** lines need none. The journal and its lines
+  can only be changed in draft. A homeroom teacher reads and writes only the journals
+  of the homeroom the teacher leads; the **Assessment Journal Coordinator** group reads
+  and writes the journals of the company, and a **User** without data ownership sees
+  none. **Weekly Report** is printed from the **Print** menu of the journal.
 * When a **Co-Curricular Assessment** becomes done, every draft report card of the same
   homeroom and term type gets one line for it in the **Co-Curricular** tab, without
   **Compute Scores**, and the line without an assessment (**-**) is removed. A line

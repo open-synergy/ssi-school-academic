@@ -122,6 +122,10 @@
             />
             <script
                 type="text/javascript"
+                src="/ssi_school_academic/static/tests/tours/school_assessment_journal_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_school_academic/static/tests/tours/school_co_curricular_assessment_tour.js"
             />
         </xpath>

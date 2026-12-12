@@ -1,0 +1,233 @@
+# Copyright 2026 OpenSynergy Indonesia
+# Copyright 2026 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+from odoo import _, api, fields, models
+from odoo.exceptions import ValidationError
+
+
+class SchoolAssessmentJournalLine(models.Model):
+    """Represents the line of one student on an assessment journal.
+
+    A line records one observation of a student: its note type, an
+    optional learning objective with indicator and achievement level,
+    the anecdotal note and the photos with a caption. The lines can be
+    loaded from the homeroom in one click. A line can only be changed
+    while the journal is in draft.
+    """
+
+    _name = "school_assessment_journal_line"
+    _description = "School Assessment Journal Line"
+    _order = "journal_id, student_id, id"
+
+    journal_id = fields.Many2one(
+        string="# Journal",
+        comodel_name="school_assessment_journal",
+        required=True,
+        ondelete="cascade",
+        help="Journal this line belongs to.",
+    )
+    enrollment_id = fields.Many2one(
+        string="Enrollment",
+        comodel_name="school_enrollment",
+        required=True,
+        ondelete="restrict",
+        help="Enrollment of the student of this line. It belongs to "
+        "the homeroom of the journal.",
+    )
+    student_id = fields.Many2one(
+        string="Student",
+        comodel_name="school_student",
+        related="enrollment_id.student_id",
+        store=True,
+        compute_sudo=True,
+        readonly=True,
+        help="Student of the selected Enrollment.",
+    )
+    note_type = fields.Selection(
+        string="Note Type",
+        selection=[
+            ("achievement", "Learning Objective Achievement"),
+            ("character", "Character"),
+            ("special", "Special Note"),
+        ],
+        default="achievement",
+        required=True,
+        help="Kind of observation: Learning Objective Achievement "
+        "needs a learning objective when the journal is confirmed; "
+        "Character and Special Note do not.",
+    )
+    objective_id = fields.Many2one(
+        string="Learning Objective",
+        comodel_name="school_subject_outcome_objective",
+        ondelete="restrict",
+        help="Learning objective (TP) the note is about. Optional; "
+        "required on confirm for an achievement note.",
+    )
+    indicator_id = fields.Many2one(
+        string="Indicator",
+        comodel_name="school_subject_outcome_objective_indicator",
+        ondelete="restrict",
+        help="Achievement indicator (IKTP) of the selected Learning "
+        "Objective. Optional.",
+    )
+    predicate_line_id = fields.Many2one(
+        string="Achievement Level",
+        comodel_name="school_score_predicate_line",
+        ondelete="restrict",
+        help="Achievement level, a line of the predicate table of the "
+        "grade of the journal. Optional.",
+    )
+    date = fields.Date(
+        string="Date",
+        required=True,
+        help="Day the observation was made. A new line takes the start "
+        "date of the journal.",
+    )
+    context = fields.Char(
+        string="Context",
+        help="Activity or situation in which the observation was made.",
+    )
+    note = fields.Text(
+        string="Anecdotal Note",
+        help="What the teacher observed of the student.",
+    )
+    photo_attachment_ids = fields.Many2many(
+        string="Photos",
+        comodel_name="ir.attachment",
+        relation="rel_school_assessment_journal_line_2_attachment",
+        column1="line_id",
+        column2="attachment_id",
+        help="Photos of the observation.",
+    )
+    photo_caption = fields.Char(
+        string="Photo Caption",
+        help="Caption of the photos of the line.",
+    )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """Create lines and refuse them on a journal not in draft.
+
+        Fills the date of a line without one with the start date of
+        its journal.
+
+        :param list vals_list: values of the lines to create.
+        :return: the new lines.
+        :rtype: recordset of ``school_assessment_journal_line``
+        :raises ValidationError: when a line is added to a journal that
+            is not draft.
+        """
+        journal_model = self.env["school_assessment_journal"]
+        ids = [v["journal_id"] for v in vals_list if v.get("journal_id")]
+        for journal in journal_model.browse(ids).sudo():
+            if journal.state != "draft":
+                journal._raise_not_draft()
+        for vals in vals_list:
+            if not vals.get("date") and vals.get("journal_id"):
+                journal = journal_model.browse(vals["journal_id"]).sudo()
+                vals["date"] = journal.date_start or fields.Date.today()
+        return super().create(vals_list)
+
+    def write(self, vals):
+        """Write the lines and refuse changes outside draft.
+
+        :param dict vals: values to write.
+        :return: True
+        :rtype: bool
+        :raises ValidationError: when a line of a journal that is not
+            draft is written.
+        """
+        for journal in self.mapped("journal_id").sudo():
+            if journal.state != "draft":
+                journal._raise_not_draft()
+        return super().write(vals)
+
+    def unlink(self):
+        """Delete the lines and refuse it outside draft.
+
+        :return: True
+        :rtype: bool
+        :raises ValidationError: when a line of a journal that is not
+            draft is deleted.
+        """
+        for journal in self.mapped("journal_id").sudo():
+            if journal.state != "draft":
+                journal._raise_not_draft()
+        return super().unlink()
+
+    @api.constrains("journal_id", "enrollment_id")
+    def _check_enrollment_homeroom(self):
+        """Check that the enrollment belongs to the journal homeroom.
+
+        :raises ValidationError: when the enrollment is of another
+            homeroom.
+        """
+        for record in self.sudo():
+            if record.enrollment_id.homeroom_id != record.journal_id.homeroom_id:
+                error_message = (
+                    _(
+                        """
+Document: School Assessment Journal
+Context: Save journal line
+Database ID: %s
+Problem: The enrollment is not of the homeroom of the journal.
+Solution: Choose an enrollment of the homeroom of the journal
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("objective_id", "indicator_id")
+    def _check_indicator_objective(self):
+        """Check that the indicator belongs to the learning objective.
+
+        :raises ValidationError: when an indicator is set that is not
+            an indicator of the learning objective.
+        """
+        for record in self.sudo():
+            if (
+                record.indicator_id
+                and record.indicator_id.objective_id != record.objective_id
+            ):
+                error_message = (
+                    _(
+                        """
+Document: School Assessment Journal
+Context: Save journal line
+Database ID: %s
+Problem: The indicator is not of the learning objective of the line.
+Solution: Choose an indicator of the learning objective
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("journal_id", "predicate_line_id")
+    def _check_predicate_line(self):
+        """Check that the achievement level is of the grade table.
+
+        :raises ValidationError: when the achievement level is not a
+            line of the predicate table of the grade of the journal.
+        """
+        for record in self.sudo():
+            if (
+                record.predicate_line_id
+                and record.predicate_line_id.predicate_id
+                != record.journal_id.predicate_id
+            ):
+                error_message = (
+                    _(
+                        """
+Document: School Assessment Journal
+Context: Save journal line
+Database ID: %s
+Problem: The achievement level is not of the predicate table of the grade.
+Solution: Choose an achievement level of the predicate table of the grade
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)

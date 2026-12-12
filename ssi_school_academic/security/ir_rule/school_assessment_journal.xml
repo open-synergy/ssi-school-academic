@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_assessment_journal_internal_user_rule" model="ir.rule">
+    <field name="name">School Assessment Journal - Internal Users</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Assessment Journal - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_homeroom_teacher_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_company_rule" model="ir.rule">
+    <field name="name">School Assessment Journal - Responsible to company data</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field name="groups" eval="[(4, ref('school_assessment_journal_company_group'))]" />
+    <field name="domain_force">[('company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Assessment Journal - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_company_child_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_all_rule" model="ir.rule">
+    <field name="name">School Assessment Journal - All</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field name="groups" eval="[(4, ref('school_assessment_journal_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_coordinator_rule" model="ir.rule">
+    <field name="name">School Assessment Journal - Coordinator</field>
+    <field name="model_id" ref="model_school_assessment_journal" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_coordinator_group'))]"
+        />
+    <field name="domain_force">[('company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_internal_user_rule" model="ir.rule">
+    <field name="name">School Assessment Journal Line - Internal Users</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('journal_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_homeroom_teacher_rule" model="ir.rule">
+    <field name="name">School Assessment Journal Line - Homeroom Teacher</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_homeroom_teacher_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('journal_id.homeroom_id.teacher_id.employee_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_company_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Assessment Journal Line - Responsible to company data</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field name="groups" eval="[(4, ref('school_assessment_journal_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('journal_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_companies_rule" model="ir.rule">
+    <field
+            name="name"
+        >School Assessment Journal Line - Responsible to company and all child companies data</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_company_child_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('journal_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_all_rule" model="ir.rule">
+    <field name="name">School Assessment Journal Line - All</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field name="groups" eval="[(4, ref('school_assessment_journal_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="school_assessment_journal_line_coordinator_rule" model="ir.rule">
+    <field name="name">School Assessment Journal Line - Coordinator</field>
+    <field name="model_id" ref="model_school_assessment_journal_line" />
+    <field
+            name="groups"
+            eval="[(4, ref('school_assessment_journal_coordinator_group'))]"
+        />
+    <field
+            name="domain_force"
+        >[('journal_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+</odoo>

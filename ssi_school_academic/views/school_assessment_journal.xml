@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_assessment_journal_view_search" model="ir.ui.view">
+    <field name="name">school_assessment_journal - search</field>
+    <field name="model">school_assessment_journal</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="homeroom_id" />
+                <field name="academic_term_id" />
+                <field name="grade_class_id" />
+                <field name="topic" />
+                <field name="date_start" />
+                <field name="date_end" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_academic_term_id"
+                            string="Academic Term"
+                            context="{'group_by': 'academic_term_id'}"
+                        />
+                    <filter
+                            name="group_by_grade_class_id"
+                            string="Grade Class"
+                            context="{'group_by': 'grade_class_id'}"
+                        />
+                    <filter
+                            name="group_by_homeroom_id"
+                            string="Homeroom"
+                            context="{'group_by': 'homeroom_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_assessment_journal_view_tree" model="ir.ui.view">
+    <field name="name">school_assessment_journal - tree</field>
+    <field name="model">school_assessment_journal</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="academic_term_id" />
+                <field name="grade_class_id" />
+                <field name="topic" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_assessment_journal_view_form" model="ir.ui.view">
+    <field name="name">school_assessment_journal - form</field>
+    <field name="model">school_assessment_journal</field>
+    <field name="mode">primary</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="homeroom_id" />
+                <field name="teacher_id" />
+                <field name="topic" />
+                <field name="sub_topic" />
+                <field name="predicate_id" invisible="1" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_load_homeroom_students"
+                        type="object"
+                        string="Load Homeroom Students"
+                        class="oe_highlight"
+                        confirm="This adds a line for every open student of the homeroom that has none yet. Continue?"
+                        attrs="{'invisible':[('load_student_ok','=',False)]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="academic_year_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="grade_class_id" />
+                <field name="date" />
+                <field name="date_start" />
+                <field name="date_end" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="line" string="Students">
+                    <field
+                            name="line_ids"
+                            colspan="4"
+                            nolabel="1"
+                            context="{'default_date': date_start}"
+                        >
+                        <tree editable="bottom">
+                            <field name="enrollment_id" />
+                            <field name="student_id" />
+                            <field name="note_type" />
+                            <field
+                                    name="objective_id"
+                                    domain="[('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                />
+                            <field
+                                    name="indicator_id"
+                                    domain="[('objective_id', '=', objective_id)]"
+                                />
+                            <field
+                                    name="predicate_line_id"
+                                    domain="[('predicate_id', '=', parent.predicate_id)]"
+                                />
+                            <field name="date" />
+                            <field name="context" />
+                            <field name="note" />
+                            <field
+                                    name="photo_attachment_ids"
+                                    widget="many2many_binary"
+                                />
+                            <field name="photo_caption" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="enrollment_id" />
+                                <field name="student_id" />
+                                <field name="note_type" />
+                                <field
+                                        name="objective_id"
+                                        domain="[('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                    />
+                                <field
+                                        name="indicator_id"
+                                        domain="[('objective_id', '=', objective_id)]"
+                                    />
+                                <field
+                                        name="predicate_line_id"
+                                        domain="[('predicate_id', '=', parent.predicate_id)]"
+                                    />
+                                <field name="date" />
+                                <field name="context" />
+                                <field name="note" />
+                                <field
+                                        name="photo_attachment_ids"
+                                        widget="many2many_binary"
+                                    />
+                                <field name="photo_caption" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="plan" string="Next Week Plan">
+                    <field name="next_week_plan" nolabel="1" />
+                </page>
+            </xpath>
+            <xpath expr="//group[@name='policy_2']" position="inside">
+                <field name="load_student_ok" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_assessment_journal_action" model="ir.actions.act_window">
+    <field name="name">Assessment Journals</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_assessment_journal</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_assessment_journal_menu"
+        name="Assessment Journals"
+        parent="ssi_school.menu_school_classroom"
+        action="school_assessment_journal_action"
+        groups="school_assessment_journal_viewer_group"
+        sequence="66"
+    />
+</odoo>
