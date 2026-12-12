@@ -69,6 +69,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirm/Done teaching assignment amendment\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: %s\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
 #, python-format
 msgid ""
@@ -277,6 +288,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: This teacher already has a teaching assignment in this term.\n"
 "Solution: Edit or restart the existing teaching assignment\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment amendment line\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Fill in the fields of the operation, and target each line once\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -875,6 +897,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__name
 msgid "# Document"
 msgstr ""
 
@@ -936,8 +959,20 @@ msgid "'Report Card Ledger - %s' % (object.grade_class_id.name or '')"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "<li>%s: %s</li>"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 msgid "<strong>Average</strong>"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "A line of the assignment is targeted only once."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -962,6 +997,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__academic_term_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_search
@@ -970,6 +1006,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_view_search
 msgid "Academic Term"
 msgstr ""
@@ -1103,6 +1140,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_needaction
 msgid "Action Needed"
 msgstr ""
 
@@ -1127,6 +1165,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__active_approval_ids
 msgid "Active Approvals"
 msgstr ""
 
@@ -1136,6 +1175,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approver_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__active_approver_partner_ids
 msgid "Active Partners"
 msgstr ""
 
@@ -1145,6 +1185,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__active_approver_user_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__active_approver_user_ids
 msgid "Active Users"
 msgstr ""
 
@@ -1165,6 +1206,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_ids
 msgid "Activities"
 msgstr ""
 
@@ -1192,6 +1234,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
@@ -1229,6 +1272,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_state
 msgid "Activity State"
 msgstr ""
 
@@ -1249,6 +1293,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
 
@@ -1297,6 +1342,30 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__add
+msgid "Add Line"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Add Line needs the homeroom, subject and role."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__type
+msgid ""
+"Add a line, change the role or weekly hours of a line, or end a line of the "
+"teaching assignment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Add at least one line before continuing"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "Address"
@@ -1308,6 +1377,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_report_card_all_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_all_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_all_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_all_group
 msgid "All"
 msgstr ""
 
@@ -1327,6 +1397,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_policy_template_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__allowed_policy_template_ids
 msgid "Allowed Policy Templates"
 msgstr ""
 
@@ -1344,6 +1415,34 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_teaching_assignment_line_ids
 msgid "Allowed Teaching Assignment Lines"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__amendment_id
+msgid "Amendment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__amendment_count
+msgid "Amendment Count"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "Amendment Detail"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__amendment_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_view_form
+msgid "Amendments"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__amendment_ids
+msgid ""
+"Amendments that add, change or end the lines of this teaching assignment "
+"while it is open."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1370,6 +1469,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__approval_template_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__approval_template_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__approval_template_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__approval_template_id
 msgid "Approval Configuration"
 msgstr ""
 
@@ -1379,6 +1479,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approval_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__approval_template_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__approval_template_id
 msgid "Approval Template"
 msgstr ""
 
@@ -1388,6 +1489,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__approval_ids
 msgid "Approvals"
 msgstr ""
 
@@ -1397,6 +1499,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__approve_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__approve_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__approve_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__approve_ok
 msgid ""
 "Approve policy\n"
 "\n"
@@ -1409,6 +1512,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approved
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approved
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__approved
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__approved
 msgid "Approved"
 msgstr ""
 
@@ -1451,12 +1555,18 @@ msgid "Assignment"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_line_id
+msgid "Assignment Line"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
 #, python-format
 msgid "Assignments copied: %s, lines copied: %s"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__role__assistant
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_line__role__assistant
 msgid "Assistant"
 msgstr ""
@@ -1494,6 +1604,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
@@ -1561,6 +1672,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__approve_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__approve_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__approve_ok
 msgid "Can Approve"
 msgstr ""
 
@@ -1570,6 +1682,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__cancel_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__cancel_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__cancel_ok
 msgid "Can Cancel"
 msgstr ""
 
@@ -1584,6 +1697,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__confirm_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__confirm_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__confirm_ok
 msgid "Can Confirm"
 msgstr ""
 
@@ -1598,6 +1712,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__done_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__done_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__done_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__done_ok
 msgid "Can Finished"
 msgstr ""
 
@@ -1614,6 +1729,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__manual_number_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__manual_number_ok
 msgid "Can Input Manual Document Number"
 msgstr ""
 
@@ -1633,6 +1749,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__reject_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__reject_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__reject_ok
 msgid "Can Reject"
 msgstr ""
 
@@ -1642,6 +1759,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__restart_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__restart_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__restart_ok
 msgid "Can Restart"
 msgstr ""
 
@@ -1651,6 +1769,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__restart_approval_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__restart_approval_ok
 msgid "Can Restart Approval"
 msgstr ""
 
@@ -1681,6 +1800,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__cancel_reason_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__cancel_reason_id
 msgid "Cancel Reason"
 msgstr ""
 
@@ -1690,6 +1810,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__cancel_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__cancel_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__cancel_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__cancel_ok
 msgid ""
 "Cancel policy\n"
 "\n"
@@ -1702,6 +1823,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__cancel
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__cancel
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__cancel
 msgid "Cancelled"
 msgstr ""
 
@@ -1724,6 +1846,23 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__cell_ids
 msgid "Cells"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__change
+msgid "Change Line"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Change Line and End Line need an assignment line."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid "Change Line needs the new role."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1770,6 +1909,7 @@ msgid "Class"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__homeroom_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__homeroom_id
 msgid "Class Group"
 msgstr ""
@@ -1951,10 +2091,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__company_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__company_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__company_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__company_id
 #: model:res.groups,name:ssi_school_academic.school_co_curricular_assessment_company_group
 #: model:res.groups,name:ssi_school_academic.school_curriculum_company_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_company_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_company_group
 msgid "Company"
 msgstr ""
@@ -1965,6 +2107,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__company_partner_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__company_partner_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__company_partner_id
 msgid "Company Partner"
 msgstr ""
 
@@ -1973,6 +2116,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_company_child_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_company_child_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_company_child_group
 msgid "Company and All Child Companies"
 msgstr ""
@@ -1982,6 +2126,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__company_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__company_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__company_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__company_id
 msgid ""
 "Company that own the document\n"
 "\n"
@@ -2032,6 +2177,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__confirm_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__confirm_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__confirm_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__confirm_ok
 msgid ""
 "Confirm policy\n"
 "\n"
@@ -2066,6 +2212,11 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_student_mutation.py:0
 #, python-format
 msgid "Create the score sheet of the destination class first"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__created_line_id
+msgid "Created Line"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2110,6 +2261,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__create_uid
 msgid "Created by"
 msgstr ""
@@ -2156,6 +2309,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__create_date
 msgid "Created on"
 msgstr ""
@@ -2168,6 +2323,16 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_critical_reasoning
 msgid "Critical Reasoning"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_role
+msgid "Current Role"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
+msgid "Current Weekly Hours"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2252,6 +2417,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__date
 msgid "Date"
 msgstr ""
 
@@ -2274,6 +2440,11 @@ msgstr ""
 msgid ""
 "Date printed next to the signature. It is also the date the document number "
 "is generated from."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__date
+msgid "Date this amendment document was created."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2441,6 +2612,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teacher__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__display_name
 msgid "Display Name"
 msgstr ""
@@ -2451,11 +2624,18 @@ msgid "Displayed Columns"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Document has no line"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__done
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__done
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__done
 msgid "Done"
 msgstr ""
 
@@ -2465,6 +2645,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__done_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__done_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__done_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__done_ok
 msgid ""
 "Done policy\n"
 "\n"
@@ -2477,6 +2658,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__draft
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__draft
 msgid "Draft"
 msgstr ""
 
@@ -2499,6 +2681,16 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_elective
 msgid "Elective"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__end
+msgid "End Line"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__ended
+msgid "Ended"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2669,6 +2861,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_follower_ids
 msgid "Followers"
 msgstr ""
 
@@ -2689,6 +2882,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_channel_ids
 msgid "Followers (Channels)"
 msgstr ""
 
@@ -2709,6 +2903,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
@@ -2729,6 +2924,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
@@ -2794,6 +2990,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__grade_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__grade_id
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_predicate__usage__grade
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_view_search
@@ -2864,6 +3061,7 @@ msgid "Grade of the selected Homeroom."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__grade_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__grade_id
 msgid ""
 "Grade of the selected Homeroom. It decides which subjects can be chosen."
@@ -2966,6 +3164,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_search
 msgid "Group By"
 msgstr ""
 
@@ -3025,6 +3224,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__homeroom_note
 #, python-format
 msgid "Homeroom Teacher Note"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__homeroom_id
+msgid "Homeroom of the line that is added."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3120,6 +3324,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teacher__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__id
 msgid "ID"
 msgstr ""
@@ -3141,6 +3347,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
@@ -3161,6 +3368,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
@@ -3197,6 +3405,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_needaction
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_unread
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_unread
 msgid "If checked, new messages require your attention."
 msgstr ""
 
@@ -3217,6 +3427,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_has_error
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -3308,6 +3519,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_is_follower
 msgid "Is Follower"
 msgstr ""
 
@@ -3396,6 +3608,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teacher____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line____last_update
 msgid "Last Modified on"
 msgstr ""
@@ -3442,6 +3656,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__write_uid
 msgid "Last Updated by"
 msgstr ""
@@ -3488,6 +3704,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__write_date
 msgid "Last Updated on"
 msgstr ""
@@ -3575,6 +3793,18 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Line '%s' does not belong to Teaching Assignment '%s'"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Line '%s' is already ended"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_line_id
 msgid ""
 "Line of the curriculum standard with the same subject and grade. It is empty"
@@ -3587,6 +3817,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__line_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__line_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__line_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__line_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_standard_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_view_form
@@ -3630,6 +3861,7 @@ msgid "Lowest score, from 0 to 100, that earns this predicate."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__role__main
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_line__role__main
 msgid "Main"
 msgstr ""
@@ -3651,6 +3883,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_main_attachment_id
 msgid "Main Attachment"
 msgstr ""
 
@@ -3698,6 +3931,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__manual_number_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__manual_number_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__manual_number_ok
 msgid ""
 "Manual number assignment policy\n"
 "\n"
@@ -3768,6 +4002,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
@@ -3788,6 +4023,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_ids
 msgid "Messages"
 msgstr ""
 
@@ -3879,6 +4115,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
@@ -3948,12 +4185,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__need_validation
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__need_validation
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__need_validation
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__need_validation
 msgid "Need Validation"
 msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate_line__needs_improvement
 msgid "Needs Improvement"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "New Value"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3973,6 +4216,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
@@ -3993,6 +4237,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
@@ -4013,6 +4258,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
@@ -4022,6 +4268,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__next_approval_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__next_approval_ids
 msgid "Next Approvals"
 msgstr ""
 
@@ -4069,6 +4316,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__note
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__note
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
 msgid "Note"
 msgstr ""
 
@@ -4099,6 +4348,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
@@ -4137,6 +4387,11 @@ msgid ""
 "Number of activity photos, with a caption each, that a subject line or a co-"
 "curricular line of the report card may hold. 0 turns the activity photos "
 "off."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__amendment_count
+msgid "Number of amendments of this teaching assignment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4193,6 +4448,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
@@ -4220,6 +4476,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_needaction_counter
 msgid "Number of messages which requires an action"
 msgstr ""
 
@@ -4240,6 +4497,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
@@ -4265,6 +4523,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__message_unread_counter
 msgid "Number of unread messages"
 msgstr ""
 
@@ -4318,11 +4577,21 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__type
+msgid "Operation"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__standard_id
 msgid ""
 "Optional curriculum standard the yearly hours of the lines are compared "
 "with. The status of every line and grade always follows the current content "
 "of the standard."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__note
+msgid "Optional free-form explanation for this amendment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4380,6 +4649,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__company_partner_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__company_partner_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__company_partner_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__company_partner_id
 msgid ""
 "Partner (res.partner) linked to the document's company\n"
 "\n"
@@ -4418,6 +4688,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__policy_template_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__policy_template_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__policy_template_id
 msgid "Policy Template"
 msgstr ""
 
@@ -4682,6 +4953,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__reject_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__reject_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__reject_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__reject_ok
 msgid ""
 "Reject policy\n"
 "\n"
@@ -4694,11 +4966,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__rejected
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__rejected
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__rejected
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__rejected
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__reject
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__reject
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__reject
 msgid "Rejected"
 msgstr ""
 
@@ -4794,6 +5068,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__user_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__user_id
 msgid "Responsible"
 msgstr ""
 
@@ -4814,6 +5089,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
@@ -4823,6 +5099,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__restart_approval_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__restart_approval_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__restart_approval_ok
 msgid ""
 "Restart approval policy\n"
 "\n"
@@ -4835,6 +5112,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__restart_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__restart_ok
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__restart_ok
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__restart_ok
 msgid ""
 "Restart policy\n"
 "\n"
@@ -4856,6 +5134,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__result_note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_generate_score_sheet_from_teaching_assignment__result_note
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
 msgid "Result"
 msgstr ""
 
@@ -4865,12 +5144,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__reviewer_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__reviewer_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__reviewer_id
 msgid "Reviewer"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__role
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__role
 msgid "Role"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__role
+msgid ""
+"Role of the teacher in the line that is added, or the new role of the line "
+"that is changed."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4878,6 +5166,11 @@ msgstr ""
 msgid ""
 "Role of the teacher in this subject. The main teacher gives the scores and "
 "owns the score sheet; an assistant teacher may only read it."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_role
+msgid "Role the targeted line has now."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5131,6 +5424,18 @@ msgid "School Teaching Assignment"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_amendment
+#: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_amendment_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic.school_teaching_assignment_amendment_workflow_module_category
+msgid "School Teaching Assignment Amendment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_amendment_line
+msgid "School Teaching Assignment Amendment Line"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_line
 msgid "School Teaching Assignment Line"
 msgstr ""
@@ -5330,6 +5635,24 @@ msgid "Scores"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a line of the same teaching assignment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a line that is not ended"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Select a teaching assignment that is on progress"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "Semester"
@@ -5376,6 +5699,14 @@ msgid ""
 "Set when a score was entered, zero included, and cleared when the score is "
 "emptied. A float field reads 0.0 for both an empty score and a zero score, "
 "so this flag tells them apart."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__ended
+msgid ""
+"Set when an amendment ends the line. An ended line stays for the record but "
+"no longer counts for the weekly hours, the uniqueness checks, the score "
+"sheet choice and the copy of the assignment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5530,6 +5861,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__state
 msgid "State"
 msgstr ""
 
@@ -5550,6 +5882,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__activity_state
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -5687,6 +6020,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__subject_id
 #: model:res.groups,name:ssi_school_academic.school_subject_group
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
@@ -5744,6 +6078,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_cell__subject_id
 msgid "Subject of the column this cell belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__subject_id
+msgid "Subject of the line that is added."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5837,6 +6176,11 @@ msgid "Table Scores"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_form
+msgid "Target"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__target_term_id
 msgid "Target Term"
 msgstr ""
@@ -5845,8 +6189,10 @@ msgstr ""
 #: model:ir.model,name:ssi_school_academic.model_school_teacher
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__teacher_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__teacher_id
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_amendment_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_teaching_assignment_view_search
 msgid "Teacher"
 msgstr ""
@@ -5872,9 +6218,23 @@ msgid "Teacher whose teaching assignment is recorded."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__assignment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__assignment_id
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_group
 msgid "Teaching Assignment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Teaching Assignment '%s' is not on progress"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_teaching_assignment_amendment_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_teaching_assignment_amendment_menu
+msgid "Teaching Assignment Amendments"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5895,6 +6255,12 @@ msgstr ""
 #: model:ir.ui.menu,name:ssi_school_academic.school_teaching_assignment_menu
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_homeroom_view_form
 msgid "Teaching Assignments"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
+#, python-format
+msgid "Teaching assignment amendment %s applied the following:<ul>%s</ul>"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5957,6 +6323,21 @@ msgid "Terminated"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__academic_term_id
+msgid "The academic term of the amended teaching assignment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__amendment_id
+msgid "The amendment document that owns this line."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__line_ids
+msgid "The changes this amendment applies on Done."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_student_mutation.py:0
 #, python-format
 msgid "The column %s of the destination score sheet %s is locked."
@@ -5983,6 +6364,18 @@ msgid "The destination score sheet %s is not in draft state."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__created_line_id
+msgid "The line made in the teaching assignment when the amendment is done."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_line_id
+msgid ""
+"The line of the teaching assignment that is changed or ended. It is not used"
+" when a line is added."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_student_mutation.py:0
 #, python-format
 msgid "The score sheet %s is not in draft state."
@@ -5998,6 +6391,23 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
 #, python-format
 msgid "The student still needs improvement in %(objectives)s."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__teacher_id
+msgid "The teacher of the amended teaching assignment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__assignment_id
+msgid "The teaching assignment of the amendment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__assignment_id
+msgid ""
+"The teaching assignment that is on progress and whose lines are amended. One"
+" document amends exactly one teaching assignment."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6209,6 +6619,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__name
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__name
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__name
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__name
 msgid ""
 "Transaction/document number\n"
 "\n"
@@ -6237,6 +6648,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
 
@@ -6274,6 +6686,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_unread
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_unread
 msgid "Unread Messages"
 msgstr ""
 
@@ -6294,6 +6707,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_unread_counter
 msgid "Unread Messages Counter"
 msgstr ""
 
@@ -6307,6 +6721,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_user_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_user_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_user_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_user_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_user_group
 msgid "User"
 msgstr ""
@@ -6317,6 +6732,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__user_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__user_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__user_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__user_id
 msgid ""
 "User that responsible for document\n"
 "\n"
@@ -6331,6 +6747,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__reviewer_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__reviewer_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__reviewer_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__reviewer_id
 msgid ""
 "User that responsible to review document\n"
 "\n"
@@ -6350,6 +6767,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__active_approver_user_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__active_approver_user_ids
 msgid "Users that can approve/reject document"
 msgstr ""
 
@@ -6358,6 +6776,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_validator_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_validator_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_validator_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_validator_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_validator_group
 msgid "Validator"
 msgstr ""
@@ -6372,6 +6791,7 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_curriculum_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_report_card_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_score_sheet_viewer_group
+#: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_viewer_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_viewer_group
 msgid "Viewer"
 msgstr ""
@@ -6393,6 +6813,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_score_sheet__state__confirm
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__confirm
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__confirm
 msgid "Waiting for Approval"
 msgstr ""
 
@@ -6413,6 +6834,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__website_message_ids
 msgid "Website Messages"
 msgstr ""
 
@@ -6433,11 +6855,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__website_message_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__website_message_ids
 msgid "Website communication history"
 msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__weekly_hours
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__weekly_hours
 msgid "Weekly Hours"
 msgstr ""
@@ -6447,6 +6871,18 @@ msgstr ""
 msgid ""
 "Weekly hours (JP) of the subject for one class: the sum of the rounded "
 "intracurricular and co-curricular weekly hours."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__weekly_hours
+msgid ""
+"Weekly hours of the line that is added, or the new weekly hours of the line "
+"that is changed."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
+msgid "Weekly hours the targeted line has now."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6516,6 +6952,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__state
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__state
 msgid ""
 "Workflow status of the document\n"
 "\n"
