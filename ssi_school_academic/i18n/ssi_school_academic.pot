@@ -159,6 +159,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save journal photos\n"
+"Database ID: %s\n"
+"Problem: The journal photo is not allowed for this line\n"
+"Solution: Choose photos of the journal lines of the student of this row\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
 #, python-format
 msgid ""
@@ -564,6 +575,18 @@ msgid ""
 "Database ID: %s\n"
 "Problem: This action is only allowed in draft state\n"
 "Solution: Restart the document before running this action\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compose narrative from journal\n"
+"Database ID: %s\n"
+"Problem: The narrative can only be composed on a draft score sheet of a direct input subject\n"
+"Solution: Restart the document, or use a score sheet of a direct input subject\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1024,6 +1047,18 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
 #, python-format
 msgid "%(items)s, and %(last)s"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "%(name)s is already %(predicate)s in %(indicators)s."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "%(name)s still needs improvement in %(indicators)s."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1511,6 +1546,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_grade_class_ids
 msgid "Allowed Grade Classes"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__allowed_journal_photo_attachment_ids
+msgid "Allowed Journal Photos"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2344,6 +2384,11 @@ msgid "Components"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Compose Narrative from Journal"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
 msgid "Compute Scores"
 msgstr ""
@@ -3014,6 +3059,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_faith_piety
 msgid "Faith and Piety"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Fill from Assessment Journal"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3778,6 +3828,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__message_is_follower
 msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__journal_photo_attachment_ids
+msgid "Journal Photos"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5045,6 +5100,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__photo_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__photo_count
 msgid "Photos"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__journal_photo_attachment_ids
+msgid ""
+"Photos chosen from the assessment journal lines of this student, without "
+"uploading them again. They count in the activity photo slots with the "
+"uploaded photos and are copied to the report card with them."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__allowed_journal_photo_attachment_ids
+msgid ""
+"Photos of the assessment journal lines of this student that can be chosen as"
+" journal photos of the row."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6912,6 +6982,13 @@ msgstr ""
 msgid ""
 "This replaces every line with one line per subject of the grade and computes"
 " the scores. Continue?"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid ""
+"This replaces the description of every student row that has assessment "
+"journal lines. Continue?"
 msgstr ""
 
 #. module: ssi_school_academic
