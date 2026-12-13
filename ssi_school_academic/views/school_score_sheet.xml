@@ -90,6 +90,13 @@
                         confirm="This replaces every line with one line per open enrollment and per score component. Continue?"
                         attrs="{'invisible':[('generate_lines_ok','=',False)]}"
                     />
+                <button
+                        name="action_fill_from_assessment_journal"
+                        type="object"
+                        string="Fill from Assessment Journal"
+                        confirm="This replaces the description of every student row that has assessment journal lines. Continue?"
+                        attrs="{'invisible': ['|', ('is_direct_input', '=', False), ('state', '!=', 'draft')]}"
+                    />
             </xpath>
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="date" />
@@ -230,6 +237,13 @@
                                     name="photo_count"
                                     attrs="{'column_invisible': [('parent.photo_slot_count', '=', 0)]}"
                                 />
+                            <button
+                                    name="action_compose_journal_narrative"
+                                    type="object"
+                                    string="Compose Narrative from Journal"
+                                    icon="fa-magic"
+                                    attrs="{'invisible': ['|', ('is_direct_input', '=', False), ('parent.state', '!=', 'draft')]}"
+                                />
                         </tree>
                         <form>
                             <group col="2">
@@ -248,6 +262,22 @@
                                 <field
                                         name="description"
                                         attrs="{'invisible': [('is_direct_input', '=', False)]}"
+                                    />
+                            </group>
+                            <group
+                                    name="journal_photo_group"
+                                    col="2"
+                                    attrs="{'invisible': [('parent.photo_slot_count', '=', 0)]}"
+                                >
+                                <field
+                                        name="allowed_journal_photo_attachment_ids"
+                                        invisible="1"
+                                    />
+                                <field
+                                        name="journal_photo_attachment_ids"
+                                        widget="many2many_tags"
+                                        domain="[('id', 'in', allowed_journal_photo_attachment_ids)]"
+                                        options="{'no_create': True}"
                                     />
                             </group>
                             <field

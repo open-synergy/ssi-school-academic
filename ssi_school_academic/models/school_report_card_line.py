@@ -418,15 +418,18 @@ Solution: Remove the duplicate line
     def _get_student_line_photos(self, student_line):
         """Return the photos of a student row that the line copies.
 
-        Extension point: other modules filter the photos further, for
-        example by consent.
+        The uploaded photos come first, then the photos the teacher
+        chose from the assessment journal. Extension point: other
+        modules filter the photos further, for example by consent.
 
         :param student_line: the ``school_score_sheet_student`` record
         :return: the photos of the row, in the order they were added
         :rtype: recordset of ``ir.attachment``
         """
         self.ensure_one()
-        return student_line.photo_attachment_ids.sorted("id")
+        uploaded = student_line.photo_attachment_ids.sorted("id")
+        chosen = student_line.journal_photo_attachment_ids.sorted("id")
+        return uploaded | chosen
 
     def _copy_student_line(self):
         """Copy the student row of the score sheet to this line.
@@ -544,6 +547,7 @@ Solution: Remove the duplicate line
             for objective, scores in objective_scores.items()
         }
 
+    @api.model
     def _join_objective_descriptions(self, objectives):
         """Join the descriptions of learning objectives into one phrase.
 
@@ -553,12 +557,13 @@ Solution: Remove the duplicate line
         last. The words follow the language of the user.
 
         :param objectives: objectives to describe, in the order to print.
+            Any record with a ``description`` is accepted, so an
+            indicator can stand for its objective.
         :type objectives: list of ``school_subject_outcome_objective``
-            records
+            or ``school_subject_outcome_objective_indicator`` records
         :return: the phrase, or an empty string when nothing is left.
         :rtype: str
         """
-        self.ensure_one()
         descriptions = []
         for objective in objectives:
             description = (objective.description or "").strip()

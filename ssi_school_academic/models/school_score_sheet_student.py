@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class SchoolScoreSheetStudent(models.Model):
@@ -15,8 +15,11 @@ class SchoolScoreSheetStudent(models.Model):
     entered directly, the predicate and the description of the student.
     The photos are attachments bound to the row, so the teacher who owns
     the sheet can add them without reading other attachments. The
-    Compute Scores action of the report card copies the row to the
-    report card line of the student.
+    description of a direct input row can be composed from the
+    assessment journal of the student, and photos of the journal can be
+    chosen without uploading them again. The Compute Scores action of
+    the report card copies the row to the report card line of the
+    student.
     """
 
     _name = "school_score_sheet_student"
@@ -94,6 +97,25 @@ class SchoolScoreSheetStudent(models.Model):
         compute="_compute_photo_count",
         help="Number of activity photos of the row.",
     )
+    journal_photo_attachment_ids = fields.Many2many(
+        string="Journal Photos",
+        comodel_name="ir.attachment",
+        relation="rel_school_score_sheet_student_2_journal_att",
+        column1="line_id",
+        column2="attachment_id",
+        help="Photos chosen from the assessment journal lines of this "
+        "student, without uploading them again. They count in the "
+        "activity photo slots with the uploaded photos and are copied "
+        "to the report card with them.",
+    )
+    allowed_journal_photo_attachment_ids = fields.Many2many(
+        string="Allowed Journal Photos",
+        comodel_name="ir.attachment",
+        compute="_compute_allowed_journal_photo_attachment_ids",
+        compute_sudo=True,
+        help="Photos of the assessment journal lines of this student "
+        "that can be chosen as journal photos of the row.",
+    )
 
     @api.depends("sheet_id.subject_id.allowed_description_predicate_line_ids")
     def _compute_allowed_predicate_line_ids(self):
@@ -114,6 +136,23 @@ class SchoolScoreSheetStudent(models.Model):
         """Compute the number of activity photos of the row."""
         for record in self:
             record.photo_count = len(record.photo_attachment_ids)
+
+    @api.depends(
+        "student_id",
+        "sheet_id.subject_id",
+        "sheet_id.academic_term_id",
+    )
+    def _compute_allowed_journal_photo_attachment_ids(self):
+        """Compute the journal photos the teacher can choose from.
+
+        Takes the photos of the journal lines of the student for the
+        subject and the term of the sheet; see
+        ``_get_allowed_journal_photos``.
+        """
+        for record in self:
+            record.allowed_journal_photo_attachment_ids = (
+                record._get_allowed_journal_photos()
+            )
 
     @api.constrains("sheet_id", "enrollment_id")
     def _check_unique_enrollment(self):
@@ -142,7 +181,30 @@ Solution: Remove the duplicate student row
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("photo_attachment_ids")
+    @api.constrains("journal_photo_attachment_ids")
+    def _check_journal_photo_allowed(self):
+        """Reject a journal photo that is not of this student.
+
+        :raises ValidationError: when a chosen journal photo is not
+            one of the photos returned by ``_get_allowed_journal_photos``.
+        """
+        for record in self.sudo():
+            chosen = record.journal_photo_attachment_ids
+            if chosen - record._get_allowed_journal_photos():
+                error_message = (
+                    _(
+                        """
+Context: Save journal photos
+Database ID: %s
+Problem: The journal photo is not allowed for this line
+Solution: Choose photos of the journal lines of the student of this row
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("photo_attachment_ids", "journal_photo_attachment_ids")
     def _check_photo_slot_count(self):
         """Reject more photos than the activity photo slots of the sheet.
 
@@ -170,12 +232,211 @@ Solution: Remove photos, or raise the activity photo slots of the type
         Extension point: override to change the limit without touching
         the error message.
 
+        The uploaded photos and the chosen journal photos are counted
+        together against the slots of the sheet.
+
         :return: True when the number of photos is not above the
             activity photo slots of the sheet; never raises.
         :rtype: bool
         """
         self.ensure_one()
-        return len(self.photo_attachment_ids) <= self.sheet_id.photo_slot_count
+        photos = self.photo_attachment_ids | self.journal_photo_attachment_ids
+        return len(photos) <= self.sheet_id.photo_slot_count
+
+    def _get_journal_base_domain(self):
+        """Return the domain of the journal lines of this row.
+
+        Takes the lines of the student of the row whose learning
+        objective belongs to the subject and to the academic term of the
+        sheet, on a journal that is not cancelled. Extension point for
+        the lines that are used as a source.
+
+        :return: a search domain for ``school_assessment_journal_line``
+        :rtype: list
+        """
+        self.ensure_one()
+        sheet = self.sheet_id
+        return [
+            ("student_id", "=", self.student_id.id),
+            ("objective_id.subject_id", "=", sheet.subject_id.id),
+            ("objective_id.academic_term_id", "=", sheet.academic_term_id.id),
+            ("journal_id.state", "!=", "cancel"),
+        ]
+
+    def _get_journal_line_domain(self):
+        """Return the domain of the journal lines that make the narrative.
+
+        The lines of ``_get_journal_base_domain`` that are a learning
+        objective achievement and have an achievement level.
+
+        :return: a search domain for ``school_assessment_journal_line``
+        :rtype: list
+        """
+        self.ensure_one()
+        return self._get_journal_base_domain() + [
+            ("note_type", "=", "achievement"),
+            ("predicate_line_id", "!=", False),
+        ]
+
+    def _get_journal_photo_line_domain(self):
+        """Return the domain of the journal lines whose photos are offered.
+
+        The lines of ``_get_journal_base_domain`` that have a photo,
+        whatever their note type. Extension point, for example to filter
+        the photos by consent.
+
+        :return: a search domain for ``school_assessment_journal_line``
+        :rtype: list
+        """
+        self.ensure_one()
+        return self._get_journal_base_domain() + [
+            ("photo_attachment_ids", "!=", False),
+        ]
+
+    def _get_journal_lines(self):
+        """Return the journal lines that make the narrative of the row.
+
+        Read as superuser: the record rule of the journal limits a
+        subject teacher to the journals of the own homeroom.
+
+        :return: the lines found by ``_get_journal_line_domain``
+        :rtype: recordset of ``school_assessment_journal_line``
+        """
+        self.ensure_one()
+        return (
+            self.env["school_assessment_journal_line"]
+            .sudo()
+            .search(self._get_journal_line_domain())
+        )
+
+    def _get_allowed_journal_photos(self):
+        """Return the journal photos that can be chosen for this row.
+
+        Read as superuser, for the same reason as ``_get_journal_lines``.
+
+        :return: the photos of the lines found by
+            ``_get_journal_photo_line_domain``
+        :rtype: recordset of ``ir.attachment``
+        """
+        self.ensure_one()
+        lines = (
+            self.env["school_assessment_journal_line"]
+            .sudo()
+            .search(self._get_journal_photo_line_domain())
+        )
+        return lines.mapped("photo_attachment_ids")
+
+    def _get_journal_learning_objective_text(self):
+        """Build the learning objective sentences from the journal lines.
+
+        A unit is a pair of learning objective and indicator; only the
+        latest line of a unit is used, the one with the highest date
+        and then id. The description of a unit is the one of its
+        indicator, or of its learning objective when the indicator has
+        none. The units are grouped by achievement level, from the
+        highest minimum score. A group that is not marked as needing
+        improvement gives one sentence; the marked groups give one last
+        sentence together. The student is named by the nickname, or by
+        the name when there is no nickname.
+
+        :return: the sentences separated by one space, or an empty
+            string when no unit has a description.
+        :rtype: str
+        """
+        self.ensure_one()
+        scoped = self.sudo()
+        latest = {}
+        for line in scoped._get_journal_lines().sorted(lambda r: (r.date, r.id)):
+            latest[(line.objective_id.id, line.indicator_id.id)] = line
+        grouped = {}
+        for line in latest.values():
+            grouped.setdefault(line.predicate_line_id, []).append(line)
+        student = scoped.student_id
+        name = student.contact_id.nickname or student.name
+        join = self.env["school_report_card_line"]._join_objective_descriptions
+        sentences = []
+        improving = []
+        for level in sorted(grouped, key=lambda r: (-r.min_score, r.id)):
+            lines = grouped[level]
+            if level.needs_improvement:
+                improving.extend(lines)
+                continue
+            predicate = (level.description or "").strip().lower() or level.name
+            phrase = join(scoped._get_journal_unit_records(lines))
+            if phrase:
+                sentences.append(
+                    _("%(name)s is already %(predicate)s in %(indicators)s.")
+                    % {"name": name, "predicate": predicate, "indicators": phrase}
+                )
+        phrase = join(scoped._get_journal_unit_records(improving))
+        if phrase:
+            sentences.append(
+                _("%(name)s still needs improvement in %(indicators)s.")
+                % {"name": name, "indicators": phrase}
+            )
+        return " ".join(sentences)
+
+    def _get_journal_unit_records(self, lines):
+        """Return the records that describe the units of journal lines.
+
+        :param lines: journal lines, one per unit
+        :type lines: list of ``school_assessment_journal_line``
+        :return: per line the indicator when it has a description,
+            otherwise the learning objective, ordered by the sequence
+            and id of the objective and then the id of the indicator
+        :rtype: list
+        """
+        ordered = sorted(
+            lines,
+            key=lambda r: (
+                r.objective_id.sequence,
+                r.objective_id.id,
+                r.indicator_id.id,
+            ),
+        )
+        return [
+            line.indicator_id if line.indicator_id.description else line.objective_id
+            for line in ordered
+        ]
+
+    def action_compose_journal_narrative(self):
+        """Compose the description of the row from the assessment journal.
+
+        The description is replaced by the sentences built from the
+        journal lines of the student for the subject and the term of the
+        sheet. A row without such a line keeps its description. The
+        text can still be edited by hand.
+
+        :return: nothing
+        """
+        for record in self.sudo():
+            record._compose_journal_narrative()
+
+    def _compose_journal_narrative(self):
+        """Write the narrative built from the journal in the description.
+
+        :raises UserError: when the sheet is not draft or the subject
+            of the sheet is not entered directly.
+        :return: nothing
+        """
+        self.ensure_one()
+        sheet = self.sheet_id
+        if sheet.state != "draft" or not sheet.is_direct_input:
+            error_message = (
+                _(
+                    """
+Document Type: %s
+Context: Compose narrative from journal
+Database ID: %s
+Problem: The narrative can only be composed on a draft score sheet of a direct input subject
+Solution: Restart the document, or use a score sheet of a direct input subject
+"""
+                )
+                % (sheet._description, sheet.id)
+            )
+            raise UserError(error_message)
+        if self._get_journal_lines():
+            self.description = self._get_journal_learning_objective_text()
 
     def _get_template_description(self):
         """Return the description template text of the chosen predicate.

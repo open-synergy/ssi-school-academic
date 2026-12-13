@@ -236,4 +236,146 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
             ]
         )
     );
+    // IK: docs/school_score_sheet/14-fill-from-assessment-journal.md
+    tour.register(
+        "ssi_school_academic_school_score_sheet_fill_from_assessment_journal",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 and 2 -- Open the Score Sheets menu, open the record.
+            openSheetsList(),
+            [
+                {
+                    content: "Open the record",
+                    trigger:
+                        ".o_data_row:contains(TOUR SSD Subject JHEAD) .o_data_cell:first",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 3 -- Click the Fill from Assessment Journal button.
+                {
+                    content: "Click the Fill from Assessment Journal button",
+                    trigger:
+                        ".o_statusbar_buttons button[name='action_fill_from_assessment_journal']",
+                    extra_trigger: ".o_form_view",
+                },
+                // Flow 4 -- Click OK in the confirmation dialog.
+                {
+                    content: "Confirm the dialog",
+                    trigger: ".modal-footer button.btn-primary",
+                    in_modal: true,
+                },
+                // Flow 5 -- Open the Students tab.
+                {
+                    content: "Open the Students tab",
+                    trigger: ".o_notebook .nav-link:contains(Students)",
+                    extra_trigger: "body:not(:has(.modal))",
+                },
+                // Post-Condition -- the row holds the sentence with the nickname.
+                {
+                    content: "The student row holds the sentence with the nickname",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in Objective JHEAD)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
+
+    // IK: docs/school_score_sheet/15-choose-journal-photo.md
+    tour.register(
+        "ssi_school_academic_school_score_sheet_choose_journal_photo",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 to 5 -- Open the menu, the record, edit, Students tab, row.
+            openSheetsList(),
+            openStudents("TOUR SSD Subject JPHOTO"),
+            [
+                // Flow 6 -- Select the photo in Journal Photos.
+                {
+                    content: "Type the name of the journal photo",
+                    trigger:
+                        ".o_field_many2manytags[name='journal_photo_attachment_ids'] input",
+                    run: "text TOUR SSD Journal",
+                },
+                {
+                    content: "Pick the journal photo from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item:not(.o_m2o_dropdown_option) a:contains(TOUR SSD Journal Photo)",
+                    in_modal: false,
+                },
+                {
+                    content: "The journal photo is a tag of the field",
+                    trigger:
+                        ".o_field_many2manytags[name='journal_photo_attachment_ids'] .badge:contains(TOUR SSD Journal Photo)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 7 -- Click Save of the student row dialog.
+                clickDialogSaveStep("Click Save of the student row"),
+                {
+                    content: "The dialog is closed",
+                    trigger: "body:not(:has(.modal))",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ],
+            // Flow 8 -- Click Save.
+            saveSheet()
+        )
+    );
+
+    // IK: docs/school_score_sheet/16-compose-student-narrative.md
+    tour.register(
+        "ssi_school_academic_school_score_sheet_compose_student_narrative",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 and 2 -- Open the Score Sheets menu, open the record.
+            openSheetsList(),
+            [
+                {
+                    content: "Open the record",
+                    trigger:
+                        ".o_data_row:contains(TOUR SSD Subject JROW) .o_data_cell:first",
+                },
+                {
+                    content: "Form is open",
+                    trigger: ".o_form_view",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Flow 3 -- Open the Students tab.
+                {
+                    content: "Open the Students tab",
+                    trigger: ".o_notebook .nav-link:contains(Students)",
+                },
+                // Flow 4 -- Click the button on the row of the student.
+                {
+                    content: "Click Compose Narrative from Journal on the row",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOUR SSD Student) button[name='action_compose_journal_narrative']",
+                },
+                // Post-Condition -- the row holds the sentence with the nickname.
+                {
+                    content: "The student row holds the sentence with the nickname",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in Objective JROW)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
 });
