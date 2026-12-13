@@ -482,6 +482,35 @@ class TestSchoolTeachingAssignmentAccess(YamlTransactionCase):
         with self.assertRaises(UserError):
             sheet_model.search([("assistant_user_ids", "like", "x")])
 
+    def test_ended_assistant_line_gives_no_access(self):
+        """Check an ended assistant line gives no access to the sheet.
+
+        Pure Python (P1, L-01): the computed recordset and the result
+        of ``search`` are asserted, and the access error comes from a
+        read done as the assistant user after the line is ended.
+        """
+        sheet_model = self.env["school_score_sheet"]
+        scope = [("id", "in", [self.sheet_x.id, self.sheet_y.id])]
+        found = sheet_model.search(
+            scope + [("assistant_user_ids", "in", [self.user_asst.id])]
+        )
+        self.assertEqual(found, self.sheet_x)
+        self.line_asst.with_context(bypass_addendum_lock=True).write({"ended": True})
+        self.assertFalse(self.sheet_x.assistant_user_ids)
+        found = sheet_model.search(
+            scope + [("assistant_user_ids", "in", [self.user_asst.id])]
+        )
+        self.assertFalse(found)
+        found = sheet_model.search(
+            scope + [("assistant_user_ids", "not in", [self.user_asst.id])]
+        )
+        self.assertEqual(found, self.sheet_x | self.sheet_y)
+        with self.assertRaises(AccessError):
+            self.sheet_x.with_user(self.user_asst).read(["date"])
+        self.assertEqual(
+            sheet_model.with_user(self.user_asst).search(scope), sheet_model
+        )
+
     def test_teacher_reads_own_assignment_only(self):
         """Check a teacher finds the own lines and assignment only.
 

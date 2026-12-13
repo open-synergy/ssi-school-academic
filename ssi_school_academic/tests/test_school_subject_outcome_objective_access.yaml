@@ -1019,3 +1019,53 @@ scenarios:
           message_contains: "not allowed to modify"
         values:
           description: "Changed by the validator"
+
+  - name: "My Teaching - An ended main line gives no access to the objectives"
+    steps:
+      - step: "Before the line ends the objective of the own main line is found"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "=", true]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "mine_before"
+        expect_count: 1
+
+      - step: "The main line of subject A is ended"
+        action: "write"
+        target: "line_main"
+        context:
+          bypass_addendum_lock: true
+        values:
+          ended: true
+
+      - step: "The objective is no longer the teaching of the teacher"
+        action: "assert"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        asserts:
+          is_my_teaching:
+            type: "value"
+            expected: false
+
+      - step: "The search on My Teaching finds no objective of the ended line"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        as_user: "teacher_user"
+        domain:
+          - ["is_my_teaching", "=", true]
+          - ["grade_id", "=", "REC: grade.id"]
+        save_as: "mine_after"
+        expect_count: 0
+
+      - step: "The teacher cannot read the objective of the ended line"
+        action: "call"
+        target: "tp_ok"
+        method: "read"
+        as_user: "teacher_user"
+        args:
+          - ["code"]
+        expect_error:
+          type: "AccessError"
+          message_contains: "not allowed to access"

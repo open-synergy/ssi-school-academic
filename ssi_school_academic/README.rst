@@ -83,7 +83,9 @@ or ends a line. The amendment is confirmed and approved like any document, and
 reaches done by itself once approved; only then are the lines changed. A line
 that is ended stays for the record, but it is no longer counted in the weekly
 hours, the uniqueness of the teacher, the choice of a score sheet line and the
-copy of the assignments. The draft and rejected score sheets of an ended line
+copy of the assignments. It also no longer gives the access of an assistant
+teacher to the score sheets, nor the access of a main teacher to the learning
+objectives and their indicators. The draft and rejected score sheets of an ended line
 move to the teacher of the main line that replaces it, once the assignment of
 that line is open; a confirmed or done score sheet stays with the former
 teacher. Changing the lines of an open assignment directly stays refused.
