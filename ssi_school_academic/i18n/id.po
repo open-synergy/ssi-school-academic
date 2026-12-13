@@ -7193,3 +7193,517 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
 msgid "Weekly hours the targeted line has now."
 msgstr "JP per minggu yang dimiliki baris target saat ini."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save journal photos\n"
+"Database ID: %s\n"
+"Problem: The journal photo is not allowed for this line\n"
+"Solution: Choose photos of the journal lines of the student of this row\n"
+msgstr ""
+"\n"
+"Konteks: Simpan foto jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Foto jurnal tidak diizinkan untuk baris ini\n"
+"Solusi: Pilih foto dari baris jurnal milik siswa pada baris ini\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compose narrative from journal\n"
+"Database ID: %s\n"
+"Problem: The narrative can only be composed on a draft score sheet of a "
+"direct input subject\n"
+"Solution: Restart the document, or use a score sheet of a direct input "
+"subject\n"
+msgstr ""
+"\n"
+"Jenis Dokumen: %s\n"
+"Konteks: Susun narasi dari jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Narasi hanya dapat disusun pada lembar nilai berstatus draf untuk mata pelajaran input langsung\n"
+"Solusi: Mulai ulang dokumen, atau gunakan lembar nilai untuk mata pelajaran input langsung\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Change journal\n"
+"Database ID: %s\n"
+"Problem: The journal can only be changed in draft state.\n"
+"Solution: Restart the document before changing it\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Ubah jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Jurnal hanya dapat diubah pada status draf.\n"
+"Solusi: Mulai ulang dokumen sebelum mengubahnya\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Confirm journal\n"
+"Database ID: %s\n"
+"Problem: Learning objective is required for an achievement note\n"
+"Solution: Fill the learning objective of the achievement lines or change "
+"their note type\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Konfirmasi jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Tujuan pembelajaran wajib diisi untuk catatan capaian\n"
+"Solusi: Isi tujuan pembelajaran pada baris capaian atau ubah jenis catatannya\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Save journal\n"
+"Database ID: %s\n"
+"Problem: The end date is before the start date.\n"
+"Solution: Change the start date or the end date\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Simpan jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Tanggal akhir lebih awal dari tanggal mulai.\n"
+"Solusi: Ubah tanggal mulai atau tanggal akhir\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Save journal line\n"
+"Database ID: %s\n"
+"Problem: The achievement level is not of the predicate table of the grade.\n"
+"Solution: Choose an achievement level of the predicate table of the grade\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Simpan baris jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Tingkat capaian bukan bagian dari tabel predikat tingkat tersebut.\n"
+"Solusi: Pilih tingkat capaian dari tabel predikat tingkat tersebut\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Save journal line\n"
+"Database ID: %s\n"
+"Problem: The enrollment is not of the homeroom of the journal.\n"
+"Solution: Choose an enrollment of the homeroom of the journal\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Simpan baris jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Pendaftaran bukan bagian dari rombel jurnal.\n"
+"Solusi: Pilih pendaftaran dari rombel jurnal\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Save journal line\n"
+"Database ID: %s\n"
+"Problem: The indicator is not of the learning objective of the line.\n"
+"Solution: Choose an indicator of the learning objective\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Simpan baris jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Indikator bukan bagian dari tujuan pembelajaran pada baris ini.\n"
+"Solusi: Pilih indikator dari tujuan pembelajaran tersebut\n"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__journal_id
+msgid "# Journal"
+msgstr "# Jurnal"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "%(name)s is already %(predicate)s in %(indicators)s."
+msgstr "%(name)s sudah %(predicate)s dalam %(indicators)s."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "%(name)s still needs improvement in %(indicators)s."
+msgstr "%(name)s masih perlu peningkatan dalam %(indicators)s."
+
+#. module: ssi_school_academic
+#: model:ir.actions.report,print_report_name:ssi_school_academic.report_school_assessment_journal_weekly
+msgid "'Weekly Report - %s' % (object.homeroom_id.name or '')"
+msgstr "'Laporan Mingguan - %s' % (object.homeroom_id.name or '')"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Achievement Level"
+msgstr "Tingkat Capaian"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__indicator_id
+msgid ""
+"Achievement indicator (IKTP) of the selected Learning Objective. Optional."
+msgstr "Indikator ketercapaian (IKTP) dari tujuan pembelajaran yang dipilih. Opsional."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
+msgid ""
+"Achievement level, a line of the predicate table of the grade of the "
+"journal. Optional."
+msgstr "Tingkat capaian, yaitu satu baris tabel predikat dari tingkat pada jurnal. Opsional."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__context
+msgid "Activity or situation in which the observation was made."
+msgstr "Kegiatan atau situasi saat pengamatan dilakukan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__allowed_journal_photo_attachment_ids
+msgid "Allowed Journal Photos"
+msgstr "Foto Jurnal yang Diizinkan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__note
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Anecdotal Note"
+msgstr "Catatan Anekdot"
+
+#. module: ssi_school_academic
+#: model:res.groups,name:ssi_school_academic.school_assessment_journal_coordinator_group
+msgid "Assessment Journal Coordinator"
+msgstr "Koordinator Jurnal Asesmen"
+
+#. module: ssi_school_academic
+#: model:ir.actions.act_window,name:ssi_school_academic.school_assessment_journal_action
+#: model:ir.ui.menu,name:ssi_school_academic.school_assessment_journal_menu
+msgid "Assessment Journals"
+msgstr "Jurnal Asesmen"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__load_student_ok
+msgid "Can Load Homeroom Students"
+msgstr "Dapat Memuat Siswa Rombel"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__photo_caption
+msgid "Caption of the photos of the line."
+msgstr "Keterangan foto pada baris ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_journal_line__note_type__character
+msgid "Character"
+msgstr "Karakter"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Compose Narrative from Journal"
+msgstr "Susun Narasi dari Jurnal"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__context
+msgid "Context"
+msgstr "Konteks"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__date
+msgid ""
+"Date of the journal. It is also the date the document number is generated "
+"from."
+msgstr "Tanggal jurnal. Tanggal ini juga menjadi dasar pembuatan nomor dokumen."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__date
+msgid ""
+"Day the observation was made. A new line takes the start date of the journal."
+msgstr "Hari pengamatan dilakukan. Baris baru memakai tanggal mulai jurnal."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__date_end
+msgid "End Date"
+msgstr "Tanggal Akhir"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__enrollment_id
+msgid ""
+"Enrollment of the student of this line. It belongs to the homeroom of the "
+"journal."
+msgstr "Pendaftaran siswa pada baris ini. Pendaftaran tersebut merupakan bagian dari rombel jurnal."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid "Fill from Assessment Journal"
+msgstr "Isi dari Jurnal Asesmen"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__date_start
+msgid "First day of the period the journal covers."
+msgstr "Hari pertama periode yang dicakup jurnal."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__indicator_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Indicator"
+msgstr "Indikator"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
+msgid "Indicator Keywords"
+msgstr "Kata Kunci Indikator"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__journal_photo_attachment_ids
+msgid "Journal Photos"
+msgstr "Foto Jurnal"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__journal_id
+msgid "Journal this line belongs to."
+msgstr "Jurnal tempat baris ini berada."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__keywords
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__keywords
+msgid "Keywords"
+msgstr "Kata Kunci"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_indicator__keywords
+msgid ""
+"Keywords separated by commas, matched without regard to upper or lower case. "
+"The assessment journal suggests this indicator for a note that contains one "
+"of them."
+msgstr "Kata kunci dipisahkan koma, dicocokkan tanpa membedakan huruf besar atau kecil. Jurnal asesmen menyarankan indikator ini untuk catatan yang memuat salah satunya."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__keywords
+msgid ""
+"Keywords separated by commas, matched without regard to upper or lower case. "
+"The assessment journal suggests this learning objective for a note that "
+"contains one of them."
+msgstr "Kata kunci dipisahkan koma, dicocokkan tanpa membedakan huruf besar atau kecil. Jurnal asesmen menyarankan tujuan pembelajaran ini untuk catatan yang memuat salah satunya."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__note_type
+msgid ""
+"Kind of observation: Learning Objective Achievement needs a learning "
+"objective when the journal is confirmed; Character and Special Note do not."
+msgstr "Jenis pengamatan: Capaian Tujuan Pembelajaran memerlukan tujuan pembelajaran saat jurnal dikonfirmasi; Karakter dan Catatan Khusus tidak memerlukannya."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__date_end
+msgid ""
+"Last day of the period the journal covers. It is not before the start date."
+msgstr "Hari terakhir periode yang dicakup jurnal. Tidak boleh lebih awal dari tanggal mulai."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__objective_id
+msgid ""
+"Learning objective (TP) the note is about. Optional; required on confirm for "
+"an achievement note."
+msgstr "Tujuan pembelajaran (TP) yang dibahas catatan ini. Opsional; wajib diisi saat konfirmasi untuk catatan capaian."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__objective_suggestion
+msgid ""
+"Learning objectives and indicators of the grade and academic term of the "
+"journal whose keywords appear in the note, the most matching first, each "
+"with the matching keywords. It is a suggestion only: the objective and the "
+"indicator are chosen by the teacher."
+msgstr "Tujuan pembelajaran dan indikator dari tingkat dan periode akademik jurnal yang kata kuncinya muncul pada catatan, yang paling cocok lebih dulu, masing-masing beserta kata kunci yang cocok. Ini hanya saran: tujuan dan indikator dipilih oleh guru."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_assessment_journal_view_form
+msgid "Load Homeroom Students"
+msgstr "Muat Siswa Rombel"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__topic
+msgid "Main topic of the activities of the week."
+msgstr "Topik utama kegiatan pada minggu ini."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_assessment_journal_view_form
+msgid "Next Week Plan"
+msgstr "Rencana Minggu Depan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__next_week_plan
+msgid "Next Week Plan & Follow-up"
+msgstr "Rencana Minggu Depan & Tindak Lanjut"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Next Week Plan &amp; Follow-up"
+msgstr "Rencana Minggu Depan &amp; Tindak Lanjut"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__note_type
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Note Type"
+msgstr "Jenis Catatan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__objective_suggestion
+msgid "Objective Suggestions"
+msgstr "Saran Tujuan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__line_ids
+msgid ""
+"One line per student, with the note type, the anecdotal note and the photos."
+msgstr "Satu baris per siswa, berisi jenis catatan, catatan anekdot, dan foto."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__homeroom_id
+msgid ""
+"Open homeroom the journal is kept for. The lines are the open enrollments of "
+"this homeroom."
+msgstr "Rombel terbuka yang dibuatkan jurnal ini. Barisnya adalah pendaftaran terbuka pada rombel ini."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Period"
+msgstr "Periode"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__photo_caption
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Photo Caption"
+msgstr "Keterangan Foto"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__journal_photo_attachment_ids
+msgid ""
+"Photos chosen from the assessment journal lines of this student, without "
+"uploading them again. They count in the activity photo slots with the "
+"uploaded photos and are copied to the report card with them."
+msgstr "Foto yang dipilih dari baris jurnal asesmen siswa ini, tanpa mengunggahnya lagi. Foto ini dihitung dalam slot foto kegiatan bersama foto yang diunggah dan disalin ke raport bersamanya."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__allowed_journal_photo_attachment_ids
+msgid ""
+"Photos of the assessment journal lines of this student that can be chosen as "
+"journal photos of the row."
+msgstr "Foto pada baris jurnal asesmen siswa ini yang dapat dipilih sebagai foto jurnal pada baris tersebut."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__photo_attachment_ids
+msgid "Photos of the observation."
+msgstr "Foto pengamatan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__next_week_plan
+msgid "Plan and follow-up for the next week, printed on the Weekly Report."
+msgstr "Rencana dan tindak lanjut untuk minggu depan, dicetak pada Laporan Mingguan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__load_student_ok
+msgid ""
+"Policy that determines whether the Load Homeroom Students button is visible."
+msgstr "Kebijakan yang menentukan apakah tombol Muat Siswa Rombel terlihat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
+msgid ""
+"Predicate table of the grade of the homeroom. The achievement level of a "
+"line is one of its lines."
+msgstr "Tabel predikat dari tingkat rombel. Tingkat capaian pada baris adalah salah satu barisnya."
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_assessment_journal
+#: model:ir.module.category,name:ssi_school_academic.school_assessment_journal_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic.school_assessment_journal_workflow_module_category
+msgid "School Assessment Journal"
+msgstr "Jurnal Asesmen Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_assessment_journal_line
+msgid "School Assessment Journal Line"
+msgstr "Baris Jurnal Asesmen Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_journal_line__note_type__special
+msgid "Special Note"
+msgstr "Catatan Khusus"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__date_start
+msgid "Start Date"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__sub_topic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Sub Topic"
+msgstr "Subtopik"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__sub_topic
+msgid "Sub topic of the activities of the week."
+msgstr "Subtopik kegiatan pada minggu ini."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__teacher_id
+msgid ""
+"Teacher who keeps the journal. It is the homeroom teacher of the selected "
+"Homeroom and can be changed in draft."
+msgstr "Guru yang mengelola jurnal. Guru ini adalah wali kelas dari rombel yang dipilih dan dapat diubah pada status draf."
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_assessment_journal_view_form
+msgid ""
+"This adds a line for every open student of the homeroom that has none yet. "
+"Continue?"
+msgstr "Tindakan ini menambahkan baris untuk setiap siswa terbuka pada rombel yang belum memilikinya. Lanjutkan?"
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
+msgid ""
+"This replaces the description of every student row that has assessment "
+"journal lines. Continue?"
+msgstr "Tindakan ini menggantikan deskripsi setiap baris siswa yang memiliki baris jurnal asesmen. Lanjutkan?"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__topic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Topic"
+msgstr "Topik"
+
+#. module: ssi_school_academic
+#: model:ir.actions.report,name:ssi_school_academic.report_school_assessment_journal_weekly
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
+msgid "Weekly Report"
+msgstr "Laporan Mingguan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__note
+msgid "What the teacher observed of the student."
+msgstr "Hal yang diamati guru pada siswa."
