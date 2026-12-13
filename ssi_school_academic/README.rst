@@ -172,6 +172,9 @@ Work Instruction
 * `Unlock Column of School Score Sheet <docs/school_score_sheet/11-unlock-column.html>`_
 * `Enter Direct Input of School Score Sheet <docs/school_score_sheet/12-enter-direct-input.html>`_
 * `Fill Activity Photos of School Score Sheet <docs/school_score_sheet/13-fill-activity-photos.html>`_
+* `Fill from Assessment Journal of School Score Sheet <docs/school_score_sheet/14-fill-from-assessment-journal.html>`_
+* `Choose Journal Photo of School Score Sheet <docs/school_score_sheet/15-choose-journal-photo.html>`_
+* `Compose Student Narrative of School Score Sheet <docs/school_score_sheet/16-compose-student-narrative.html>`_
 * `Create School Report Card <docs/school_report_card/01-create.html>`_
 * `Generate Lines of School Report Card <docs/school_report_card/02-generate-lines.html>`_
 * `Compute Scores of School Report Card <docs/school_report_card/03-compute-scores.html>`_
@@ -238,6 +241,14 @@ Usage
   lines are generated. The activity photos of a student are added on that row, up to the
   highest **Activity Photo Slots** of the report card types of the grade. **Compute
   Scores** copies the photos to the line of the subject on the report card.
+* On a draft score sheet of a **Direct Input** subject, the **Compose Narrative from Journal**
+  button on a row of the **Students** tab fills the **Description** of that student from
+  the achievement lines of the assessment journal of the same subject and academic term,
+  and **Fill from Assessment Journal** in the header does it for every row. The objectives
+  are grouped by achievement level and the student is named by the nickname; the text can
+  still be edited. In the same row, **Journal Photos** picks photos of the journal lines of
+  that student without uploading them again; they count in the **Activity Photo Slots** and
+  are copied to the report card with the uploaded ones.
 * Every co-curricular assessment has an **Activity Photos** tab with one row per open
   enrollment, made when the lines are generated. The person in charge adds the activity
   photos of a student on that row while the assessment is draft, up to the highest

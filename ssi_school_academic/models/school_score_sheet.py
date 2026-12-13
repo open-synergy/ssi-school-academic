@@ -775,6 +775,30 @@ Solution: Unlock every column before generating the lines
         self._upsert_component_records()
         self._upsert_student_lines()
 
+    def action_fill_from_assessment_journal(self):
+        """Fill the description of every student row from the journal.
+
+        Runs the compose action of each student row of the sheet. The
+        description of a row that has journal lines is replaced; the
+        rows without journal lines are kept. The button is shown while
+        the sheet is draft and its subject is entered directly.
+
+        :return: nothing
+        """
+        for record in self.sudo():
+            record._fill_from_assessment_journal()
+
+    def _fill_from_assessment_journal(self):
+        """Compose the narrative of each student row of the sheet.
+
+        :raises UserError: when a row cannot be composed, see
+            ``school_score_sheet_student._compose_journal_narrative``.
+        :return: nothing
+        """
+        self.ensure_one()
+        for student_line in self.student_line_ids:
+            student_line._compose_journal_narrative()
+
     def _upsert_student_lines(self):
         """Add the student rows of the enrollments that have none.
 
