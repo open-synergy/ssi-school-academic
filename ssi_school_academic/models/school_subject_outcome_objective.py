@@ -153,8 +153,8 @@ Solution: Select a sub-element of the same subject, valid for the grade of the l
         """Return the teaching lines that give the user the objectives.
 
         A line counts when the user is the teacher of its assignment,
-        the role is main, the assignment is not cancelled and the
-        academic term is on progress.
+        the role is main, the line is not ended, the assignment is not
+        cancelled and the academic term is on progress.
 
         :return: a ``school_teaching_assignment_line`` recordset
         """
@@ -165,6 +165,7 @@ Solution: Select a sub-element of the same subject, valid for the grade of the l
                 [
                     ("role", "=", "main"),
                     ("assignment_id.state", "!=", "cancel"),
+                    ("ended", "=", False),
                     ("academic_term_id.state", "=", "open"),
                     ("teacher_id.employee_id.user_id", "=", self.env.uid),
                 ]

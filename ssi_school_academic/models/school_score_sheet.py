@@ -451,7 +451,7 @@ class SchoolScoreSheet(models.Model):
 
         Collects the users of the assistant lines of the teaching
         assignments that name the same academic term, grade class and
-        subject as the sheet.
+        subject as the sheet. The lines that are ended are skipped.
         """
         for record in self:
             result = self.env["res.users"]
@@ -464,6 +464,7 @@ class SchoolScoreSheet(models.Model):
                         ("academic_term_id", "=", record.academic_term_id.id),
                         ("grade_class_id", "=", record.grade_class_id.id),
                         ("subject_id", "=", record.subject_id.id),
+                        ("ended", "=", False),
                     ]
                 )
             )
@@ -477,7 +478,8 @@ class SchoolScoreSheet(models.Model):
 
         Used by the record rule of the assistant teachers. The sheets
         are found from the assistant lines of the given users, matched
-        on academic term, grade class and subject. Only the operators
+        on academic term, grade class and subject, and the lines that
+        are ended are skipped. Only the operators
         ``in``, ``=``, ``not in`` and ``!=`` are supported.
 
         :param operator: search operator on ``assistant_user_ids``
@@ -506,6 +508,7 @@ Solution: Search with the operator in, =, not in or !=
                 [
                     ("role", "=", "assistant"),
                     ("teacher_id.employee_id.user_id", "in", user_ids),
+                    ("ended", "=", False),
                 ]
             )
         )
