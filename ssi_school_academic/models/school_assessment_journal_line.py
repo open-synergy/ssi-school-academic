@@ -2,6 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
+import re
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
@@ -13,7 +15,9 @@ class SchoolAssessmentJournalLine(models.Model):
     optional learning objective with indicator and achievement level,
     the anecdotal note and the photos with a caption. The lines can be
     loaded from the homeroom in one click. A line can only be changed
-    while the journal is in draft.
+    while the journal is in draft. The line also lists the learning
+    objectives and indicators whose keywords appear in its note, as a
+    suggestion that never changes the choice of the teacher.
     """
 
     _name = "school_assessment_journal_line"
@@ -104,6 +108,114 @@ class SchoolAssessmentJournalLine(models.Model):
         string="Photo Caption",
         help="Caption of the photos of the line.",
     )
+    objective_suggestion = fields.Text(
+        string="Objective Suggestions",
+        compute="_compute_objective_suggestion",
+        store=False,
+        compute_sudo=True,
+        help="Learning objectives and indicators of the grade and "
+        "academic term of the journal whose keywords appear in the "
+        "note, the most matching first, each with the matching "
+        "keywords. It is a suggestion only: the objective and the "
+        "indicator are chosen by the teacher.",
+    )
+
+    @api.depends("note", "journal_id.grade_id", "journal_id.academic_term_id")
+    def _compute_objective_suggestion(self):
+        """Compute the suggestion of objectives from the note.
+
+        A keyword matches when it appears in the note as a whole word
+        or phrase, without regard to upper or lower case. The score of
+        a candidate is the number of its distinct matching keywords;
+        candidates without a match are dropped. They are sorted by
+        score, then by the code of the objective and of the indicator.
+        The choice of the teacher is never written.
+        """
+        for record in self:
+            result = False
+            note = (record.note or "").lower()
+            if note:
+                matches = []
+                objectives, indicators = record._get_objective_suggestion_candidates()
+                for objective in objectives:
+                    found = record._match_keywords(objective.keywords, note)
+                    if found:
+                        matches.append(
+                            (len(found), objective.code, "", objective, found)
+                        )
+                for indicator in indicators:
+                    found = record._match_keywords(indicator.keywords, note)
+                    if found:
+                        matches.append(
+                            (
+                                len(found),
+                                indicator.objective_id.code,
+                                indicator.code,
+                                indicator,
+                                found,
+                            )
+                        )
+                matches.sort(key=lambda m: (-m[0], m[1], m[2]))
+                lines = []
+                for _score, _tp_code, _iktp_code, candidate, found in matches:
+                    code = candidate.code
+                    if candidate._name == "school_subject_outcome_objective_indicator":
+                        code = "%s / %s" % (candidate.objective_id.code, code)
+                    lines.append(
+                        "%s %s \u2014 Match: %s"
+                        % (code, candidate.description, ", ".join(found))
+                    )
+                result = "\n".join(lines) or False
+            record.objective_suggestion = result
+
+    def _get_objective_suggestion_candidates(self):
+        """Return the learning objectives and indicators to match.
+
+        It is an extension point. The candidates are the objectives of
+        the grade and academic term of the journal that have keywords,
+        and the indicators of those objectives that have keywords.
+        Odoo has no recordset of mixed models, so the two sets come
+        as a pair.
+
+        :return: the candidate objectives and the candidate indicators.
+        :rtype: tuple of two recordsets
+        """
+        self.ensure_one()
+        journal = self.journal_id
+        objective_model = self.env["school_subject_outcome_objective"]
+        indicator_model = self.env["school_subject_outcome_objective_indicator"]
+        scope = objective_model.search(
+            [
+                ("grade_id", "=", journal.grade_id.id),
+                ("academic_term_id", "=", journal.academic_term_id.id),
+            ]
+        )
+        objectives = scope.filtered("keywords")
+        indicators = indicator_model.search(
+            [("objective_id", "in", scope.ids), ("keywords", "!=", False)]
+        )
+        return objectives, indicators
+
+    @api.model
+    def _match_keywords(self, keywords, note):
+        """Find the keywords that appear in a note.
+
+        :param str keywords: keywords separated by commas.
+        :param str note: the note in lower case.
+        :return: the distinct matching keywords in lower case, in the
+            order they are listed.
+        :rtype: list of str
+        """
+        result = []
+        for keyword in (keywords or "").split(","):
+            keyword = keyword.strip().lower()
+            if (
+                keyword
+                and keyword not in result
+                and re.search(r"\b%s\b" % re.escape(keyword), note)
+            ):
+                result.append(keyword)
+        return result
 
     @api.model_create_multi
     def create(self, vals_list):

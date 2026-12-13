@@ -18,7 +18,7 @@ class TestUiSchoolAssessmentJournal(HttpSavepointCase):
 
         One open homeroom with one open enrollment is shared by every
         scenario. Every scenario owns a journal with a unique topic
-        (LOAD, CONFIRM, APPROVE, REJECT, CANCEL, RESTART, PRINT), so the
+        (LOAD, CONFIRM, APPROVE, REJECT, CANCEL, RESTART, PRINT, SUGGEST), so the
         list always shows one uniquely named row per scenario.
         """
         super().setUpClass()
@@ -84,7 +84,7 @@ class TestUiSchoolAssessmentJournal(HttpSavepointCase):
             }
         )
         cls._advance(cls.homeroom)
-        cls._create_open_enrollment(school, year)
+        enrollment = cls._create_open_enrollment(school, year)
         # ``global_use`` makes the reason selectable on every document;
         # without it the wizard radio does not offer the reason.
         cls.env["base.cancel_reason"].create(
@@ -105,6 +105,43 @@ class TestUiSchoolAssessmentJournal(HttpSavepointCase):
         rejected.action_reject_approval()
         rejected.invalidate_cache()
         cls._create_journal("PRINT")
+        cls._create_suggestion_journal(enrollment)
+
+    @classmethod
+    def _create_suggestion_journal(cls, enrollment):
+        """Create the journal of the objective suggestion scenario.
+
+        The journal has one line without a note, and the grade and term
+        of the journal have a learning objective with the keyword
+        TOURKW.
+
+        :param enrollment: the open enrollment of the line
+        :return: nothing
+        """
+        subject = cls.env["school_subject"].create(
+            {"name": "TOUR SAJ Subject", "code": "TOURSAJSB"}
+        )
+        outcome = cls.env["school_subject_outcome"].create(
+            {
+                "name": "TOUR SAJ Outcome",
+                "code": "/",
+                "subject_id": subject.id,
+                "grade_id": cls.grade.id,
+                "academic_term_id": cls.term.id,
+            }
+        )
+        cls.env["school_subject_outcome_objective"].create(
+            {
+                "outcome_id": outcome.id,
+                "code": "TOURSUGTP",
+                "description": "TOUR SAJ Objective",
+                "keywords": "TOURKW",
+            }
+        )
+        journal = cls._create_journal("SUGGEST")
+        cls.env["school_assessment_journal_line"].create(
+            {"journal_id": journal.id, "enrollment_id": enrollment.id}
+        )
 
     @classmethod
     def _advance(cls, record):
@@ -264,5 +301,16 @@ class TestUiSchoolAssessmentJournal(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_assessment_journal_print_weekly_report",
+            login="admin",
+        )
+
+    def test_use_objective_suggestions(self):
+        """Run the use objective suggestions tour of the journal.
+
+        IK: docs/school_assessment_journal/09-use-objective-suggestions.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_assessment_journal_use_objective_suggestions",
             login="admin",
         )

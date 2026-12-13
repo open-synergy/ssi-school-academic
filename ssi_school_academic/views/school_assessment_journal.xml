@@ -121,6 +121,7 @@
                             <field name="date" />
                             <field name="context" />
                             <field name="note" />
+                            <field name="objective_suggestion" />
                             <field
                                     name="photo_attachment_ids"
                                     widget="many2many_binary"

@@ -10,6 +10,12 @@
         <search>
             <field name="code" />
             <field name="description" />
+            <field name="keywords" />
+            <field
+                    name="indicator_ids"
+                    string="Indicator Keywords"
+                    filter_domain="[('indicator_ids.keywords', 'ilike', self)]"
+                />
             <field name="outcome_id" />
             <field name="group_id" />
             <field name="subject_id" />
@@ -78,6 +84,7 @@
                     <field name="sequence" />
                     <field name="code" />
                     <field name="description" />
+                    <field name="keywords" />
                     <field
                             name="group_id"
                             domain="[('subject_id', '=', subject_id), '|', ('grade_ids', '=', False), ('grade_ids', 'in', [grade_id])]"
@@ -93,12 +100,14 @@
                                 <field name="sequence" widget="handle" />
                                 <field name="code" />
                                 <field name="description" />
+                                <field name="keywords" />
                             </tree>
                             <form>
                                 <group name="indicator_group_1">
                                     <field name="sequence" />
                                     <field name="code" />
                                     <field name="description" />
+                                    <field name="keywords" />
                                 </group>
                             </form>
                         </field>

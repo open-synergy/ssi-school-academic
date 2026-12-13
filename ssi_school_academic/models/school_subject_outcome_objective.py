@@ -56,6 +56,12 @@ class SchoolSubjectOutcomeObjective(models.Model):
         "with it, after the spaces at both ends and one dot at the end "
         "are removed, so write it as a phrase that fits in a sentence.",
     )
+    keywords = fields.Char(
+        string="Keywords",
+        help="Keywords separated by commas, matched without regard to "
+        "upper or lower case. The assessment journal suggests this "
+        "learning objective for a note that contains one of them.",
+    )
     subject_id = fields.Many2one(
         string="Subject",
         comodel_name="school_subject",

@@ -1176,3 +1176,244 @@ scenarios:
         expect_error:
           type: "ValidationError"
           message_contains: "draft state"
+
+  - name: "Assessment Journal - Keywords suggest the learning objectives"
+    steps:
+      - step: "Create the grade of another level"
+        action: "create"
+        model: "school_grade"
+        save_as: "grade_other"
+        values:
+          name: "SAJ Other Grade"
+          code: "EVAL: 'SAJGO%d' % env['school_grade'].search_count([])"
+          type_id: "REC: grade_type.id"
+
+      - step: "Create the learning outcome of the other grade"
+        action: "create"
+        model: "school_subject_outcome"
+        save_as: "outcome_other"
+        values:
+          name: "SAJ Other Outcome"
+          code: "/"
+          subject_id: "REC: subject.id"
+          grade_id: "REC: grade_other.id"
+          academic_term_id: "REC: academic_term.id"
+
+      - step: "Create the objective A with keywords and one indicator"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_a"
+        values:
+          outcome_id: "REC: outcome.id"
+          code: "KWA"
+          description: "Counts objects"
+          keywords: "Berhitung, angka, , BERHITUNG"
+          indicator_ids:
+            - - 0
+              - 0
+              - code: "KWA.1"
+                description: "Counts blocks"
+                keywords: "menghitung benda"
+
+      - step: "Create the objective B with a keyword"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_b"
+        values:
+          outcome_id: "REC: outcome.id"
+          code: "KWB"
+          description: "Knows colors."
+          keywords: "warna"
+
+      - step: "Create the objective D without keywords"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        values:
+          outcome_id: "REC: outcome.id"
+          code: "KWD"
+          description: "Has no keyword"
+
+      - step: "Create the objective C of the other grade with a keyword"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        values:
+          outcome_id: "REC: outcome_other.id"
+          code: "KWC"
+          description: "Other grade"
+          keywords: "angka"
+
+      - step: "Get the indicator of the objective A"
+        action: "search"
+        model: "school_subject_outcome_objective_indicator"
+        domain:
+          - ["objective_id", "=", "REC: objective_a.id"]
+        save_as: "indicator_a"
+        expect_count: 1
+
+      - step: "The keywords of the objective and the indicator are kept"
+        action: "assert"
+        target: "indicator_a"
+        asserts:
+          keywords:
+            type: "value"
+            expected: "menghitung benda"
+
+      - step: "Write the keywords of the objective B"
+        action: "write"
+        target: "objective_b"
+        values:
+          keywords: "warna, hijau"
+
+      - step: "The keywords of the objective B are changed"
+        action: "assert"
+        target: "objective_b"
+        asserts:
+          keywords:
+            type: "value"
+            expected: "warna, hijau"
+
+      - step: "Search the objectives by their keywords"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        domain:
+          - ["keywords", "ilike", "HIJAU"]
+          - ["id", "=", "REC: objective_b.id"]
+        save_as: "found_by_keyword"
+        expect_count: 1
+
+      - step: "Search the objectives by the keywords of their indicators"
+        action: "search"
+        model: "school_subject_outcome_objective"
+        domain:
+          - ["indicator_ids.keywords", "ilike", "benda"]
+          - ["id", "=", "REC: objective_a.id"]
+        save_as: "found_by_indicator"
+        expect_count: 1
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Suggestion Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the line with a note on two objectives"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_b.id"
+          note: "Budi berhitung angka 1-10 dan menyebut warna"
+
+      - step: "The suggestion lists the objectives, the best match first"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected:
+              "KWA Counts objects — Match: berhitung, angka\nKWB Knows colors. — Match:
+              warna"
+
+      - step: "A keyword matches in any letter case"
+        action: "write"
+        target: "line"
+        values:
+          note: "BERHITUNG sendiri"
+
+      - step: "The upper case note still matches"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWA Counts objects — Match: berhitung"
+
+      - step: "A note on an indicator suggests the indicator"
+        action: "write"
+        target: "line"
+        values:
+          note: "Menghitung benda di kelas"
+
+      - step: "The indicator is suggested with the code of its objective"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWA / KWA.1 Counts blocks — Match: menghitung benda"
+
+      - step: "A tie is sorted by the code of the objective, then the indicator"
+        action: "write"
+        target: "line"
+        values:
+          note: "angka dan menghitung benda dan warna"
+
+      - step: "The objective comes before its indicator and the next objective"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected:
+              "KWA Counts objects — Match: angka\nKWA / KWA.1 Counts blocks — Match:
+              menghitung benda\nKWB Knows colors. — Match: warna"
+
+      - step: "The choice of the teacher is not changed by the suggestion"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_id:
+            type: "m2o"
+            expected: "REC: objective_b"
+          indicator_id:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "A keyword that is only a part of a word does not match"
+        action: "write"
+        target: "line"
+        values:
+          note: "Berhitungan di halaman"
+
+      - step: "The note without a whole keyword has no suggestion"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "A note without any keyword has no suggestion"
+        action: "write"
+        target: "line"
+        values:
+          note: "Bermain di halaman"
+
+      - step: "The unmatched note has no suggestion"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "An empty note has no suggestion"
+        action: "write"
+        target: "line"
+        values:
+          note: false
+
+      - step: "The empty note has no suggestion"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            operator: "is_falsy"

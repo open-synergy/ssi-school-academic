@@ -18,7 +18,8 @@ class TestSchoolAssessmentJournal(
     require the learning objective of an achievement line on confirm,
     refuse invalid dates and lines, and check that the record rules
     show a journal only to the teacher of its homeroom and to the
-    coordinator.
+    coordinator. They also suggest the learning objectives and
+    indicators whose keywords appear in the note of a line.
     """
 
     def test_journal(self):

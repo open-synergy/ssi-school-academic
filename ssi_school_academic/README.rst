@@ -48,6 +48,12 @@ the learning objective and indicator of an Achievement note, the achievement lev
 from the predicate table of the grade, and photos with a caption. The journal also
 holds the topic of the week and the next week plan, goes through confirm and
 approval, is locked once confirmed, and is printed as the Weekly Report PDF.
+A learning objective and each of its indicators can have Keywords, separated by
+commas. On a line of the journal, the Objective Suggestions column lists the learning
+objectives and indicators of the grade and academic term of the journal whose keywords
+appear in the note, in upper or lower case, the most matching first with the matching
+keywords. The suggestion never fills the learning objective or the indicator: the
+teacher chooses them.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. It is a transaction document: it is made in draft, confirmed,
@@ -208,6 +214,7 @@ Work Instruction
 * `Cancel School Assessment Journal <docs/school_assessment_journal/06-cancel.html>`_
 * `Restart School Assessment Journal <docs/school_assessment_journal/07-restart.html>`_
 * `Print Weekly Report of School Assessment Journal <docs/school_assessment_journal/08-print-weekly-report.html>`_
+* `Use Objective Suggestions of School Assessment Journal <docs/school_assessment_journal/09-use-objective-suggestions.html>`_
 
 
 Installation
