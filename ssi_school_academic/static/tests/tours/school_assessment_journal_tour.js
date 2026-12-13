@@ -316,4 +316,85 @@ odoo.define("ssi_school_academic.school_assessment_journal_tour", function (requ
             },
         ])
     );
+
+    // IK: docs/school_assessment_journal/09-use-objective-suggestions.md
+    // The fixture journal has one line without a note, and a learning
+    // objective with the keyword TOURKW. The suggestion is read from the
+    // Objective Suggestions cell; the code TOURSUGTP is in no other cell
+    // until the teacher selects the objective.
+    tour.register(
+        "ssi_school_academic_school_assessment_journal_use_objective_suggestions",
+        {test: true, url: "/web"},
+        [].concat(openList(), openRecord("TOUR SAJ SUGGEST"), [
+            {
+                content: "Click Edit",
+                trigger: ".o_form_button_edit",
+                extra_trigger: ".o_form_view.o_form_readonly",
+            },
+            {
+                content: "Open the Students tab",
+                trigger: ".o_notebook .nav-link:contains(Students)",
+                extra_trigger: ".o_form_view.o_form_editable",
+            },
+            {
+                content: "Click the Anecdotal Note cell of the line",
+                trigger:
+                    ".o_field_one2many[name='line_ids'] .o_data_row:contains(TOUR SAJ Student) .o_data_cell:eq(8)",
+            },
+            {
+                content: "Type the note with the keyword",
+                trigger: ".o_selected_row textarea.o_field_widget[name='note']",
+                run: "text Budi belajar TOURKW di kelas",
+            },
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+            },
+            {
+                // Post-Condition: the code is only in the suggestion.
+                content: "The suggestion names the learning objective",
+                trigger:
+                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:contains(TOURSUGTP)",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+            {
+                content: "Click Edit to choose the learning objective",
+                trigger: ".o_form_button_edit",
+                extra_trigger: ".o_form_view.o_form_readonly",
+            },
+            {
+                content: "Click the Learning Objective cell of the line",
+                trigger:
+                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(3)",
+                extra_trigger: ".o_form_view.o_form_editable",
+            },
+            {
+                content: "Type the suggested learning objective",
+                trigger: ".o_selected_row .o_field_many2one[name='objective_id'] input",
+                run: "text TOURSUGTP",
+            },
+            {
+                content: "Pick the learning objective from the dropdown",
+                trigger:
+                    ".ui-autocomplete .ui-menu-item:not(.o_m2o_dropdown_option) a:contains(TOURSUGTP)",
+                in_modal: false,
+            },
+            {
+                content: "Save the record",
+                trigger: ".o_form_button_save",
+            },
+            {
+                content: "The learning objective is chosen",
+                trigger:
+                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(3):contains(TOURSUGTP)",
+                extra_trigger: ".o_form_view.o_form_readonly",
+                run: function () {
+                    // Assertion only; do not trigger the default click.
+                },
+            },
+        ])
+    );
 });

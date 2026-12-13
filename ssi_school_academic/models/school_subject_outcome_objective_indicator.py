@@ -41,6 +41,12 @@ class SchoolSubjectOutcomeObjectiveIndicator(models.Model):
         required=True,
         help="Description of the achievement indicator.",
     )
+    keywords = fields.Char(
+        string="Keywords",
+        help="Keywords separated by commas, matched without regard to "
+        "upper or lower case. The assessment journal suggests this "
+        "indicator for a note that contains one of them.",
+    )
 
     def write(self, vals):
         """Write the indicators, then check the write access again.
