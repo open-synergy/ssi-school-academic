@@ -3743,6 +3743,11 @@ msgid "Indicator"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
+msgid "Indicator Keywords"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__indicator_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_form
 msgid "Indicators"
@@ -3838,6 +3843,28 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__journal_id
 msgid "Journal this line belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__keywords
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__keywords
+msgid "Keywords"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_indicator__keywords
+msgid ""
+"Keywords separated by commas, matched without regard to upper or lower case."
+" The assessment journal suggests this indicator for a note that contains one"
+" of them."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__keywords
+msgid ""
+"Keywords separated by commas, matched without regard to upper or lower case."
+" The assessment journal suggests this learning objective for a note that "
+"contains one of them."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4113,6 +4140,15 @@ msgstr ""
 msgid ""
 "Learning objectives (TP) this component measures. Only objectives of the "
 "subject, the grade and the academic term of the score sheet can be chosen."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__objective_suggestion
+msgid ""
+"Learning objectives and indicators of the grade and academic term of the "
+"journal whose keywords appear in the note, the most matching first, each "
+"with the matching keywords. It is a suggestion only: the objective and the "
+"indicator are chosen by the teacher."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -4924,6 +4960,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_report_card_type__assessment_mode__numeric
 msgid "Numeric"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__objective_suggestion
+msgid "Objective Suggestions"
 msgstr ""
 
 #. module: ssi_school_academic
