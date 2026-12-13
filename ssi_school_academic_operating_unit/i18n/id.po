@@ -17,7 +17,7 @@ msgstr ""
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model,name:ssi_school_academic_operating_unit.model_copy_teaching_assignment_from_previous_term
 msgid "Copy Teaching Assignment From Previous Term"
-msgstr ""
+msgstr "Salin Pembelajaran Guru dari Periode Sebelumnya"
 
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model.fields,field_description:ssi_school_academic_operating_unit.field_copy_teaching_assignment_from_previous_term__display_name
@@ -33,7 +33,7 @@ msgstr "Nama Tampilan"
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model,name:ssi_school_academic_operating_unit.model_generate_score_sheet_from_teaching_assignment
 msgid "Generate Score Sheet From Teaching Assignment"
-msgstr ""
+msgstr "Buat Lembar Nilai dari Pembelajaran Guru"
 
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model.fields,field_description:ssi_school_academic_operating_unit.field_copy_teaching_assignment_from_previous_term__id
@@ -86,7 +86,7 @@ msgstr ""
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model,name:ssi_school_academic_operating_unit.model_school_curriculum
 msgid "School Curriculum"
-msgstr ""
+msgstr "Kurikulum Sekolah"
 
 #. module: ssi_school_academic_operating_unit
 #: model:ir.model,name:ssi_school_academic_operating_unit.model_school_report_card
