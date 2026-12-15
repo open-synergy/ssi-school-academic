@@ -1610,15 +1610,6 @@ msgid "Grade this minimum score applies to."
 msgstr "Tingkat yang berlaku untuk KKM ini."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__grade_ids
-msgid ""
-"Grades this predicate table applies to. A grade can belong to only one "
-"active predicate table."
-msgstr ""
-"Tingkat yang berlaku untuk tabel predikat ini. Satu tingkat hanya dapat "
-"termasuk dalam satu tabel predikat aktif."
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__grade_ids
 msgid ""
 "Grades this subject is taught on. A minimum score can only be set for one of "
@@ -3869,11 +3860,6 @@ msgid "Score sheet this component belongs to."
 msgstr "Lembar nilai pemilik komponen ini."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_component__component_id
-msgid "Daily test or assignment component of the sheet."
-msgstr "Komponen ulangan harian atau tugas pada lembar."
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_component__objective_ids
 msgid "Learning objectives (TP) this component measures. Only objectives of the subject, the grade and the academic term of the score sheet can be chosen."
 msgstr "Tujuan pembelajaran (TP) yang diukur komponen ini. Hanya tujuan dari mata pelajaran, tingkat, dan periode akademik lembar nilai yang dapat dipilih."
@@ -3992,15 +3978,6 @@ msgstr ""
 "adalah satu semester."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__line_ids
-msgid ""
-"Homerooms and subjects the teacher teaches in the term, each with the role"
-" of the teacher and the weekly hours."
-msgstr ""
-"Rombel dan mata pelajaran yang diajar guru pada periode ini, masing-masing"
-" dengan peran guru dan jam per minggu."
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__main_weekly_hours
 msgid "Main Weekly Hours"
 msgstr "JP Mingguan Utama"
@@ -4033,22 +4010,6 @@ msgstr "Total JP Mingguan"
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__total_weekly_hours
 msgid "Total weekly hours of all the lines, whatever the role of the teacher."
 msgstr "Total jam per minggu dari seluruh baris, apa pun peran gurunya."
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Save teaching assignment\n"
-"Database ID: %s\n"
-"Problem: This teacher already has a teaching assignment in this term.\n"
-"Solution: Edit the existing teaching assignment, or archive it first\n"
-msgstr ""
-"\n"
-"Konteks: Simpan pembelajaran guru\n"
-"ID Basis Data: %s\n"
-"Masalah: Guru ini sudah memiliki pembelajaran guru pada periode ini.\n"
-"Solusi: Ubah pembelajaran guru yang ada, atau arsipkan terlebih dahulu\n"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_teaching_assignment_line
@@ -5040,11 +5001,6 @@ msgstr "Murid masih perlu peningkatan dalam %(objectives)s."
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 msgid "My Teaching"
 msgstr "Pengajaran Saya"
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__is_my_teaching
-msgid "Ticked when the logged in user is the main teacher of the subject, grade and academic term of this objective. The academic term must be on progress, and the teaching assignment must be active. A teacher manages only the objectives that are ticked."
-msgstr "Tercentang bila pengguna yang masuk adalah guru utama dari mata pelajaran, tingkat, dan periode akademik tujuan pembelajaran ini. Periode akademik harus sedang berjalan, dan penugasan mengajar harus aktif. Guru hanya mengelola tujuan pembelajaran yang tercentang."
 
 #. module: ssi_school_academic
 #: model:res.groups,name:ssi_school_academic.school_subject_outcome_objective_group
@@ -7293,24 +7249,6 @@ msgid ""
 "Document: School Assessment Journal\n"
 "Context: Save journal line\n"
 "Database ID: %s\n"
-"Problem: The achievement level is not of the predicate table of the grade.\n"
-"Solution: Choose an achievement level of the predicate table of the grade\n"
-msgstr ""
-"\n"
-"Dokumen: Jurnal Asesmen Sekolah\n"
-"Konteks: Simpan baris jurnal\n"
-"ID Basis Data: %s\n"
-"Masalah: Tingkat capaian bukan bagian dari tabel predikat tingkat tersebut.\n"
-"Solusi: Pilih tingkat capaian dari tabel predikat tingkat tersebut\n"
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
-#, python-format
-msgid ""
-"\n"
-"Document: School Assessment Journal\n"
-"Context: Save journal line\n"
-"Database ID: %s\n"
 "Problem: The enrollment is not of the homeroom of the journal.\n"
 "Solution: Choose an enrollment of the homeroom of the journal\n"
 msgstr ""
@@ -7372,13 +7310,6 @@ msgstr "Tingkat Capaian"
 msgid ""
 "Achievement indicator (IKTP) of the selected Learning Objective. Optional."
 msgstr "Indikator ketercapaian (IKTP) dari tujuan pembelajaran yang dipilih. Opsional."
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
-msgid ""
-"Achievement level, a line of the predicate table of the grade of the "
-"journal. Optional."
-msgstr "Tingkat capaian, yaitu satu baris tabel predikat dari tingkat pada jurnal. Opsional."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__context
@@ -7631,13 +7562,6 @@ msgid ""
 msgstr "Kebijakan yang menentukan apakah tombol Muat Siswa Rombel terlihat."
 
 #. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
-msgid ""
-"Predicate table of the grade of the homeroom. The achievement level of a "
-"line is one of its lines."
-msgstr "Tabel predikat dari tingkat rombel. Tingkat capaian pada baris adalah salah satu barisnya."
-
-#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_assessment_journal
 #: model:ir.module.category,name:ssi_school_academic.school_assessment_journal_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic.school_assessment_journal_workflow_module_category
@@ -7707,3 +7631,45 @@ msgstr "Laporan Mingguan"
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__note
 msgid "What the teacher observed of the student."
 msgstr "Hal yang diamati guru pada siswa."
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Assessment Journal\n"
+"Context: Save journal line\n"
+"Database ID: %s\n"
+"Problem: The achievement level is not of the predicate table of the subject of\n"
+"the learning objective.\n"
+"Solution: Choose an achievement level of that table, or leave it empty on a line\n"
+"without a learning objective\n"
+msgstr ""
+"\n"
+"Dokumen: Jurnal Asesmen Sekolah\n"
+"Konteks: Simpan baris jurnal\n"
+"ID Basis Data: %s\n"
+"Masalah: Tingkat capaian bukan bagian dari tabel predikat mata pelajaran dari tujuan\n"
+"pembelajaran.\n"
+"Solusi: Pilih tingkat capaian dari tabel itu, atau kosongkan pada baris tanpa tujuan\n"
+"pembelajaran\n"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
+msgid "Achievement level, a line of the predicate table of the subject of the learning objective, like the Score Sheet and the report card. Only a line with a learning objective can have one. Optional."
+msgstr "Tingkat capaian, yaitu satu baris tabel predikat dari mata pelajaran pada tujuan pembelajaran, seperti pada Lembar Nilai dan raport. Hanya baris dengan tujuan pembelajaran yang dapat memilikinya. Opsional."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__allowed_predicate_line_ids
+msgid "Achievement levels the teacher can choose for the line: the lines of the predicate table of the subject of the learning objective, or of the Grade table of the journal when the subject has none. Empty on a line without a learning objective."
+msgstr "Tingkat capaian yang dapat dipilih guru untuk baris ini: baris tabel predikat dari mata pelajaran pada tujuan pembelajaran, atau tabel Tingkat dari jurnal bila mata pelajaran tidak memilikinya. Kosong pada baris tanpa tujuan pembelajaran."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__allowed_predicate_line_ids
+msgid "Allowed Achievement Levels"
+msgstr "Tingkat Capaian yang Diizinkan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
+msgid "Grade predicate table of the homeroom. It is the fallback of the achievement level of a line whose subject has no predicate table; otherwise the table of the subject is used."
+msgstr "Tabel predikat tingkat dari rombel. Tabel ini menjadi cadangan tingkat capaian pada baris yang mata pelajarannya tidak memiliki tabel predikat; selain itu tabel dari mata pelajaran yang dipakai."
