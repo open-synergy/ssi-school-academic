@@ -2754,9 +2754,10 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__description
 msgid ""
 "Description of the learning objective. The learning objective achievement of"
-" the report card names the objective with it, after the spaces at both ends "
-"and one dot at the end are removed, so write it as a phrase that fits in a "
-"sentence."
+" the report card names the objective with it, after the extra spaces and "
+"line breaks and one dot at the end are removed and the first letter is made "
+"lower case (except for an acronym, or the words Tuhan and Allah), so write "
+"it as a phrase that fits in a sentence."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5321,7 +5322,9 @@ msgstr ""
 msgid ""
 "Predicate of the student, chosen by the teacher. It is only used by a "
 "subject that is entered directly, and it is copied to the report card when "
-"the scores are computed."
+"the scores are computed. Composing the narrative from the assessment journal"
+" replaces it with the most frequent achievement level of the latest journal "
+"line of each learning objective."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -7046,8 +7049,8 @@ msgstr ""
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid ""
-"This replaces the description of every student row that has assessment "
-"journal lines. Continue?"
+"This replaces the description and the predicate of every student row that "
+"has assessment journal lines. Continue?"
 msgstr ""
 
 #. module: ssi_school_academic
