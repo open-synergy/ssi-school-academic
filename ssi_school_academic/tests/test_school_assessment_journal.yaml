@@ -632,7 +632,6 @@ scenarios:
               - enrollment_id: "REC: enrollment_1.id"
                 note_type: "character"
                 note: "shares toys"
-                predicate_line_id: "REC: predicate_line.id"
             - - 0
               - 0
               - enrollment_id: "REC: enrollment_2.id"
@@ -1417,3 +1416,256 @@ scenarios:
           objective_suggestion:
             type: "value"
             operator: "is_falsy"
+
+  - name: "Assessment Journal - Achievement level follows the subject of the objective"
+    steps:
+      - step: "Create the special predicate table of subject A with two lines"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "table_a"
+        values:
+          name: "SAJ Table A"
+          code: "/"
+          usage: "special"
+          line_ids:
+            - - 0
+              - 0
+              - name: "SAJ-A1"
+                description: "Table A first"
+                min_score: 50.0
+            - - 0
+              - 0
+              - name: "SAJ-A2"
+                description: "Table A second"
+                min_score: 0.0
+
+      - step: "Get the first line of table A"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: table_a.id"]
+          - ["name", "=", "SAJ-A1"]
+        save_as: "line_a1"
+        expect_count: 1
+
+      - step: "Get the second line of table A"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: table_a.id"]
+          - ["name", "=", "SAJ-A2"]
+        save_as: "line_a2"
+        expect_count: 1
+
+      - step: "Create the special predicate table of subject C (letter grades)"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "table_c"
+        values:
+          name: "SAJ Table C"
+          code: "/"
+          usage: "special"
+          line_ids:
+            - - 0
+              - 0
+              - name: "SAJ-C1"
+                description: "Table C only"
+                min_score: 0.0
+
+      - step: "Get the line of table C"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: table_c.id"]
+        save_as: "line_c1"
+        expect_count: 1
+
+      - step: "Create subject A with its own predicate table"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_a"
+        values:
+          name: "SAJ Subject A"
+          code: "EVAL: 'SAJSJA%d' % env['school_subject'].search_count([])"
+          predicate_id: "REC: table_a.id"
+
+      - step: "Create subject C with its own predicate table"
+        action: "create"
+        model: "school_subject"
+        save_as: "subject_c"
+        values:
+          name: "SAJ Subject C"
+          code: "EVAL: 'SAJSJC%d' % env['school_subject'].search_count([])"
+          predicate_id: "REC: table_c.id"
+
+      - step: "Create the learning outcome of subject A"
+        action: "create"
+        model: "school_subject_outcome"
+        save_as: "outcome_a"
+        values:
+          name: "SAJ Outcome A"
+          code: "/"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: academic_term.id"
+
+      - step: "Create the learning outcome of subject C"
+        action: "create"
+        model: "school_subject_outcome"
+        save_as: "outcome_c"
+        values:
+          name: "SAJ Outcome C"
+          code: "/"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: academic_term.id"
+
+      - step: "Create the learning objective of subject A"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_a"
+        values:
+          outcome_id: "REC: outcome_a.id"
+          code:
+            "EVAL: 'SAJTA%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "Objective of subject A"
+
+      - step: "Create the learning objective of subject C"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_c"
+        values:
+          outcome_id: "REC: outcome_c.id"
+          code:
+            "EVAL: 'SAJTC%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "Objective of subject C"
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          next_week_plan: "SAJ next week plan"
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the line of the objective of subject A"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line_obj_a"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_a.id"
+
+      - step: "The line of subject A offers exactly the two lines of table A"
+        action: "assert"
+        target: "line_obj_a"
+        asserts:
+          allowed_predicate_line_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: line_a1"
+              - "REC: line_a2"
+
+      - step: "A line of table A is accepted on the line of subject A"
+        action: "write"
+        target: "line_obj_a"
+        values:
+          predicate_line_id: "REC: line_a1.id"
+
+      - step: "A line of the Grade table is refused on the line of subject A"
+        action: "write"
+        target: "line_obj_a"
+        values:
+          predicate_line_id: "REC: predicate_line.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the predicate table"
+
+      - step: "Create the line of the objective of subject B without a table"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line_obj_b"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_2.id"
+          objective_id: "REC: objective_1.id"
+
+      - step: "The line of subject B offers the lines of the Grade table"
+        action: "assert"
+        target: "line_obj_b"
+        asserts:
+          allowed_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "A line of the Grade table is accepted on the line of subject B"
+        action: "write"
+        target: "line_obj_b"
+        values:
+          predicate_line_id: "REC: predicate_line.id"
+
+      - step: "A line of table A is refused on the line of subject B"
+        action: "write"
+        target: "line_obj_b"
+        values:
+          predicate_line_id: "REC: line_a1.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the predicate table"
+
+      - step: "Create the line of the objective of subject C"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line_obj_c"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_c.id"
+          predicate_line_id: "REC: line_c1.id"
+
+      - step: "The line of subject C offers only the line of table C"
+        action: "assert"
+        target: "line_obj_c"
+        asserts:
+          allowed_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Create a character line without an objective"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line_char"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_2.id"
+          note_type: "character"
+          note: "shares toys"
+
+      - step: "A line without an objective offers no achievement level"
+        action: "assert"
+        target: "line_char"
+        asserts:
+          allowed_predicate_line_ids:
+            type: "m2m"
+            check: "count"
+            expected_count: 0
+          predicate_line_id:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "An achievement level on a line without an objective is refused"
+        action: "write"
+        target: "line_char"
+        values:
+          predicate_line_id: "REC: predicate_line.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "not of the predicate table"

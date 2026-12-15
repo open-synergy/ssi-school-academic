@@ -45,7 +45,9 @@ An assessment journal keeps the weekly observation notes of a homeroom: the
 homeroom teacher loads the open students of the homeroom, then writes per student
 and per day an anecdotal note of the type Achievement, Character or Special, with
 the learning objective and indicator of an Achievement note, the achievement level
-from the predicate table of the grade, and photos with a caption. The journal also
+from the predicate table of the subject of the learning objective (the Grade table
+when the subject has none), and photos with a caption. A line without a learning
+objective has no achievement level. The journal also
 holds the topic of the week and the next week plan, goes through confirm and
 approval, is locked once confirmed, and is printed as the Weekly Report PDF.
 A learning objective and each of its indicators can have Keywords, separated by

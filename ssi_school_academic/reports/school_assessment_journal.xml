@@ -111,10 +111,12 @@
 </template>
 
 <template id="report_school_assessment_journal_weekly_pdf">
-    <t t-foreach="docs" t-as="doc">
-        <t
-                t-call="ssi_school_academic.report_school_assessment_journal_weekly_document"
-            />
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="doc">
+            <t
+                    t-call="ssi_school_academic.report_school_assessment_journal_weekly_document"
+                />
+        </t>
     </t>
 </template>
 </odoo>

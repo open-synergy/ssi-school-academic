@@ -215,8 +215,9 @@ class SchoolAssessmentJournal(models.Model):
         compute="_compute_predicate_id",
         store=False,
         compute_sudo=True,
-        help="Predicate table of the grade of the homeroom. The "
-        "achievement level of a line is one of its lines.",
+        help="Grade predicate table of the homeroom. It is the fallback "
+        "of the achievement level of a line whose subject has no "
+        "predicate table; otherwise the table of the subject is used.",
     )
     line_ids = fields.One2many(
         string="Lines",

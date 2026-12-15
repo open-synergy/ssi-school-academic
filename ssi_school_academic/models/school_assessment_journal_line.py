@@ -75,12 +75,27 @@ class SchoolAssessmentJournalLine(models.Model):
         help="Achievement indicator (IKTP) of the selected Learning "
         "Objective. Optional.",
     )
+    allowed_predicate_line_ids = fields.Many2many(
+        string="Allowed Achievement Levels",
+        comodel_name="school_score_predicate_line",
+        compute="_compute_allowed_predicate_line_ids",
+        store=False,
+        compute_sudo=True,
+        help="Achievement levels the teacher can choose for the line: "
+        "the lines of the predicate table of the subject of the "
+        "learning objective, or of the Grade table of the journal when "
+        "the subject has none. Empty on a line without a learning "
+        "objective.",
+    )
     predicate_line_id = fields.Many2one(
         string="Achievement Level",
         comodel_name="school_score_predicate_line",
+        domain="[('id', 'in', allowed_predicate_line_ids)]",
         ondelete="restrict",
         help="Achievement level, a line of the predicate table of the "
-        "grade of the journal. Optional.",
+        "subject of the learning objective, like the Score Sheet and "
+        "the report card. Only a line with a learning objective can "
+        "have one. Optional.",
     )
     date = fields.Date(
         string="Date",
@@ -119,6 +134,26 @@ class SchoolAssessmentJournalLine(models.Model):
         "keywords. It is a suggestion only: the objective and the "
         "indicator are chosen by the teacher.",
     )
+
+    @api.depends(
+        "objective_id.subject_id.predicate_id.line_ids",
+        "journal_id.grade_id",
+    )
+    def _compute_allowed_predicate_line_ids(self):
+        """Compute the achievement levels the line can choose from.
+
+        A line without a learning objective has none. Otherwise the
+        table of the subject of the objective wins; the Grade table of
+        the journal is the fallback, like the report card.
+        """
+        for record in self:
+            result = self.env["school_score_predicate_line"]
+            if record.objective_id:
+                table = record.objective_id.subject_id.predicate_id
+                if not table:
+                    table = record.journal_id.predicate_id
+                result = table.line_ids
+            record.allowed_predicate_line_ids = result
 
     @api.depends("note", "journal_id.grade_id", "journal_id.academic_term_id")
     def _compute_objective_suggestion(self):
@@ -317,18 +352,18 @@ Solution: Choose an indicator of the learning objective
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("journal_id", "predicate_line_id")
+    @api.constrains("journal_id", "objective_id", "predicate_line_id")
     def _check_predicate_line(self):
-        """Check that the achievement level is of the grade table.
+        """Check that the achievement level is of the subject table.
 
         :raises ValidationError: when the achievement level is not a
-            line of the predicate table of the grade of the journal.
+            line of the predicate table of the subject of the learning
+            objective.
         """
         for record in self.sudo():
             if (
                 record.predicate_line_id
-                and record.predicate_line_id.predicate_id
-                != record.journal_id.predicate_id
+                and record.predicate_line_id not in record.allowed_predicate_line_ids
             ):
                 error_message = (
                     _(
@@ -336,8 +371,10 @@ Solution: Choose an indicator of the learning objective
 Document: School Assessment Journal
 Context: Save journal line
 Database ID: %s
-Problem: The achievement level is not of the predicate table of the grade.
-Solution: Choose an achievement level of the predicate table of the grade
+Problem: The achievement level is not of the predicate table of the subject of
+the learning objective.
+Solution: Choose an achievement level of that table, or leave it empty on a line
+without a learning objective
 """
                     )
                     % (record.id,)
