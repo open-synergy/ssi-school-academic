@@ -56,6 +56,14 @@ objectives and indicators of the grade and academic term of the journal whose ke
 appear in the note, in upper or lower case, the most matching first with the matching
 keywords. The suggestion never fills the learning objective or the indicator: the
 teacher chooses them.
+Composing the narrative of a score sheet row from the journal also fills its
+Predicate: the achievement level that most learning objectives have in their latest
+journal line (the indicator does not count), the lower minimum score on a tie, and
+only when the level is one of the predicates of the subject. The description of a
+learning objective is written in the narrative of the score sheet and of the report
+card with a lower case first letter and tidy spaces, except for an acronym and the
+words Tuhan and Allah. A learning objective is shown as the subject, the code and the
+start of the description, and can be searched by code or by description.
 A teaching assignment records, per teacher and academic term, the homerooms and
 subjects the teacher teaches, as the main or as an assistant teacher, with the
 weekly hours. It is a transaction document: it is made in draft, confirmed,

@@ -53,8 +53,10 @@ class SchoolSubjectOutcomeObjective(models.Model):
         required=True,
         help="Description of the learning objective. The learning "
         "objective achievement of the report card names the objective "
-        "with it, after the spaces at both ends and one dot at the end "
-        "are removed, so write it as a phrase that fits in a sentence.",
+        "with it, after the extra spaces and line breaks and one dot at "
+        "the end are removed and the first letter is made lower case "
+        "(except for an acronym, or the words Tuhan and Allah), so "
+        "write it as a phrase that fits in a sentence.",
     )
     keywords = fields.Char(
         string="Keywords",
@@ -117,6 +119,64 @@ class SchoolSubjectOutcomeObjective(models.Model):
         "assignment must not be cancelled. A teacher manages only the "
         "objectives that are ticked.",
     )
+
+    def name_get(self):
+        """Return the display name with the subject and a description.
+
+        The name reads ``[<subject>] <code> - <description>`` where the
+        description has its spaces normalized and is cut at 40
+        characters. The subject is read as superuser, because a teacher
+        may not read the subjects.
+
+        :return: list of ``(id, name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self:
+            scoped = record.sudo()
+            description = " ".join((scoped.description or "").split())
+            if len(description) > 40:
+                description = description[:40] + "\u2026"
+            name = "[%s] %s \u2013 %s" % (
+                scoped.subject_id.name or "",
+                scoped.code or "",
+                description,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name="", args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by the code or by the description of the objective.
+
+        :param name: text typed in the dropdown
+        :param args: extra domain
+        :param operator: search operator on the text
+        :param limit: maximum number of results
+        :param name_get_uid: user the names are read with
+        :return: ids of the matching objectives
+        """
+        if name:
+            domain = expression.AND(
+                [
+                    args or [],
+                    [
+                        "|",
+                        ("code", operator, name),
+                        ("description", operator, name),
+                    ],
+                ]
+            )
+            return self._search(domain, limit=limit, access_rights_uid=name_get_uid)
+        return super()._name_search(
+            name=name,
+            args=args,
+            operator=operator,
+            limit=limit,
+            name_get_uid=name_get_uid,
+        )
 
     @api.constrains("group_id", "subject_id", "grade_id")
     def _check_group_scope(self):

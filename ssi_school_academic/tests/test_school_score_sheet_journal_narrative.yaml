@@ -1095,3 +1095,552 @@ scenarios:
         expect_error:
           type: "UserError"
           message_contains: "can only be composed"
+  - name: "Journal Predicate - The most frequent level of the latest lines is taken"
+    steps:
+      - step: "Create the objective objective_c"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_c"
+        values:
+          outcome_id: "REC: outcome.id"
+          code:
+            "EVAL: 'SJNPC%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "Menyebutkan ciptaan Tuhan."
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_ni.id"
+                date: 2026-12-07
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_vg.id"
+                date: 2026-12-08
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+                predicate_line_id: "REC: level_vg.id"
+                date: 2026-12-08
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_c.id"
+                predicate_line_id: "REC: level_ni.id"
+                date: 2026-12-08
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Write the predicate on row_1"
+        action: "write"
+        target: "row_1"
+        values:
+          predicate_line_id: "REC: level_g.id"
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step:
+          "The latest line of each objective counts and the old predicate is replaced"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_vg"
+      - step: "The narrative names the objective with a lower case first letter"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            operator: "contains"
+            expected: "menyebutkan ciptaan Tuhan"
+  - name: "Journal Predicate - A tie takes the level with the lower minimum score"
+    steps:
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_vg.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+                predicate_line_id: "REC: level_ni.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step:
+          "One objective is very good and one needs improvement, so the lower level is
+          taken"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_ni"
+  - name:
+      "Journal Predicate - A level outside the predicates of the subject is not used"
+    steps:
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_vg.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Create another predicate table for the subject"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "other_table"
+        values:
+          name: "SJN Other Table"
+          code: "/"
+          usage: "special"
+          line_ids:
+            - - 0
+              - 0
+              - name: "ALT"
+                description: "Alternative"
+                min_score: 0.0
+      - step: "Get the level ALT of the other table"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: other_table.id"]
+        save_as: "level_alt"
+        expect_count: 1
+      - step: "Move the subject to the other table, so the journal level is not allowed"
+        action: "write"
+        target: "subject"
+        values:
+          predicate_id: "REC: other_table.id"
+      - step: "Write the predicate on row_1"
+        action: "write"
+        target: "row_1"
+        values:
+          predicate_line_id: "REC: level_alt.id"
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "The predicate stays when the level is not allowed"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_alt"
+  - name: "Journal Predicate - A row without a journal line keeps its predicate"
+    steps:
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_vg.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Write the predicate on row_2"
+        action: "write"
+        target: "row_2"
+        values:
+          predicate_line_id: "REC: level_g.id"
+      - step: "Compose the narrative of the row of student 2, which has no line"
+        action: "call"
+        target: "row_2"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "The predicate of the row without a line stays"
+        action: "assert"
+        target: "row_2"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_g"
+  - name: "Journal Predicate - The header action fills the predicate of every row"
+    steps:
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                predicate_line_id: "REC: level_vg.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_2.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+                predicate_line_id: "REC: level_ni.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Fill the rows from the assessment journal"
+        action: "call"
+        target: "sheet"
+        method: "action_fill_from_assessment_journal"
+        as_user: "base.user_admin"
+      - step: "The predicate of student 1 is filled"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_vg"
+      - step: "The predicate of student 2 is filled"
+        action: "assert"
+        target: "row_2"
+        asserts:
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_ni"
+  - name:
+      "Journal Predicate - The descriptions are written in lower case without breaks"
+    steps:
+      - step: "Create the objective objective_d"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_d"
+        values:
+          outcome_id: "REC: outcome.id"
+          code:
+            "EVAL: 'SJNPD%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "PAUD\nmengenal  huruf"
+      - step: "Create the objective objective_e"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_e"
+        values:
+          outcome_id: "REC: outcome.id"
+          code:
+            "EVAL: 'SJNPE%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "Tuhan Yang Maha Esa."
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_d.id"
+                predicate_line_id: "REC: level_vg.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_e.id"
+                predicate_line_id: "REC: level_vg.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Get the row of student 2"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_2.id"]
+        save_as: "row_2"
+        expect_count: 1
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "The acronym and Tuhan stay, the breaks and spaces are tidied"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            operator: "contains"
+            expected: "PAUD mengenal huruf"
+      - step: "The word Tuhan keeps its capital letter"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            operator: "contains"
+            expected: "Tuhan Yang Maha Esa"
+  - name: "Objective Name - The display name holds the subject, code and description"
+    steps:
+      - step: "Create TP 1 of the subject"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "tp_one"
+        values:
+          outcome_id: "REC: outcome.id"
+          code: "SJN TP 1"
+          description: "Menyebutkan ciptaan Tuhan"
+      - step: "Create TP 1 of the other subject with a long description"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "tp_two"
+        values:
+          outcome_id: "REC: outcome_other_subject.id"
+          code: "SJN TP 1"
+          description: "Menyebutkan nama-nama  ciptaan Tuhan yang ada di sekitar kita"
+      - step: "The name holds the subject, the code and the description"
+        action: "assert"
+        target: "tp_one"
+        asserts:
+          display_name:
+            type: "value"
+            expected: "[SJN Subject] SJN TP 1 \u2013 Menyebutkan ciptaan Tuhan"
+      - step: "The name of the other subject differs and the description is cut"
+        action: "assert"
+        target: "tp_two"
+        asserts:
+          display_name:
+            type: "value"
+            expected:
+              "[SJN Other Subject] SJN TP 1 \u2013 Menyebutkan nama-nama ciptaan Tuhan
+              yang\u2026"

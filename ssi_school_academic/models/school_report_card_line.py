@@ -5,6 +5,8 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
+OBJECTIVE_DESCRIPTION_KEEP_CASE = ("Tuhan", "Allah")
+
 
 class SchoolReportCardLine(models.Model):
     """Represents one subject row of a report card.
@@ -548,11 +550,36 @@ Solution: Remove the duplicate line
         }
 
     @api.model
+    def _normalize_objective_description(self, text):
+        """Normalize one objective description to fit in a sentence.
+
+        Runs of spaces, tabs and line breaks become one space and one
+        dot at the end is dropped. The first letter is made lower case,
+        unless the first word is all capitals (an acronym) or is listed
+        in ``OBJECTIVE_DESCRIPTION_KEEP_CASE``.
+
+        :param text: description of the objective, may be empty
+        :type text: str
+        :return: the normalized description, or an empty string.
+        :rtype: str
+        """
+        result = " ".join((text or "").split())
+        if result.endswith("."):
+            result = result[:-1].rstrip()
+        if result:
+            first = result.split(" ", 1)[0]
+            if not first.isupper() and first not in OBJECTIVE_DESCRIPTION_KEEP_CASE:
+                result = result[0].lower() + result[1:]
+        return result
+
+    @api.model
     def _join_objective_descriptions(self, objectives):
         """Join the descriptions of learning objectives into one phrase.
 
-        Each description is cut of the spaces at its edges and of one
-        dot at its end. One description stays as it is, two are joined
+        Each description is normalized by
+        ``_normalize_objective_description``: runs of spaces and line
+        breaks become one space, one dot at the end is dropped and the
+        first letter is made lower case. One description stays as it is, two are joined
         by "and", and three or more by commas with "and" before the
         last. The words follow the language of the user.
 
@@ -566,9 +593,7 @@ Solution: Remove the duplicate line
         """
         descriptions = []
         for objective in objectives:
-            description = (objective.description or "").strip()
-            if description.endswith("."):
-                description = description[:-1].rstrip()
+            description = self._normalize_objective_description(objective.description)
             if description:
                 descriptions.append(description)
         if not descriptions:

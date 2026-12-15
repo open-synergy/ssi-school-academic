@@ -73,7 +73,10 @@ class SchoolScoreSheetStudent(models.Model):
         ondelete="restrict",
         help="Predicate of the student, chosen by the teacher. It is "
         "only used by a subject that is entered directly, and it is "
-        "copied to the report card when the scores are computed.",
+        "copied to the report card when the scores are computed. "
+        "Composing the narrative from the assessment journal replaces "
+        "it with the most frequent achievement level of the latest "
+        "journal line of each learning objective.",
     )
     description = fields.Text(
         string="Description",
@@ -437,6 +440,37 @@ Solution: Restart the document, or use a score sheet of a direct input subject
             raise UserError(error_message)
         if self._get_journal_lines():
             self.description = self._get_journal_learning_objective_text()
+            predicate = self._get_journal_predicate_line()
+            if predicate and predicate in self.allowed_predicate_line_ids:
+                self.predicate_line_id = predicate
+
+    def _get_journal_predicate_line(self):
+        """Return the predicate that the journal gives to the row.
+
+        Per learning objective only the latest journal line counts (the
+        greatest ``(date, id)``; the indicator is ignored). The result
+        is the predicate that most of these lines have. On a tie the
+        predicate with the lowest minimum score wins, then the lowest
+        id.
+
+        :return: a ``school_score_predicate_line`` record, or an empty
+            recordset when the journal has no line with a predicate.
+        """
+        self.ensure_one()
+        latest = {}
+        lines = self.sudo()._get_journal_lines()
+        for line in lines.sorted(lambda r: (r.date, r.id)):
+            latest[line.objective_id.id] = line
+        counts = {}
+        for line in latest.values():
+            level = line.predicate_line_id
+            if level:
+                counts[level] = counts.get(level, 0) + 1
+        if not counts:
+            return self.env["school_score_predicate_line"]
+        best = max(counts.values())
+        tied = [level for level, count in counts.items() if count == best]
+        return sorted(tied, key=lambda r: (r.min_score, r.id))[0]
 
     def _get_template_description(self):
         """Return the description template text of the chosen predicate.

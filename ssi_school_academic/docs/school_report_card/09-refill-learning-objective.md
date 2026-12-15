@@ -34,6 +34,9 @@
   cells of the columns that carry it. The score earns a predicate from the active
   **Score Predicate** table of the grade; an objective that earns no predicate, or a
   grade without an active table, is left out.
+- The description of each objective is tidied before it is used: spaces and line breaks
+  become one space, one dot at the end is dropped and the first letter is lower case,
+  except for an acronym (such as PAUD) and the words Tuhan and Allah.
 - The objectives are grouped by predicate, from the highest **Minimum Score**. Each
   group whose predicate is not marked **Needs Improvement** gives one sentence, such as
   "The student is already very good in X and Y." (the predicate Description, in lower

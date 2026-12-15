@@ -280,7 +280,16 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
                 {
                     content: "The student row holds the sentence with the nickname",
                     trigger:
-                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in Objective JHEAD)",
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in objective JHEAD)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Post-Condition -- the Predicate of the row is filled too.
+                {
+                    content: "The student row holds the predicate of the journal",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in objective JHEAD):contains(TOUR SSD VG)",
                     run: function () {
                         // Assertion only; do not trigger the default click.
                     },
@@ -370,7 +379,16 @@ odoo.define("ssi_school_academic.school_score_sheet_student_tour", function (req
                 {
                     content: "The student row holds the sentence with the nickname",
                     trigger:
-                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in Objective JROW)",
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in objective JROW)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Post-Condition -- the Predicate of the row is filled too.
+                {
+                    content: "The student row holds the predicate of the journal",
+                    trigger:
+                        ".o_field_one2many[name='student_line_ids'] .o_data_row:contains(TOURBudi is already very good in objective JROW):contains(TOUR SSD VG)",
                     run: function () {
                         // Assertion only; do not trigger the default click.
                     },
