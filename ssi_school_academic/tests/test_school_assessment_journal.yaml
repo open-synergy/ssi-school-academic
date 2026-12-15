@@ -1585,7 +1585,7 @@ scenarios:
           predicate_line_id: "REC: predicate_line.id"
         expect_error:
           type: "ValidationError"
-          message_contains: "subject of the learning objective"
+          message_contains: "not of the predicate table"
 
       - step: "Create the line of the objective of subject B without a table"
         action: "create"
@@ -1618,7 +1618,7 @@ scenarios:
           predicate_line_id: "REC: line_a1.id"
         expect_error:
           type: "ValidationError"
-          message_contains: "subject of the learning objective"
+          message_contains: "not of the predicate table"
 
       - step: "Create the line of the objective of subject C"
         action: "create"
@@ -1668,4 +1668,4 @@ scenarios:
           predicate_line_id: "REC: predicate_line.id"
         expect_error:
           type: "ValidationError"
-          message_contains: "subject of the learning objective"
+          message_contains: "not of the predicate table"
