@@ -42,6 +42,7 @@ from . import (  # noqa: F401
     test_school_subject_outcome_objective_access,
     test_school_subject_outcome_objective_group,
     test_school_subject_outcome_objective_indicator,
+    test_school_subject_outcome_objective_name_search,
     test_school_teaching_assignment,
     test_school_teaching_assignment_amendment,
     test_school_teaching_assignment_access,

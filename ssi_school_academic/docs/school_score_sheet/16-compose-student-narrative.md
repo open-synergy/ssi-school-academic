@@ -30,7 +30,12 @@
 
 - The **Description** of that student row is replaced by sentences built from the
   journal lines of the student, as described in `14-fill-from-assessment-journal`. The
-  other student rows are not touched.
+  other student rows are not touched. Each learning objective description starts with a
+  lower case letter, except for an acronym and the words Tuhan and Allah.
+- The **Predicate** of that row is replaced by the achievement level that most learning
+  objectives have in their latest journal line; on a tie the level with the lower
+  **Minimum Score** is used. A level outside the predicates of the subject leaves the
+  **Predicate** as it was.
 - A student without a usable journal line keeps the description.
 - The description can still be edited by hand (see `12-enter-direct-input`).
 - Status stays **Draft**.

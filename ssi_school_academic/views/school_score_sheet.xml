@@ -94,7 +94,7 @@
                         name="action_fill_from_assessment_journal"
                         type="object"
                         string="Fill from Assessment Journal"
-                        confirm="This replaces the description of every student row that has assessment journal lines. Continue?"
+                        confirm="This replaces the description and the predicate of every student row that has assessment journal lines. Continue?"
                         attrs="{'invisible': ['|', ('is_direct_input', '=', False), ('state', '!=', 'draft')]}"
                     />
             </xpath>

@@ -24,8 +24,8 @@
 1. Open the **School > Classroom > Score Sheets** menu.
 2. Open the record to fill.
 3. Click the **Fill from Assessment Journal** button.
-4. Click **OK** in the confirmation dialog, which warns that the description of every
-   student row that has journal lines is replaced.
+4. Click **OK** in the confirmation dialog, which warns that the description and the
+   predicate of every student row that has journal lines are replaced.
 5. Open the **Students** tab to read the descriptions.
 
 ## Post-Condition
@@ -34,7 +34,13 @@
   sentences built from those lines. The learning objectives and indicators are grouped
   by achievement level, from the highest minimum score, and the student is named by the
   nickname, or by the name when there is no nickname. When a learning objective and an
-  indicator are noted more than once, the latest line is used.
+  indicator are noted more than once, the latest line is used. The description of each
+  learning objective starts with a lower case letter and its spaces and line breaks are
+  tidied, except for an acronym (such as PAUD) and the words Tuhan and Allah.
+- The **Predicate** of every such row is replaced by the achievement level that most
+  learning objectives have in their latest journal line (the indicator does not count).
+  When two levels tie, the one with the lower **Minimum Score** is used. A level that is
+  not one of the predicates of the subject leaves the **Predicate** as it was.
 - Lines of the types **Character** and **Special Note**, lines of a cancelled journal,
   lines of another subject or another academic term, and lines without an achievement
   level are not used.
