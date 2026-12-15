@@ -3820,8 +3820,18 @@ msgstr "Kode singkat tujuan pembelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__description
-msgid "Description of the learning objective. The learning objective achievement of the report card names the objective with it, after the spaces at both ends and one dot at the end are removed, so write it as a phrase that fits in a sentence."
-msgstr "Deskripsi tujuan pembelajaran. Capaian tujuan pembelajaran pada raport menyebut tujuan ini dengan deskripsinya, setelah spasi di kedua ujung dan satu titik di akhir dibuang, jadi tulislah sebagai frasa yang cocok dalam kalimat."
+msgid ""
+"Description of the learning objective. The learning objective "
+"achievement of the report card names the objective with it, after the "
+"extra spaces and line breaks and one dot at the end are removed and the "
+"first letter is made lower case (except for an acronym, or the words "
+"Tuhan and Allah), so write it as a phrase that fits in a sentence."
+msgstr ""
+"Deskripsi tujuan pembelajaran. Capaian tujuan pembelajaran pada raport "
+"menyebut tujuan ini dengan deskripsinya, setelah spasi berlebih dan jeda"
+" baris serta satu titik di akhir dibuang dan huruf pertamanya dijadikan "
+"huruf kecil (kecuali singkatan, atau kata Tuhan dan Allah), jadi "
+"tulislah sebagai frasa yang cocok dalam kalimat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__subject_id
@@ -6629,10 +6639,15 @@ msgstr ""
 msgid ""
 "Predicate of the student, chosen by the teacher. It is only used by a "
 "subject that is entered directly, and it is copied to the report card "
-"when the scores are computed."
+"when the scores are computed. Composing the narrative from the "
+"assessment journal replaces it with the most frequent achievement level "
+"of the latest journal line of each learning objective."
 msgstr ""
 "Predikat siswa, dipilih oleh guru. Hanya dipakai oleh mata pelajaran "
-"yang diisi langsung, dan disalin ke raport saat nilai dihitung."
+"yang diisi langsung, dan disalin ke raport saat nilai dihitung. Menyusun"
+" narasi dari jurnal asesmen menggantinya dengan tingkat capaian yang "
+"paling sering muncul pada baris jurnal terbaru dari setiap tujuan "
+"pembelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__predicate_table_id
@@ -7611,9 +7626,11 @@ msgstr "Tindakan ini menambahkan baris untuk setiap siswa terbuka pada rombel ya
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
 msgid ""
-"This replaces the description of every student row that has assessment "
-"journal lines. Continue?"
-msgstr "Tindakan ini menggantikan deskripsi setiap baris siswa yang memiliki baris jurnal asesmen. Lanjutkan?"
+"This replaces the description and the predicate of every student row "
+"that has assessment journal lines. Continue?"
+msgstr ""
+"Tindakan ini menggantikan deskripsi dan predikat setiap baris siswa yang"
+" memiliki baris jurnal asesmen. Lanjutkan?"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__topic
