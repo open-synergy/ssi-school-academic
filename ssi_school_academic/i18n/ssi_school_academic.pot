@@ -705,8 +705,10 @@ msgid ""
 "Document: School Assessment Journal\n"
 "Context: Save journal line\n"
 "Database ID: %s\n"
-"Problem: The achievement level is not of the predicate table of the grade.\n"
-"Solution: Choose an achievement level of the predicate table of the grade\n"
+"Problem: The achievement level is not of the predicate table of the subject of\n"
+"the learning objective.\n"
+"Solution: Choose an achievement level of that table, or leave it empty on a line\n"
+"without a learning objective\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1262,8 +1264,18 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
 msgid ""
-"Achievement level, a line of the predicate table of the grade of the "
-"journal. Optional."
+"Achievement level, a line of the predicate table of the subject of the "
+"learning objective, like the Score Sheet and the report card. Only a line "
+"with a learning objective can have one. Optional."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal_line__allowed_predicate_line_ids
+msgid ""
+"Achievement levels the teacher can choose for the line: the lines of the "
+"predicate table of the subject of the learning objective, or of the Grade "
+"table of the journal when the subject has none. Empty on a line without a "
+"learning objective."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1536,6 +1548,11 @@ msgstr ""
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_all_group
 #: model:res.groups,name:ssi_school_academic.school_teaching_assignment_amendment_all_group
 msgid "All"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__allowed_predicate_line_ids
+msgid "Allowed Achievement Levels"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3363,6 +3380,14 @@ msgstr ""
 msgid ""
 "Grade of the student in the dimension. Empty means the student is not graded"
 " in it."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
+msgid ""
+"Grade predicate table of the homeroom. It is the fallback of the achievement"
+" level of a line whose subject has no predicate table; otherwise the table "
+"of the subject is used."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5304,13 +5329,6 @@ msgstr ""
 msgid ""
 "Predicate table of the co-curricular module of the assessment. Empty means "
 "the four default predicates."
-msgstr ""
-
-#. module: ssi_school_academic
-#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
-msgid ""
-"Predicate table of the grade of the homeroom. The achievement level of a "
-"line is one of its lines."
 msgstr ""
 
 #. module: ssi_school_academic
