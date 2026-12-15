@@ -1293,7 +1293,7 @@ scenarios:
               - enrollment_id: "REC: enrollment_1.id"
                 note_type: "achievement"
                 objective_id: "REC: objective_a.id"
-                predicate_line_id: "REC: grade_level_ni.id"
+                predicate_line_id: "REC: level_vg.id"
       - step: "Create the score sheet"
         action: "create"
         model: "school_score_sheet"
@@ -1326,11 +1326,37 @@ scenarios:
           - ["student_id", "=", "REC: student_2.id"]
         save_as: "row_2"
         expect_count: 1
+      - step: "Create another predicate table for the subject"
+        action: "create"
+        model: "school_score_predicate"
+        save_as: "other_table"
+        values:
+          name: "SJN Other Table"
+          code: "/"
+          usage: "special"
+          line_ids:
+            - - 0
+              - 0
+              - name: "ALT"
+                description: "Alternative"
+                min_score: 0.0
+      - step: "Get the level ALT of the other table"
+        action: "search"
+        model: "school_score_predicate_line"
+        domain:
+          - ["predicate_id", "=", "REC: other_table.id"]
+        save_as: "level_alt"
+        expect_count: 1
+      - step: "Move the subject to the other table, so the journal level is not allowed"
+        action: "write"
+        target: "subject"
+        values:
+          predicate_id: "REC: other_table.id"
       - step: "Write the predicate on row_1"
         action: "write"
         target: "row_1"
         values:
-          predicate_line_id: "REC: level_g.id"
+          predicate_line_id: "REC: level_alt.id"
       - step: "Compose the narrative of the row of student 1"
         action: "call"
         target: "row_1"
@@ -1342,7 +1368,7 @@ scenarios:
         asserts:
           predicate_line_id:
             type: "m2o"
-            expected: "REC: level_g"
+            expected: "REC: level_alt"
   - name: "Journal Predicate - A row without a journal line keeps its predicate"
     steps:
       - step: "Create the journal of the homeroom"
