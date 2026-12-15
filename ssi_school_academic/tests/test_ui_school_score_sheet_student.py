@@ -78,7 +78,7 @@ class TestUiSchoolScoreSheetStudent(HttpSavepointCase):
                 "sequence": 10,
             }
         )
-        cls.env["school_score_predicate"].create(
+        cls.grade_table = cls.env["school_score_predicate"].create(
             {
                 "name": "TOUR SSD Grade Predicate",
                 "code": "/",
@@ -184,7 +184,18 @@ class TestUiSchoolScoreSheetStudent(HttpSavepointCase):
                     "name": "TOUR SSD Table",
                     "code": "/",
                     "usage": "special",
-                    "line_ids": [(0, 0, {"name": "TOUR SSD Top", "min_score": 0.0})],
+                    "line_ids": [
+                        (0, 0, {"name": "TOUR SSD Top", "min_score": 0.0}),
+                        (
+                            0,
+                            0,
+                            {
+                                "name": "TOUR SSD VG",
+                                "description": "Very Good",
+                                "min_score": 50.0,
+                            },
+                        ),
+                    ],
                 }
             )
             values.update({"direct_input": True, "predicate_id": table.id})
@@ -235,7 +246,11 @@ class TestUiSchoolScoreSheetStudent(HttpSavepointCase):
             }
         )
         predicate_line = cls.env["school_score_predicate_line"].search(
-            [("name", "=", "TOUR SSD VG")], limit=1
+            [
+                ("name", "=", "TOUR SSD VG"),
+                ("predicate_id", "=", subject.predicate_id.id or cls.grade_table.id),
+            ],
+            limit=1,
         )
         line_values = {
             "enrollment_id": cls.enrollment.id,

@@ -152,3 +152,21 @@ class TestSchoolAssessmentJournalReport(YamlTransactionCase):
         self.assertIn("SAJR Student", html)
         self.assertIn("SAJR anecdote", html)
         self.assertIn("SAJR caption", html)
+
+    def test_weekly_report_pdf_body(self):
+        """Prepare the HTML of two journals for the PDF engine (P8, L-19).
+
+        The HTML carries a ``<main>`` element, so ``_prepare_html``
+        returns one body per journal and each body holds the topic of
+        its journal. In the test the PDF itself is not rendered
+        (L-19), so the HTML that feeds the engine is checked.
+        """
+        second = self.journal.copy({"topic": "SAJR Second Topic"})
+        journals = self.journal + second
+        report = self.env["ir.actions.report"]._get_report_from_name(REPORT)
+        html = report._render_qweb_html(journals.ids)[0].decode("utf-8")
+        self.assertIn("<main", html)
+        bodies = report._prepare_html(html)[0]
+        self.assertEqual(len(bodies), 2)
+        self.assertIn("SAJR Topic", bodies[0].decode("utf-8"))
+        self.assertIn("SAJR Second Topic", bodies[1].decode("utf-8"))

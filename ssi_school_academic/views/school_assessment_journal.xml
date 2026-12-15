@@ -114,9 +114,10 @@
                                     name="indicator_id"
                                     domain="[('objective_id', '=', objective_id)]"
                                 />
+                            <field name="allowed_predicate_line_ids" invisible="1" />
                             <field
                                     name="predicate_line_id"
-                                    domain="[('predicate_id', '=', parent.predicate_id)]"
+                                    domain="[('id', 'in', allowed_predicate_line_ids)]"
                                 />
                             <field name="date" />
                             <field name="context" />
@@ -142,8 +143,12 @@
                                         domain="[('objective_id', '=', objective_id)]"
                                     />
                                 <field
+                                        name="allowed_predicate_line_ids"
+                                        invisible="1"
+                                    />
+                                <field
                                         name="predicate_line_id"
-                                        domain="[('predicate_id', '=', parent.predicate_id)]"
+                                        domain="[('id', 'in', allowed_predicate_line_ids)]"
                                     />
                                 <field name="date" />
                                 <field name="context" />

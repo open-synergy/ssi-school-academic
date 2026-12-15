@@ -78,8 +78,20 @@ setup:
         line_ids:
           - - 0
             - 0
-            - name: "SP"
+            - name: "VG"
+              description: "Very Good"
+              min_score: 85.0
+          - - 0
+            - 0
+            - name: "G"
+              description: "Good"
+              min_score: 70.0
+          - - 0
+            - 0
+            - name: "NI"
+              description: "Needs Improvement"
               min_score: 0.0
+              needs_improvement: true
     - step: "Create the direct input subject taught in the grade"
       action: "create"
       model: "school_subject"
@@ -238,7 +250,7 @@ setup:
       action: "search"
       model: "school_score_predicate_line"
       domain:
-        - ["predicate_id", "=", "REC: predicate.id"]
+        - ["predicate_id", "=", "REC: special_table.id"]
         - ["name", "=", "VG"]
       save_as: "level_vg"
       expect_count: 1
@@ -246,7 +258,7 @@ setup:
       action: "search"
       model: "school_score_predicate_line"
       domain:
-        - ["predicate_id", "=", "REC: predicate.id"]
+        - ["predicate_id", "=", "REC: special_table.id"]
         - ["name", "=", "G"]
       save_as: "level_g"
       expect_count: 1
@@ -254,9 +266,17 @@ setup:
       action: "search"
       model: "school_score_predicate_line"
       domain:
-        - ["predicate_id", "=", "REC: predicate.id"]
+        - ["predicate_id", "=", "REC: special_table.id"]
         - ["name", "=", "NI"]
       save_as: "level_ni"
+      expect_count: 1
+    - step: "Get the achievement level NI of the Grade table"
+      action: "search"
+      model: "school_score_predicate_line"
+      domain:
+        - ["predicate_id", "=", "REC: predicate.id"]
+        - ["name", "=", "NI"]
+      save_as: "grade_level_ni"
       expect_count: 1
     - step: "Create the home address partner of the teacher"
       action: "create"
@@ -714,7 +734,7 @@ scenarios:
               - enrollment_id: "REC: enrollment_1.id"
                 note_type: "achievement"
                 objective_id: "REC: objective_other_subject.id"
-                predicate_line_id: "REC: level_ni.id"
+                predicate_line_id: "REC: grade_level_ni.id"
             - - 0
               - 0
               - enrollment_id: "REC: enrollment_1.id"
@@ -726,7 +746,7 @@ scenarios:
               - enrollment_id: "REC: enrollment_2.id"
                 note_type: "achievement"
                 objective_id: "REC: objective_other_subject.id"
-                predicate_line_id: "REC: level_ni.id"
+                predicate_line_id: "REC: grade_level_ni.id"
       - step: "Create the journal that is cancelled"
         action: "create"
         model: "school_assessment_journal"
