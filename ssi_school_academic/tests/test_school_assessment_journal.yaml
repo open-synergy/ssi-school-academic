@@ -1417,6 +1417,98 @@ scenarios:
             type: "value"
             operator: "is_falsy"
 
+  - name: "Assessment Journal - The suggestion text follows the user language"
+    steps:
+      - step: "Create the objective with a keyword"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_lang"
+        values:
+          outcome_id: "REC: outcome.id"
+          code: "KWL"
+          description: "Counts objects"
+          keywords: "angka"
+
+      - step: "Create the journal"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ Language Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create the line with a note on the keyword"
+        action: "create"
+        model: "school_assessment_journal_line"
+        save_as: "line"
+        values:
+          journal_id: "REC: journal.id"
+          enrollment_id: "REC: enrollment_1.id"
+          objective_id: "REC: objective_lang.id"
+          note: "Budi berhitung angka 1-10"
+
+      - step: "The suggestion has the source text without a language"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWL Counts objects \u2014 Match: angka"
+
+      - step: "Without a translation the other language falls back to source"
+        action: "assert"
+        target: "line"
+        context:
+          lang: "id_ID"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWL Counts objects \u2014 Match: angka"
+
+      - step: "Get the Indonesian language"
+        action: "ref"
+        xml_id: "base.lang_id"
+        save_as: "lang_id"
+
+      - step: "Activate the Indonesian language so it is selectable"
+        action: "write"
+        target: "lang_id"
+        values:
+          active: true
+
+      - step: "Translate the connecting text of the suggestion"
+        action: "create"
+        model: "ir.translation"
+        values:
+          name: "addons/ssi_school_academic/models/school_assessment_journal_line.py"
+          type: "code"
+          lang: "id_ID"
+          module: "ssi_school_academic"
+          src: "%(code)s %(description)s \u2014 Match: %(keywords)s"
+          value: "%(code)s %(description)s \u2014 Cocok: %(keywords)s"
+          state: "translated"
+
+      - step: "The suggestion follows the language of the user"
+        action: "assert"
+        target: "line"
+        context:
+          lang: "id_ID"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWL Counts objects \u2014 Cocok: angka"
+
+      - step: "The suggestion without a language is still in the source text"
+        action: "assert"
+        target: "line"
+        asserts:
+          objective_suggestion:
+            type: "value"
+            expected: "KWL Counts objects \u2014 Match: angka"
+
   - name: "Assessment Journal - Achievement level follows the subject of the objective"
     steps:
       - step: "Create the special predicate table of subject A with two lines"

@@ -156,6 +156,7 @@ class SchoolAssessmentJournalLine(models.Model):
             record.allowed_predicate_line_ids = result
 
     @api.depends("note", "journal_id.grade_id", "journal_id.academic_term_id")
+    @api.depends_context("lang")
     def _compute_objective_suggestion(self):
         """Compute the suggestion of objectives from the note.
 
@@ -164,7 +165,8 @@ class SchoolAssessmentJournalLine(models.Model):
         a candidate is the number of its distinct matching keywords;
         candidates without a match are dropped. They are sorted by
         score, then by the code of the objective and of the indicator.
-        The choice of the teacher is never written.
+        The choice of the teacher is never written. The connecting
+        text of each line follows the language of the user.
         """
         for record in self:
             result = False
@@ -197,8 +199,12 @@ class SchoolAssessmentJournalLine(models.Model):
                     if candidate._name == "school_subject_outcome_objective_indicator":
                         code = "%s / %s" % (candidate.objective_id.code, code)
                     lines.append(
-                        "%s %s \u2014 Match: %s"
-                        % (code, candidate.description, ", ".join(found))
+                        _("%(code)s %(description)s \u2014 Match: %(keywords)s")
+                        % {
+                            "code": code,
+                            "description": candidate.description,
+                            "keywords": ", ".join(found),
+                        }
                     )
                 result = "\n".join(lines) or False
             record.objective_suggestion = result
