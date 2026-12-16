@@ -4928,6 +4928,12 @@ msgid "Tick it when this predicate means the student still needs improvement. On
 msgstr "Centang bila predikat ini berarti siswa masih perlu peningkatan. Pada raport, tujuan pembelajaran yang memperoleh predikat seperti itu ditulis bersama dalam satu kalimat terakhir, bukan satu kalimat per predikat."
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_journal_line.py:0
+#, python-format
+msgid "%(code)s %(description)s — Match: %(keywords)s"
+msgstr "%(code)s %(description)s — Cocok: %(keywords)s"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
 #, python-format
 msgid "%(first)s and %(last)s"
