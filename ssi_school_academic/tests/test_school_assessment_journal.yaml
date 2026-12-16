@@ -1468,6 +1468,17 @@ scenarios:
             type: "value"
             expected: "KWL Counts objects \u2014 Match: angka"
 
+      - step: "Get the Indonesian language"
+        action: "ref"
+        xml_id: "base.lang_id"
+        save_as: "lang_id"
+
+      - step: "Activate the Indonesian language so it is selectable"
+        action: "write"
+        target: "lang_id"
+        values:
+          active: true
+
       - step: "Translate the connecting text of the suggestion"
         action: "create"
         model: "ir.translation"
