@@ -3,4 +3,5 @@ odoo14-addon-ssi-school>=14.0.5.23.0
 odoo14-addon-ssi-master-data-mixin
 odoo14-addon-ssi-py3o
 odoo14-addon-ssi-school-extracurricular>=14.0.1.11.0
+odoo14-addon-ssi-school-health-examination>=14.0.1.0.1
 openupgradelib
