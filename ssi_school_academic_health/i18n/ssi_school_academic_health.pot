@@ -1,0 +1,184 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_academic_health
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__report_card_id
+msgid "# Report Card"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__aspect_id
+msgid "Aspect"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__sequence
+msgid "Display order of the line. Lower values appear first."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__health_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_type_view_form_health
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_view_form_health
+msgid "Health"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__health_note
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_view_form_health
+msgid "Health Note"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__aspect_id
+msgid "Health aspect this line is about."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_type
+msgid "How the aspect is scored: a choice or a number."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__id
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__id
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__health_note
+msgid "Note of the health examination, copied when the scores are computed."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_numeric
+msgid "Number"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_numeric
+msgid "Number of a numeric aspect, for example the weight."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__report_card_id
+msgid "Report card this health line belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card
+msgid "School Report Card"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card_health
+msgid "School Report Card Health"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card_type
+msgid "School Report Card Type"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__show_health_data
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__show_health_data
+msgid "Show Health Data"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_type__show_health_data
+msgid ""
+"Tick it to fill the health section of the report cards of this type from the"
+" latest done health examination of the student in the academic term, when "
+"the scores are computed."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__uom_label
+msgid "Unit Label"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__uom_label
+msgid "Unit of the number, for example cm or kg."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_id
+msgid "Value"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_type
+msgid "Value Type"
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__health_ids
+msgid ""
+"Value of each health aspect of the student, copied from the health "
+"examination."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_id
+msgid "Value picked for a choice aspect."
+msgstr ""
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__show_health_data
+msgid "Whether the Report Card Type shows the health section."
+msgstr ""
