@@ -6,8 +6,10 @@
 #
 # The examinations are made done through their own workflow (confirm, then
 # approve as the administrator), because the report card only reads the
-# done ones. The examination of another term takes its enrollment directly:
-# the student has one active enrollment only.
+# done ones. The examination of another term is moved to the enrollment of
+# that term by a write as the superuser before it is confirmed: the
+# enrollment is a stored computed read-only field, so a value given at
+# create is discarded and the student has one active enrollment only.
 options:
   auto_refresh: true
 
@@ -636,13 +638,26 @@ scenarios:
         values:
           date: 2026-07-01
           student_id: "REC: student.id"
-          enrollment_id: "REC: other_enrollment.id"
           note: "Other term note"
           score_ids:
             - - 0
               - 0
               - aspect_id: "REC: aspect_teeth.id"
                 value_id: "REC: teeth_poor.id"
+
+      - step: "Move the examination to the enrollment of the other term"
+        action: "write"
+        target: "exam_other"
+        values:
+          enrollment_id: "REC: other_enrollment.id"
+
+      - step: "The examination belongs to the other term"
+        action: "assert"
+        target: "exam_other"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: other_term"
 
       - step: "Confirm the examination done of another term"
         action: "call"
@@ -1015,3 +1030,108 @@ scenarios:
           - ["report_card_id", "=", "REC: card.id"]
         save_as: "plain_found"
         expect_count: 0
+
+  - name: "Report Card Health - A narrative type can turn the option on and is filled"
+    steps:
+      - step: "Create the narrative type without the option"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_narrative"
+        values:
+          name: "ARH Type Narrative"
+          code: "EVAL: 'ARHNT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+
+      - step: "Turn the option on through the API"
+        action: "write"
+        target: "type_narrative"
+        values:
+          show_health_data: true
+
+      - step: "The option stays on for the narrative type"
+        action: "assert"
+        target: "type_narrative"
+        asserts:
+          show_health_data:
+            type: "value"
+            expected: true
+          assessment_mode:
+            type: "value"
+            expected: "narrative"
+
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Narrative note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card of the narrative type"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_narrative.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has the line of the examination"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          health_note:
+            type: "value"
+            expected: "Narrative note"
+          show_health_data:
+            type: "value"
+            expected: true
