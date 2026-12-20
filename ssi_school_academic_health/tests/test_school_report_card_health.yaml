@@ -1,0 +1,1137 @@
+# T-01 (odoo-development-unit-test/test-traps.md): the `setup:` block replays
+# before every scenario inside one un-rolled-back transaction, so every
+# unique code and login is generated per replay from a count of the existing
+# records, and aliases do not carry over: each scenario creates its own
+# examinations and report card after the replay.
+#
+# The examinations are made done through their own workflow (confirm, then
+# approve as the administrator), because the report card only reads the
+# done ones. The examination of another term is moved to the enrollment of
+# that term by a write as the superuser before it is confirmed: the
+# enrollment is a stored computed read-only field, so a value given at
+# create is discarded and the student has one active enrollment only.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "ARH Grade Type"
+        code: "EVAL: 'ARHGT%d' % env['school_grade_type'].search_count([])"
+
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "ARH School"
+        code: "EVAL: 'ARHSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "ARH Academic Year"
+        code: "EVAL: 'ARHAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+
+    - step: "Create the first academic term, open for enrollment"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "academic_term"
+      values:
+        name: "ARH Term 1"
+        code: "EVAL: 'ARHTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+        enrollment_state: "open"
+
+    - step: "Create the second academic term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "other_term"
+      values:
+        name: "ARH Term 2"
+        code: "EVAL: 'ARHTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: academic_year.id"
+
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "ARH Grade"
+        code: "EVAL: 'ARHGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
+    - step: "Create the grade class"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "grade_class"
+      values:
+        name: "ARH Class"
+        code: "EVAL: 'ARHCL%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+
+    - step: "Create the score component of the report card types"
+      action: "create"
+      model: "school_score_component"
+      save_as: "component"
+      values:
+        name: "ARH UH 1"
+        code: "EVAL: 'ARHC%d' % env['school_score_component'].search_count([])"
+        category: "daily_test"
+        sequence: 10
+
+    - step: "Create the report card type without the health option"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "type_off"
+      values:
+        name: "ARH Type Off"
+        code: "EVAL: 'ARHRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 100.0
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+
+    - step: "Create the report card type with the health option"
+      action: "create"
+      model: "school_report_card_type"
+      save_as: "type_on"
+      values:
+        name: "ARH Type On"
+        code: "EVAL: 'ARHRT%d' % env['school_report_card_type'].search_count([])"
+        term_type: "mid_term"
+        average_weight: 100.0
+        show_health_data: true
+        average_component_ids:
+          - - 6
+            - 0
+            - - "REC: component.id"
+
+    - step: "Create the home address partner of the homeroom teacher"
+      action: "create"
+      model: "res.partner"
+      save_as: "teacher_partner"
+      values:
+        name: "ARH Teacher Home Address"
+
+    - step:
+        "Create the user of the homeroom teacher, in the report card user and homeroom
+        teacher groups, without any health group"
+      action: "create"
+      model: "res.users"
+      save_as: "teacher_user"
+      values:
+        name: "ARH Teacher User"
+        login: "EVAL: 'arh_teacher_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_report_card_user_group"
+              - "REF: ssi_school_academic.school_report_card_homeroom_teacher_group"
+              - "REF: ssi_school.school_enrollment_homeroom_teacher_group"
+
+    - step: "Create the employee of the homeroom teacher, linked to the user"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee"
+      values:
+        name: "ARH Teacher Employee"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+        user_id: "REC: teacher_user.id"
+
+    - step: "Create the teacher"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher"
+      values:
+        name: "ARH Teacher"
+        code: "EVAL: 'ARHTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+
+    - step: "Create the user of an internal user who may read report cards only"
+      action: "create"
+      model: "res.users"
+      save_as: "plain_user"
+      values:
+        name: "ARH Plain User"
+        login: "EVAL: 'arh_plain_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_report_card_viewer_group"
+
+    - step: "Create the homeroom led by the teacher"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        teacher_id: "REC: teacher.id"
+
+    - step: "Create the contact of the student"
+      action: "create"
+      model: "res.partner"
+      save_as: "contact"
+      values:
+        name: "ARH Student Contact"
+
+    - step: "Create the student"
+      action: "create"
+      model: "school_student"
+      save_as: "student"
+      values:
+        name: "ARH Student"
+        code: "EVAL: 'ARHST%d' % env['school_student'].search_count([])"
+        contact_id: "REC: contact.id"
+        school_id: "REC: school.id"
+
+    - step: "Create the enrollment of the student in the homeroom"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: academic_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        homeroom_id: "REC: homeroom.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Confirm the enrollment"
+      action: "call"
+      target: "enrollment"
+      method: "action_confirm"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "confirm"
+
+    - step: "Approve the enrollment, which opens it"
+      action: "call"
+      target: "enrollment"
+      method: "action_approve_approval"
+      as_user: "base.user_admin"
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+
+    - step: "Create the enrollment of the student in the second term, left in draft"
+      action: "create"
+      model: "school_enrollment"
+      save_as: "other_enrollment"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: other_term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: grade_class.id"
+        student_id: "REC: student.id"
+        currency_id: "EVAL: env.company.currency_id.id"
+
+    - step: "Get the aspect Teeth"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_teeth"
+      save_as: "aspect_teeth"
+
+    - step: "Get the aspect Eyes"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_eyes"
+      save_as: "aspect_eyes"
+
+    - step: "Get the aspect Weight, a numeric aspect in kg"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_weight"
+      save_as: "aspect_weight"
+
+    - step: "Get the value Good of Teeth"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_teeth_good"
+      save_as: "teeth_good"
+
+    - step: "Get the value Fair of Teeth"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_teeth_fair"
+      save_as: "teeth_fair"
+
+    - step: "Get the value Poor of Teeth"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_teeth_poor"
+      save_as: "teeth_poor"
+
+    - step: "Get the value Poor of Eyes"
+      action: "ref"
+      xml_id: "ssi_school_health_examination.school_health_aspect_eyes_poor"
+      save_as: "eyes_poor"
+
+scenarios:
+  - name: "Report Card Health - A type without the option gets no health line"
+    steps:
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Healthy"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_off.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has no line"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+
+      - step: "The note is empty and the option is off on the report card"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_note:
+            type: "value"
+            operator: "is_falsy"
+          show_health_data:
+            type: "value"
+            expected: false
+
+  - name:
+      "Report Card Health - A choice aspect, a numeric aspect and the note are copied"
+    steps:
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Healthy and active"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_weight.id"
+                value_numeric: 18.5
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has one line per score"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "Find the line of Teeth"
+        action: "search"
+        model: "school_report_card_health"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["aspect_id", "=", "REC: aspect_teeth.id"]
+        save_as: "l_teeth"
+        expect_count: 1
+
+      - step: "The line of Teeth keeps the chosen value"
+        action: "assert"
+        target: "l_teeth"
+        asserts:
+          value_id:
+            type: "m2o"
+            expected: "REC: teeth_good"
+
+      - step: "Find the line of Weight"
+        action: "search"
+        model: "school_report_card_health"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["aspect_id", "=", "REC: aspect_weight.id"]
+        save_as: "l_weight"
+        expect_count: 1
+
+      - step: "The line of Weight keeps the number and the unit"
+        action: "assert"
+        target: "l_weight"
+        asserts:
+          value_numeric:
+            type: "value"
+            expected: 18.5
+          uom_label:
+            type: "value"
+            expected: "kg"
+
+      - step: "The note of the examination is copied"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_note:
+            type: "value"
+            expected: "Healthy and active"
+
+  - name: "Report Card Health - A student without an examination gets no line"
+    steps:
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has no line"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 0
+
+      - step: "The note is empty"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_note:
+            type: "value"
+            operator: "is_falsy"
+
+  - name: "Report Card Health - The latest done examination of the term is read"
+    steps:
+      - step: "Create the examination done of May"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_old"
+        values:
+          date: 2026-05-01
+          student_id: "REC: student.id"
+          note: "Old note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_fair.id"
+
+      - step: "Confirm the examination done of May"
+        action: "call"
+        target: "exam_old"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert done of May is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam_old"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination done of May, which makes it done"
+        action: "call"
+        target: "exam_old"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the examination done of June"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_new"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Newest note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination done of June"
+        action: "call"
+        target: "exam_new"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert done of June is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam_new"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination done of June, which makes it done"
+        action: "call"
+        target: "exam_new"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the examination draft of June"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_draft"
+        values:
+          date: 2026-06-15
+          student_id: "REC: student.id"
+          note: "Draft note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_poor.id"
+
+      - step: "Create the examination done of another term"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam_other"
+        values:
+          date: 2026-07-01
+          student_id: "REC: student.id"
+          note: "Other term note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_poor.id"
+
+      - step: "Move the examination to the enrollment of the other term"
+        action: "write"
+        target: "exam_other"
+        values:
+          enrollment_id: "REC: other_enrollment.id"
+
+      - step: "The examination belongs to the other term"
+        action: "assert"
+        target: "exam_other"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: other_term"
+
+      - step: "Confirm the examination done of another term"
+        action: "call"
+        target: "exam_other"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert done of another term is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam_other"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination done of another term, which makes it done"
+        action: "call"
+        target: "exam_other"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "Only the score of the newest done examination is copied"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "Find the line of Teeth"
+        action: "search"
+        model: "school_report_card_health"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["aspect_id", "=", "REC: aspect_teeth.id"]
+        save_as: "l_teeth"
+        expect_count: 1
+
+      - step: "The line takes the value of the newest done examination"
+        action: "assert"
+        target: "l_teeth"
+        asserts:
+          value_id:
+            type: "m2o"
+            expected: "REC: teeth_good"
+
+      - step: "The note takes the note of the newest done examination"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_note:
+            type: "value"
+            expected: "Newest note"
+
+  - name: "Report Card Health - Computing again keeps the lines and the edits by hand"
+    steps:
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Original note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_weight.id"
+                value_numeric: 18.5
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has two lines"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "Find the line of Teeth"
+        action: "search"
+        model: "school_report_card_health"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+          - ["aspect_id", "=", "REC: aspect_teeth.id"]
+        save_as: "l_teeth"
+        expect_count: 1
+
+      - step: "Edit the value of the line by hand"
+        action: "write"
+        target: "l_teeth"
+        values:
+          value_id: "REC: teeth_fair.id"
+
+      - step: "Edit the note of the report card by hand"
+        action: "write"
+        target: "card"
+        values:
+          health_note: "Edited by hand"
+
+      - step: "Compute the scores a second time"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab still has two lines"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+      - step: "The edited value is kept"
+        action: "assert"
+        target: "l_teeth"
+        asserts:
+          value_id:
+            type: "m2o"
+            expected: "REC: teeth_fair"
+
+      - step: "The edited note is kept"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_note:
+            type: "value"
+            expected: "Edited by hand"
+
+  - name:
+      "Report Card Health - A homeroom teacher without a health group computes and reads
+      the section"
+    steps:
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Healthy"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "The homeroom teacher computes the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "teacher_user"
+        refresh: true
+
+      - step: "The Health tab has the line"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "The homeroom teacher reads the health line of the own report card"
+        action: "search"
+        model: "school_report_card_health"
+        as_user: "teacher_user"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "teacher_found"
+        expect_count: 1
+
+  - name:
+      "Report Card Health - A user without access to the report card reads no health
+      line"
+    steps:
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Healthy"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_on.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has the line"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+      - step: "A user outside the report card rules finds no health line"
+        action: "search"
+        model: "school_report_card_health"
+        as_user: "plain_user"
+        domain:
+          - ["report_card_id", "=", "REC: card.id"]
+        save_as: "plain_found"
+        expect_count: 0
+
+  - name: "Report Card Health - A narrative type can turn the option on and is filled"
+    steps:
+      - step: "Create the narrative type without the option"
+        action: "create"
+        model: "school_report_card_type"
+        save_as: "type_narrative"
+        values:
+          name: "ARH Type Narrative"
+          code: "EVAL: 'ARHNT%d' % env['school_report_card_type'].search_count([])"
+          term_type: "mid_term"
+          assessment_mode: "narrative"
+          average_weight: 0.0
+
+      - step: "Turn the option on through the API"
+        action: "write"
+        target: "type_narrative"
+        values:
+          show_health_data: true
+
+      - step: "The option stays on for the narrative type"
+        action: "assert"
+        target: "type_narrative"
+        asserts:
+          show_health_data:
+            type: "value"
+            expected: true
+          assessment_mode:
+            type: "value"
+            expected: "narrative"
+
+      - step: "Create the examination exam"
+        action: "create"
+        model: "school_health_examination"
+        save_as: "exam"
+        values:
+          date: 2026-06-01
+          student_id: "REC: student.id"
+          note: "Narrative note"
+          score_ids:
+            - - 0
+              - 0
+              - aspect_id: "REC: aspect_teeth.id"
+                value_id: "REC: teeth_good.id"
+
+      - step: "Confirm the examination exam"
+        action: "call"
+        target: "exam"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert exam is confirm before approve (forces refresh)"
+        action: "assert"
+        target: "exam"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the examination exam, which makes it done"
+        action: "call"
+        target: "exam"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
+      - step: "Create the report card of the narrative type"
+        action: "create"
+        model: "school_report_card"
+        save_as: "card"
+        values:
+          enrollment_id: "REC: enrollment.id"
+          type_id: "REC: type_narrative.id"
+          print_date: 2026-12-20
+          print_city: "Jakarta"
+          user_id: "REF: base.user_admin"
+
+      - step: "Compute the scores"
+        action: "call"
+        target: "card"
+        method: "action_compute_scores"
+        as_user: "base.user_admin"
+        refresh: true
+
+      - step: "The Health tab has the line of the examination"
+        action: "assert"
+        target: "card"
+        asserts:
+          health_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          health_note:
+            type: "value"
+            expected: "Narrative note"
+          show_health_data:
+            type: "value"
+            expected: true

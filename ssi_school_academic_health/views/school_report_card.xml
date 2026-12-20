@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+<record id="school_report_card_view_form_health" model="ir.ui.view">
+    <field name="name">school_report_card form - health</field>
+    <field name="model">school_report_card</field>
+    <field name="inherit_id" ref="ssi_school_academic.school_report_card_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//page[@name='extracurricular']" position="after">
+                <page
+                        name="health"
+                        string="Health"
+                        attrs="{'invisible': [('show_health_data', '=', False)]}"
+                    >
+                    <field name="show_health_data" invisible="1" />
+                    <field name="health_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle" />
+                            <field name="aspect_id" />
+                            <field name="value_type" invisible="1" />
+                            <field
+                                    name="value_id"
+                                    domain="[('aspect_id', '=', aspect_id)]"
+                                    attrs="{'readonly': [('value_type', '=', 'numeric')]}"
+                                />
+                            <field
+                                    name="value_numeric"
+                                    attrs="{'readonly': [('value_type', '!=', 'numeric')]}"
+                                />
+                            <field name="uom_label" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="aspect_id" />
+                                <field name="value_type" invisible="1" />
+                                <field
+                                        name="value_id"
+                                        domain="[('aspect_id', '=', aspect_id)]"
+                                        attrs="{'invisible': [('value_type', '=', 'numeric')]}"
+                                    />
+                                <field
+                                        name="value_numeric"
+                                        attrs="{'invisible': [('value_type', '!=', 'numeric')]}"
+                                    />
+                                <field name="uom_label" />
+                            </group>
+                        </form>
+                    </field>
+                    <separator string="Health Note" />
+                    <field name="health_note" nolabel="1" />
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+</odoo>
