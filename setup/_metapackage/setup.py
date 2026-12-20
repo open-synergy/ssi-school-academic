@@ -10,6 +10,7 @@ setuptools.setup(
     install_requires=[
         'odoo14-addon-ssi_school_academic',
         'odoo14-addon-ssi_school_academic_extracurricular',
+        'odoo14-addon-ssi_school_academic_health',
         'odoo14-addon-ssi_school_academic_operating_unit',
     ],
     classifiers=[
