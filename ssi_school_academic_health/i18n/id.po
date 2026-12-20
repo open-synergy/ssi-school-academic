@@ -1,0 +1,192 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_academic_health
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \"Weblate Sync (skrip penyelaras)\" <weblate-"
+"sync@tutur.undagi.io>\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
+"academic-14/ssi_school_academic_health/id/>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+"PO-Revision-Date: 2026-12-20 12:41+0000\n"
+"X-Generator: Weblate 2026.12.2\n"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__report_card_id
+msgid "# Report Card"
+msgstr "# Raport"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__aspect_id
+msgid "Aspect"
+msgstr "Aspek"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__sequence
+msgid "Display order of the line. Lower values appear first."
+msgstr "Urutan tampilan baris. Nilai yang lebih kecil tampil lebih dahulu."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__health_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_type_view_form_health
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_view_form_health
+msgid "Health"
+msgstr "Kesehatan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__health_note
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_health.school_report_card_view_form_health
+msgid "Health Note"
+msgstr "Catatan Kesehatan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__aspect_id
+msgid "Health aspect this line is about."
+msgstr "Aspek kesehatan pada baris ini."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_type
+msgid "How the aspect is scored: a choice or a number."
+msgstr "Cara aspek diberi skor: pilihan atau angka."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__id
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__id
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__health_note
+msgid "Note of the health examination, copied when the scores are computed."
+msgstr "Catatan pemeriksaan kesehatan, disalin saat nilai dihitung."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_numeric
+msgid "Number"
+msgstr "Angka"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_numeric
+msgid "Number of a numeric aspect, for example the weight."
+msgstr "Angka untuk aspek numerik, misalnya berat badan."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__report_card_id
+msgid "Report card this health line belongs to."
+msgstr "Raport pemilik baris kesehatan ini."
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card
+msgid "School Report Card"
+msgstr "Raport Sekolah"
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card_health
+msgid "School Report Card Health"
+msgstr "Kesehatan Raport Sekolah"
+
+#. module: ssi_school_academic_health
+#: model:ir.model,name:ssi_school_academic_health.model_school_report_card_type
+msgid "School Report Card Type"
+msgstr "Jenis Raport Sekolah"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card__show_health_data
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_type__show_health_data
+msgid "Show Health Data"
+msgstr "Tampilkan Data Kesehatan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_type__show_health_data
+msgid ""
+"Tick it to fill the health section of the report cards of this type from the"
+" latest done health examination of the student in the academic term, when "
+"the scores are computed."
+msgstr ""
+"Centang untuk mengisi bagian kesehatan pada raport jenis ini dari "
+"pemeriksaan kesehatan siswa terbaru yang sudah selesai pada periode akademik "
+"tersebut, saat nilai dihitung."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__uom_label
+msgid "Unit Label"
+msgstr "Label Satuan"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__uom_label
+msgid "Unit of the number, for example cm or kg."
+msgstr "Satuan angka, misalnya cm atau kg."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_id
+msgid "Value"
+msgstr "Nilai"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,field_description:ssi_school_academic_health.field_school_report_card_health__value_type
+msgid "Value Type"
+msgstr "Jenis Nilai"
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__health_ids
+msgid ""
+"Value of each health aspect of the student, copied from the health "
+"examination."
+msgstr "Nilai setiap aspek kesehatan siswa, disalin dari pemeriksaan kesehatan."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card_health__value_id
+msgid "Value picked for a choice aspect."
+msgstr "Nilai yang dipilih untuk aspek pilihan."
+
+#. module: ssi_school_academic_health
+#: model:ir.model.fields,help:ssi_school_academic_health.field_school_report_card__show_health_data
+msgid "Whether the Report Card Type shows the health section."
+msgstr "Menandai apakah Jenis Raport menampilkan bagian kesehatan."
