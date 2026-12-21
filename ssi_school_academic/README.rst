@@ -352,11 +352,12 @@ Usage
 * To show the Print wizard of the SSI document form, configure the
   **Print Document Type** in the user interface; it is not part of this module.
 * A **Curriculum** keeps one **Effective Weeks** value in its header (36 by default).
-  A grade that runs another number of weeks, for example 32 for the final grade, uses
-  a separate curriculum. Each line holds the **Intracurricular Yearly Hours** and the
+  A grade that runs another number of weeks, for example 24 for the final grade, is
+  listed on the **Effective Weeks per Grade** tab with its own weeks; a grade that is
+  not listed there uses the header value. Each line holds the **Intracurricular Yearly Hours** and the
   **Co-Curricular Yearly Hours** (JP per year), a **Category** chosen from
   the **Subject Categories** and the **Minutes per Hour**. The weekly hours of each part are the yearly hours divided
-  by the effective weeks, rounded half-up to a whole number (2.5 becomes 3), and the
+  by the effective weeks of its grade, rounded half-up to a whole number (2.5 becomes 3), and the
   **Weekly Hours** of the line is the sum of the two rounded parts. The **Minutes per
   Hour** is copied from the **Minutes per Hour** of the grade when the grade is chosen
   on the line; it is read-only on the line, and a later change of the
@@ -370,12 +371,16 @@ Usage
 * A **Curriculum Standard** (menu **Curriculum Standards** under Configuration) is master
   data that lists, per subject and grade, the **Intracurricular Yearly Hours** and the
   **Co-Curricular Yearly Hours** a regulation prescribes, with its own **Effective
-  Weeks** and **Regulation** reference. A standard can span several education levels.
+  Weeks** and **Regulation** reference. Like a curriculum, it can list other effective
+  weeks for single grades on the **Effective Weeks per Grade** tab. A standard can span
+  several education levels.
   When a new regulation applies, create a new standard and archive the old one.
 * A draft **Curriculum** can refer to one **Curriculum Standard**; it is optional. The
   **Fill from Standard** button adds one line for each subject and grade of the standard
-  that the curriculum does not list yet. Lines that exist are not changed, running it
-  again adds nothing, and the **Effective Weeks** of the curriculum is not copied.
+  that the curriculum does not list yet, and one effective weeks row for each grade of
+  the standard that the curriculum does not list yet. Lines and rows that exist are not
+  changed, running it again adds nothing, and the **Effective Weeks** of the curriculum
+  header is not copied.
 * Each curriculum line shows the yearly hours of the standard and a status for the
   intracurricular and the co-curricular hours separately: **Equal**, **Lower**,
   **Higher**, or **Not in Standard** when the standard has no line for the subject and

@@ -586,3 +586,281 @@ scenarios:
         expect_error:
           type: "ValidationError"
           message_contains: "can only be changed in draft"
+
+  - name: "Curriculum Standard - Effective weeks per grade"
+    steps:
+      - step: "Add the line of subject B in grade 2 with 72 yearly hours"
+        action: "create"
+        model: "school_curriculum_standard_line"
+        save_as: "std_line_b2"
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 72
+
+      - step: "Without a row the header weeks apply, 72 over 36 gives 2"
+        action: "assert"
+        target: "std_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Add 24 effective weeks for grade 2"
+        action: "create"
+        model: "school_curriculum_standard_effective_week"
+        save_as: "std_week_2"
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "Grade 2 uses its own weeks, 72 over 24 gives 3"
+        action: "assert"
+        target: "std_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+
+      - step: "Grade 1 keeps the header weeks, 72 over 36 gives 2"
+        action: "assert"
+        target: "std_line_b"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Change the weeks of grade 2 to 18"
+        action: "write"
+        target: "std_week_2"
+        values:
+          effective_weeks: 18
+
+      - step: "Only the lines of grade 2 follow, 72 over 18 gives 4"
+        action: "assert"
+        target: "std_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 4
+
+      - step: "The line of grade 1 is not changed"
+        action: "assert"
+        target: "std_line_b"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Remove the row of grade 2"
+        action: "unlink"
+        target: "std_week_2"
+
+      - step: "Grade 2 falls back to the header weeks, 72 over 36 gives 2"
+        action: "assert"
+        target: "std_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 2
+
+  - name: "Curriculum Standard - Effective weeks per grade constraints"
+    steps:
+      - step: "Add 24 effective weeks for grade 2"
+        action: "create"
+        model: "school_curriculum_standard_effective_week"
+        save_as: "std_week_2"
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "A second row for the same grade is rejected"
+        action: "create"
+        model: "school_curriculum_standard_effective_week"
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 30
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already listed in the standard"
+
+      - step: "Zero effective weeks in a row are rejected"
+        action: "write"
+        target: "std_week_2"
+        values:
+          effective_weeks: 0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Effective weeks must be at least 1"
+
+  - name: "Curriculum Standard - Fill copies the effective weeks per grade"
+    steps:
+      - step: "Add the line of subject B in grade 2 with 72 yearly hours"
+        action: "create"
+        model: "school_curriculum_standard_line"
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 72
+
+      - step: "Add 24 effective weeks for grade 2 to the standard"
+        action: "create"
+        model: "school_curriculum_standard_effective_week"
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "Create the draft curriculum SSCS Fill Weeks"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS Fill Weeks"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
+
+      - step: "Fill the curriculum from the standard"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+
+      - step: "The curriculum has one row of effective weeks"
+        action: "search"
+        model: "school_curriculum_effective_week"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+        save_as: "weeks"
+        expect_count: 1
+
+      - step: "The row is for grade 2 with 24 weeks"
+        action: "assert"
+        target: "weeks"
+        asserts:
+          grade_id:
+            type: "m2o"
+            expected: "REC: grade_2"
+          effective_weeks:
+            type: "value"
+            expected: 24
+
+      - step: "The curriculum header weeks are not touched"
+        action: "assert"
+        target: "curriculum"
+        asserts:
+          effective_weeks:
+            type: "value"
+            expected: 36
+
+      - step: "Find the curriculum line of subject B in grade 2"
+        action: "search"
+        model: "school_curriculum_line"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["subject_id", "=", "REC: subject_b.id"]
+          - ["grade_id", "=", "REC: grade_2.id"]
+        save_as: "curriculum_line_b2"
+        limit: 1
+        expect_count: 1
+
+      - step: "Find the standard line of subject B in grade 2"
+        action: "search"
+        model: "school_curriculum_standard_line"
+        domain:
+          - ["standard_id", "=", "REC: std.id"]
+          - ["subject_id", "=", "REC: subject_b.id"]
+          - ["grade_id", "=", "REC: grade_2.id"]
+        save_as: "standard_line_b2"
+        limit: 1
+        expect_count: 1
+
+      - step: "The curriculum line has 3 weekly hours like the standard line"
+        action: "assert"
+        target: "curriculum_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+
+      - step: "The standard line has 3 weekly hours"
+        action: "assert"
+        target: "standard_line_b2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+
+      - step: "Fill the curriculum from the standard again"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+
+      - step: "The second fill adds no row of effective weeks"
+        action: "search"
+        model: "school_curriculum_effective_week"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+        save_as: "weeks_again"
+        expect_count: 1
+
+  - name: "Curriculum Standard - Fill keeps the effective weeks already listed"
+    steps:
+      - step: "Add 24 effective weeks for grade 2 to the standard"
+        action: "create"
+        model: "school_curriculum_standard_effective_week"
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "Create the draft curriculum SSCS Keep Weeks"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCS Keep Weeks"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
+
+      - step: "List 30 effective weeks for grade 2 in the curriculum"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        save_as: "own_week"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 30
+
+      - step: "Fill the curriculum from the standard"
+        action: "call"
+        target: "curriculum"
+        method: "action_fill_from_standard"
+
+      - step: "The curriculum still has one row of effective weeks"
+        action: "search"
+        model: "school_curriculum_effective_week"
+        domain:
+          - ["curriculum_id", "=", "REC: curriculum.id"]
+        save_as: "weeks"
+        expect_count: 1
+
+      - step: "The row of the curriculum is not changed"
+        action: "assert"
+        target: "own_week"
+        asserts:
+          effective_weeks:
+            type: "value"
+            expected: 30

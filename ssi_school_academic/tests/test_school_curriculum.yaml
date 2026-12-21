@@ -864,3 +864,222 @@ scenarios:
           title:
             type: "value"
             expected: "SSCU Lock"
+
+  - name: "School Curriculum - Effective weeks per grade"
+    steps:
+      - step: "Create the draft curriculum SSCU Grade Weeks"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCU Grade Weeks"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
+      - step: "Add the line of subject B in grade 1 with 72 yearly hours"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_g1"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+
+      - step: "Add the line of subject B in grade 2 with 72 yearly hours"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line_g2"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 72
+
+      - step: "Without a row both grades use the header weeks, 72 over 36 gives 2"
+        action: "assert"
+        target: "line_g2"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Add 24 effective weeks for grade 2"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        save_as: "week_2"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "Grade 2 uses its own weeks, 72 over 24 gives 3"
+        action: "assert"
+        target: "line_g2"
+        asserts:
+          intracurricular_weekly_hours:
+            type: "value"
+            expected: 3
+          weekly_hours:
+            type: "value"
+            expected: 3
+
+      - step: "Grade 1 keeps the header weeks, 72 over 36 gives 2"
+        action: "assert"
+        target: "line_g1"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Change the weeks of grade 2 to 18"
+        action: "write"
+        target: "week_2"
+        values:
+          effective_weeks: 18
+
+      - step: "Only the line of grade 2 follows, 72 over 18 gives 4"
+        action: "assert"
+        target: "line_g2"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 4
+
+      - step: "The line of grade 1 is not changed"
+        action: "assert"
+        target: "line_g1"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "Remove the row of grade 2"
+        action: "unlink"
+        target: "week_2"
+
+      - step: "Grade 2 falls back to the header weeks, 72 over 36 gives 2"
+        action: "assert"
+        target: "line_g2"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 2
+
+  - name: "School Curriculum - Effective weeks per grade constraints"
+    steps:
+      - step: "Create the draft curriculum SSCU Grade Weeks Check"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCU Grade Weeks Check"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
+      - step: "Add 24 effective weeks for grade 2"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        save_as: "week_2"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "A second row for the same grade is rejected"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 30
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already listed in the curriculum"
+
+      - step: "Zero effective weeks in a row are rejected"
+        action: "write"
+        target: "week_2"
+        values:
+          effective_weeks: 0
+        expect_error:
+          type: "ValidationError"
+          message_contains: "Effective weeks must be at least 1"
+
+  - name: "School Curriculum - Effective weeks per grade are locked outside draft"
+    steps:
+      - step: "Create the draft curriculum SSCU Grade Weeks Lock"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSCU Grade Weeks Lock"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
+      - step: "Add 24 effective weeks for grade 2"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        save_as: "week_2"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 24
+
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Approve the curriculum, which opens it"
+        action: "call"
+        target: "curriculum"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "Changing a row of the open curriculum is rejected"
+        action: "write"
+        target: "week_2"
+        values:
+          effective_weeks: 30
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can only be changed in draft"
+
+      - step: "Adding a row to the open curriculum is rejected"
+        action: "create"
+        model: "school_curriculum_effective_week"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          effective_weeks: 30
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can only be changed in draft"
+
+      - step: "Deleting a row of the open curriculum is rejected"
+        action: "unlink"
+        target: "week_2"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "can only be changed in draft"

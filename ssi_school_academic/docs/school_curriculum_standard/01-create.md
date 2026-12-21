@@ -21,7 +21,8 @@
      **/** if you do not need a unique identifier.
 4. On the **General** tab, set the header of the standard:
    - **Effective Weeks** _(required)_: Keep 36 or enter the number of effective weeks
-     the standard assumes.
+     the standard assumes. It applies to every grade that is not listed on the
+     **Effective Weeks per Grade** tab.
    - **Regulation**: Enter the reference of the regulation the standard is based on.
 5. On the **Lines** tab, click **Add a line** and fill in:
    - **Subject** _(required)_: Select the subject.
@@ -31,13 +32,20 @@
      per year the standard prescribes.
    - **Co-Curricular Yearly Hours** _(required)_: Enter the co-curricular hours (JP) per
      year the standard prescribes.
-6. Click **Save**.
+6. Optionally, on the **Effective Weeks per Grade** tab, click **Add a line** for each
+   grade that has other effective weeks than the header, and fill in:
+   - **Grade** _(required)_: Select the grade. A grade can be listed only once.
+   - **Effective Weeks** _(required)_: Enter the number of effective weeks of the grade.
+7. Click **Save**.
 
 ## Post-Condition
 
 - A new Curriculum Standard record is created and active.
 - **Intracurricular Weekly Hours** and **Co-Curricular Weekly Hours** of each line are
-  the yearly hours divided by **Effective Weeks**, rounded half-up to a whole number.
-- Saving is rejected with an error when **Effective Weeks** is below 1, when a yearly
-  hours value is negative, when a grade is not applicable to its subject, or when a
-  subject is listed twice for the same grade.
+  the yearly hours divided by the **Effective Weeks** of the grade of the line, rounded
+  half-up to a whole number. A grade that is not listed on the **Effective Weeks per
+  Grade** tab uses the **Effective Weeks** of the header.
+- Saving is rejected with an error when **Effective Weeks** of the header or of a grade
+  is below 1, when a grade is listed twice on the **Effective Weeks per Grade** tab,
+  when a yearly hours value is negative, when a grade is not applicable to its subject,
+  or when a subject is listed twice for the same grade.

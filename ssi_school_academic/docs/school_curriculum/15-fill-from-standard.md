@@ -27,8 +27,11 @@
   hours of the standard line, takes **Minutes per Hour** from the grade and has **Total
   Class**
   1.
-- Lines that were already listed are not changed, and clicking the button again adds
-  nothing.
-- **Effective Weeks** of the curriculum is not copied from the standard.
+- One row is added on the **Effective Weeks per Grade** tab for every grade of the
+  **Effective Weeks per Grade** tab of the standard that the curriculum did not list
+  yet. The row copies the **Effective Weeks** of the standard.
+- Lines and rows that were already listed are not changed, and clicking the button again
+  adds nothing.
+- **Effective Weeks** of the curriculum header is not copied from the standard.
 - The button is not shown when the curriculum has no **Curriculum Standard** or is not
   in **Draft**.

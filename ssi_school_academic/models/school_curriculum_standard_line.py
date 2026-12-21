@@ -12,9 +12,10 @@ class SchoolCurriculumStandardLine(models.Model):
     A line states the intracurricular and co-curricular yearly hours
     (JP) the standard prescribes for one subject in one grade. The
     weekly hours are computed from the yearly hours and the effective
-    weeks of the standard with the same rule as a curriculum line. A
-    subject can only be listed for a grade it is applicable to, and
-    only once per grade in the same standard.
+    weeks of the grade, or of the standard when the grade has none,
+    with the same rule as a curriculum line. A subject can only be
+    listed for a grade it is applicable to, and only once per grade in
+    the same standard.
     """
 
     _name = "school_curriculum_standard_line"
@@ -71,7 +72,7 @@ class SchoolCurriculumStandardLine(models.Model):
         compute_sudo=True,
         store=True,
         help="Intracurricular yearly hours divided by the effective "
-        "weeks of the standard, rounded half-up to a whole number.",
+        "weeks of the grade, rounded half-up to a whole number.",
     )
     co_curricular_weekly_hours = fields.Integer(
         string="Co-Curricular Weekly Hours",
@@ -79,27 +80,39 @@ class SchoolCurriculumStandardLine(models.Model):
         compute_sudo=True,
         store=True,
         help="Co-curricular yearly hours divided by the effective "
-        "weeks of the standard, rounded half-up to a whole number.",
+        "weeks of the grade, rounded half-up to a whole number.",
     )
 
-    @api.depends("intracurricular_yearly_hours", "standard_id.effective_weeks")
+    @api.depends(
+        "intracurricular_yearly_hours",
+        "grade_id",
+        "standard_id.effective_weeks",
+        "standard_id.effective_week_ids.grade_id",
+        "standard_id.effective_week_ids.effective_weeks",
+    )
     def _compute_intracurricular_weekly_hours(self):
         """Compute the intracurricular weekly hours of the line."""
         converter = self.env["school_curriculum_line"]
         for record in self:
             record.intracurricular_weekly_hours = converter._yearly_to_weekly(
                 record.intracurricular_yearly_hours,
-                record.standard_id.effective_weeks,
+                record.standard_id._get_effective_weeks(record.grade_id),
             )
 
-    @api.depends("co_curricular_yearly_hours", "standard_id.effective_weeks")
+    @api.depends(
+        "co_curricular_yearly_hours",
+        "grade_id",
+        "standard_id.effective_weeks",
+        "standard_id.effective_week_ids.grade_id",
+        "standard_id.effective_week_ids.effective_weeks",
+    )
     def _compute_co_curricular_weekly_hours(self):
         """Compute the co-curricular weekly hours of the line."""
         converter = self.env["school_curriculum_line"]
         for record in self:
             record.co_curricular_weekly_hours = converter._yearly_to_weekly(
                 record.co_curricular_yearly_hours,
-                record.standard_id.effective_weeks,
+                record.standard_id._get_effective_weeks(record.grade_id),
             )
 
     @api.constrains("intracurricular_yearly_hours", "co_curricular_yearly_hours")
