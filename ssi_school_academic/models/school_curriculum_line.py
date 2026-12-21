@@ -13,11 +13,12 @@ class SchoolCurriculumLine(models.Model):
     A line states how many yearly hours (JP) a subject takes in one
     grade, split into intracurricular and co-curricular hours, and in
     how many classes the school runs it. The weekly hours are computed
-    from the yearly hours and the effective weeks of the curriculum and
-    rounded half-up to whole hours. The total time is the weekly hours
-    of one class times the number of classes. A
-    subject can only be listed for a grade it is applicable to, and
-    only once per grade in the same curriculum. The lines can only be
+    from the yearly hours and the effective weeks of the grade, or of
+    the curriculum when the grade has none, and rounded half-up to
+    whole hours. The total time is the weekly hours of one class times
+    the number of classes. A subject can only be listed for a grade it
+    is applicable to, and only once per grade in the same curriculum.
+    The lines can only be
     changed while the curriculum is in draft.
     """
 
@@ -74,7 +75,7 @@ class SchoolCurriculumLine(models.Model):
         compute_sudo=True,
         store=True,
         help="Intracurricular yearly hours divided by the effective "
-        "weeks of the curriculum, rounded half-up to a whole number.",
+        "weeks of the grade, rounded half-up to a whole number.",
     )
     co_curricular_weekly_hours = fields.Integer(
         string="Co-Curricular Weekly Hours",
@@ -82,7 +83,7 @@ class SchoolCurriculumLine(models.Model):
         compute_sudo=True,
         store=True,
         help="Co-curricular yearly hours divided by the effective "
-        "weeks of the curriculum, rounded half-up to a whole number.",
+        "weeks of the grade, rounded half-up to a whole number.",
     )
     weekly_hours = fields.Integer(
         string="Weekly Hours",
@@ -186,22 +187,34 @@ class SchoolCurriculumLine(models.Model):
             )
         )
 
-    @api.depends("intracurricular_yearly_hours", "curriculum_id.effective_weeks")
+    @api.depends(
+        "intracurricular_yearly_hours",
+        "grade_id",
+        "curriculum_id.effective_weeks",
+        "curriculum_id.effective_week_ids.grade_id",
+        "curriculum_id.effective_week_ids.effective_weeks",
+    )
     def _compute_intracurricular_weekly_hours(self):
         """Compute the intracurricular weekly hours of the line."""
         for record in self:
             record.intracurricular_weekly_hours = record._yearly_to_weekly(
                 record.intracurricular_yearly_hours,
-                record.curriculum_id.effective_weeks,
+                record.curriculum_id._get_effective_weeks(record.grade_id),
             )
 
-    @api.depends("co_curricular_yearly_hours", "curriculum_id.effective_weeks")
+    @api.depends(
+        "co_curricular_yearly_hours",
+        "grade_id",
+        "curriculum_id.effective_weeks",
+        "curriculum_id.effective_week_ids.grade_id",
+        "curriculum_id.effective_week_ids.effective_weeks",
+    )
     def _compute_co_curricular_weekly_hours(self):
         """Compute the co-curricular weekly hours of the line."""
         for record in self:
             record.co_curricular_weekly_hours = record._yearly_to_weekly(
                 record.co_curricular_yearly_hours,
-                record.curriculum_id.effective_weeks,
+                record.curriculum_id._get_effective_weeks(record.grade_id),
             )
 
     @api.depends("intracurricular_weekly_hours", "co_curricular_weekly_hours")

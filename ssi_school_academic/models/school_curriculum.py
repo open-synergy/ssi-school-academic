@@ -14,11 +14,12 @@ class SchoolCurriculum(models.Model):
     A curriculum is a transaction document that lists, per subject and
     per grade, the yearly hours (JP) and the number of classes the
     school runs. The effective weeks of the header turn the yearly
-    hours into whole weekly hours. It is made in draft, confirmed,
-    approved and thereby opened, and finished when it is no longer in
-    force. A school has at most one curriculum that is not cancelled
-    per academic year, and at most one curriculum that is open at the
-    same time. The header and the lines can only be changed while the
+    hours into whole weekly hours, unless a grade has its own effective
+    weeks. It is made in draft, confirmed, approved and thereby opened,
+    and finished when it is no longer in force. A school has at most
+    one curriculum that is not cancelled per academic year, and at most
+    one curriculum that is open at the same time. The header and the
+    lines can only be changed while the
     curriculum is in draft.
     """
 
@@ -88,6 +89,7 @@ class SchoolCurriculum(models.Model):
         "effective_weeks",
         "standard_id",
         "line_ids",
+        "effective_week_ids",
     ]
 
     # Redeclare the state selection so that the translation entries of
@@ -163,8 +165,18 @@ class SchoolCurriculum(models.Model):
         states={"draft": [("readonly", False)]},
         help="Number of effective weeks in the academic year. The "
         "yearly hours of the lines are divided by it to get the weekly "
-        "hours. It must be at least 1. A grade with another number of "
-        "weeks uses a separate curriculum.",
+        "hours of every grade that is not listed in the effective weeks "
+        "per grade. It must be at least 1.",
+    )
+    effective_week_ids = fields.One2many(
+        string="Effective Weeks per Grade",
+        comodel_name="school_curriculum_effective_week",
+        inverse_name="curriculum_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="Effective weeks of single grades. A grade listed here "
+        "uses its own weeks to compute the weekly hours of its lines.",
     )
     standard_id = fields.Many2one(
         string="Curriculum Standard",
@@ -200,6 +212,20 @@ class SchoolCurriculum(models.Model):
         help="Policy that determines whether the Fill from Standard "
         "button is visible.",
     )
+
+    def _get_effective_weeks(self, grade):
+        """Get the effective weeks that apply to a grade.
+
+        :param grade: the grade of the line.
+        :return: the weeks listed for the grade, or the effective weeks
+            of the curriculum when the grade is not listed.
+        :rtype: int
+        """
+        self.ensure_one()
+        for week in self.effective_week_ids:
+            if week.grade_id == grade:
+                return week.effective_weeks
+        return self.effective_weeks
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
@@ -241,8 +267,10 @@ class SchoolCurriculum(models.Model):
     def _fill_from_standard(self):
         """Create the lines of the standard that are not yet listed.
 
-        Does nothing when the curriculum has no standard. The effective
-        weeks of the curriculum are not copied from the standard.
+        Also adds the effective weeks of the grades that the standard
+        lists and the curriculum does not. Rows already listed and the
+        effective weeks of the curriculum header are not touched.
+        Does nothing when the curriculum has no standard.
 
         :raises ValidationError: when the curriculum is not draft.
         :return: nothing
@@ -260,6 +288,21 @@ class SchoolCurriculum(models.Model):
                 continue
             listed.add(key)
             vals_list.append(self._prepare_line_from_standard(standard_line))
+        listed_grades = self.effective_week_ids.mapped("grade_id")
+        week_vals_list = []
+        for week in self.standard_id.effective_week_ids:
+            if week.grade_id in listed_grades:
+                continue
+            listed_grades |= week.grade_id
+            week_vals_list.append(
+                {
+                    "curriculum_id": self.id,
+                    "grade_id": week.grade_id.id,
+                    "effective_weeks": week.effective_weeks,
+                }
+            )
+        if week_vals_list:
+            self.env["school_curriculum_effective_week"].create(week_vals_list)
         if vals_list:
             self.env["school_curriculum_line"].create(vals_list)
 

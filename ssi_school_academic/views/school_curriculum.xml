@@ -191,6 +191,20 @@
                         </form>
                     </field>
                 </page>
+                <page name="effective_week" string="Effective Weeks per Grade">
+                    <field name="effective_week_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="grade_id" options="{'no_create': True}" />
+                            <field name="effective_weeks" />
+                        </tree>
+                        <form>
+                            <group name="effective_week_group_1">
+                                <field name="grade_id" />
+                                <field name="effective_weeks" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
             </xpath>
         </data>
     </field>

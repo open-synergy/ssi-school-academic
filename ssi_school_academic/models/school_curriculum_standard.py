@@ -28,7 +28,8 @@ class SchoolCurriculumStandard(models.Model):
         default=36,
         help="Number of effective weeks the standard assumes in one "
         "academic year. It turns the yearly hours of the lines into "
-        "weekly hours. It must be at least 1.",
+        "weekly hours for every grade that is not listed in the "
+        "effective weeks per grade. It must be at least 1.",
     )
     regulation = fields.Char(
         string="Regulation",
@@ -41,6 +42,29 @@ class SchoolCurriculumStandard(models.Model):
         copy=True,
         help="Yearly hours per subject and grade prescribed by the " "standard.",
     )
+
+    effective_week_ids = fields.One2many(
+        string="Effective Weeks per Grade",
+        comodel_name="school_curriculum_standard_effective_week",
+        inverse_name="standard_id",
+        copy=True,
+        help="Effective weeks of single grades. A grade listed here "
+        "uses its own weeks to compute the weekly hours of its lines.",
+    )
+
+    def _get_effective_weeks(self, grade):
+        """Get the effective weeks that apply to a grade.
+
+        :param grade: the grade of the line.
+        :return: the weeks listed for the grade, or the effective weeks
+            of the standard when the grade is not listed.
+        :rtype: int
+        """
+        self.ensure_one()
+        for week in self.effective_week_ids:
+            if week.grade_id == grade:
+                return week.effective_weeks
+        return self.effective_weeks
 
     @api.constrains("effective_weeks")
     def _check_effective_weeks(self):

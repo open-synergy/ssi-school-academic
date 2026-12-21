@@ -25,7 +25,8 @@
    - **Effective Start** _(required)_: Enter the first date the curriculum is in force.
    - **Effective End** _(required)_: Enter the last date the curriculum is in force.
    - **Effective Weeks** _(required)_: Keep 36 or enter the number of effective weeks of
-     the academic year.
+     the academic year. It applies to every grade that is not listed on the **Effective
+     Weeks per Grade** tab.
    - **Curriculum Standard**: Optionally select the standard the yearly hours are
      compared with.
 4. On the **Lines** tab, click **Add a line** and fill in:
@@ -37,15 +38,20 @@
    - **Co-Curricular Yearly Hours** _(required)_: Enter the co-curricular hours (JP) per
      year of one class.
    - **Total Class** _(required)_: Enter the number of classes that take the subject.
-5. Click **Save**.
+5. Optionally, on the **Effective Weeks per Grade** tab, click **Add a line** for each
+   grade that has other effective weeks than the header, and fill in:
+   - **Grade** _(required)_: Select the grade. A grade can be listed only once.
+   - **Effective Weeks** _(required)_: Enter the number of effective weeks of the grade.
+6. Click **Save**.
 
 ## Post-Condition
 
 - A new School Curriculum record is created in **Draft** status.
 - **Intracurricular Weekly Hours** and **Co-Curricular Weekly Hours** of each line are
-  the yearly hours divided by **Effective Weeks**, rounded half-up to a whole number.
-  **Weekly Hours** is their sum, and **Total Time** is **Weekly Hours** times **Total
-  Class**.
+  the yearly hours divided by the **Effective Weeks** of the grade of the line, rounded
+  half-up to a whole number. A grade that is not listed on the **Effective Weeks per
+  Grade** tab uses the **Effective Weeks** of the header. **Weekly Hours** is their sum,
+  and **Total Time** is **Weekly Hours** times **Total Class**.
 - **Minutes per Hour** of each line is copied from the grade and cannot be edited on the
   line.
 - When a **Curriculum Standard** is selected, each line shows the standard yearly hours
@@ -56,5 +62,6 @@
 - Saving is rejected with an error when the school already has a curriculum that is not
   cancelled for the same academic year, when **Effective Start** is later than
   **Effective End**, when a grade is not applicable to its subject, when a subject is
-  listed twice for the same grade, when **Effective Weeks** or **Total Class** is below
-  1, or when a yearly hours value is negative.
+  listed twice for the same grade, when **Effective Weeks** (of the header or of a
+  grade) or **Total Class** is below 1, when a grade is listed twice on the **Effective
+  Weeks per Grade** tab, or when a yearly hours value is negative.

@@ -155,7 +155,35 @@ odoo.define("ssi_school_academic.school_curriculum_standard_tour", function (req
                     run: "text 36",
                 },
 
-                // Flow 6 -- Click Save.
+                // Flow 6 -- On the Effective Weeks per Grade tab, add a row.
+                {
+                    content: "Open the Effective Weeks per Grade tab",
+                    trigger:
+                        ".o_notebook .nav-link:contains(Effective Weeks per Grade)",
+                },
+                {
+                    content: "Click Add a line of the effective weeks",
+                    trigger:
+                        ".o_field_x2many[name='effective_week_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Select the Grade of the effective weeks",
+                    trigger: ".o_selected_row .o_field_many2one[name='grade_id'] input",
+                    run: "text TOUR Standard Grade Create",
+                },
+                {
+                    content: "Pick the Grade of the effective weeks from the dropdown",
+                    trigger:
+                        ".ui-autocomplete:visible .ui-menu-item a:contains(TOUR Standard Grade Create)",
+                    in_modal: false,
+                },
+                {
+                    content: "Fill in the Effective Weeks of the grade",
+                    trigger: ".o_selected_row .o_field_widget[name='effective_weeks']",
+                    run: "text 24",
+                },
+
+                // Flow 7 -- Click Save.
                 {
                     content: "Save the record",
                     trigger: ".o_form_button_save",

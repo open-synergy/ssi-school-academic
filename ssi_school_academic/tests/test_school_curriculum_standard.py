@@ -15,8 +15,9 @@ class TestSchoolCurriculumStandard(
 
     The scenarios exercise the model and the constraints of the
     standard, the status of the curriculum lines against the current
-    standard, the summary per grade, a curriculum without a standard and
-    the fill of the missing lines from the standard.
+    standard, the summary per grade, a curriculum without a standard,
+    the fill of the missing lines from the standard, and the effective
+    weeks per grade with their copy to the curriculum.
     """
 
     def test_school_curriculum_standard(self):

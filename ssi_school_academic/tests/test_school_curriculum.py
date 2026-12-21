@@ -16,8 +16,9 @@ class TestSchoolCurriculum(
     The scenarios exercise the workflow from draft to done with the
     approval that opens the curriculum, the cancel and reject paths,
     the total time and category of a line, the constraints of the lines
-    and of the header, the one open curriculum per school, and the lock
-    of the header and the lines outside draft.
+    and of the header, the one open curriculum per school, the effective
+    weeks per grade and the lock of the header, the lines and the
+    effective weeks outside draft.
     """
 
     def test_school_curriculum(self):

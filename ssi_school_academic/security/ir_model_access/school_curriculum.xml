@@ -39,4 +39,22 @@
     <field name="perm_write" eval="1" />
     <field name="perm_unlink" eval="1" />
 </record>
+<!-- Effective week per grade (child of school_curriculum) -->
+<record id="school_curriculum_effective_week_all_access" model="ir.model.access">
+    <field name="name">school_curriculum_effective_week - all</field>
+    <field name="model_id" ref="model_school_curriculum_effective_week" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="0" />
+    <field name="perm_write" eval="0" />
+    <field name="perm_unlink" eval="0" />
+</record>
+<record id="school_curriculum_effective_week_user_access" model="ir.model.access">
+    <field name="name">school_curriculum_effective_week - user</field>
+    <field name="model_id" ref="model_school_curriculum_effective_week" />
+    <field name="group_id" ref="school_curriculum_user_group" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_unlink" eval="1" />
+</record>
 </odoo>
