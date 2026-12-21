@@ -868,6 +868,30 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Effective Week\n"
+"Context: Save effective weeks of a grade\n"
+"Database ID: %s\n"
+"Problem: Effective weeks must be at least 1.\n"
+"Solution: Enter a value of 1 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Effective Week\n"
+"Context: Save effective weeks of a grade\n"
+"Database ID: %s\n"
+"Problem: The grade is already listed in the curriculum.\n"
+"Solution: Remove the duplicate row\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
 #, python-format
 msgid ""
@@ -925,6 +949,30 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Effective weeks must be at least 1.\n"
 "Solution: Enter a value of 1 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard Effective Week\n"
+"Context: Save effective weeks of a grade\n"
+"Database ID: %s\n"
+"Problem: Effective weeks must be at least 1.\n"
+"Solution: Enter a value of 1 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Standard Effective Week\n"
+"Context: Save effective weeks of a grade\n"
+"Database ID: %s\n"
+"Problem: The grade is already listed in the standard.\n"
+"Solution: Remove the duplicate row\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2255,15 +2303,9 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
-msgid ""
-"Co-curricular yearly hours divided by the effective weeks of the curriculum,"
-" rounded half-up to a whole number."
-msgstr ""
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__co_curricular_weekly_hours
 msgid ""
-"Co-curricular yearly hours divided by the effective weeks of the standard, "
+"Co-curricular yearly hours divided by the effective weeks of the grade, "
 "rounded half-up to a whole number."
 msgstr ""
 
@@ -2486,8 +2528,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__create_uid
@@ -2536,8 +2580,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__create_date
@@ -2591,6 +2637,7 @@ msgid "Current Weekly Hours"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__curriculum_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__curriculum_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__curriculum_id
 msgid "Curriculum"
@@ -2635,6 +2682,11 @@ msgid "Curriculum standard this line belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__standard_id
+msgid "Curriculum standard this row belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__curriculum_id
 msgid "Curriculum the summary row belongs to."
 msgstr ""
@@ -2642,6 +2694,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__curriculum_id
 msgid "Curriculum this line belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__curriculum_id
+msgid "Curriculum this row belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2852,9 +2909,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__display_name
@@ -2951,8 +3010,26 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__effective_weeks
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__effective_weeks
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__effective_weeks
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__effective_weeks
 msgid "Effective Weeks"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__effective_week_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__effective_week_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_standard_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
+msgid "Effective Weeks per Grade"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_week_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__effective_week_ids
+msgid ""
+"Effective weeks of single grades. A grade listed here uses its own weeks to "
+"compute the weekly hours of its lines."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3287,8 +3364,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__grade_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__grade_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_main_subject__grade_id
@@ -3395,6 +3474,12 @@ msgid ""
 "Grade predicate table of the homeroom. It is the fallback of the achievement"
 " level of a line whose subject has no predicate table; otherwise the table "
 "of the subject is used."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__grade_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__grade_id
+msgid "Grade the effective weeks apply to."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3617,9 +3702,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade__id
@@ -3820,16 +3907,10 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
-msgid ""
-"Intracurricular yearly hours divided by the effective weeks of the "
-"curriculum, rounded half-up to a whole number."
-msgstr ""
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__intracurricular_weekly_hours
 msgid ""
-"Intracurricular yearly hours divided by the effective weeks of the standard,"
-" rounded half-up to a whole number."
+"Intracurricular yearly hours divided by the effective weeks of the grade, "
+"rounded half-up to a whole number."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3959,9 +4040,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_grade____last_update
@@ -4015,8 +4098,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__write_uid
@@ -4065,8 +4150,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_co_curricular__write_date
@@ -4877,16 +4964,30 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_weeks
 msgid ""
 "Number of effective weeks in the academic year. The yearly hours of the "
-"lines are divided by it to get the weekly hours. It must be at least 1. A "
-"grade with another number of weeks uses a separate curriculum."
+"lines are divided by it to get the weekly hours of every grade that is not "
+"listed in the effective weeks per grade. It must be at least 1."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__effective_weeks
+msgid ""
+"Number of effective weeks of the grade in one academic year. It must be at "
+"least 1."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__effective_weeks
+msgid ""
+"Number of effective weeks of the grade in the academic year. It must be at "
+"least 1."
 msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__effective_weeks
 msgid ""
 "Number of effective weeks the standard assumes in one academic year. It "
-"turns the yearly hours of the lines into weekly hours. It must be at least "
-"1."
+"turns the yearly hours of the lines into weekly hours for every grade that "
+"is not listed in the effective weeks per grade. It must be at least 1."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5795,6 +5896,11 @@ msgid "School Curriculum"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_effective_week
+msgid "School Curriculum Effective Week"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_grade_summary
 msgid "School Curriculum Grade Summary"
 msgstr ""
@@ -5807,6 +5913,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard
 msgid "School Curriculum Standard"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_effective_week
+msgid "School Curriculum Standard Effective Week"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6378,6 +6489,7 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__standard_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__standard_id
 msgid "Standard"
 msgstr ""
