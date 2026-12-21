@@ -218,9 +218,13 @@ class SchoolCurriculum(models.Model):
 
         :param grade: the grade of the line.
         :return: the weeks listed for the grade, or the effective weeks
-            of the curriculum when the grade is not listed.
+            of the curriculum when the grade is not listed. It is 0 when
+            there is no curriculum, for example on a line that is not yet
+            linked to one.
         :rtype: int
         """
+        if not self:
+            return 0
         self.ensure_one()
         for week in self.effective_week_ids:
             if week.grade_id == grade:
