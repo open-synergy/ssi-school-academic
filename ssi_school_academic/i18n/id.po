@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: \n"
+"Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
 "academic-14/ssi_school_academic/id/>\n"
 "Language: id\n"
@@ -14,6 +14,8 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+"PO-Revision-Date: 2026-12-21 13:25+0000\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
@@ -1331,14 +1333,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Save curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: Effective weeks must be at least 1.\n"
-#| "Solution: Enter a value of 1 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Effective Week\n"
@@ -1348,22 +1343,15 @@ msgid ""
 "Solution: Enter a value of 1 or more\n"
 msgstr ""
 "\n"
-"Dokumen: Kurikulum Sekolah\n"
-"Konteks: Simpan kurikulum\n"
+"Dokumen: Minggu Efektif Kurikulum Sekolah\n"
+"Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
 "Masalah: Minggu efektif minimal 1.\n"
 "Solusi: Masukkan nilai 1 atau lebih\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Line\n"
-#| "Context: Save curriculum line\n"
-#| "Database ID: %s\n"
-#| "Problem: The subject is already listed for this grade.\n"
-#| "Solution: Remove the duplicate line\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Effective Week\n"
@@ -1373,10 +1361,10 @@ msgid ""
 "Solution: Remove the duplicate row\n"
 msgstr ""
 "\n"
-"Dokumen: Baris Kurikulum Sekolah\n"
-"Konteks: Simpan baris kurikulum\n"
+"Dokumen: Minggu Efektif Kurikulum Sekolah\n"
+"Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Mata pelajaran sudah terdaftar untuk tingkat ini.\n"
+"Masalah: Tingkat sudah tercantum di kurikulum.\n"
 "Solusi: Hapus baris yang ganda\n"
 
 #. module: ssi_school_academic
@@ -1471,14 +1459,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Standard\n"
-#| "Context: Save curriculum standard\n"
-#| "Database ID: %s\n"
-#| "Problem: Effective weeks must be at least 1.\n"
-#| "Solution: Enter a value of 1 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Standard Effective Week\n"
@@ -1488,22 +1469,15 @@ msgid ""
 "Solution: Enter a value of 1 or more\n"
 msgstr ""
 "\n"
-"Dokumen: Standar Kurikulum Sekolah\n"
-"Konteks: Simpan standar kurikulum\n"
+"Dokumen: Minggu Efektif Standar Kurikulum Sekolah\n"
+"Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
 "Masalah: Minggu efektif minimal 1.\n"
 "Solusi: Masukkan nilai 1 atau lebih\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Standard Line\n"
-#| "Context: Save curriculum standard line\n"
-#| "Database ID: %s\n"
-#| "Problem: The subject is already listed for this grade.\n"
-#| "Solution: Remove the duplicate line\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Standard Effective Week\n"
@@ -1513,10 +1487,10 @@ msgid ""
 "Solution: Remove the duplicate row\n"
 msgstr ""
 "\n"
-"Dokumen: Baris Standar Kurikulum Sekolah\n"
-"Konteks: Simpan baris standar kurikulum\n"
+"Dokumen: Minggu Efektif Standar Kurikulum Sekolah\n"
+"Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Mata pelajaran sudah terdaftar untuk tingkat ini.\n"
+"Masalah: Tingkat sudah tercantum di standar.\n"
 "Solusi: Hapus baris yang ganda\n"
 
 #. module: ssi_school_academic
@@ -2935,16 +2909,12 @@ msgstr "Tema kokurikuler yang ditulis manual."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_weekly_hours
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__co_curricular_weekly_hours
-#, fuzzy
-#| msgid ""
-#| "Co-curricular yearly hours divided by the effective weeks of the "
-#| "standard, rounded half-up to a whole number."
 msgid ""
 "Co-curricular yearly hours divided by the effective weeks of the grade, "
 "rounded half-up to a whole number."
 msgstr ""
-"JP kokurikuler per tahun dibagi minggu efektif standar, dibulatkan ke atas "
-"(setengah ke atas) menjadi bilangan bulat."
+"JP kokurikuler per tahun dibagi minggu efektif tingkatnya, dibulatkan ke "
+"bilangan bulat terdekat (setengah dibulatkan ke atas)."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_hours_status
@@ -3336,8 +3306,6 @@ msgstr "Standar kurikulum tempat baris ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__standard_id
-#, fuzzy
-#| msgid "Curriculum standard this line belongs to."
 msgid "Curriculum standard this row belongs to."
 msgstr "Standar kurikulum tempat baris ini berada."
 
@@ -3353,8 +3321,6 @@ msgstr "Kurikulum tempat baris ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__curriculum_id
-#, fuzzy
-#| msgid "Curriculum this line belongs to."
 msgid "Curriculum this row belongs to."
 msgstr "Kurikulum tempat baris ini berada."
 
@@ -3707,10 +3673,8 @@ msgstr "Minggu Efektif"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__effective_week_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_standard_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
-#, fuzzy
-#| msgid "Effective Weeks"
 msgid "Effective Weeks per Grade"
-msgstr "Minggu Efektif"
+msgstr "Minggu Efektif per Tingkat"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_week_ids
@@ -3719,6 +3683,8 @@ msgid ""
 "Effective weeks of single grades. A grade listed here uses its own weeks to "
 "compute the weekly hours of its lines."
 msgstr ""
+"Minggu efektif tiap tingkat. Tingkat yang tercantum di sini memakai jumlah "
+"minggunya sendiri untuk menghitung JP per minggu pada barisnya."
 
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_elective
@@ -4199,10 +4165,8 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__grade_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__grade_id
-#, fuzzy
-#| msgid "Grade the main subjects apply to."
 msgid "Grade the effective weeks apply to."
-msgstr "Tingkat yang berlaku untuk mata pelajaran utama."
+msgstr "Tingkat yang memakai minggu efektif ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__grade_id
@@ -4661,16 +4625,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__intracurricular_weekly_hours
-#, fuzzy
-#| msgid ""
-#| "Intracurricular yearly hours divided by the effective weeks of the "
-#| "standard, rounded half-up to a whole number."
 msgid ""
 "Intracurricular yearly hours divided by the effective weeks of the grade, "
 "rounded half-up to a whole number."
 msgstr ""
-"JP intrakurikuler per tahun dibagi minggu efektif standar, dibulatkan ke "
-"atas (setengah ke atas) menjadi bilangan bulat."
+"JP intrakurikuler per tahun dibagi minggu efektif tingkatnya, dibulatkan ke "
+"bilangan bulat terdekat (setengah dibulatkan ke atas)."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_hours_status
@@ -5804,56 +5764,39 @@ msgstr "Jumlah hari siswa tidak hadir tanpa keterangan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__effective_weeks
-#, fuzzy
-#| msgid ""
-#| "Number of effective weeks in the academic year. The yearly hours of the "
-#| "lines are divided by it to get the weekly hours. It must be at least 1. A "
-#| "grade with another number of weeks uses a separate curriculum."
 msgid ""
 "Number of effective weeks in the academic year. The yearly hours of the "
 "lines are divided by it to get the weekly hours of every grade that is not "
 "listed in the effective weeks per grade. It must be at least 1."
 msgstr ""
 "Jumlah minggu efektif dalam tahun ajaran. JP per tahun pada baris dibagi "
-"dengan angka ini untuk mendapatkan JP per minggu. Minimal 1. Tingkat dengan "
-"jumlah minggu lain memakai kurikulum tersendiri."
+"dengan angka ini untuk mendapatkan JP per minggu setiap tingkat yang tidak "
+"tercantum di minggu efektif per tingkat. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__effective_weeks
-#, fuzzy
-#| msgid ""
-#| "Number of classes of the grade that take the subject. It must be at least "
-#| "1."
 msgid ""
 "Number of effective weeks of the grade in one academic year. It must be at "
 "least 1."
-msgstr "Jumlah kelas pada tingkat yang mengambil mata pelajaran. Minimal 1."
+msgstr "Jumlah minggu efektif tingkat ini dalam satu tahun ajaran. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__effective_weeks
-#, fuzzy
-#| msgid ""
-#| "Number of classes of the grade that take the subject. It must be at least "
-#| "1."
 msgid ""
 "Number of effective weeks of the grade in the academic year. It must be at "
 "least 1."
-msgstr "Jumlah kelas pada tingkat yang mengambil mata pelajaran. Minimal 1."
+msgstr "Jumlah minggu efektif tingkat ini dalam tahun ajaran. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__effective_weeks
-#, fuzzy
-#| msgid ""
-#| "Number of effective weeks the standard assumes in one academic year. It "
-#| "turns the yearly hours of the lines into weekly hours. It must be at "
-#| "least 1."
 msgid ""
 "Number of effective weeks the standard assumes in one academic year. It "
 "turns the yearly hours of the lines into weekly hours for every grade that "
 "is not listed in the effective weeks per grade. It must be at least 1."
 msgstr ""
 "Jumlah minggu efektif yang diasumsikan standar dalam satu tahun ajaran. "
-"Angka ini mengubah JP per tahun pada baris menjadi JP per minggu. Minimal 1."
+"Angka ini mengubah JP per tahun pada baris menjadi JP per minggu untuk "
+"setiap tingkat yang tidak tercantum di minggu efektif per tingkat. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__message_has_error_counter
@@ -6834,10 +6777,8 @@ msgstr "Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_effective_week
-#, fuzzy
-#| msgid "School Curriculum Line"
 msgid "School Curriculum Effective Week"
-msgstr "Baris Kurikulum Sekolah"
+msgstr "Minggu Efektif Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_grade_summary
@@ -6856,10 +6797,8 @@ msgstr "Standar Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_effective_week
-#, fuzzy
-#| msgid "School Curriculum Standard Line"
 msgid "School Curriculum Standard Effective Week"
-msgstr "Baris Standar Kurikulum Sekolah"
+msgstr "Minggu Efektif Standar Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_line
