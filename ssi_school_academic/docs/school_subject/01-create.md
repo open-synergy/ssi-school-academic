@@ -23,6 +23,8 @@
    - **Subject Group** _(required)_: Defaults to **General**. Select **Vocational** for
      a vocational subject.
    - **Applicable Grades**: Select every Grade the subject is taught on.
+   - **Religion**: Optionally, for a religious education subject, select the religion it
+     belongs to.
 5. On the **Minimum Score** tab, click **Add a line** and fill in the line:
    - **Grade** _(required)_: Select one of the Applicable Grades.
    - **Minimum Score** _(required)_: Enter the minimum score (KKM) from 0 to 100.

@@ -340,6 +340,97 @@ class TestSchoolReportCardPrint(
         general = data["groups"][0]
         self.assertEqual(general["rows"][0]["scores"][:2], ["90", "-"])
 
+    def _create_open_curriculum(self):
+        """Open a curriculum putting the subjects in two categories.
+
+        The first subject is in ``Vocational``, the second in ``Arts``,
+        whose parent is ``Mandatory``.
+
+        :return: nothing
+        """
+        admin = self.env.ref("base.user_admin")
+        vocational = self.env.ref(
+            "ssi_school_academic.school_subject_category_vocational"
+        )
+        arts = self.env.ref("ssi_school_academic.school_subject_category_arts")
+        curriculum = (
+            self.env["school_curriculum"]
+            .with_user(admin)
+            .create(
+                {
+                    "title": "PRT Curriculum",
+                    "school_id": self.school.id,
+                    "academic_year_id": self.enrollment.academic_year_id.id,
+                    "grade_id": self.grade.id,
+                    "effective_start": "2026-07-01",
+                    "effective_end": "2027-06-30",
+                    "user_id": admin.id,
+                    "line_ids": [
+                        (
+                            0,
+                            0,
+                            {
+                                "subject_id": subject.id,
+                                "grade_id": self.grade.id,
+                                "category_id": category.id,
+                                "intracurricular_yearly_hours": 72,
+                            },
+                        )
+                        for subject, category in (
+                            (self.subject, vocational),
+                            (self.subject_2, arts),
+                        )
+                    ],
+                }
+            )
+        )
+        curriculum.action_confirm()
+        curriculum.invalidate_cache()
+        curriculum.action_approve_approval()
+        curriculum.invalidate_cache()
+
+    def test_print_enrollment_phase(self):
+        """Check the header phase is the phase of the enrollment (P1, L-01).
+
+        The phase of the enrollment wins; the phase of the grade is used
+        when the enrollment has none.
+        """
+        card = self._create_card(self.mid_type)
+        self.enrollment.write({"phase": "B"})
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        self.assertEqual(data["header"]["phase"], "B")
+        self.enrollment.write({"phase": False})
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        self.assertEqual(data["header"]["phase"], "E")
+
+    def test_print_report_category(self):
+        """Check the print groups lines by the top category (P1, L-01).
+
+        A subject in ``Vocational`` is printed under ``Vocational``, one
+        in ``Arts`` under its parent ``Mandatory``.
+        """
+        self._create_open_curriculum()
+        card = self.env["school_report_card"].create(
+            {
+                "enrollment_id": self.enrollment.id,
+                "type_id": self.final_type.id,
+                "print_city": "Jakarta",
+                "print_date": "2026-12-20",
+            }
+        )
+        card.action_generate_lines()
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        titles = {
+            row["subject"]: group["title"]
+            for group in data["groups"]
+            for row in group["rows"]
+        }
+        self.assertEqual(titles[self.subject.name], "Vocational")
+        self.assertEqual(titles[self.subject_2.name], "Mandatory")
+
     def test_print_final(self):
         """Check the final print has no component column (P1, L-01).
 

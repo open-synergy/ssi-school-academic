@@ -84,12 +84,14 @@ class SchoolCurriculum(models.Model):
         "title",
         "school_id",
         "academic_year_id",
+        "grade_id",
         "effective_start",
         "effective_end",
         "effective_weeks",
         "standard_id",
         "line_ids",
         "effective_week_ids",
+        "category_rule_ids",
     ]
 
     # Redeclare the state selection so that the translation entries of
@@ -139,7 +141,17 @@ class SchoolCurriculum(models.Model):
         states={"draft": [("readonly", False)]},
         help="Academic year the curriculum is made for. A school can "
         "have only one curriculum that is not cancelled per academic "
-        "year.",
+        "year and grade.",
+    )
+    grade_id = fields.Many2one(
+        string="Grade",
+        comodel_name="school_grade",
+        ondelete="restrict",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        help="Grade the curriculum is made for. Required while the "
+        "curriculum is draft. Its lines and effective weeks are of this "
+        "grade.",
     )
     effective_start = fields.Date(
         string="Effective Start",
@@ -181,6 +193,7 @@ class SchoolCurriculum(models.Model):
     standard_id = fields.Many2one(
         string="Curriculum Standard",
         comodel_name="school_curriculum_standard",
+        domain="[('line_ids.grade_id', '=', grade_id)]",
         ondelete="restrict",
         readonly=True,
         states={"draft": [("readonly", False)]},
@@ -204,6 +217,23 @@ class SchoolCurriculum(models.Model):
         readonly=True,
         help="Total yearly hours per grade compared with the " "curriculum standard.",
     )
+    category_rule_ids = fields.One2many(
+        string="Category Rules",
+        comodel_name="school_curriculum_category_rule",
+        inverse_name="curriculum_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="How students take the subjects of a category in the grade.",
+    )
+    grade_category_summary_ids = fields.One2many(
+        string="Category Summary",
+        comodel_name="school_curriculum_grade_category_summary",
+        inverse_name="curriculum_id",
+        readonly=True,
+        help="Yearly hours per grade and category compared with the "
+        "curriculum standard.",
+    )
     fill_from_standard_ok = fields.Boolean(
         string="Can Fill From Standard",
         compute="_compute_policy",
@@ -213,10 +243,13 @@ class SchoolCurriculum(models.Model):
         "button is visible.",
     )
 
-    def _get_effective_weeks(self, grade):
+    def _get_effective_weeks(self, grade, kind="total"):
         """Get the effective weeks that apply to a grade.
 
         :param grade: the grade of the line.
+        :param str kind: ``total`` or ``intracurricular``; the latter
+            returns the intracurricular weeks of the grade when they are
+            above 0.
         :return: the weeks listed for the grade, or the effective weeks
             of the curriculum when the grade is not listed. It is 0 when
             there is no curriculum, for example on a line that is not yet
@@ -228,8 +261,16 @@ class SchoolCurriculum(models.Model):
         self.ensure_one()
         for week in self.effective_week_ids:
             if week.grade_id == grade:
+                if kind == "intracurricular":
+                    return week.intracurricular_effective_weeks or week.effective_weeks
                 return week.effective_weeks
         return self.effective_weeks
+
+    @api.onchange("grade_id", "standard_id")
+    def onchange_effective_weeks(self):
+        """Take the effective weeks of the grade from the standard."""
+        if self.standard_id:
+            self.effective_weeks = self.standard_id._get_effective_weeks(self.grade_id)
 
     @ssi_decorator.insert_on_form_view()
     def _insert_form_element(self, view_arch):
@@ -271,10 +312,13 @@ class SchoolCurriculum(models.Model):
     def _fill_from_standard(self):
         """Create the lines of the standard that are not yet listed.
 
-        Also adds the effective weeks of the grades that the standard
-        lists and the curriculum does not. Rows already listed and the
-        effective weeks of the curriculum header are not touched.
-        Does nothing when the curriculum has no standard.
+        Only the standard lines and effective weeks of the grade of the
+        curriculum are used. Also adds the effective weeks of the grades
+        that the standard lists and the curriculum does not. Rows already
+        listed and the effective weeks of the curriculum header are not
+        touched. The category rules of the standard replace the rules
+        that were copied from a standard before; rules the school added
+        are kept. Does nothing when the curriculum has no standard.
 
         :raises ValidationError: when the curriculum is not draft.
         :return: nothing
@@ -286,7 +330,7 @@ class SchoolCurriculum(models.Model):
             return
         listed = {(line.subject_id.id, line.grade_id.id) for line in self.line_ids}
         vals_list = []
-        for standard_line in self.standard_id.line_ids:
+        for standard_line in self._filter_by_grade(self.standard_id.line_ids):
             key = (standard_line.subject_id.id, standard_line.grade_id.id)
             if key in listed:
                 continue
@@ -294,7 +338,7 @@ class SchoolCurriculum(models.Model):
             vals_list.append(self._prepare_line_from_standard(standard_line))
         listed_grades = self.effective_week_ids.mapped("grade_id")
         week_vals_list = []
-        for week in self.standard_id.effective_week_ids:
+        for week in self._filter_by_grade(self.standard_id.effective_week_ids):
             if week.grade_id in listed_grades:
                 continue
             listed_grades |= week.grade_id
@@ -303,12 +347,93 @@ class SchoolCurriculum(models.Model):
                     "curriculum_id": self.id,
                     "grade_id": week.grade_id.id,
                     "effective_weeks": week.effective_weeks,
+                    "intracurricular_effective_weeks": (
+                        week.intracurricular_effective_weeks
+                    ),
                 }
             )
         if week_vals_list:
             self.env["school_curriculum_effective_week"].create(week_vals_list)
         if vals_list:
             self.env["school_curriculum_line"].create(vals_list)
+        self._fill_category_rules_from_standard()
+
+    def _filter_by_grade(self, records):
+        """Keep the records of the grade of the curriculum.
+
+        :param records: records that have a ``grade_id``.
+        :return: the records of the grade, or all of them when the
+            curriculum has no grade.
+        :rtype: recordset
+        """
+        self.ensure_one()
+        if not self.grade_id:
+            return records
+        return records.filtered(lambda r: r.grade_id == self.grade_id)
+
+    def _fill_category_rules_from_standard(self):
+        """Replace the standard category rules of the curriculum.
+
+        A rule of the standard updates the rule copied before for the
+        same grade and category; a rule the school added for that grade
+        and category is kept instead. Rules copied from a standard that
+        the standard no longer has are deleted.
+
+        :return: nothing
+        """
+        self.ensure_one()
+        standard_rules = self._filter_by_grade(self.standard_id.category_rule_ids)
+        existing = {
+            (rule.grade_id.id, rule.category_id.id): rule
+            for rule in self.category_rule_ids
+        }
+        obsolete = self.category_rule_ids.filtered("standard_rule_id")
+        vals_list = []
+        for standard_rule in standard_rules:
+            key = (standard_rule.grade_id.id, standard_rule.category_id.id)
+            rule = existing.get(key)
+            vals = self._prepare_rule_from_standard(standard_rule)
+            if not rule:
+                vals_list.append(vals)
+            elif rule.standard_rule_id:
+                rule.write(vals)
+                obsolete -= rule
+        obsolete.unlink()
+        if vals_list:
+            self.env["school_curriculum_category_rule"].create(vals_list)
+
+    def _prepare_rule_from_standard(self, standard_rule):
+        """Build the values of a curriculum rule from a standard rule.
+
+        :param standard_rule: the rule of the curriculum standard.
+        :return: values for ``school_curriculum_category_rule``.
+        :rtype: dict
+        """
+        self.ensure_one()
+        names = [
+            "rule_type",
+            "selection_basis",
+            "min_offered",
+            "min_select",
+            "max_select",
+            "intracurricular_yearly_hours_min",
+            "intracurricular_yearly_hours_max",
+            "co_curricular_yearly_hours_min",
+            "co_curricular_yearly_hours_max",
+            "counts_in_total",
+            "group_capacity",
+        ]
+        vals = {name: standard_rule[name] for name in names}
+        vals.update(
+            {
+                "curriculum_id": self.id,
+                "standard_rule_id": standard_rule.id,
+                "grade_id": standard_rule.grade_id.id,
+                "category_id": standard_rule.category_id.id,
+                "change_until_grade_id": standard_rule.change_until_grade_id.id,
+            }
+        )
+        return vals
 
     def _prepare_line_from_standard(self, standard_line):
         """Build the values of a curriculum line from a standard line.
@@ -327,6 +452,8 @@ class SchoolCurriculum(models.Model):
                 standard_line.intracurricular_yearly_hours
             ),
             "co_curricular_yearly_hours": standard_line.co_curricular_yearly_hours,
+            "block_weekly_hours": standard_line.block_weekly_hours,
+            "min_weeks": standard_line.min_weeks,
             "minutes_per_hour": standard_line.grade_id.minutes_per_hour or 0,
             "total_class": 1,
         }
@@ -411,21 +538,45 @@ Solution: Enter a value of 1 or more
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("school_id", "academic_year_id", "state")
+    @api.constrains("grade_id", "state")
+    def _check_draft_grade(self):
+        """Check that a draft curriculum has a grade.
+
+        :raises ValidationError: when a draft curriculum has no grade.
+        """
+        for record in self.filtered(lambda r: r.state == "draft"):
+            if not record.grade_id:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum
+Context: Save curriculum
+Database ID: %s
+Problem: A draft curriculum needs a grade.
+Solution: Choose the grade of the curriculum
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("school_id", "academic_year_id", "grade_id", "state")
     def _check_unique_school_year(self):
-        """Check that a school has one curriculum per academic year.
+        """Check one curriculum per school, academic year and grade.
 
         Cancelled curriculums are not counted. The search ignores the
         record rules, so a curriculum of another user is counted too.
 
         :raises ValidationError: when another curriculum that is not
-            cancelled exists for the same school and academic year.
+            cancelled exists for the same school, academic year and
+            grade.
         """
         for record in self.filtered(lambda r: r.state != "cancel"):
             domain = [
                 ("id", "!=", record.id),
                 ("school_id", "=", record.school_id.id),
                 ("academic_year_id", "=", record.academic_year_id.id),
+                ("grade_id", "=", record.grade_id.id),
                 ("state", "!=", "cancel"),
             ]
             if self.sudo().search_count(domain):
@@ -435,28 +586,30 @@ Solution: Enter a value of 1 or more
 Document: School Curriculum
 Context: Save curriculum
 Database ID: %s
-Problem: The school already has a curriculum for this academic year.
-Solution: Cancel the other curriculum or choose another academic year
+Problem: The school already has a curriculum for this academic year and grade.
+Solution: Cancel the other curriculum or choose another academic year or grade
 """
                     )
                     % (record.id,)
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("school_id", "state")
+    @api.constrains("school_id", "academic_year_id", "grade_id", "state")
     def _check_single_open(self):
-        """Check that a school has one open curriculum at a time.
+        """Check one open curriculum per school, year and grade.
 
         The search ignores the record rules, so an open curriculum of
         another user is counted too.
 
         :raises ValidationError: when another curriculum of the same
-            school is already open.
+            school, academic year and grade is already open.
         """
         for record in self.filtered(lambda r: r.state == "open"):
             domain = [
                 ("id", "!=", record.id),
                 ("school_id", "=", record.school_id.id),
+                ("academic_year_id", "=", record.academic_year_id.id),
+                ("grade_id", "=", record.grade_id.id),
                 ("state", "=", "open"),
             ]
             if self.sudo().search_count(domain):
@@ -466,7 +619,7 @@ Solution: Cancel the other curriculum or choose another academic year
 Document: School Curriculum
 Context: Open curriculum
 Database ID: %s
-Problem: The school already has a curriculum that is on progress.
+Problem: The school already has an open curriculum for this year and grade.
 Solution: Finish or cancel the open curriculum first
 """
                     )

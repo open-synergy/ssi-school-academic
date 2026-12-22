@@ -88,6 +88,12 @@
                                     name="homeroom_id"
                                     domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
                                     context="{'teaching_assignment_label': True}"
+                                    attrs="{'required': [('study_group_id', '=', False)]}"
+                                />
+                            <field
+                                    name="study_group_id"
+                                    domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                    options="{'no_create': True}"
                                 />
                             <field name="grade_class_id" />
                             <field name="grade_id" invisible="1" />
@@ -105,6 +111,12 @@
                                         name="homeroom_id"
                                         domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
                                         context="{'teaching_assignment_label': True}"
+                                        attrs="{'required': [('study_group_id', '=', False)]}"
+                                    />
+                                <field
+                                        name="study_group_id"
+                                        domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                        options="{'no_create': True}"
                                     />
                                 <field name="grade_class_id" />
                                 <field name="grade_id" invisible="1" />

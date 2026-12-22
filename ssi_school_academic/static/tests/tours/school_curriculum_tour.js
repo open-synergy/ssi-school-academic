@@ -146,6 +146,7 @@ odoo.define("ssi_school_academic.school_curriculum_tour", function (require) {
             ],
             pickMany2one("school_id", "TOUR Create School"),
             pickMany2one("academic_year_id", "TOUR Create Year"),
+            pickMany2one("grade_id", "TOUR Create Grade"),
             [
                 {
                     content: "Fill in Effective Start",

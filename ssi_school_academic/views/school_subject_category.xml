@@ -30,6 +30,9 @@
             <xpath expr="//field[@name='id']" position="before">
                 <field name="sequence" widget="handle" />
             </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="parent_id" />
+            </xpath>
         </data>
     </field>
 </record>
@@ -43,6 +46,12 @@
         <data>
             <xpath expr="//field[@name='code']" position="after">
                 <field name="sequence" />
+                <field name="parent_id" options="{'no_create': True}" />
+                <field name="default_rule_type" />
+                <field
+                        name="default_selection_basis"
+                        attrs="{'invisible': [('default_rule_type', '!=', 'choice')]}"
+                    />
             </xpath>
         </data>
     </field>

@@ -17,6 +17,13 @@ class SchoolSubject(models.Model):
     _inherit = ["mixin.master_data"]
     _description = "School Subject"
 
+    religion_id = fields.Many2one(
+        string="Religion",
+        comodel_name="res_partner_religion",
+        ondelete="restrict",
+        help="Religion the subject is taught for. Used by religion based "
+        "category rules.",
+    )
     subject_group = fields.Selection(
         string="Subject Group",
         selection=[

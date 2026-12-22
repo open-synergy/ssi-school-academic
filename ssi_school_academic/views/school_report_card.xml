@@ -111,6 +111,7 @@
                         <tree editable="bottom">
                             <field name="subject_id" />
                             <field name="subject_group" />
+                            <field name="report_category_id" />
                             <field
                                     name="final_score"
                                     widget="score_entry"
@@ -138,6 +139,7 @@
                             <group col="2">
                                 <field name="subject_id" />
                                 <field name="subject_group" />
+                            <field name="report_category_id" />
                                 <field
                                         name="final_score"
                                         widget="score_entry"

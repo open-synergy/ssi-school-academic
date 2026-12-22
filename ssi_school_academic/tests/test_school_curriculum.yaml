@@ -102,6 +102,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Workflow"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -167,6 +168,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_2"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Cancelled"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_b.id"
@@ -205,6 +207,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Rejected"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -276,6 +279,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Compute"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -312,12 +316,27 @@ scenarios:
           intracurricular_yearly_hours: 90
           total_class: 2
 
+      - step:
+          "Create the draft curriculum of grade 2 Weekly hours, total time and category
+          of a line"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Weekly hours, total time and category of a line G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "Line C: intra 100 yearly hours (2.78 weekly)"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_c"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 100
@@ -397,6 +416,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Weeks"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -428,6 +448,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Minutes"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -470,12 +491,26 @@ scenarios:
             type: "value"
             expected: 45
 
+      - step:
+          "Create the draft curriculum of grade 2 Minutes per hour come from the grade"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Minutes per hour come from the grade G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "A line created without minutes per hour has zero"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_plain"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_2.id"
 
@@ -494,6 +529,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Line Constraints"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -512,11 +548,24 @@ scenarios:
           intracurricular_yearly_hours: 144
           total_class: 3
 
+      - step: "Create the draft curriculum of grade 2 Line constraints"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Line constraints G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "A grade outside the applicable grades of the subject is rejected"
         action: "create"
         model: "school_curriculum_line"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 144
@@ -569,7 +618,7 @@ scenarios:
         model: "school_curriculum_line"
         save_as: "zero_line"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 0
@@ -614,6 +663,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Unique One"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -625,6 +675,7 @@ scenarios:
         action: "create"
         model: "school_curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Unique Two"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -633,7 +684,7 @@ scenarios:
           user_id: "REF: base.user_admin"
         expect_error:
           type: "ValidationError"
-          message_contains: "already has a curriculum for this academic year"
+          message_contains: "already has a curriculum for this academic year and grade"
 
       - step: "Cancel the first curriculum"
         action: "wizard"
@@ -653,6 +704,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_2"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Unique Three"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -668,7 +720,7 @@ scenarios:
         as_user: "base.user_admin"
         expect_error:
           type: "ValidationError"
-          message_contains: "already has a curriculum for this academic year"
+          message_contains: "already has a curriculum for this academic year and grade"
 
   - name: "School Curriculum - One open curriculum per school"
     steps:
@@ -677,6 +729,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Open One"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -711,6 +764,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_2"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Open Two"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_b.id"
@@ -736,7 +790,7 @@ scenarios:
         as_user: "base.user_admin"
         expect_error:
           type: "ValidationError"
-          message_contains: "already has a curriculum that is on progress"
+          message_contains: "already has an open curriculum for this year and grade"
 
   - name: "School Curriculum - Effective dates"
     steps:
@@ -744,6 +798,7 @@ scenarios:
         action: "create"
         model: "school_curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Dates"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -761,6 +816,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Lock"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -872,6 +928,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCU Grade Weeks"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -889,12 +946,25 @@ scenarios:
           grade_id: "REC: grade_1.id"
           intracurricular_yearly_hours: 72
 
+      - step: "Create the draft curriculum of grade 2 Effective weeks per grade"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Effective weeks per grade G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "Add the line of subject B in grade 2 with 72 yearly hours"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_g2"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_b.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 72
@@ -912,7 +982,7 @@ scenarios:
         model: "school_curriculum_effective_week"
         save_as: "week_2"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           grade_id: "REC: grade_2.id"
           effective_weeks: 24
 
@@ -976,6 +1046,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_2.id"
           title: "SSCU Grade Weeks Check"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -1019,6 +1090,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_2.id"
           title: "SSCU Grade Weeks Lock"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"

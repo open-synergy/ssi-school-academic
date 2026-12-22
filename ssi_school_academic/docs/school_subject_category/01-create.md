@@ -19,12 +19,18 @@
      **/** if you do not need a unique identifier.
    - **Sequence**: Defaults to **10**. Enter a lower number to place the category
      earlier.
+   - **Parent Category**: Optionally select the category this one is reported under on
+     the report card.
+   - **Default Rule Type** _(required)_: Keep **None** or select **Choice** or
+     **Combined**; it is proposed for the category rules of curriculums.
+   - **Default Selection Basis**: For **Choice**, who decides the choice.
 4. Click **Save**.
 
 ## Post-Condition
 
 - A new Subject Category record is created and active.
-- The five categories shipped with the module (Mandatory, Arts, Local Content, Elective
-  and Mandatory Service) already exist; create a record only to add another one.
+- The categories shipped with the module (among them General, Vocational, Mandatory,
+  Arts, Local Content, Elective and Mandatory Service) already exist; create a record
+  only to add another one.
 - A new active category can be selected in the **Category** field of the lines of a
   curriculum and of a curriculum standard.

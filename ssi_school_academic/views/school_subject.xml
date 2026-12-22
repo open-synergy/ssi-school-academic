@@ -55,6 +55,7 @@
                     <group name="applicability_group_1" string="Classification">
                         <field name="subject_group" />
                         <field name="grade_ids" widget="many2many_tags" />
+                        <field name="religion_id" options="{'no_create': True}" />
                     </group>
                 </page>
                 <page name="report_card" string="Report Card">

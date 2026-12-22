@@ -160,6 +160,11 @@ Solution: Choose only open or done teaching assignments of the source term
             )
             count_header += 1
             for line in source.line_ids.filtered(lambda r: not r.ended):
+                if line.study_group_id:
+                    copied, note = self._copy_group_line(line, target)
+                    count_line += copied
+                    notes += note
+                    continue
                 homerooms = self.env["school_homeroom"].search(
                     self._get_target_homeroom_criteria(line)
                 )
@@ -200,6 +205,40 @@ Solution: Choose only open or done teaching assignments of the source term
             "view_mode": "form",
             "target": "new",
         }
+
+    def _copy_group_line(self, line, target):
+        """Copy a line of a study group to the copied group of the target.
+
+        :param line: the source line with a study group
+        :param target: the new ``school_teaching_assignment``
+        :return: number of lines created and the skip notes
+        :rtype: tuple
+        """
+        self.ensure_one()
+        groups = self.env["school_study_group"].search(
+            [
+                ("previous_group_id", "=", line.study_group_id.id),
+                ("academic_term_id", "=", self.target_term_id.id),
+                ("state", "!=", "cancel"),
+            ]
+        )
+        if len(groups) != 1:
+            return 0, [
+                _("Skipped %s: the target term has %s matching groups.")
+                % (line.display_name, len(groups))
+            ]
+        line_model = self.env["school_teaching_assignment_line"]
+        if line.role == "main" and line_model.search_count(
+            [("role", "=", "main"), ("study_group_id", "=", groups.id)]
+        ):
+            return 0, [
+                _("Skipped %s: the subject already has a main teacher.")
+                % (line.display_name,)
+            ]
+        values = self._prepare_assignment_line_values(line, target, groups.browse())
+        values.update({"homeroom_id": False, "study_group_id": groups.id})
+        line_model.create(values)
+        return 1, []
 
     def _get_source_assignment_criteria(self):
         """Return the domain of the assignments the wizard accepts.
@@ -263,7 +302,7 @@ Solution: Choose only open or done teaching assignments of the source term
         self.ensure_one()
         return {
             "assignment_id": target.id,
-            "homeroom_id": homeroom.id,
+            "homeroom_id": homeroom.id if homeroom else False,
             "subject_id": line.subject_id.id,
             "role": line.role,
             "weekly_hours": line.weekly_hours,

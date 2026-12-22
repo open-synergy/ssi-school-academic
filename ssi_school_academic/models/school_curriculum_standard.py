@@ -52,10 +52,21 @@ class SchoolCurriculumStandard(models.Model):
         "uses its own weeks to compute the weekly hours of its lines.",
     )
 
-    def _get_effective_weeks(self, grade):
+    category_rule_ids = fields.One2many(
+        string="Category Rules",
+        comodel_name="school_curriculum_standard_category_rule",
+        inverse_name="standard_id",
+        copy=True,
+        help="How students take the subjects of a category per grade.",
+    )
+
+    def _get_effective_weeks(self, grade, kind="total"):
         """Get the effective weeks that apply to a grade.
 
         :param grade: the grade of the line.
+        :param str kind: ``total`` or ``intracurricular``; the latter
+            returns the intracurricular weeks of the grade when they are
+            above 0.
         :return: the weeks listed for the grade, or the effective weeks
             of the standard when the grade is not listed. It is 0 when
             there is no standard, for example on a line that is not yet
@@ -67,6 +78,8 @@ class SchoolCurriculumStandard(models.Model):
         self.ensure_one()
         for week in self.effective_week_ids:
             if week.grade_id == grade:
+                if kind == "intracurricular":
+                    return week.intracurricular_effective_weeks or week.effective_weeks
                 return week.effective_weeks
         return self.effective_weeks
 

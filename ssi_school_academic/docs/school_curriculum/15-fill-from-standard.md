@@ -22,14 +22,17 @@
 
 ## Post-Condition
 
-- One line is added on the **Lines** tab for every subject and grade of the standard
-  that the curriculum did not list yet. The line copies the **Category** and both yearly
-  hours of the standard line, takes **Minutes per Hour** from the grade and has **Total
-  Class**
+- One line is added on the **Lines** tab for every subject of the standard in the grade
+  of the curriculum that it did not list yet. The line copies the **Category**, the
+  block weekly hours, the minimum weeks and both yearly hours of the standard line,
+  takes **Minutes per Hour** from the grade and has **Total Class**
   1.
-- One row is added on the **Effective Weeks per Grade** tab for every grade of the
-  **Effective Weeks per Grade** tab of the standard that the curriculum did not list
-  yet. The row copies the **Effective Weeks** of the standard.
+- One row is added on the **Effective Weeks per Grade** tab when the standard lists the
+  grade of the curriculum and the curriculum does not yet. The row copies the
+  **Effective Weeks** and the **Intracurricular Effective Weeks** of the standard.
+- The **Category Rules** tab gets the rules of the standard for the grade of the
+  curriculum, including **Rule Type**, the limits, **Counts in Total**, **Change Until
+  Grade** and **Group Capacity**. Rules the school added itself are kept.
 - Lines and rows that were already listed are not changed, and clicking the button again
   adds nothing.
 - **Effective Weeks** of the curriculum header is not copied from the standard.

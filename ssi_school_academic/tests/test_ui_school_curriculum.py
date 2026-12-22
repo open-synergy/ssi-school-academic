@@ -160,6 +160,7 @@ class TestUiSchoolCurriculum(HttpSavepointCase):
             .create(
                 {
                     "title": "Tour CU %s Curriculum" % label,
+                    "grade_id": structure["grade"].id,
                     "school_id": structure["school"].id,
                     "academic_year_id": structure["year"].id,
                     "effective_start": "2026-07-01",

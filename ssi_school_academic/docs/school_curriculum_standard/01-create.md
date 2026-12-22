@@ -32,11 +32,27 @@
      per year the standard prescribes.
    - **Co-Curricular Yearly Hours** _(required)_: Enter the co-curricular hours (JP) per
      year the standard prescribes.
-6. Optionally, on the **Effective Weeks per Grade** tab, click **Add a line** for each
+   - **Hours Limit Type** _(required)_: Keep **Exact** or select **Maximum** or
+     **Minimum**, which says how the curriculum hours are compared with these hours.
+   - **Block Weekly Hours** and **Minimum Weeks**: Optionally, for a block subject.
+6. Optionally, on the **Category Rules** tab, click **Add a line** for each category
+   whose subjects the students choose or combine, and fill in:
+   - **Grade** _(required)_: Select the grade.
+   - **Category** _(required)_: Select the category.
+   - **Rule Type** _(required)_: **None**, **Choice** or **Combined**.
+   - **Selection Basis**: For a choice rule, who decides the choice.
+   - **Min Offered**, **Min Select**, **Max Select**: For a choice rule.
+   - The yearly hour ranges: For a combined rule.
+   - **Counts in Total**, **Change Until Grade** and **Group Capacity**: Optionally.
+7. Optionally, on the **Effective Weeks per Grade** tab, click **Add a line** for each
    grade that has other effective weeks than the header, and fill in:
    - **Grade** _(required)_: Select the grade. A grade can be listed only once.
    - **Effective Weeks** _(required)_: Enter the number of effective weeks of the grade.
-7. Click **Save**.
+   - **Intracurricular Effective Weeks**: Optionally the weeks used for the
+     intracurricular weekly hours.
+   - **Weekly Minutes Limit** and **Weekly Minutes Limit Type**: Optionally the weekly
+     minutes a student may or must follow. Zero means no check.
+8. Click **Save**.
 
 ## Post-Condition
 
@@ -44,8 +60,11 @@
 - **Intracurricular Weekly Hours** and **Co-Curricular Weekly Hours** of each line are
   the yearly hours divided by the **Effective Weeks** of the grade of the line, rounded
   half-up to a whole number. A grade that is not listed on the **Effective Weeks per
-  Grade** tab uses the **Effective Weeks** of the header.
+  Grade** tab uses the **Effective Weeks** of the header. The intracurricular part uses
+  the **Intracurricular Effective Weeks** when set, or the **Block Weekly Hours** of the
+  line.
 - Saving is rejected with an error when **Effective Weeks** of the header or of a grade
-  is below 1, when a grade is listed twice on the **Effective Weeks per Grade** tab,
-  when a yearly hours value is negative, when a grade is not applicable to its subject,
-  or when a subject is listed twice for the same grade.
+  is below 1, when **Weekly Minutes Limit** is negative, when a grade is listed twice on
+  the **Effective Weeks per Grade** tab, when a yearly hours value is negative, when a
+  grade is not applicable to its subject, or when a subject is listed twice for the same
+  grade.

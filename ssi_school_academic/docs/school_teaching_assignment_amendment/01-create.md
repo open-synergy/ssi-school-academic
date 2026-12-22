@@ -14,8 +14,8 @@
 
 - **Record:** A Teaching Assignment in status **On Progress** exists.
 - **Data:** For a Change Line or End Line line, that Teaching Assignment has at least
-  one line that is not ended. For an Add Line line, a Homeroom of the academic term of
-  the assignment and a Subject taught in its grade exist.
+  one line that is not ended. For an Add Line line, a Homeroom or Subject Class Group of
+  the academic term of the assignment and a Subject taught in its grade exist.
 - **Access:** User is in group `User` (School Teaching Assignment Amendment).
 
 ## Flow
@@ -35,7 +35,8 @@
    - **Assignment Line** _(required for Change Line and End Line)_: Select the line of
      the assignment. Only lines that are not ended can be chosen. **Current Role** and
      **Current Weekly Hours** show what the line has now.
-   - **Class Group** _(required for Add Line)_: Select the homeroom of the new line.
+   - **Class Group** or **Subject Class Group** _(one required for Add Line)_: Select
+     the homeroom or the group of the new line.
    - **Subject** _(required for Add Line)_: Select the subject of the new line.
    - **Role** _(required for Add Line and Change Line)_: Select **Main** or
      **Assistant**.

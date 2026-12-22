@@ -42,6 +42,14 @@
         <xpath expr="." position="inside">
             <script
                 type="text/javascript"
+                src="/ssi_school_academic/static/tests/tours/school_study_group_tour.js"
+            />
+            <script
+                type="text/javascript"
+                src="/ssi_school_academic/static/tests/tours/school_enrollment_subject_tour.js"
+            />
+            <script
+                type="text/javascript"
                 src="/ssi_school_academic/static/tests/tours/school_subject_tour.js"
             />
             <script

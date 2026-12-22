@@ -159,9 +159,8 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
         return [
             ("state", "!=", "cancel"),
             ("academic_term_id", "=", line.academic_term_id.id),
-            ("grade_class_id", "=", line.grade_class_id.id),
             ("subject_id", "=", line.subject_id.id),
-        ]
+        ] + line._get_sheet_key_domain()
 
     def _prepare_score_sheet_values(self, line):
         """Build the values of the score sheet made for a line.
@@ -176,6 +175,7 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
         return {
             "academic_term_id": line.academic_term_id.id,
             "grade_class_id": line.grade_class_id.id,
+            "study_group_id": line.study_group_id.id,
             "subject_id": line.subject_id.id,
             "teacher_id": line.teacher_id.id,
             "teaching_assignment_line_id": line.id,

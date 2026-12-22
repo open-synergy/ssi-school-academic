@@ -24,3 +24,7 @@ class TestSchoolCurriculum(
     def test_school_curriculum(self):
         """Run the school curriculum scenarios."""
         self.run_yaml_scenario("test_school_curriculum.yaml")
+
+    def test_school_curriculum_grade(self):
+        """Run the curriculum grade header scenarios."""
+        self.run_yaml_scenario("test_school_curriculum_grade.yaml")

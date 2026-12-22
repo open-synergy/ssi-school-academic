@@ -215,6 +215,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCS Status"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -244,12 +245,27 @@ scenarios:
           intracurricular_yearly_hours: 36
           co_curricular_yearly_hours: 36
 
+      - step:
+          "Create the draft curriculum of grade 2 Status of the lines follows the
+          current standard"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Status of the lines follows the current standard G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "Add the line line_c"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_c"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 36
@@ -318,6 +334,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCS Summary"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -347,12 +364,25 @@ scenarios:
           intracurricular_yearly_hours: 36
           co_curricular_yearly_hours: 36
 
+      - step: "Create the draft curriculum of grade 2 Summary per grade"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum_g2"
+        values:
+          grade_id: "REC: grade_2.id"
+          title: "Summary per grade G2"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
+
       - step: "Add the line line_c"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line_c"
         values:
-          curriculum_id: "REC: curriculum.id"
+          curriculum_id: "REC: curriculum_g2.id"
           subject_id: "REC: subject_a.id"
           grade_id: "REC: grade_2.id"
           intracurricular_yearly_hours: 36
@@ -395,7 +425,7 @@ scenarios:
         action: "search"
         model: "school_curriculum_grade_summary"
         domain:
-          - ["curriculum_id", "=", "REC: curriculum.id"]
+          - ["curriculum_id", "=", "REC: curriculum_g2.id"]
           - ["grade_id", "=", "REC: grade_2.id"]
         save_as: "summary_2"
         limit: 1
@@ -419,6 +449,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCS No Standard"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -486,6 +517,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SSCS Fill"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -721,6 +753,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_2.id"
           title: "SSCS Fill Weeks"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -827,6 +860,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum"
         values:
+          grade_id: "REC: grade_2.id"
           title: "SSCS Keep Weeks"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"

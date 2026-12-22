@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_study_group_add_members_view_form" model="ir.ui.view">
+    <field name="name">school_study_group_add_members - form</field>
+    <field name="model">school_study_group_add_members</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="group_1" colspan="4" col="2">
+                <field name="study_group_id" readonly="1" force_save="1" />
+                <field name="selection_basis" />
+                <field name="allowed_choice_ids" invisible="1" />
+                <field name="allowed_enrollment_ids" invisible="1" />
+                <field name="choice_ids" widget="many2many_tags" />
+                <field
+                        name="enrollment_ids"
+                        widget="many2many_tags"
+                        attrs="{'invisible': [('selection_basis', '!=', 'individual')]}"
+                    />
+            </group>
+            <footer>
+                <button
+                        name="action_add"
+                        type="object"
+                        string="Add"
+                        class="btn-primary"
+                    />
+                <button string="Close" class="btn-default" special="cancel" />
+            </footer>
+        </form>
+    </field>
+</record>
+
+<record id="school_study_group_add_members_action" model="ir.actions.act_window">
+    <field name="name">Add Members</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_study_group_add_members</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+</record>
+</odoo>

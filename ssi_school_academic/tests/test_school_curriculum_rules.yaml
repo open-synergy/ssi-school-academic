@@ -1,0 +1,1388 @@
+# T-01: `setup:` replays per scenario, so every unique code is counted.
+# A school has one curriculum per academic year and grade, so each
+# scenario builds its own school.
+options:
+  auto_refresh: true
+setup:
+  steps:
+    - step: Create the grade type
+      action: create
+      model: school_grade_type
+      save_as: grade_type
+      values:
+        name: SSCR Grade Type
+        code: "EVAL: 'SSCRGT%d' % env['school_grade_type'].search_count([])"
+    - step: Create the school
+      action: create
+      model: school
+      save_as: school
+      values:
+        name: SSCR School
+        code: "EVAL: 'SSCRSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: Create the academic year
+      action: create
+      model: school_academic_year
+      save_as: year
+      values:
+        name: SSCR Year
+        code: "EVAL: 'SSCRAY%d' % env['school_academic_year'].search_count([])"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: Create grade 1 with 30 minutes per hour
+      action: create
+      model: school_grade
+      save_as: grade_1
+      values:
+        name: SSCR Grade 1
+        code: "EVAL: 'SSCRG1%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+        minutes_per_hour: 30
+    - step: Create subject A
+      action: create
+      model: school_subject
+      save_as: subject_a
+      values:
+        name: SSCR Subject A
+        code: "EVAL: 'SSCRSA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create subject B
+      action: create
+      model: school_subject
+      save_as: subject_b
+      values:
+        name: SSCR Subject B
+        code: "EVAL: 'SSCRSB%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create subject C
+      action: create
+      model: school_subject
+      save_as: subject_c
+      values:
+        name: SSCR Subject C
+        code: "EVAL: 'SSCRSC%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create subject D
+      action: create
+      model: school_subject
+      save_as: subject_d
+      values:
+        name: SSCR Subject D
+        code: "EVAL: 'SSCRSD%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create subject E
+      action: create
+      model: school_subject
+      save_as: subject_e
+      values:
+        name: SSCR Subject E
+        code: "EVAL: 'SSCRSE%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create subject F
+      action: create
+      model: school_subject
+      save_as: subject_f
+      values:
+        name: SSCR Subject F
+        code: "EVAL: 'SSCRSF%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+    - step: Create the curriculum standard
+      action: create
+      model: school_curriculum_standard
+      save_as: std
+      values:
+        name: SSCR Standard
+        code: "EVAL: 'SSCRST%d' % env['school_curriculum_standard'].search_count([])"
+        effective_weeks: 36
+scenarios:
+  - name: Curriculum Rules - Limit types of a standard line (K2 K3)
+    steps:
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 864
+          co_curricular_yearly_hours: 0
+      - step: Create standard line std_b
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_b
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          hours_limit_type: max
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 864
+          co_curricular_yearly_hours: 0
+      - step: Create curriculum line line_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 36
+          co_curricular_yearly_hours: 0
+      - step: A maximum line below its limit is within
+        action: assert
+        target: line_b
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: within
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The summary is a range and the total is within
+        action: assert
+        target: s1
+        asserts:
+          standard_intracurricular_yearly_hours_min:
+            type: value
+            expected: 864
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 936
+          intracurricular_yearly_hours:
+            type: value
+            expected: 900
+          intracurricular_hours_status:
+            type: value
+            expected: within
+      - step: Lower line A
+        action: write
+        target: line_a
+        values:
+          intracurricular_yearly_hours: 814
+      - step: Find the grade summary s2
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s2
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: A total below the minimum is lower
+        action: assert
+        target: s2
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: lower
+      - step: Raise line A
+        action: write
+        target: line_a
+        values:
+          intracurricular_yearly_hours: 878
+      - step: Raise line B to the limit
+        action: write
+        target: line_b
+        values:
+          intracurricular_yearly_hours: 72
+      - step: A maximum line at its limit is equal
+        action: assert
+        target: line_b
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: equal
+      - step: Find the grade summary s3
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s3
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: A total above the maximum is higher
+        action: assert
+        target: s3
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: higher
+      - step: Exceed the limit of line B
+        action: write
+        target: line_b
+        values:
+          intracurricular_yearly_hours: 80
+      - step: A maximum line above its limit is higher
+        action: assert
+        target: line_b
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: higher
+  - name: Curriculum Rules - A minimum line is never higher (K4)
+    steps:
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          hours_limit_type: min
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 100
+          co_curricular_yearly_hours: 0
+      - step: Above the minimum is within
+        action: assert
+        target: line_a
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: within
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The summary is within
+        action: assert
+        target: s1
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: within
+      - step: Lower the line
+        action: write
+        target: line_a
+        values:
+          intracurricular_yearly_hours: 36
+      - step: Below the minimum is lower
+        action: assert
+        target: line_a
+        asserts:
+          intracurricular_hours_status:
+            type: value
+            expected: lower
+  - name: Curriculum Rules - Intracurricular weeks and block hours (K23 K24 K26)
+    steps:
+      - step: Give grade 1 27 intracurricular weeks
+        action: create
+        model: school_curriculum_standard_effective_week
+        save_as: week
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          effective_weeks: 36
+          intracurricular_effective_weeks: 27
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 270
+          co_curricular_yearly_hours: 72
+      - step: Intracurricular hours use the intracurricular weeks
+        action: assert
+        target: std_a
+        asserts:
+          intracurricular_weekly_hours:
+            type: value
+            expected: 10
+          co_curricular_weekly_hours:
+            type: value
+            expected: 2
+      - step: Create standard line std_b
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_b
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 736
+          co_curricular_yearly_hours: 0
+          block_weekly_hours: 46
+          min_weeks: 16
+      - step: A block runs enough weeks
+        action: assert
+        target: std_b
+        asserts:
+          intracurricular_weekly_hours:
+            type: value
+            expected: 46
+          execution_weeks:
+            type: value
+            expected: 16
+          weeks_status:
+            type: value
+            expected: ok
+      - step: Create standard line std_c
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_c
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 690
+          co_curricular_yearly_hours: 0
+          block_weekly_hours: 46
+          min_weeks: 16
+      - step: A short block is below the minimum weeks
+        action: assert
+        target: std_c
+        asserts:
+          execution_weeks:
+            type: value
+            expected: 15
+          weeks_status:
+            type: value
+            expected: below_min
+      - step: Intracurricular weeks above the weeks are rejected
+        action: write
+        target: week
+        values:
+          intracurricular_effective_weeks: 40
+        expect_error:
+          type: ValidationError
+          message_contains: Intracurricular effective weeks must be between
+      - step: A negative block is rejected
+        action: write
+        target: std_a
+        values:
+          block_weekly_hours: -1
+        expect_error:
+          type: ValidationError
+          message_contains: cannot be negative
+  - name: Curriculum Rules - Weekly minutes limit (K28 K29 K30 K31)
+    steps:
+      - step: Limit grade 1 to at least 900 minutes
+        action: create
+        model: school_curriculum_standard_effective_week
+        save_as: week
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          effective_weeks: 36
+          weekly_minutes_limit: 900
+          weekly_minutes_limit_type: min
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 1080
+          co_curricular_yearly_hours: 0
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 1080
+          co_curricular_yearly_hours: 0
+          minutes_per_hour: 30
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: 30 hours of 30 minutes reach the limit
+        action: assert
+        target: s1
+        asserts:
+          weekly_minutes:
+            type: value
+            expected: 900
+          weekly_minutes_status:
+            type: value
+            expected: within
+          intracurricular_hours_status:
+            type: value
+            expected: equal
+      - step: Lower the line
+        action: write
+        target: line_a
+        values:
+          intracurricular_yearly_hours: 720
+      - step: Find the grade summary s2
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s2
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: 20 hours of 30 minutes are lower
+        action: assert
+        target: s2
+        asserts:
+          weekly_minutes:
+            type: value
+            expected: 600
+          weekly_minutes_status:
+            type: value
+            expected: lower
+      - step: Remove the limit
+        action: write
+        target: week
+        values:
+          weekly_minutes_limit: 0
+      - step: Find the grade summary s3
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s3
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: Without a limit there is no status
+        action: assert
+        target: s3
+        asserts:
+          weekly_minutes_status:
+            type: value
+            expected: false
+      - step: A negative limit is rejected
+        action: write
+        target: week
+        values:
+          weekly_minutes_limit: -1
+        expect_error:
+          type: ValidationError
+          message_contains: cannot be negative
+  - name: Curriculum Rules - A religion choice counts one subject (K34 K36)
+    steps:
+      - step: Create religion 1
+        action: create
+        model: res_partner_religion
+        save_as: religion_1
+        values:
+          name: SSCR Religion 1
+          code: "EVAL: 'SSCRR1%d' % env['res_partner_religion'].search_count([])"
+      - step: Create religion 2
+        action: create
+        model: res_partner_religion
+        save_as: religion_2
+        values:
+          name: SSCR Religion 2
+          code: "EVAL: 'SSCRR2%d' % env['res_partner_religion'].search_count([])"
+      - step: Give subject A a religion
+        action: write
+        target: subject_a
+        values:
+          religion_id: "REC: religion_1.id"
+      - step: Give subject B a religion
+        action: write
+        target: subject_b
+        values:
+          religion_id: "REC: religion_2.id"
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+      - step: Create standard line std_b
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_b
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+      - step: Create standard rule std_rule
+        action: create
+        model: school_curriculum_standard_category_rule
+        save_as: std_rule
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+          rule_type: choice
+          selection_basis: religion
+          min_select: 1
+          max_select: 1
+          intracurricular_yearly_hours_min: 108
+          intracurricular_yearly_hours_max: 108
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+      - step: Create curriculum line line_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 108
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+      - step: Create curriculum rule cur_rule
+        action: create
+        model: school_curriculum_category_rule
+        save_as: cur_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+          rule_type: choice
+          selection_basis: religion
+          min_select: 1
+          max_select: 1
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The summary counts one subject
+        action: assert
+        target: s1
+        asserts:
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 108
+          intracurricular_yearly_hours:
+            type: value
+            expected: 108
+          intracurricular_hours_status:
+            type: value
+            expected: equal
+      - step: A second rule of the category is rejected
+        action: create
+        model: school_curriculum_category_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+          rule_type: choice
+          selection_basis: religion
+          min_select: 1
+          max_select: 1
+        expect_error:
+          type: ValidationError
+          message_contains: already has a rule
+      - step: A reversed selection is rejected
+        action: write
+        target: cur_rule
+        values:
+          min_select: 2
+        expect_error:
+          type: ValidationError
+          message_contains: Minimum selected
+      - step: A subject without a religion is rejected
+        action: create
+        model: school_curriculum_line
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_religious_education"
+          intracurricular_yearly_hours: 108
+        expect_error:
+          type: ValidationError
+          message_contains: religion based
+  - name: Curriculum Rules - A student choice is a range (K35 K42)
+    steps:
+      - step: Create standard rule std_rule
+        action: create
+        model: school_curriculum_standard_category_rule
+        save_as: std_rule
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          rule_type: choice
+          selection_basis: student
+          min_offered: 7
+          min_select: 4
+          max_select: 5
+          intracurricular_yearly_hours_min: 720
+          intracurricular_yearly_hours_max: 900
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_subject_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_subject_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_subject_c
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_c
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_subject_d
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_d
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_d.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_subject_e
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_e
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_e.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_subject_f
+        action: create
+        model: school_curriculum_line
+        save_as: line_subject_f
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_f.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 180
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum rule cur_rule
+        action: create
+        model: school_curriculum_category_rule
+        save_as: cur_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          rule_type: choice
+          selection_basis: student
+          min_offered: 7
+          min_select: 4
+          max_select: 5
+      - step: Six subjects are too few
+        action: assert
+        target: cur_rule
+        asserts:
+          offered_status:
+            type: value
+            expected: below_min_offered
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The hours are within the range
+        action: assert
+        target: s1
+        asserts:
+          standard_intracurricular_yearly_hours_min:
+            type: value
+            expected: 720
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 900
+          intracurricular_yearly_hours_min:
+            type: value
+            expected: 720
+          intracurricular_yearly_hours:
+            type: value
+            expected: 900
+          intracurricular_hours_status:
+            type: value
+            expected: within
+      - step: Change the basis
+        action: write
+        target: cur_rule
+        values:
+          selection_basis: school
+      - step: Find the grade summary s2
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s2
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The numbers are unchanged
+        action: assert
+        target: s2
+        asserts:
+          intracurricular_yearly_hours_min:
+            type: value
+            expected: 720
+          intracurricular_yearly_hours:
+            type: value
+            expected: 900
+  - name: Curriculum Rules - Hours per category (K40 K41 K43)
+    steps:
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 1368
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_mandatory"
+      - step: Create standard line std_c
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_c
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_local_content"
+          hours_limit_type: max
+      - step: Create standard rule std_rule
+        action: create
+        model: school_curriculum_standard_category_rule
+        save_as: std_rule
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          rule_type: choice
+          selection_basis: school
+          min_select: 0
+          max_select: 1
+          intracurricular_yearly_hours_min: 0
+          intracurricular_yearly_hours_max: 72
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 1368
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_mandatory"
+      - step: Create curriculum line line_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+      - step: Create curriculum line line_c
+        action: create
+        model: school_curriculum_line
+        save_as: line_c
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_local_content"
+      - step: Create curriculum rule cur_rule
+        action: create
+        model: school_curriculum_category_rule
+        save_as: cur_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id: "REF: ssi_school_academic.school_subject_category_elective"
+          rule_type: choice
+          selection_basis: school
+          min_select: 0
+          max_select: 1
+      - step: Find the category summary c_elective
+        action: search
+        model: school_curriculum_grade_category_summary
+        save_as: c_elective
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_elective"
+        limit: 1
+        expect_count: 1
+      - step: The elective is from nothing to 72
+        action: assert
+        target: c_elective
+        asserts:
+          standard_intracurricular_yearly_hours_min:
+            type: value
+            expected: 0
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 72
+      - step: Find the category summary c_local
+        action: search
+        model: school_curriculum_grade_category_summary
+        save_as: c_local
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_local_content"
+        limit: 1
+        expect_count: 1
+      - step: The local content is at most 72
+        action: assert
+        target: c_local
+        asserts:
+          standard_intracurricular_yearly_hours_min:
+            type: value
+            expected: 0
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 72
+          intracurricular_yearly_hours:
+            type: value
+            expected: 72
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The grade total is within the range
+        action: assert
+        target: s1
+        asserts:
+          standard_intracurricular_yearly_hours_min:
+            type: value
+            expected: 1368
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 1512
+          intracurricular_yearly_hours:
+            type: value
+            expected: 1512
+          intracurricular_hours_status:
+            type: value
+            expected: within
+  - name: Curriculum Rules - A combined allocation (K46 K47 K48)
+    steps:
+      - step: Create standard rule std_rule
+        action: create
+        model: school_curriculum_standard_category_rule
+        save_as: std_rule
+        values:
+          standard_id: "REC: std.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_natural_sciences"
+          rule_type: combined
+          intracurricular_yearly_hours_min: 216
+          intracurricular_yearly_hours_max: 216
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum rule cur_rule
+        action: create
+        model: school_curriculum_category_rule
+        save_as: cur_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_natural_sciences"
+          rule_type: combined
+          intracurricular_yearly_hours_min: 216
+          intracurricular_yearly_hours_max: 216
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_natural_sciences"
+      - step: Create curriculum line line_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_natural_sciences"
+      - step: Create curriculum line line_c
+        action: create
+        model: school_curriculum_line
+        save_as: line_c
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_natural_sciences"
+      - step: The allocation is complete
+        action: assert
+        target: cur_rule
+        asserts:
+          combined_status:
+            type: value
+            expected: equal
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: Both sides hold the allocation
+        action: assert
+        target: s1
+        asserts:
+          standard_intracurricular_yearly_hours:
+            type: value
+            expected: 216
+          intracurricular_yearly_hours:
+            type: value
+            expected: 216
+          intracurricular_hours_status:
+            type: value
+            expected: equal
+      - step: Take hours away
+        action: write
+        target: line_c
+        values:
+          intracurricular_yearly_hours: 36
+      - step: Too few hours are lower
+        action: assert
+        target: cur_rule
+        asserts:
+          combined_status:
+            type: value
+            expected: lower
+      - step: Add hours
+        action: write
+        target: line_c
+        values:
+          intracurricular_yearly_hours: 108
+      - step: Too many hours are higher
+        action: assert
+        target: cur_rule
+        asserts:
+          combined_status:
+            type: value
+            expected: higher
+  - name: Curriculum Rules - A rule outside the grade total (K60)
+    steps:
+      - step: Create standard line std_a
+        action: create
+        model: school_curriculum_standard_line
+        save_as: std_a
+        values:
+          standard_id: "REC: std.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_mandatory"
+      - step: Create the curriculum
+        action: create
+        model: school_curriculum
+        save_as: curriculum
+        values:
+          title: SSCR Curriculum
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          grade_id: "REC: grade_1.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+      - step: Create curriculum line line_a
+        action: create
+        model: school_curriculum_line
+        save_as: line_a
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_a.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id: "REF: ssi_school_academic.school_subject_category_mandatory"
+      - step: Create curriculum line line_b
+        action: create
+        model: school_curriculum_line
+        save_as: line_b
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_b.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_special_needs_program"
+      - step: Create curriculum line line_c
+        action: create
+        model: school_curriculum_line
+        save_as: line_c
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: subject_c.id"
+          grade_id: "REC: grade_1.id"
+          intracurricular_yearly_hours: 72
+          co_curricular_yearly_hours: 0
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_special_needs_program"
+      - step: Create curriculum rule cur_rule
+        action: create
+        model: school_curriculum_category_rule
+        save_as: cur_rule
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade_1.id"
+          category_id:
+            "REF: ssi_school_academic.school_subject_category_special_needs_program"
+          rule_type: none
+          counts_in_total: false
+      - step: Find the grade summary s1
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s1
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The uncounted hours are left out
+        action: assert
+        target: s1
+        asserts:
+          intracurricular_yearly_hours:
+            type: value
+            expected: 72
+          intracurricular_hours_status:
+            type: value
+            expected: equal
+      - step: Count the rule
+        action: write
+        target: cur_rule
+        values:
+          counts_in_total: true
+      - step: Find the grade summary s2
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: s2
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        limit: 1
+        expect_count: 1
+      - step: The counted hours are added
+        action: assert
+        target: s2
+        asserts:
+          intracurricular_yearly_hours:
+            type: value
+            expected: 216
+  - name: Curriculum Rules - A category cannot be its own ancestor (K20)
+    steps:
+      - step: Create category P
+        action: create
+        model: school_subject_category
+        save_as: cat_p
+        values:
+          name: SSCR P
+          code: "EVAL: 'SSCRP%d' % env['school_subject_category'].search_count([])"
+      - step: Create category Q under P
+        action: create
+        model: school_subject_category
+        save_as: cat_q
+        values:
+          name: SSCR Q
+          code: "EVAL: 'SSCRQ%d' % env['school_subject_category'].search_count([])"
+          parent_id: "REC: cat_p.id"
+      - step: A loop is rejected
+        action: write
+        target: cat_p
+        values:
+          parent_id: "REC: cat_q.id"
+        expect_error:
+          type: ValidationError
+          message_contains: own parent
