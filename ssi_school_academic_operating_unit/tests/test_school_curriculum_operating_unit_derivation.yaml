@@ -145,6 +145,15 @@ setup:
         name: "SCOD Grade Type"
         code: "EVAL: 'SCODGT%d' % env['school_grade_type'].search_count([])"
 
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_1"
+      values:
+        name: "SCOD Grade"
+        code: "EVAL: 'SCODG%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
     - step: "Create the school S1"
       action: "create"
       model: "school"
@@ -214,6 +223,7 @@ scenarios:
         save_as: "curriculum_k1"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k1"
           school_id: "REC: school_s1.id"
           academic_year_id: "REC: year_1.id"
@@ -308,6 +318,7 @@ scenarios:
         save_as: "curriculum_k3"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k3"
           school_id: "REC: school_s1.id"
           academic_year_id: "REC: year_1.id"
@@ -330,6 +341,7 @@ scenarios:
         save_as: "curriculum_k3b"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k3b"
           school_id: "REC: school_s1.id"
           academic_year_id: "REC: year_2.id"
@@ -362,6 +374,7 @@ scenarios:
         save_as: "curriculum_k4a"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k4a"
           school_id: "REC: school_s2.id"
           academic_year_id: "REC: year_1.id"
@@ -383,6 +396,7 @@ scenarios:
         save_as: "curriculum_k4b"
         as_user: "user_sma"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k4b"
           school_id: "REC: school_s2.id"
           academic_year_id: "REC: year_2.id"
@@ -404,6 +418,7 @@ scenarios:
         save_as: "curriculum_k4c"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k4c"
           school_id: "REC: school_s3.id"
           academic_year_id: "REC: year_1.id"
@@ -431,6 +446,7 @@ scenarios:
         expect_error:
           type: "AccessError"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k7"
           school_id: "REC: school_s1.id"
           academic_year_id: "REC: year_1.id"
@@ -449,6 +465,7 @@ scenarios:
         save_as: "curriculum_k5"
         as_user: "user_sd"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOD curriculum_k5"
           school_id: "REC: school_s3.id"
           academic_year_id: "REC: year_1.id"

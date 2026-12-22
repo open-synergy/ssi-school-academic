@@ -145,6 +145,15 @@ setup:
         name: "SCOU Grade Type"
         code: "EVAL: 'SCOUGT%d' % env['school_grade_type'].search_count([])"
 
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade_1"
+      values:
+        name: "SCOU Grade"
+        code: "EVAL: 'SCOUG%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+
     - step: "Create the school"
       action: "create"
       model: "school"
@@ -182,6 +191,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_a"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOU Curriculum A"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -195,6 +205,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_b"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOU Curriculum B"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_b.id"
@@ -261,6 +272,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_a"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOU Curriculum A"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_a.id"
@@ -274,6 +286,7 @@ scenarios:
         model: "school_curriculum"
         save_as: "curriculum_b"
         values:
+          grade_id: "REC: grade_1.id"
           title: "SCOU Curriculum B"
           school_id: "REC: school.id"
           academic_year_id: "REC: year_b.id"
