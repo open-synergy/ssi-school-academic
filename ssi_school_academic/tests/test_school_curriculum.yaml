@@ -722,7 +722,7 @@ scenarios:
           type: "ValidationError"
           message_contains: "already has a curriculum for this academic year and grade"
 
-  - name: "School Curriculum - One open curriculum per school"
+  - name: "School Curriculum - One open curriculum per school, year and grade"
     steps:
       - step: "Create the draft curriculum SSCU Open One"
         action: "create"
@@ -783,14 +783,31 @@ scenarios:
             type: "value"
             expected: "confirm"
 
-      - step: "Approving the second curriculum is rejected while the first is open"
+      - step: "Approve the second curriculum of another academic year, which opens it"
         action: "call"
         target: "curriculum_2"
         method: "action_approve_approval"
         as_user: "base.user_admin"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+      - step: "A second curriculum of the open year and grade is rejected"
+        action: "create"
+        model: "school_curriculum"
+        values:
+          grade_id: "REC: grade_1.id"
+          title: "SSCU Open Three"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year_a.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          user_id: "REF: base.user_admin"
         expect_error:
           type: "ValidationError"
-          message_contains: "already has an open curriculum for this year and grade"
+          message_contains: "already has a curriculum for this academic year and grade"
 
   - name: "School Curriculum - Effective dates"
     steps:

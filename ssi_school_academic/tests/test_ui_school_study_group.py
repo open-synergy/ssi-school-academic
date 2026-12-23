@@ -45,7 +45,8 @@ class TestUiSchoolStudyGroup(HttpSavepointCase):
         cls._create_choice(cls._create_enrollment(structure), structure)
 
         # 06-copy: a group with a member in the source term and the same
-        # student with a choice in the target term.
+        # student with a choice in the target term. Opening the target
+        # enrollment copies that choice from the previous term.
         structure = cls._create_structure("Copy", "student")
         group = cls._create_group(structure)
         enrollment = cls._create_enrollment(structure)
@@ -54,7 +55,7 @@ class TestUiSchoolStudyGroup(HttpSavepointCase):
         next_term = cls._create_term(
             structure["year"], "TOUR SG Copy Next Term", "2027-01-01", "2027-06-30"
         )
-        cls._create_choice(cls._create_enrollment(structure, term=next_term), structure)
+        cls._create_enrollment(structure, term=next_term)
 
         # 07-add-members: a draft group and a choice without a group.
         structure = cls._create_structure("Member", "student")

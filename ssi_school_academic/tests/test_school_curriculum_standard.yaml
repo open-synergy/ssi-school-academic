@@ -259,6 +259,7 @@ scenarios:
           effective_start: 2026-07-01
           effective_end: 2027-06-30
           user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
 
       - step: "Add the line line_c"
         action: "create"
@@ -376,6 +377,7 @@ scenarios:
           effective_start: 2026-07-01
           effective_end: 2027-06-30
           user_id: "REF: base.user_admin"
+          standard_id: "REC: std.id"
 
       - step: "Add the line line_c"
         action: "create"
