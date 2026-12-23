@@ -251,6 +251,7 @@ scenarios:
           title: "SCOD Form Curriculum"
           school_id: "REC: school_s1"
           academic_year_id: "REC: year_1"
+          grade_id: "REC: grade_1"
           effective_start: 2026-07-01
           effective_end: 2027-06-30
         asserts:
@@ -268,6 +269,7 @@ scenarios:
           title: "SCOD Form Curriculum"
           school_id: "REC: school_s1"
           academic_year_id: "REC: year_1"
+          grade_id: "REC: grade_1"
           effective_start: 2026-07-01
           effective_end: 2027-06-30
         asserts:
@@ -293,6 +295,7 @@ scenarios:
           title: "SCOD Form Curriculum"
           school_id: "REC: school_s1"
           academic_year_id: "REC: year_2"
+          grade_id: "REC: grade_1"
           effective_start: 2028-07-01
           effective_end: 2029-06-30
         asserts:
