@@ -10,9 +10,9 @@
 
 - **Data:** The **Teacher** and the **Academic Term** the assignment is for already
   exist.
-- **Data:** A **Class Group** (homeroom) that is not cancelled exists in that academic
-  term for every class the teacher teaches, and the **Subject** is taught in the Grade
-  of the homeroom.
+- **Data:** A **Class Group** (homeroom) that is not cancelled, or a **Subject Class
+  Group**, exists in that academic term for every class the teacher teaches, and the
+  **Subject** is taught in its Grade.
 - **Config:** The teacher has no other teaching assignment in the same academic term.
 - **Access:** User is in group `User` (School Teaching Assignment) and in a data
   ownership group such as `All` (School Teaching Assignment) to see records of other
@@ -27,11 +27,11 @@
    - **Academic Term** _(required)_: Select the academic term (one term is one
      semester). It defaults to the first term that is on progress.
 4. Open the **Lines** tab.
-5. Click **Add a line** for each homeroom and subject the teacher teaches, and fill in
-   the line:
-   - **Class Group** _(required)_: Select the homeroom. Only homerooms of the academic
-     term that are not cancelled are offered. **Grade Class** is filled from the
-     homeroom.
+5. Click **Add a line** for each homeroom or subject class group and subject the teacher
+   teaches, and fill in the line:
+   - **Class Group** or **Subject Class Group** _(required, exactly one)_: Select the
+     homeroom, or the subject class group. Only those of the academic term that are not
+     cancelled are offered. **Grade Class** is filled from the homeroom.
    - **Subject** _(required)_: Select the subject. Only subjects taught in the Grade of
      the homeroom are offered.
    - **Role** _(required)_: Select **Main** for the teacher who gives the scores, or
@@ -51,5 +51,6 @@
   **Terminated** assignment does not block a replacement), when the subject of the
   homeroom already has another main teacher, when the teacher already teaches the
   subject in the homeroom (lines of a **Terminated** assignment are ignored by both
-  checks), or when the subject is not taught in the Grade of the homeroom.
+  checks), when the subject is not taught in the Grade of the homeroom, or when every
+  student of the homeroom takes the subject in a subject class group.
 - The **Teaching Assignments** tab of the homeroom lists the line.

@@ -145,7 +145,6 @@ class SchoolScoreSheet(models.Model):
     grade_class_id = fields.Many2one(
         string="Grade Class",
         comodel_name="school_grade_class",
-        required=True,
         ondelete="restrict",
         readonly=True,
         states={
@@ -156,13 +155,27 @@ class SchoolScoreSheet(models.Model):
         help="Grade class the scores are given to. Only enrollments of "
         "this class are offered when the lines are generated.",
     )
+    study_group_id = fields.Many2one(
+        string="Subject Class Group",
+        comodel_name="school_study_group",
+        ondelete="restrict",
+        readonly=True,
+        states={
+            "draft": [
+                ("readonly", False),
+            ],
+        },
+        domain="[('state', '!=', 'cancel'), ('academic_term_id', '=', "
+        "academic_term_id)]",
+        help="Subject class group the scores are given to. A sheet has "
+        "either a Grade Class or a Subject Class Group.",
+    )
     grade_id = fields.Many2one(
         string="Grade",
         comodel_name="school_grade",
-        related="grade_class_id.grade_id",
+        compute="_compute_grade_id",
         store=True,
         compute_sudo=True,
-        readonly=True,
         help="Grade of the selected Grade Class. It decides which "
         "subjects can be chosen.",
     )
@@ -219,6 +232,13 @@ class SchoolScoreSheet(models.Model):
         help="Main lines of the teaching assignment of the logged in "
         "teacher in the academic term of the sheet. It is empty for a "
         "user who is not a teacher or has no line in the term.",
+    )
+    allowed_enrollment_ids = fields.Many2many(
+        string="Allowed Enrollments",
+        comodel_name="school_enrollment",
+        compute="_compute_allowed_enrollment_ids",
+        compute_sudo=True,
+        help="Enrollments that can get a line on the sheet.",
     )
     allowed_grade_class_ids = fields.Many2many(
         string="Allowed Grade Classes",
@@ -411,9 +431,30 @@ class SchoolScoreSheet(models.Model):
             )
         return lines
 
+    @api.depends("grade_class_id.grade_id", "study_group_id.grade_id")
+    def _compute_grade_id(self):
+        """Take the grade of the grade class or of the study group."""
+        for record in self:
+            record.grade_id = (
+                record.grade_class_id.grade_id or record.study_group_id.grade_id
+            )
+
+    def _line_matches_sheet(self, line):
+        """Tell whether a teaching line is of the class or group of the sheet.
+
+        :param line: a ``school_teaching_assignment_line``
+        :return: True when the line fits
+        :rtype: bool
+        """
+        self.ensure_one()
+        if self.study_group_id:
+            return line.study_group_id == self.study_group_id
+        return not line.study_group_id and line.grade_class_id == self.grade_class_id
+
     @api.depends(
         "academic_term_id",
         "grade_class_id",
+        "study_group_id",
     )
     def _compute_allowed_teaching_assignment(self):
         """Compute the lines, classes and subjects the user may pick.
@@ -429,10 +470,8 @@ class SchoolScoreSheet(models.Model):
             lines = record._get_allowed_teaching_assignment_lines()
             classes = lines.mapped("grade_class_id")
             subject_lines = lines
-            if record.grade_class_id:
-                subject_lines = lines.filtered(
-                    lambda r, record=record: r.grade_class_id == record.grade_class_id
-                )
+            if record.grade_class_id or record.study_group_id:
+                subject_lines = lines.filtered(record._line_matches_sheet)
             subjects = subject_lines.mapped("subject_id")
             if not lines:
                 classes = self.env["school_grade_class"].sudo().search([])
@@ -444,6 +483,7 @@ class SchoolScoreSheet(models.Model):
     @api.depends(
         "academic_term_id",
         "grade_class_id",
+        "study_group_id",
         "subject_id",
     )
     def _compute_assistant_user_ids(self):
@@ -462,11 +502,11 @@ class SchoolScoreSheet(models.Model):
                     [
                         ("role", "=", "assistant"),
                         ("academic_term_id", "=", record.academic_term_id.id),
-                        ("grade_class_id", "=", record.grade_class_id.id),
                         ("subject_id", "=", record.subject_id.id),
                         ("ended", "=", False),
                     ]
                 )
+                .filtered(record._line_matches_sheet)
             )
             if lines:
                 result = lines.mapped("teacher_id.employee_id.user_id")
@@ -515,9 +555,9 @@ Solution: Search with the operator in, =, not in or !=
         domains = [
             [
                 ("academic_term_id", "=", line.academic_term_id.id),
-                ("grade_class_id", "=", line.grade_class_id.id),
                 ("subject_id", "=", line.subject_id.id),
             ]
+            + line._get_sheet_key_domain()
             for line in lines
         ]
         sheet_ids = []
@@ -549,6 +589,16 @@ Solution: Search with the operator in, =, not in or !=
             self.grade_class_id = self.teaching_assignment_line_id.sudo().grade_class_id
 
     @api.onchange("teaching_assignment_line_id")
+    def onchange_study_group_id(self):
+        """Fill the study group from the chosen teaching assignment line.
+
+        The line is read as the superuser, because a user may be
+        hidden from the lines of other teachers.
+        """
+        if self.teaching_assignment_line_id:
+            self.study_group_id = self.teaching_assignment_line_id.sudo().study_group_id
+
+    @api.onchange("teaching_assignment_line_id")
     def onchange_teacher_id(self):
         """Fill the teacher from the chosen teaching assignment line.
 
@@ -562,6 +612,7 @@ Solution: Search with the operator in, =, not in or !=
         "teaching_assignment_line_id",
         "academic_term_id",
         "grade_class_id",
+        "study_group_id",
     )
     def onchange_subject_id(self):
         """Fill the subject from the line, or from the only allowed one.
@@ -575,15 +626,18 @@ Solution: Search with the operator in, =, not in or !=
         if line:
             self.subject_id = line.subject_id
             return
+        if self.study_group_id:
+            self.subject_id = self.study_group_id.subject_id
+            return
         lines = self._get_allowed_teaching_assignment_lines().filtered(
-            lambda r: r.grade_class_id == self.grade_class_id
+            self._line_matches_sheet
         )
         if len(lines) == 1:
             self.subject_id = lines.subject_id
         elif lines and self.subject_id not in lines.mapped("subject_id"):
             self.subject_id = False
 
-    @api.onchange("grade_class_id")
+    @api.onchange("grade_class_id", "study_group_id")
     def onchange_teaching_assignment_line_id(self):
         """Fill the line from the only allowed one of the chosen class.
 
@@ -593,11 +647,11 @@ Solution: Search with the operator in, =, not in or !=
         none.
         """
         line = self.teaching_assignment_line_id.sudo()
-        if line and line.grade_class_id == self.grade_class_id:
+        if line and self._line_matches_sheet(line):
             return
         result = False
         lines = self._get_allowed_teaching_assignment_lines().filtered(
-            lambda r: r.grade_class_id == self.grade_class_id
+            self._line_matches_sheet
         )
         if len(lines) == 1:
             result = lines
@@ -633,9 +687,35 @@ Solution: Search with the operator in, =, not in or !=
                     result = line.minimum_score
             record.minimum_score = result
 
+    @api.constrains("grade_class_id", "study_group_id", "subject_id")
+    def _check_class_or_group(self):
+        """Check that a sheet has a grade class or a study group, not both.
+
+        :raises ValidationError: when both or neither are set, or the
+            subject differs from the subject of the group.
+        """
+        for record in self:
+            group = record.study_group_id
+            if bool(record.grade_class_id) == bool(group) or (
+                group and group.subject_id != record.subject_id
+            ):
+                error_message = (
+                    _(
+                        """
+Context: Save score sheet
+Database ID: %s
+Problem: A sheet needs a Grade Class or a Subject Class Group with its subject.
+Solution: Choose exactly one of the two
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
     @api.constrains(
         "academic_term_id",
         "grade_class_id",
+        "study_group_id",
         "subject_id",
         "state",
     )
@@ -656,6 +736,7 @@ Solution: Search with the operator in, =, not in or !=
                 ("state", "!=", "cancel"),
                 ("academic_term_id", "=", record.academic_term_id.id),
                 ("grade_class_id", "=", record.grade_class_id.id),
+                ("study_group_id", "=", record.study_group_id.id),
                 ("subject_id", "=", record.subject_id.id),
             ]
             if self.search_count(domain):
@@ -865,6 +946,21 @@ Solution: Unlock every column before generating the lines
             ("category", "in", ["daily_test", "assignment"]),
         ]
 
+    @api.depends(
+        "grade_class_id",
+        "study_group_id",
+        "study_group_id.member_ids.excluded",
+        "academic_term_id",
+        "subject_id",
+    )
+    def _compute_allowed_enrollment_ids(self):
+        """Take the enrollments that can get a score on the sheet."""
+        for record in self:
+            result = self.env["school_enrollment"]
+            if record.academic_term_id:
+                result = result.search(record._get_enrollment_domain())
+            record.allowed_enrollment_ids = result
+
     def _get_enrollment_domain(self):
         """Return the domain of the enrollments that get a line.
 
@@ -874,11 +970,46 @@ Solution: Unlock every column before generating the lines
         :return: domain for ``school_enrollment``
         """
         self.ensure_one()
-        return [
+        if self.study_group_id:
+            members = self.study_group_id.sudo().member_ids.filtered(
+                lambda r: not r.excluded
+            )
+            return [
+                ("state", "=", "open"),
+                ("id", "in", members.mapped("enrollment_id").ids),
+                ("academic_term_id", "=", self.academic_term_id.id),
+            ]
+        result = [
             ("state", "=", "open"),
             ("grade_class_id", "=", self.grade_class_id.id),
             ("academic_term_id", "=", self.academic_term_id.id),
         ]
+        excluded = self._get_excluded_class_enrollments(result)
+        if excluded:
+            result.append(("id", "not in", excluded.ids))
+        return result
+
+    def _get_excluded_class_enrollments(self, domain):
+        """Return the enrollments of the class that do not take the subject.
+
+        Those are the ones that are in a study group of the subject, and
+        those whose curriculum has the subject in a choice category they
+        did not choose it from.
+
+        :param list domain: domain of the enrollments of the class.
+        :return: enrollments that get no line
+        :rtype: recordset of ``school_enrollment``
+        """
+        self.ensure_one()
+        enrollments = self.env["school_enrollment"].sudo().search(domain)
+        return enrollments.filtered(
+            lambda r: self.subject_id in r._get_unchosen_subjects()
+            or r.subject_choice_ids.filtered(
+                lambda c: c.subject_id == self.subject_id
+                and c.study_group_id
+                and c.study_group_id.state != "cancel"
+            )
+        )
 
     def _get_component_domain(self):
         """Return the domain of the score components that get a line.

@@ -7,6 +7,7 @@ from . import (  # noqa: F401
     school_curriculum,
     school_report_card,
     school_score_sheet,
+    school_study_group,
     school_teaching_assignment,
     school_teaching_assignment_amendment,
 )

@@ -75,11 +75,20 @@
                 <field
                         name="grade_class_id"
                         domain="[('id', 'in', allowed_grade_class_ids)]"
+                        attrs="{'required': [('study_group_id', '=', False)], 'invisible': [('study_group_id', '!=', False)]}"
                     />
-                <field name="grade_id" />
+                <field
+                        name="study_group_id"
+                        options="{'no_create': True}"
+                        attrs="{'invisible': [('grade_class_id', '!=', False)]}"
+                    />
                 <field name="allowed_teaching_assignment_line_ids" invisible="1" />
                 <field name="allowed_grade_class_ids" invisible="1" />
+                <field name="allowed_enrollment_ids" invisible="1" />
                 <field name="allowed_subject_ids" invisible="1" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="grade_id" />
             </xpath>
             <xpath expr="//header" position="inside">
                 <button
@@ -125,7 +134,7 @@
                         <tree editable="bottom">
                             <field
                                     name="enrollment_id"
-                                    domain="[('state', '=', 'open'), ('grade_class_id', '=', parent.grade_class_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                    domain="[('id', 'in', parent.allowed_enrollment_ids)]"
                                 />
                             <field name="student_id" />
                             <field name="component_id" />
@@ -141,7 +150,7 @@
                             <group col="2">
                                 <field
                                         name="enrollment_id"
-                                        domain="[('state', '=', 'open'), ('grade_class_id', '=', parent.grade_class_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                        domain="[('id', 'in', parent.allowed_enrollment_ids)]"
                                     />
                                 <field name="student_id" />
                                 <field name="component_id" />

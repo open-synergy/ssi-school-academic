@@ -73,6 +73,14 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         readonly=True,
         help="Weekly hours the targeted line has now.",
     )
+    study_group_id = fields.Many2one(
+        string="Subject Class Group",
+        comodel_name="school_study_group",
+        ondelete="restrict",
+        domain="[('state', '!=', 'cancel')]",
+        help="Subject class group of the line that is added, instead of a "
+        "Class Group.",
+    )
     homeroom_id = fields.Many2one(
         string="Class Group",
         comodel_name="school_homeroom",
@@ -83,8 +91,8 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
     grade_id = fields.Many2one(
         string="Grade",
         comodel_name="school_grade",
-        related="homeroom_id.grade_id",
-        readonly=True,
+        compute="_compute_grade_id",
+        compute_sudo=True,
         help="Grade of the selected Homeroom. It decides which "
         "subjects can be chosen.",
     )
@@ -118,6 +126,20 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         help="The line made in the teaching assignment when the " "amendment is done.",
     )
 
+    @api.depends("homeroom_id.grade_id", "study_group_id.grade_id")
+    def _compute_grade_id(self):
+        """Take the grade of the homeroom or of the study group."""
+        for record in self:
+            record.grade_id = (
+                record.homeroom_id.grade_id or record.study_group_id.grade_id
+            )
+
+    @api.onchange("study_group_id")
+    def onchange_subject_id(self):
+        """Take the subject of the study group."""
+        if self.study_group_id:
+            self.subject_id = self.study_group_id.subject_id
+
     def _prepare_added_line_values(self):
         """Build the values of the line that an ``add`` line creates.
 
@@ -127,6 +149,7 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         return {
             "assignment_id": self.assignment_id.id,
             "homeroom_id": self.homeroom_id.id,
+            "study_group_id": self.study_group_id.id,
             "subject_id": self.subject_id.id,
             "role": self.role,
             "weekly_hours": self.weekly_hours,
@@ -147,6 +170,7 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         "type",
         "assignment_line_id",
         "homeroom_id",
+        "study_group_id",
         "subject_id",
         "role",
         "amendment_id",
@@ -154,7 +178,8 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
     def _check_type_requirements(self):
         """Check the fields each operation needs.
 
-        An ``add`` line needs the homeroom, the subject and the role.
+        An ``add`` line needs the homeroom or the study group, the
+        subject and the role.
         A ``change`` line needs the targeted line and the new role.
         An ``end`` line needs the targeted line. A line of the
         assignment is targeted at most once per amendment.
@@ -165,8 +190,12 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         for record in self:
             problem = False
             if record.type == "add":
-                if not (record.homeroom_id and record.subject_id and record.role):
-                    problem = _("Add Line needs the homeroom, subject and role.")
+                target = record.homeroom_id or record.study_group_id
+                if not (target and record.subject_id and record.role):
+                    problem = _(
+                        "Add Line needs the homeroom or subject class group, "
+                        "subject and role."
+                    )
             elif not record.assignment_line_id:
                 problem = _("Change Line and End Line need an assignment line.")
             elif record.type == "change" and not record.role:

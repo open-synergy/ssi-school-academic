@@ -33,7 +33,9 @@ class SchoolCurriculumEffectiveWeek(models.Model):
         comodel_name="school_grade",
         required=True,
         ondelete="restrict",
-        help="Grade the effective weeks apply to.",
+        default=lambda self: self.env["school_curriculum_line"]._default_grade_id(),
+        help="Grade the effective weeks apply to. It is the grade of the "
+        "curriculum when the curriculum has one.",
     )
     effective_weeks = fields.Integer(
         string="Effective Weeks",
@@ -41,6 +43,13 @@ class SchoolCurriculumEffectiveWeek(models.Model):
         default=36,
         help="Number of effective weeks of the grade in the academic "
         "year. It must be at least 1.",
+    )
+    intracurricular_effective_weeks = fields.Integer(
+        string="Intracurricular Effective Weeks",
+        default=0,
+        help="Number of effective weeks of the grade for intracurricular "
+        "hours, when they run fewer weeks than the grade. 0 means the same "
+        "as the effective weeks.",
     )
 
     @api.model_create_multi
@@ -71,6 +80,7 @@ class SchoolCurriculumEffectiveWeek(models.Model):
             a row of a curriculum that is not draft.
         """
         editable = ["curriculum_id", "grade_id", "effective_weeks"]
+        editable += ["intracurricular_effective_weeks"]
         if any(field in vals for field in editable):
             for record in self.filtered(lambda r: r.curriculum_id.state != "draft"):
                 record.curriculum_id._raise_not_draft()
@@ -87,6 +97,30 @@ class SchoolCurriculumEffectiveWeek(models.Model):
         for record in self.filtered(lambda r: r.curriculum_id.state != "draft"):
             record.curriculum_id._raise_not_draft()
         return super().unlink()
+
+    @api.constrains("intracurricular_effective_weeks", "effective_weeks")
+    def _check_intracurricular_effective_weeks(self):
+        """Check the intracurricular weeks against the effective weeks.
+
+        :raises ValidationError: when the intracurricular effective weeks
+            is below 0 or above the effective weeks.
+        """
+        for record in self:
+            weeks = record.intracurricular_effective_weeks
+            if weeks < 0 or weeks > record.effective_weeks:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Effective Week
+Context: Save effective weeks of a grade
+Database ID: %s
+Problem: Intracurricular effective weeks must be between 0 and the effective weeks.
+Solution: Enter a value in that range
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("effective_weeks")
     def _check_effective_weeks(self):
@@ -105,6 +139,30 @@ Context: Save effective weeks of a grade
 Database ID: %s
 Problem: Effective weeks must be at least 1.
 Solution: Enter a value of 1 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("curriculum_id", "grade_id")
+    def _check_header_grade(self):
+        """Check that the grade is the grade of the curriculum.
+
+        :raises ValidationError: when the curriculum has a grade and the
+            row is of another grade.
+        """
+        for record in self:
+            header_grade = record.curriculum_id.grade_id
+            if header_grade and record.grade_id != header_grade:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Effective Week
+Context: Save effective weeks of a grade
+Database ID: %s
+Problem: The grade differs from the grade of the curriculum.
+Solution: Use the grade of the curriculum
 """
                     )
                     % (record.id,)

@@ -40,6 +40,22 @@ class SchoolReportCardLine(models.Model):
         ondelete="restrict",
         help="Subject the final score is given for.",
     )
+    category_id = fields.Many2one(
+        string="Category",
+        comodel_name="school_subject_category",
+        ondelete="restrict",
+        readonly=True,
+        help="Category of the subject in the curriculum when the line was "
+        "generated.",
+    )
+    report_category_id = fields.Many2one(
+        string="Report Category",
+        comodel_name="school_subject_category",
+        ondelete="restrict",
+        readonly=True,
+        help="Top category under which the line is printed. Empty when the "
+        "subject had no curriculum category.",
+    )
     subject_group = fields.Selection(
         string="Subject Group",
         related="subject_id.subject_group",

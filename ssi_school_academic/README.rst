@@ -119,6 +119,13 @@ group of the report card for the buttons; the *Company* group implies it and
 keeps its reach. The enrollment of the homeroom is reached through the group
 *Homeroom Teacher* of the enrollment, which the module ``ssi_school``
 provides.
+A curriculum is made for one grade. Its lines can carry an hours limit type,
+block weekly hours and a minimum number of weeks, and its category rules say
+whether the students take every subject of a category, choose some of them, or
+share one combined allocation of hours. The subject choices of a student are
+kept on the enrollment, and the students who take the same chosen subject are
+taught in a subject class group, which teaching assignments and score sheets
+use in place of a homeroom.
 
 
 Work Instruction
@@ -135,6 +142,16 @@ Work Instruction
 * `Edit Curriculum Standard <docs/school_curriculum_standard/02-edit.html>`_
 * `Archive Curriculum Standard <docs/school_curriculum_standard/03-archive.html>`_
 * `Fill School Curriculum from Standard <docs/school_curriculum/15-fill-from-standard.html>`_
+* `Create School Curriculum <docs/school_curriculum/01-create.html>`_
+* `Edit School Curriculum <docs/school_curriculum/02-edit.html>`_
+* `Fill Subject Choices of an Enrollment <docs/school_enrollment/01-fill-subject-choice.html>`_
+* `Create Subject Class Group <docs/school_study_group/01-create.html>`_
+* `Start Subject Class Group <docs/school_study_group/02-open.html>`_
+* `Finish Subject Class Group <docs/school_study_group/03-finish.html>`_
+* `Cancel Subject Class Group <docs/school_study_group/04-cancel.html>`_
+* `Form Subject Class Groups <docs/school_study_group/05-form-groups.html>`_
+* `Copy Subject Class Groups From Previous Term <docs/school_study_group/06-copy-from-previous-term.html>`_
+* `Add Members to Subject Class Group <docs/school_study_group/07-add-members.html>`_
 * `Create Score Component <docs/school_score_component/01-create.html>`_
 * `Edit Score Component <docs/school_score_component/02-edit.html>`_
 * `Archive Score Component <docs/school_score_component/03-archive.html>`_
@@ -362,10 +379,27 @@ Usage
   Hour** is copied from the **Minutes per Hour** of the grade when the grade is chosen
   on the line; it is read-only on the line, and a later change of the
   grade does not touch lines that already exist.
+* A curriculum has one **Grade**. A school has one curriculum per academic year and
+  grade that is not cancelled. The upgrade to 14.0.1.46.0 splits a draft curriculum
+  with several grades into one curriculum per grade; curriculums that left draft keep
+  their lines and have no grade.
+* The **Category Rules** tab of a curriculum or a standard sets, per grade and category,
+  a **Choice** rule (religion, student, school or individual basis, with offered and
+  selected counts and group capacity) or a **Combined** rule (a range of yearly hours for
+  the whole category), and whether the hours count in the grade total.
+* **Fill Subject Choices** on an enrollment fills the choices of the rules that have
+  none; the choices are checked when the enrollment opens. The report card lists only
+  the subjects the student chose, grouped by the report category.
+* A **Subject Class Group** (menu **Subject Class Groups**) gathers the students who take
+  one chosen subject. **Form Subject Class Groups** makes draft groups from the choices,
+  **Copy Subject Class Groups** takes the groups of an earlier term, and **Add Members**
+  puts students in a group. Teaching assignment lines and score sheets refer to either a
+  **Class Group** or a **Subject Class Group**.
 * A **Subject Category** (menu **Subject Categories** under Configuration, Subject &
   Scoring) is master data kept by the school: a code, a name, a sequence, and it can be
   archived. The module ships five categories (Mandatory, Arts, Local Content, Elective
-  and Mandatory Service). The category is global and does not belong to an operating
+  and Mandatory Service) and further ones such as General and Vocational. A category can
+  have a **Parent Category** and a default rule type. The category is global and does not belong to an operating
   unit. The lines of a curriculum and of a curriculum standard choose it; **Fill from
   Standard** copies it from the standard line.
 * A **Curriculum Standard** (menu **Curriculum Standards** under Configuration) is master
@@ -382,7 +416,8 @@ Usage
   changed, running it again adds nothing, and the **Effective Weeks** of the curriculum
   header is not copied.
 * Each curriculum line shows the yearly hours of the standard and a status for the
-  intracurricular and the co-curricular hours separately: **Equal**, **Lower**,
+  intracurricular and the co-curricular hours separately: **Equal**, **Within Limit**,
+  **Lower**,
   **Higher**, or **Not in Standard** when the standard has no line for the subject and
   grade. The **Grade Summary** tab compares the total yearly hours per grade the same
   way. The statuses always follow the current content of the standard; they are empty

@@ -32,6 +32,7 @@ class SchoolStudentMutation(models.Model):
             ("enrollment_id", "=", enrollment.id),
             ("sheet_id.state", "!=", "cancel"),
             ("sheet_id.academic_term_id", "=", enrollment.academic_term_id.id),
+            ("sheet_id.study_group_id", "=", False),
         ]
         if self.source_grade_class_id:
             domain.append(
@@ -63,6 +64,7 @@ class SchoolStudentMutation(models.Model):
                     ("state", "!=", "cancel"),
                     ("academic_term_id", "=", sheet.academic_term_id.id),
                     ("grade_class_id", "=", self.destination_grade_class_id.id),
+                    ("study_group_id", "=", False),
                     ("subject_id", "=", sheet.subject_id.id),
                 ],
                 limit=1,

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_enrollment_view_form" model="ir.ui.view">
+    <field name="name">school_enrollment - form - academic</field>
+    <field name="model">school_enrollment</field>
+    <field name="inherit_id" ref="ssi_school.school_enrollment_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='grade_id']" position="after">
+                <field
+                        name="phase"
+                        attrs="{'readonly': [('state', 'not in', ['draft', 'open'])]}"
+                    />
+                <field
+                        name="phase_note"
+                        groups="ssi_school_academic.school_special_needs_assessment_group"
+                        attrs="{'readonly': [('state', 'not in', ['draft', 'open'])]}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+<record id="school_enrollment_view_form_subject_choice" model="ir.ui.view">
+    <field name="name">school_enrollment - form (subject choice)</field>
+    <field name="model">school_enrollment</field>
+    <field name="inherit_id" ref="ssi_school.school_enrollment_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_fill_subject_choice"
+                        type="object"
+                        string="Fill Subject Choices"
+                        groups="ssi_school.school_enrollment_user_group"
+                        attrs="{'invisible': [('state', 'not in', ['draft', 'open'])]}"
+                    />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="subject_choice" string="Subject Choices">
+                    <field name="subject_choice_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field
+                                    name="category_rule_id"
+                                    domain="[('grade_id', '=', parent.grade_id), ('rule_type', '=', 'choice')]"
+                                    options="{'no_create': True}"
+                                />
+                            <field name="subject_id" options="{'no_create': True}" />
+                            <field name="allowed_subject_ids" invisible="1" />
+                            <field name="source" />
+                            <field name="excluded" />
+                            <field
+                                    name="note"
+                                    groups="ssi_school_academic.school_special_needs_assessment_group"
+                                />
+                            <field
+                                    name="study_group_id"
+                                    options="{'no_create': True}"
+                                />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field
+                                        name="category_rule_id"
+                                        domain="[('grade_id', '=', parent.grade_id), ('rule_type', '=', 'choice')]"
+                                        options="{'no_create': True}"
+                                    />
+                                <field
+                                        name="subject_id"
+                                        options="{'no_create': True}"
+                                    />
+                                <field name="allowed_subject_ids" invisible="1" />
+                                <field name="source" />
+                                <field name="excluded" />
+                                <field
+                                        name="note"
+                                        groups="ssi_school_academic.school_special_needs_assessment_group"
+                                    />
+                                <field
+                                        name="study_group_id"
+                                        options="{'no_create': True}"
+                                    />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

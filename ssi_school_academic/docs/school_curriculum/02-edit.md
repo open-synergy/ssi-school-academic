@@ -15,7 +15,8 @@
 
 1. Open the **School > Configuration > Subject & Scoring > Curriculums** menu.
 2. Find and open the curriculum to edit.
-3. Change the required fields in the header or the **Lines** tab.
+3. Change the required fields in the header (including **Grade**), the **Lines** tab,
+   the **Category Rules** tab or the **Effective Weeks per Grade** tab.
 4. Click **Save**.
 
 ## Post-Condition

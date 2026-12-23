@@ -4,6 +4,16 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
 <data noupdate="1">
+<record id="school_subject_category_general" model="school_subject_category">
+    <field name="name">General</field>
+    <field name="code">GENERAL</field>
+    <field name="sequence">5</field>
+</record>
+<record id="school_subject_category_vocational" model="school_subject_category">
+    <field name="name">Vocational</field>
+    <field name="code">VOCATIONAL</field>
+    <field name="sequence">6</field>
+</record>
 <record id="school_subject_category_mandatory" model="school_subject_category">
     <field name="name">Mandatory</field>
     <field name="code">MANDATORY</field>
@@ -13,6 +23,9 @@
     <field name="name">Arts</field>
     <field name="code">ARTS</field>
     <field name="sequence">20</field>
+    <field name="parent_id" ref="school_subject_category_mandatory" />
+    <field name="default_rule_type">choice</field>
+    <field name="default_selection_basis">student</field>
 </record>
 <record id="school_subject_category_local_content" model="school_subject_category">
     <field name="name">Local Content</field>
@@ -23,11 +36,66 @@
     <field name="name">Elective</field>
     <field name="code">ELECTIVE</field>
     <field name="sequence">40</field>
+    <field name="default_rule_type">choice</field>
+    <field name="default_selection_basis">student</field>
 </record>
 <record id="school_subject_category_mandatory_service" model="school_subject_category">
     <field name="name">Mandatory Service</field>
     <field name="code">MANDATORY_SERVICE</field>
     <field name="sequence">50</field>
+</record>
+<record
+            id="school_subject_category_religious_education"
+            model="school_subject_category"
+        >
+    <field name="name">Religious Education</field>
+    <field name="code">RELIGIOUS_EDUCATION</field>
+    <field name="sequence">60</field>
+    <field name="default_rule_type">choice</field>
+    <field name="default_selection_basis">religion</field>
+</record>
+<record id="school_subject_category_skills" model="school_subject_category">
+    <field name="name">Skills</field>
+    <field name="code">SKILLS</field>
+    <field name="sequence">70</field>
+    <field name="default_rule_type">none</field>
+</record>
+<record
+            id="school_subject_category_conditional_mandatory"
+            model="school_subject_category"
+        >
+    <field name="name">Conditional Mandatory</field>
+    <field name="code">CONDITIONAL_MANDATORY</field>
+    <field name="sequence">80</field>
+    <field name="default_rule_type">none</field>
+</record>
+<record id="school_subject_category_natural_sciences" model="school_subject_category">
+    <field name="name">Natural Sciences</field>
+    <field name="code">NATURAL_SCIENCES</field>
+    <field name="sequence">90</field>
+    <field name="default_rule_type">combined</field>
+</record>
+<record id="school_subject_category_social_sciences" model="school_subject_category">
+    <field name="name">Social Sciences</field>
+    <field name="code">SOCIAL_SCIENCES</field>
+    <field name="sequence">100</field>
+    <field name="default_rule_type">combined</field>
+</record>
+<record id="school_subject_category_ipas_project" model="school_subject_category">
+    <field name="name">IPAS Project</field>
+    <field name="code">IPAS_PROJECT</field>
+    <field name="sequence">110</field>
+    <field name="default_rule_type">combined</field>
+</record>
+<record
+            id="school_subject_category_special_needs_program"
+            model="school_subject_category"
+        >
+    <field name="name">Special Needs Program</field>
+    <field name="code">SPECIAL_NEEDS_PROGRAM</field>
+    <field name="sequence">120</field>
+    <field name="default_rule_type">choice</field>
+    <field name="default_selection_basis">individual</field>
 </record>
 </data>
 </odoo>

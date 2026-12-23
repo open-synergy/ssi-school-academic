@@ -41,6 +41,76 @@ class SchoolCurriculumStandardEffectiveWeek(models.Model):
         help="Number of effective weeks of the grade in one academic "
         "year. It must be at least 1.",
     )
+    intracurricular_effective_weeks = fields.Integer(
+        string="Intracurricular Effective Weeks",
+        default=0,
+        help="Number of effective weeks of the grade for intracurricular "
+        "hours, when they run fewer weeks than the grade. 0 means the same "
+        "as the effective weeks.",
+    )
+    weekly_minutes_limit = fields.Integer(
+        string="Weekly Minutes Limit",
+        default=0,
+        help="Lowest or highest number of minutes per week of the grade. 0 "
+        "means no limit.",
+    )
+    weekly_minutes_limit_type = fields.Selection(
+        string="Weekly Minutes Limit Type",
+        selection=[
+            ("exact", "Exact"),
+            ("max", "Maximum"),
+            ("min", "Minimum"),
+        ],
+        required=True,
+        default="min",
+        help="How the weekly minutes limit is read.",
+    )
+
+    @api.constrains("intracurricular_effective_weeks", "effective_weeks")
+    def _check_intracurricular_effective_weeks(self):
+        """Check the intracurricular weeks against the effective weeks.
+
+        :raises ValidationError: when the intracurricular effective weeks
+            is below 0 or above the effective weeks.
+        """
+        for record in self:
+            weeks = record.intracurricular_effective_weeks
+            if weeks < 0 or weeks > record.effective_weeks:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Standard Effective Week
+Context: Save effective weeks of a grade
+Database ID: %s
+Problem: Intracurricular effective weeks must be between 0 and the effective weeks.
+Solution: Enter a value in that range
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("weekly_minutes_limit")
+    def _check_weekly_minutes_limit(self):
+        """Check that the weekly minutes limit is not negative.
+
+        :raises ValidationError: when the limit is below 0.
+        """
+        for record in self:
+            if record.weekly_minutes_limit < 0:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Standard Effective Week
+Context: Save effective weeks of a grade
+Database ID: %s
+Problem: Weekly minutes limit cannot be negative.
+Solution: Enter a value of 0 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("effective_weeks")
     def _check_effective_weeks(self):

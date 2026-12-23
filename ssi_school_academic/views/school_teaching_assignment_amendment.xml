@@ -79,6 +79,12 @@
                             <field name="current_role" />
                             <field name="current_weekly_hours" />
                             <field
+                                    name="study_group_id"
+                                    domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                    attrs="{'readonly': [('type', '!=', 'add')]}"
+                                    options="{'no_create': True}"
+                                />
+                            <field
                                     name="homeroom_id"
                                     domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
                                     context="{'teaching_assignment_label': True}"
@@ -112,6 +118,12 @@
                                 <field name="current_weekly_hours" />
                             </group>
                             <group name="line_new" string="New Value">
+                                <field
+                                        name="study_group_id"
+                                        domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"
+                                        attrs="{'readonly': [('type', '!=', 'add')]}"
+                                        options="{'no_create': True}"
+                                    />
                                 <field
                                         name="homeroom_id"
                                         domain="[('academic_term_id', '=', parent.academic_term_id), ('state', '!=', 'cancel')]"

@@ -66,6 +66,51 @@ class SchoolCurriculumStandardLine(models.Model):
         help="Co-curricular hours (JP) per year the standard "
         "prescribes. It cannot be negative.",
     )
+    hours_limit_type = fields.Selection(
+        string="Hours Limit Type",
+        selection=[
+            ("exact", "Exact"),
+            ("max", "Maximum"),
+            ("min", "Minimum"),
+        ],
+        required=True,
+        default="exact",
+        help="How the yearly hours of this line are read: Exact is the "
+        "number itself, Maximum is an upper limit and Minimum is a lower "
+        "limit. It applies to the intracurricular and the co-curricular "
+        "hours.",
+    )
+    block_weekly_hours = fields.Integer(
+        string="Block Weekly Hours",
+        default=0,
+        help="Weekly hours (JP) of a subject run in a block. When it is "
+        "above 0 it is the intracurricular weekly hours. 0 means no block.",
+    )
+    min_weeks = fields.Integer(
+        string="Minimum Weeks",
+        default=0,
+        help="Lowest number of weeks a block has to run. It cannot be " "negative.",
+    )
+    execution_weeks = fields.Integer(
+        string="Execution Weeks",
+        compute="_compute_execution_weeks",
+        compute_sudo=True,
+        store=True,
+        help="Intracurricular yearly hours divided by the block weekly "
+        "hours. 0 when the line has no block.",
+    )
+    weeks_status = fields.Selection(
+        string="Weeks Status",
+        selection=[
+            ("ok", "OK"),
+            ("below_min", "Below Minimum"),
+        ],
+        compute="_compute_weeks_status",
+        compute_sudo=True,
+        store=True,
+        help="Below Minimum when the execution weeks are fewer than the "
+        "minimum weeks. Empty when the line has no block.",
+    )
     intracurricular_weekly_hours = fields.Integer(
         string="Intracurricular Weekly Hours",
         compute="_compute_intracurricular_weekly_hours",
@@ -89,15 +134,23 @@ class SchoolCurriculumStandardLine(models.Model):
         "standard_id.effective_weeks",
         "standard_id.effective_week_ids.grade_id",
         "standard_id.effective_week_ids.effective_weeks",
+        "standard_id.effective_week_ids.intracurricular_effective_weeks",
+        "block_weekly_hours",
     )
     def _compute_intracurricular_weekly_hours(self):
         """Compute the intracurricular weekly hours of the line."""
         converter = self.env["school_curriculum_line"]
         for record in self:
-            record.intracurricular_weekly_hours = converter._yearly_to_weekly(
-                record.intracurricular_yearly_hours,
-                record.standard_id._get_effective_weeks(record.grade_id),
-            )
+            if record.block_weekly_hours > 0:
+                result = record.block_weekly_hours
+            else:
+                result = converter._yearly_to_weekly(
+                    record.intracurricular_yearly_hours,
+                    record.standard_id._get_effective_weeks(
+                        record.grade_id, kind="intracurricular"
+                    ),
+                )
+            record.intracurricular_weekly_hours = result
 
     @api.depends(
         "co_curricular_yearly_hours",
@@ -114,6 +167,47 @@ class SchoolCurriculumStandardLine(models.Model):
                 record.co_curricular_yearly_hours,
                 record.standard_id._get_effective_weeks(record.grade_id),
             )
+
+    @api.depends("intracurricular_yearly_hours", "block_weekly_hours")
+    def _compute_execution_weeks(self):
+        """Compute how many weeks a block needs for the yearly hours."""
+        converter = self.env["school_curriculum_line"]
+        for record in self:
+            record.execution_weeks = converter._yearly_to_weekly(
+                record.intracurricular_yearly_hours, record.block_weekly_hours
+            )
+
+    @api.depends("block_weekly_hours", "execution_weeks", "min_weeks")
+    def _compute_weeks_status(self):
+        """Compare the execution weeks with the minimum weeks."""
+        converter = self.env["school_curriculum_line"]
+        for record in self:
+            record.weeks_status = converter._get_weeks_status(
+                record.block_weekly_hours, record.execution_weeks, record.min_weeks
+            )
+
+    @api.constrains("block_weekly_hours", "min_weeks")
+    def _check_block(self):
+        """Check that the block values are not negative.
+
+        :raises ValidationError: when the block weekly hours or the
+            minimum weeks is less than 0.
+        """
+        for record in self:
+            if record.block_weekly_hours < 0 or record.min_weeks < 0:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Standard Line
+Context: Save curriculum standard line
+Database ID: %s
+Problem: Block weekly hours and minimum weeks cannot be negative.
+Solution: Enter a value of 0 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("intracurricular_yearly_hours", "co_curricular_yearly_hours")
     def _check_yearly_hours(self):
@@ -163,6 +257,19 @@ Solution: Choose a grade the subject is applicable to
                     % (record.id,)
                 )
                 raise ValidationError(error_message)
+
+    @api.constrains("standard_id", "grade_id", "category_id", "subject_id")
+    def _check_religion_category_rule(self):
+        """Check the subjects of a religion rule when lines change.
+
+        :raises ValidationError: see
+            ``school_curriculum_standard_category_rule``.
+        """
+        for record in self:
+            record.standard_id.category_rule_ids.filtered(
+                lambda r, line=record: r.grade_id == line.grade_id
+                and r.category_id == line.category_id
+            )._check_religion_basis()
 
     @api.constrains("standard_id", "subject_id", "grade_id")
     def _check_unique_subject_grade(self):

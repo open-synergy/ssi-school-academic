@@ -1,0 +1,1227 @@
+# T-01: `setup:` replays per scenario, so every unique code is counted
+# and every scenario asserts only on the records it creates.
+options:
+  auto_refresh: true
+setup:
+  steps:
+    - step: Create the grade type
+      action: create
+      model: school_grade_type
+      save_as: grade_type
+      values:
+        name: SSSG Grade Type
+        code: "EVAL: 'SSSGGT%d' % env['school_grade_type'].search_count([])"
+    - step: Create the school
+      action: create
+      model: school
+      save_as: school
+      values:
+        name: SSSG School
+        code: "EVAL: 'SSSGSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: Create the academic year
+      action: create
+      model: school_academic_year
+      save_as: year
+      values:
+        name: SSSG Year
+        code: "EVAL: 'SSSGAY%d' % env['school_academic_year'].search_count([])"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: Create the academic term
+      action: create
+      model: school_academic_term
+      save_as: term
+      values:
+        name: SSSG Term
+        code: "EVAL: 'SSSGTM%d' % env['school_academic_term'].search_count([])"
+        date_start: "2026-07-01"
+        date_end: "2026-12-31"
+        year_id: "REC: year.id"
+        enrollment_state: open
+    - step: Create grade 1
+      action: create
+      model: school_grade
+      save_as: grade_1
+      values:
+        name: SSSG Grade 1
+        code: "EVAL: 'SSSGG1%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+        sequence: 10
+        phase: C
+    - step: Create class 1
+      action: create
+      model: school_grade_class
+      save_as: class_1
+      values:
+        name: SSSG Class 1
+        code: "EVAL: 'SSSGC1%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_1.id"
+        capacity: 30
+    - step: Create grade 2
+      action: create
+      model: school_grade
+      save_as: grade_2
+      values:
+        name: SSSG Grade 2
+        code: "EVAL: 'SSSGG2%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+        sequence: 11
+        phase: D
+    - step: Create class 2
+      action: create
+      model: school_grade_class
+      save_as: class_2
+      values:
+        name: SSSG Class 2
+        code: "EVAL: 'SSSGC2%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_2.id"
+        capacity: 30
+    - step: Create grade 3
+      action: create
+      model: school_grade
+      save_as: grade_3
+      values:
+        name: SSSG Grade 3
+        code: "EVAL: 'SSSGG3%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+        sequence: 12
+        phase: D
+    - step: Create class 3
+      action: create
+      model: school_grade_class
+      save_as: class_3
+      values:
+        name: SSSG Class 3
+        code: "EVAL: 'SSSGC3%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade_3.id"
+        capacity: 30
+    - step: Create subject X
+      action: create
+      model: school_subject
+      save_as: subject_x
+      values:
+        name: SSSG Subject X
+        code: "EVAL: 'SSSGSX%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+              - "REC: grade_3.id"
+    - step: Create subject Z
+      action: create
+      model: school_subject
+      save_as: subject_z
+      values:
+        name: SSSG Subject Z
+        code: "EVAL: 'SSSGSZ%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+              - "REC: grade_3.id"
+    - step: Create subject W
+      action: create
+      model: school_subject
+      save_as: subject_w
+      values:
+        name: SSSG Subject W
+        code: "EVAL: 'SSSGSW%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+              - "REC: grade_3.id"
+    - step: Create the score component
+      action: create
+      model: school_score_component
+      save_as: component
+      values:
+        name: SSSG UH
+        code: "EVAL: 'SSSGCO%d' % env['school_score_component'].search_count([])"
+        category: daily_test
+        sequence: 10
+    - step: Create the teacher home address
+      action: create
+      model: res.partner
+      save_as: teacher_partner
+      values:
+        name: SSSG Teacher Home
+    - step: Create the employee
+      action: create
+      model: hr.employee
+      save_as: employee
+      values:
+        name: SSSG Employee
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: teacher_partner.id"
+    - step: Create the teacher
+      action: create
+      model: school_teacher
+      save_as: teacher
+      values:
+        name: SSSG Teacher
+        code: "EVAL: 'SSSGTC%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee.id"
+    - step: Create the curriculum of grade 1
+      action: create
+      model: school_curriculum
+      save_as: curriculum_1
+      values:
+        title: SSSG Curriculum 1
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_1.id"
+        effective_start: "2026-07-01"
+        effective_end: "2027-06-30"
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject_x.id"
+              grade_id: "REC: grade_1.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+          - - 0
+            - 0
+            - subject_id: "REC: subject_z.id"
+              grade_id: "REC: grade_1.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_skills"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade_1.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: choice
+              selection_basis: student
+              min_select: 0
+              max_select: 1
+              group_capacity: 1
+          - - 0
+            - 0
+            - grade_id: "REC: grade_1.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_skills"
+              rule_type: choice
+              selection_basis: school
+              min_select: 0
+              max_select: 1
+              group_capacity: 30
+    - step: Confirm curriculum 1
+      action: call
+      target: curriculum_1
+      method: action_confirm
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: confirm
+    - step: Approve curriculum 1
+      action: call
+      target: curriculum_1
+      method: action_approve_approval
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: open
+    - step: Create the curriculum of grade 2
+      action: create
+      model: school_curriculum
+      save_as: curriculum_2
+      values:
+        title: SSSG Curriculum 2
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_2.id"
+        effective_start: "2026-07-01"
+        effective_end: "2027-06-30"
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject_w.id"
+              grade_id: "REC: grade_2.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade_2.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: choice
+              selection_basis: individual
+              min_select: 1
+              max_select: 1
+              group_capacity: 1
+    - step: Confirm curriculum 2
+      action: call
+      target: curriculum_2
+      method: action_confirm
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: confirm
+    - step: Approve curriculum 2
+      action: call
+      target: curriculum_2
+      method: action_approve_approval
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: open
+    - step: Create the curriculum of grade 3
+      action: create
+      model: school_curriculum
+      save_as: curriculum_3
+      values:
+        title: SSSG Curriculum 3
+        school_id: "REC: school.id"
+        academic_year_id: "REC: year.id"
+        grade_id: "REC: grade_3.id"
+        effective_start: "2026-07-01"
+        effective_end: "2027-06-30"
+        user_id: "REF: base.user_admin"
+        line_ids:
+          - - 0
+            - 0
+            - subject_id: "REC: subject_w.id"
+              grade_id: "REC: grade_3.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              intracurricular_yearly_hours: 72
+              total_class: 1
+        category_rule_ids:
+          - - 0
+            - 0
+            - grade_id: "REC: grade_3.id"
+              category_id: "REF: ssi_school_academic.school_subject_category_elective"
+              rule_type: choice
+              selection_basis: individual
+              min_select: 0
+              max_select: 1
+              group_capacity: 1
+              change_until_grade_id: "REC: grade_2.id"
+    - step: Confirm curriculum 3
+      action: call
+      target: curriculum_3
+      method: action_confirm
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: confirm
+    - step: Approve curriculum 3
+      action: call
+      target: curriculum_3
+      method: action_approve_approval
+      as_user: base.user_admin
+      asserts:
+        state:
+          type: value
+          expected: open
+scenarios:
+  - name: Subject Choice - The open fills a school choice only (K52)
+    steps:
+      - step: Create contact 1
+        action: create
+        model: res.partner
+        save_as: contact_1
+        values:
+          name: SSSG Contact 1
+      - step: Create student 1
+        action: create
+        model: school_student
+        save_as: student_1
+        values:
+          name: SSSG Student 1
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_1.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 1
+        action: create
+        model: school_enrollment
+        save_as: enrollment_1
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_1.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 1
+        action: call
+        target: enrollment_1
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 1
+        action: call
+        target: enrollment_1
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Count the choices c_z
+        action: search
+        model: school_enrollment_subject
+        save_as: c_z
+        domain:
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_1.id"
+          - - subject_id
+            - "="
+            - "REC: subject_z.id"
+        expect_count: 1
+      - step: Count the choices c_x
+        action: search
+        model: school_enrollment_subject
+        save_as: c_x
+        domain:
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_1.id"
+          - - subject_id
+            - "="
+            - "REC: subject_x.id"
+        expect_count: 0
+  - name: Subject Choice - The phase is filled and locked outside open (K6 K7)
+    steps:
+      - step: Create contact 2
+        action: create
+        model: res.partner
+        save_as: contact_2
+        values:
+          name: SSSG Contact 2
+      - step: Create student 2
+        action: create
+        model: school_student
+        save_as: student_2
+        values:
+          name: SSSG Student 2
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_2.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 2
+        action: create
+        model: school_enrollment
+        save_as: enrollment_2
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_2.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: The phase comes from the grade
+        action: assert
+        target: enrollment_2
+        asserts:
+          phase:
+            type: value
+            expected: C
+      - step: Change the phase in draft
+        action: write
+        target: enrollment_2
+        values:
+          phase: B
+          phase_note: SSSG note
+      - step: Confirm the enrollment
+        action: call
+        target: enrollment_2
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: The phase is locked in confirm
+        action: write
+        target: enrollment_2
+        values:
+          phase: D
+        expect_error:
+          type: UserError
+          message_contains: phase can only be changed
+  - name: Subject Choice - A school choice needs a note to be excluded (K56)
+    steps:
+      - step: Create contact 3
+        action: create
+        model: res.partner
+        save_as: contact_3
+        values:
+          name: SSSG Contact 3
+      - step: Create student 3
+        action: create
+        model: school_student
+        save_as: student_3
+        values:
+          name: SSSG Student 3
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_3.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 3
+        action: create
+        model: school_enrollment
+        save_as: enrollment_3
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_3.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 3
+        action: call
+        target: enrollment_3
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 3
+        action: call
+        target: enrollment_3
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Get the special needs group
+        action: ref
+        save_as: needs_group
+        xml_id: ssi_school_academic.school_special_needs_assessment_group
+      - step: Add the administrator to the group
+        action: write
+        target: needs_group
+        values:
+          users:
+            - - 4
+              - "REF: base.user_admin"
+      - step: Count the choices c_z
+        action: search
+        model: school_enrollment_subject
+        save_as: c_z
+        domain:
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_3.id"
+          - - subject_id
+            - "="
+            - "REC: subject_z.id"
+        expect_count: 1
+      - step: A school choice cannot be deleted
+        action: unlink
+        target: c_z
+        expect_error:
+          type: UserError
+          message_contains: cannot be deleted
+      - step: Exclude without a note
+        action: write
+        target: c_z
+        values:
+          excluded: true
+        as_user: base.user_admin
+        expect_error:
+          type: ValidationError
+          message_contains: needs a note
+      - step: Exclude with a note
+        action: write
+        target: c_z
+        values:
+          excluded: true
+          note: SSSG
+        as_user: base.user_admin
+  - name: Subject Choice - A choice adds and removes score lines (K54)
+    steps:
+      - step: Create contact 4
+        action: create
+        model: res.partner
+        save_as: contact_4
+        values:
+          name: SSSG Contact 4
+      - step: Create student 4
+        action: create
+        model: school_student
+        save_as: student_4
+        values:
+          name: SSSG Student 4
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_4.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 4
+        action: create
+        model: school_enrollment
+        save_as: enrollment_4
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_4.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 4
+        action: call
+        target: enrollment_4
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 4
+        action: call
+        target: enrollment_4
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Create the score sheet sheet
+        action: create
+        model: school_score_sheet
+        save_as: sheet
+        values:
+          academic_term_id: "REC: term.id"
+          subject_id: "REC: subject_x.id"
+          teacher_id: "REC: teacher.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          grade_class_id: "REC: class_1.id"
+      - step: Generate the lines
+        action: call
+        target: sheet
+        method: action_generate_lines
+        as_user: base.user_admin
+      - step: Count the lines l_before
+        action: search
+        model: school_score_sheet_line
+        save_as: l_before
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_4.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 0
+      - step: Find the rule elective_rule
+        action: search
+        model: school_curriculum_category_rule
+        save_as: elective_rule
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_elective"
+        expect_count: 1
+      - step: Choose the subject choice_x
+        action: create
+        model: school_enrollment_subject
+        save_as: choice_x
+        values:
+          enrollment_id: "REC: enrollment_4.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_x.id"
+      - step: Count the lines l_after
+        action: search
+        model: school_score_sheet_line
+        save_as: l_after
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_4.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 1
+      - step: Remove the choice
+        action: unlink
+        target: choice_x
+      - step: Count the lines l_removed
+        action: search
+        model: school_score_sheet_line
+        save_as: l_removed
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_4.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 0
+  - name: Subject Choice - An individual rule needs a choice to open (K53)
+    steps:
+      - step: Create contact 5
+        action: create
+        model: res.partner
+        save_as: contact_5
+        values:
+          name: SSSG Contact 5
+      - step: Create student 5
+        action: create
+        model: school_student
+        save_as: student_5
+        values:
+          name: SSSG Student 5
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_5.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 5
+        action: create
+        model: school_enrollment
+        save_as: enrollment_5
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_2.id"
+          grade_class_id: "REC: class_2.id"
+          student_id: "REC: student_5.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm the enrollment
+        action: call
+        target: enrollment_5
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: The open is refused without a choice
+        action: call
+        target: enrollment_5
+        method: action_approve_approval
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+          message_contains: needs 1 to 1 subjects
+  - name: Subject Choice - A later grade cannot change the choice (K55)
+    steps:
+      - step: Create contact 6
+        action: create
+        model: res.partner
+        save_as: contact_6
+        values:
+          name: SSSG Contact 6
+      - step: Create student 6
+        action: create
+        model: school_student
+        save_as: student_6
+        values:
+          name: SSSG Student 6
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_6.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 6
+        action: create
+        model: school_enrollment
+        save_as: enrollment_6
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_3.id"
+          grade_class_id: "REC: class_3.id"
+          student_id: "REC: student_6.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Find the rule elective_rule
+        action: search
+        model: school_curriculum_category_rule
+        save_as: elective_rule
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_3.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_elective"
+        expect_count: 1
+      - step: The choice is locked
+        action: create
+        model: school_enrollment_subject
+        values:
+          enrollment_id: "REC: enrollment_6.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_w.id"
+        expect_error:
+          type: UserError
+          message_contains: cannot be changed after grade
+  - name: Subject Class Group - Form groups by capacity and refuse overflow (K65)
+    steps:
+      - step: Create contact 7
+        action: create
+        model: res.partner
+        save_as: contact_7
+        values:
+          name: SSSG Contact 7
+      - step: Create student 7
+        action: create
+        model: school_student
+        save_as: student_7
+        values:
+          name: SSSG Student 7
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_7.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 7
+        action: create
+        model: school_enrollment
+        save_as: enrollment_7
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_7.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 7
+        action: call
+        target: enrollment_7
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 7
+        action: call
+        target: enrollment_7
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Create contact 8
+        action: create
+        model: res.partner
+        save_as: contact_8
+        values:
+          name: SSSG Contact 8
+      - step: Create student 8
+        action: create
+        model: school_student
+        save_as: student_8
+        values:
+          name: SSSG Student 8
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_8.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 8
+        action: create
+        model: school_enrollment
+        save_as: enrollment_8
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_8.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 8
+        action: call
+        target: enrollment_8
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 8
+        action: call
+        target: enrollment_8
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Find the rule elective_rule
+        action: search
+        model: school_curriculum_category_rule
+        save_as: elective_rule
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_elective"
+        expect_count: 1
+      - step: Choose the subject choice_7
+        action: create
+        model: school_enrollment_subject
+        save_as: choice_7
+        values:
+          enrollment_id: "REC: enrollment_7.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_x.id"
+      - step: Choose the subject choice_8
+        action: create
+        model: school_enrollment_subject
+        save_as: choice_8
+        values:
+          enrollment_id: "REC: enrollment_8.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_x.id"
+      - step: Fill in the form wizard
+        action: create
+        model: form_study_group
+        save_as: wizard
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term.id"
+          grade_id: "REC: grade_1.id"
+          subject_id: "REC: subject_x.id"
+      - step: Form the groups
+        action: call
+        target: wizard
+        method: action_form
+        as_user: base.user_admin
+      - step: Two groups of one seat
+        action: search
+        model: school_study_group
+        save_as: groups
+        domain:
+          - - school_id
+            - "="
+            - "REC: school.id"
+          - - subject_id
+            - "="
+            - "REC: subject_x.id"
+        expect_count: 2
+      - step: Create the group big
+        action: create
+        model: school_study_group
+        save_as: big
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term.id"
+          grade_id: "REC: grade_1.id"
+          subject_id: "REC: subject_x.id"
+      - step: Move the first member
+        action: write
+        target: choice_7
+        values:
+          study_group_id: "REC: big.id"
+      - step: Move the second member
+        action: write
+        target: choice_8
+        values:
+          study_group_id: "REC: big.id"
+      - step: The group cannot start
+        action: call
+        target: big
+        method: action_open
+        as_user: base.user_admin
+        expect_error:
+          type: UserError
+          message_contains: more members than its capacity
+  - name: Subject Class Group - Assignment line and score sheets (K66 K68)
+    steps:
+      - step: Create contact 9
+        action: create
+        model: res.partner
+        save_as: contact_9
+        values:
+          name: SSSG Contact 9
+      - step: Create student 9
+        action: create
+        model: school_student
+        save_as: student_9
+        values:
+          name: SSSG Student 9
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_9.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 9
+        action: create
+        model: school_enrollment
+        save_as: enrollment_9
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_9.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 9
+        action: call
+        target: enrollment_9
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 9
+        action: call
+        target: enrollment_9
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Create contact 10
+        action: create
+        model: res.partner
+        save_as: contact_10
+        values:
+          name: SSSG Contact 10
+      - step: Create student 10
+        action: create
+        model: school_student
+        save_as: student_10
+        values:
+          name: SSSG Student 10
+          code: "EVAL: 'SSSGST%d' % env['school_student'].search_count([])"
+          contact_id: "REC: contact_10.id"
+          school_id: "REC: school.id"
+      - step: Create enrollment 10
+        action: create
+        model: school_enrollment
+        save_as: enrollment_10
+        values:
+          academic_year_id: "REC: year.id"
+          academic_term_id: "REC: term.id"
+          school_id: "REC: school.id"
+          grade_id: "REC: grade_1.id"
+          grade_class_id: "REC: class_1.id"
+          student_id: "REC: student_10.id"
+          currency_id: "EVAL: env.company.currency_id.id"
+      - step: Confirm enrollment 10
+        action: call
+        target: enrollment_10
+        method: action_confirm
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: confirm
+      - step: Approve enrollment 10
+        action: call
+        target: enrollment_10
+        method: action_approve_approval
+        as_user: base.user_admin
+        asserts:
+          state:
+            type: value
+            expected: open
+      - step: Find the rule elective_rule
+        action: search
+        model: school_curriculum_category_rule
+        save_as: elective_rule
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+          - - category_id
+            - "="
+            - "REF: ssi_school_academic.school_subject_category_elective"
+        expect_count: 1
+      - step: Create the group group_x
+        action: create
+        model: school_study_group
+        save_as: group_x
+        values:
+          school_id: "REC: school.id"
+          academic_term_id: "REC: term.id"
+          grade_id: "REC: grade_1.id"
+          subject_id: "REC: subject_x.id"
+      - step: Choose the subject choice_9
+        action: create
+        model: school_enrollment_subject
+        save_as: choice_9
+        values:
+          enrollment_id: "REC: enrollment_9.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_x.id"
+      - step: Put student 9 in the group
+        action: write
+        target: choice_9
+        values:
+          study_group_id: "REC: group_x.id"
+      - step: Choose the subject choice_10
+        action: create
+        model: school_enrollment_subject
+        save_as: choice_10
+        values:
+          enrollment_id: "REC: enrollment_10.id"
+          category_rule_id: "REC: elective_rule.id"
+          subject_id: "REC: subject_x.id"
+      - step: Create the assignment
+        action: create
+        model: school_teaching_assignment
+        save_as: assignment
+        values:
+          teacher_id: "REC: teacher.id"
+          academic_term_id: "REC: term.id"
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - study_group_id: "REC: group_x.id"
+                subject_id: "REC: subject_x.id"
+                role: main
+                weekly_hours: 4
+      - step: The group line counts once
+        action: assert
+        target: assignment
+        asserts:
+          total_weekly_hours:
+            type: value
+            expected: 4
+      - step: A line needs a class or a group
+        action: create
+        model: school_teaching_assignment_line
+        values:
+          assignment_id: "REC: assignment.id"
+          subject_id: "REC: subject_x.id"
+          role: assistant
+        expect_error:
+          type: ValidationError
+          message_contains: needs a Class Group
+      - step: Create the score sheet group_sheet
+        action: create
+        model: school_score_sheet
+        save_as: group_sheet
+        values:
+          academic_term_id: "REC: term.id"
+          subject_id: "REC: subject_x.id"
+          teacher_id: "REC: teacher.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          study_group_id: "REC: group_x.id"
+      - step: Generate the group lines
+        action: call
+        target: group_sheet
+        method: action_generate_lines
+        as_user: base.user_admin
+      - step: Count the lines g9
+        action: search
+        model: school_score_sheet_line
+        save_as: g9
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: group_sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_9.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 1
+      - step: Count the lines g10
+        action: search
+        model: school_score_sheet_line
+        save_as: g10
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: group_sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_10.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 0
+      - step: Create the score sheet class_sheet
+        action: create
+        model: school_score_sheet
+        save_as: class_sheet
+        values:
+          academic_term_id: "REC: term.id"
+          subject_id: "REC: subject_x.id"
+          teacher_id: "REC: teacher.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          grade_class_id: "REC: class_1.id"
+      - step: Generate the class lines
+        action: call
+        target: class_sheet
+        method: action_generate_lines
+        as_user: base.user_admin
+      - step: Count the lines c9
+        action: search
+        model: school_score_sheet_line
+        save_as: c9
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: class_sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_9.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 0
+      - step: Count the lines c10
+        action: search
+        model: school_score_sheet_line
+        save_as: c10
+        domain:
+          - - sheet_id
+            - "="
+            - "REC: class_sheet.id"
+          - - enrollment_id
+            - "="
+            - "REC: enrollment_10.id"
+          - - component_id
+            - "="
+            - "REC: component.id"
+        expect_count: 1
+      - step: A second group sheet is rejected
+        action: create
+        model: school_score_sheet
+        values:
+          academic_term_id: "REC: term.id"
+          study_group_id: "REC: group_x.id"
+          subject_id: "REC: subject_x.id"
+          teacher_id: "REC: teacher.id"
+          date: "2026-08-11"
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: ValidationError
+          message_contains: already exists

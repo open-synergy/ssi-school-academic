@@ -852,7 +852,11 @@ Solution: Restart the document before running this action
         :return: domain for ``school_subject``
         """
         self.ensure_one()
-        return [("grade_ids", "in", self.grade_id.ids)]
+        result = [("grade_ids", "in", self.grade_id.ids)]
+        unchosen = self.enrollment_id.sudo()._get_unchosen_subjects()
+        if unchosen:
+            result.append(("id", "not in", unchosen.ids))
+        return result
 
     def _prepare_line_values(self, subject):
         """Build the values of one subject line.
@@ -864,10 +868,26 @@ Solution: Restart the document before running this action
         :return: dict of ``school_report_card_line`` values
         """
         self.ensure_one()
+        category = self._get_subject_category(subject)
         return {
             "report_card_id": self.id,
             "subject_id": subject.id,
+            "category_id": category.id,
+            "report_category_id": category._get_report_category().id,
         }
+
+    def _get_subject_category(self, subject):
+        """Return the curriculum category of a subject of the report card.
+
+        :param subject: the ``school_subject`` of the line
+        :return: category of the line of the open curriculum of the
+            school, academic year and grade, empty without one
+        :rtype: recordset of ``school_subject_category``
+        """
+        self.ensure_one()
+        curriculum = self.enrollment_id.sudo()._get_subject_choice_curriculum()
+        line = curriculum.line_ids.filtered(lambda r: r.subject_id == subject)[:1]
+        return line.category_id
 
     def get_report_card_print_data(self):
         """Return the data the report card print template needs.
@@ -938,7 +958,7 @@ Solution: Ask the administrator to add you to the report card Viewer group
                 "program": grade_class.expertise_program or "",
                 "concentration": grade_class.expertise_concentration or "",
                 "class_name": grade_class.name or "",
-                "phase": record.grade_id.phase or "",
+                "phase": enrollment.phase or record.grade_id.phase or "",
                 "academic_year": record.academic_year_id.name or "",
                 "term": record.academic_term_id.name or "",
             },
@@ -1000,9 +1020,11 @@ Solution: Ask the administrator to add you to the report card Viewer group
     def _get_print_groups(self, components, show_components):
         """Build the subject groups and rows of the printed table.
 
-        Rows are grouped by subject group, General first and then
-        Vocational, and ordered by the subject name. A group without a
-        row is left out. A component the subject has no score for is
+        Lines with a report category are grouped by it, ordered by the
+        sequence of the category. The other lines are grouped by subject
+        group, General first and then Vocational, and printed after. Rows
+        are ordered by the subject name. A group without a row is left
+        out. A component the subject has no score for is
         printed as ``-``. A row that is not scored prints ``-`` as its
         final score and as its learning objective when that is empty.
 
@@ -1014,16 +1036,9 @@ Solution: Ask the administrator to add you to the report card Viewer group
         :rtype: list
         """
         self.ensure_one()
-        labels = self._get_print_labels()
-        titles = [
-            ("general", labels["general"]),
-            ("vocational", labels["vocational"]),
-        ]
         result = []
-        for group_key, title in titles:
-            lines = self.line_ids.filtered(
-                lambda line, key=group_key: line.subject_group == key
-            ).sorted(lambda line: line.subject_id.name or "")
+        for title, group_lines in self._get_print_line_groups():
+            lines = group_lines.sorted(lambda line: line.subject_id.name or "")
             rows = []
             for index, line in enumerate(lines, start=1):
                 scores = [""] * len(components)
@@ -1053,6 +1068,32 @@ Solution: Ask the administrator to add you to the report card Viewer group
                 )
             if rows:
                 result.append({"title": title, "rows": rows})
+        return result
+
+    def _get_print_line_groups(self):
+        """Return the titles and lines of the printed subject groups.
+
+        :return: list of ``(title, lines)`` in print order
+        :rtype: list
+        """
+        self.ensure_one()
+        labels = self._get_print_labels()
+        result = []
+        categories = self.line_ids.mapped("report_category_id")
+        for category in categories.sorted(lambda r: (r.sequence, r.id)):
+            lines = self.line_ids.filtered(
+                lambda line, top=category: line.report_category_id == top
+            )
+            result.append((category.name, lines))
+        others = self.line_ids.filtered(lambda line: not line.report_category_id)
+        for group_key, title in (
+            ("general", labels["general"]),
+            ("vocational", labels["vocational"]),
+        ):
+            lines = others.filtered(
+                lambda line, key=group_key: line.subject_group == key
+            )
+            result.append((title, lines))
         return result
 
     @api.model

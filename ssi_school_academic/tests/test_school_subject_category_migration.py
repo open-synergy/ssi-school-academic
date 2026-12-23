@@ -66,6 +66,7 @@ class TestSchoolSubjectCategoryMigration(YamlTransactionCase):
         curriculum = env["school_curriculum"].create(
             {
                 "title": "SSCAT Curriculum",
+                "grade_id": grade.id,
                 "school_id": school.id,
                 "academic_year_id": year.id,
                 "effective_start": date(2026, 7, 1),

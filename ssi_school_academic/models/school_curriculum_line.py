@@ -45,8 +45,10 @@ class SchoolCurriculumLine(models.Model):
         comodel_name="school_grade",
         required=True,
         ondelete="restrict",
+        default=lambda self: self._default_grade_id(),
         help="Grade the subject is taught in. It must be one of the "
-        "applicable grades of the subject.",
+        "applicable grades of the subject, and the grade of the "
+        "curriculum when the curriculum has one.",
     )
     category_id = fields.Many2one(
         string="Category",
@@ -68,6 +70,37 @@ class SchoolCurriculumLine(models.Model):
         default=0,
         help="Co-curricular hours (JP) of the subject per year for one "
         "class. It cannot be negative.",
+    )
+    block_weekly_hours = fields.Integer(
+        string="Block Weekly Hours",
+        default=0,
+        help="Weekly hours (JP) of a subject run in a block. When it is "
+        "above 0 it is the intracurricular weekly hours. 0 means no block.",
+    )
+    min_weeks = fields.Integer(
+        string="Minimum Weeks",
+        default=0,
+        help="Lowest number of weeks a block has to run. It cannot be " "negative.",
+    )
+    execution_weeks = fields.Integer(
+        string="Execution Weeks",
+        compute="_compute_execution_weeks",
+        compute_sudo=True,
+        store=True,
+        help="Intracurricular yearly hours divided by the block weekly "
+        "hours. 0 when the line has no block.",
+    )
+    weeks_status = fields.Selection(
+        string="Weeks Status",
+        selection=[
+            ("ok", "OK"),
+            ("below_min", "Below Minimum"),
+        ],
+        compute="_compute_weeks_status",
+        compute_sudo=True,
+        store=True,
+        help="Below Minimum when the execution weeks are fewer than the "
+        "minimum weeks. Empty when the line has no block.",
     )
     intracurricular_weekly_hours = fields.Integer(
         string="Intracurricular Weekly Hours",
@@ -137,20 +170,32 @@ class SchoolCurriculumLine(models.Model):
         compute_sudo=True,
         help="Co-curricular yearly hours the standard prescribes.",
     )
+    standard_hours_limit_type = fields.Selection(
+        string="Standard Limit Type",
+        selection=[
+            ("exact", "Exact"),
+            ("max", "Maximum"),
+            ("min", "Minimum"),
+        ],
+        compute="_compute_standard_hours_limit_type",
+        compute_sudo=True,
+        help="How the standard reads its yearly hours of this subject.",
+    )
     intracurricular_hours_status = fields.Selection(
         string="Intracurricular Status",
         selection=[
             ("equal", "Equal"),
             ("lower", "Lower"),
             ("higher", "Higher"),
+            ("within", "Within Limit"),
             ("not_in_standard", "Not in Standard"),
         ],
         compute="_compute_intracurricular_hours_status",
         compute_sudo=True,
         help="Intracurricular yearly hours of the line compared with "
-        "the standard: Equal, Lower or Higher. Not in Standard when "
-        "the standard has no line for the subject and grade. Empty "
-        "when the curriculum has no standard.",
+        "the standard: Equal, Lower, Higher or Within Limit. Not in "
+        "Standard when the standard has no line for the subject and grade. "
+        "Empty when the curriculum has no standard.",
     )
     co_curricular_hours_status = fields.Selection(
         string="Co-Curricular Status",
@@ -158,15 +203,29 @@ class SchoolCurriculumLine(models.Model):
             ("equal", "Equal"),
             ("lower", "Lower"),
             ("higher", "Higher"),
+            ("within", "Within Limit"),
             ("not_in_standard", "Not in Standard"),
         ],
         compute="_compute_co_curricular_hours_status",
         compute_sudo=True,
         help="Co-curricular yearly hours of the line compared with "
-        "the standard: Equal, Lower or Higher. Not in Standard when "
-        "the standard has no line for the subject and grade. Empty "
-        "when the curriculum has no standard.",
+        "the standard: Equal, Lower, Higher or Within Limit. Not in "
+        "Standard when the standard has no line for the subject and grade. "
+        "Empty when the curriculum has no standard.",
     )
+
+    @api.model
+    def _default_grade_id(self):
+        """Return the grade of the curriculum the line is added to.
+
+        :return: id of the grade of the curriculum in the context
+            (``default_curriculum_id``), False when there is none.
+        :rtype: int
+        """
+        curriculum_id = self.env.context.get("default_curriculum_id")
+        if not curriculum_id:
+            return False
+        return self.env["school_curriculum"].browse(curriculum_id).grade_id.id
 
     @api.model
     def _yearly_to_weekly(self, yearly_hours, effective_weeks):
@@ -193,14 +252,22 @@ class SchoolCurriculumLine(models.Model):
         "curriculum_id.effective_weeks",
         "curriculum_id.effective_week_ids.grade_id",
         "curriculum_id.effective_week_ids.effective_weeks",
+        "curriculum_id.effective_week_ids.intracurricular_effective_weeks",
+        "block_weekly_hours",
     )
     def _compute_intracurricular_weekly_hours(self):
         """Compute the intracurricular weekly hours of the line."""
         for record in self:
-            record.intracurricular_weekly_hours = record._yearly_to_weekly(
-                record.intracurricular_yearly_hours,
-                record.curriculum_id._get_effective_weeks(record.grade_id),
-            )
+            if record.block_weekly_hours > 0:
+                result = record.block_weekly_hours
+            else:
+                result = record._yearly_to_weekly(
+                    record.intracurricular_yearly_hours,
+                    record.curriculum_id._get_effective_weeks(
+                        record.grade_id, kind="intracurricular"
+                    ),
+                )
+            record.intracurricular_weekly_hours = result
 
     @api.depends(
         "co_curricular_yearly_hours",
@@ -215,6 +282,38 @@ class SchoolCurriculumLine(models.Model):
             record.co_curricular_weekly_hours = record._yearly_to_weekly(
                 record.co_curricular_yearly_hours,
                 record.curriculum_id._get_effective_weeks(record.grade_id),
+            )
+
+    @api.model
+    def _get_weeks_status(self, block_weekly_hours, execution_weeks, min_weeks):
+        """Return the status of the weeks a block runs.
+
+        :param int block_weekly_hours: weekly hours of the block.
+        :param int execution_weeks: weeks the block needs.
+        :param int min_weeks: lowest number of weeks allowed.
+        :return: ``ok`` or ``below_min``, False without a block.
+        :rtype: str
+        """
+        if block_weekly_hours <= 0:
+            return False
+        if execution_weeks < min_weeks:
+            return "below_min"
+        return "ok"
+
+    @api.depends("intracurricular_yearly_hours", "block_weekly_hours")
+    def _compute_execution_weeks(self):
+        """Compute how many weeks a block needs for the yearly hours."""
+        for record in self:
+            record.execution_weeks = record._yearly_to_weekly(
+                record.intracurricular_yearly_hours, record.block_weekly_hours
+            )
+
+    @api.depends("block_weekly_hours", "execution_weeks", "min_weeks")
+    def _compute_weeks_status(self):
+        """Compare the execution weeks with the minimum weeks."""
+        for record in self:
+            record.weeks_status = record._get_weeks_status(
+                record.block_weekly_hours, record.execution_weeks, record.min_weeks
             )
 
     @api.depends("intracurricular_weekly_hours", "co_curricular_weekly_hours")
@@ -257,15 +356,28 @@ class SchoolCurriculumLine(models.Model):
             result = record.standard_line_id.co_curricular_yearly_hours
             record.standard_co_curricular_yearly_hours = result
 
+    @api.depends("standard_line_id.hours_limit_type")
+    def _compute_standard_hours_limit_type(self):
+        """Read the hours limit type of the standard."""
+        for record in self:
+            result = record.standard_line_id.hours_limit_type
+            record.standard_hours_limit_type = result
+
     @api.model
-    def _compare_hours(self, hours, standard_hours):
+    def _compare_hours(self, hours, standard_hours, limit_type="exact"):
         """Compare yearly hours with the hours of the standard.
 
         :param int hours: yearly hours of the curriculum line.
         :param int standard_hours: yearly hours of the standard.
-        :return: ``equal``, ``lower`` or ``higher``.
+        :param str limit_type: ``exact``, ``max`` or ``min``, how the
+            standard hours are read.
+        :return: ``equal``, ``lower``, ``higher`` or ``within``.
         :rtype: str
         """
+        if limit_type == "min":
+            return "within" if hours >= standard_hours else "lower"
+        if limit_type == "max" and 0 <= hours < standard_hours:
+            return "within"
         if hours == standard_hours:
             return "equal"
         if hours < standard_hours:
@@ -276,6 +388,12 @@ class SchoolCurriculumLine(models.Model):
         "intracurricular_yearly_hours",
         "curriculum_id.standard_id",
         "standard_line_id.intracurricular_yearly_hours",
+        "standard_line_id.hours_limit_type",
+        "curriculum_id.category_rule_ids.rule_type",
+        "curriculum_id.category_rule_ids.grade_id",
+        "curriculum_id.category_rule_ids.category_id",
+        "category_id",
+        "grade_id",
     )
     def _compute_intracurricular_hours_status(self):
         """Compare the intracurricular yearly hours with the standard."""
@@ -286,7 +404,10 @@ class SchoolCurriculumLine(models.Model):
                     result = record._compare_hours(
                         record.intracurricular_yearly_hours,
                         record.standard_line_id.intracurricular_yearly_hours,
+                        record.standard_line_id.hours_limit_type,
                     )
+                elif record._get_category_rule():
+                    result = "within"
                 else:
                     result = "not_in_standard"
             record.intracurricular_hours_status = result
@@ -295,6 +416,12 @@ class SchoolCurriculumLine(models.Model):
         "co_curricular_yearly_hours",
         "curriculum_id.standard_id",
         "standard_line_id.co_curricular_yearly_hours",
+        "standard_line_id.hours_limit_type",
+        "curriculum_id.category_rule_ids.rule_type",
+        "curriculum_id.category_rule_ids.grade_id",
+        "curriculum_id.category_rule_ids.category_id",
+        "category_id",
+        "grade_id",
     )
     def _compute_co_curricular_hours_status(self):
         """Compare the co-curricular yearly hours with the standard."""
@@ -305,10 +432,25 @@ class SchoolCurriculumLine(models.Model):
                     result = record._compare_hours(
                         record.co_curricular_yearly_hours,
                         record.standard_line_id.co_curricular_yearly_hours,
+                        record.standard_line_id.hours_limit_type,
                     )
+                elif record._get_category_rule():
+                    result = "within"
                 else:
                     result = "not_in_standard"
             record.co_curricular_hours_status = result
+
+    def _get_category_rule(self):
+        """Return the category rule of the line in its curriculum.
+
+        :return: the ``school_curriculum_category_rule`` of the grade and
+            category of the line, empty when there is none.
+        :rtype: recordset
+        """
+        self.ensure_one()
+        return self.curriculum_id.category_rule_ids.filtered(
+            lambda r: r.grade_id == self.grade_id and r.category_id == self.category_id
+        )[:1]
 
     @api.onchange("grade_id")
     def onchange_minutes_per_hour(self):
@@ -351,6 +493,7 @@ class SchoolCurriculumLine(models.Model):
         editable = ["curriculum_id", "subject_id", "grade_id", "category_id"]
         editable += ["intracurricular_yearly_hours", "co_curricular_yearly_hours"]
         editable += ["minutes_per_hour", "total_class"]
+        editable += ["block_weekly_hours", "min_weeks"]
         if any(field in vals for field in editable):
             for record in self.filtered(lambda r: r.curriculum_id.state != "draft"):
                 record.curriculum_id._raise_not_draft()
@@ -367,6 +510,29 @@ class SchoolCurriculumLine(models.Model):
         for record in self.filtered(lambda r: r.curriculum_id.state != "draft"):
             record.curriculum_id._raise_not_draft()
         return super().unlink()
+
+    @api.constrains("block_weekly_hours", "min_weeks")
+    def _check_block(self):
+        """Check that the block values are not negative.
+
+        :raises ValidationError: when the block weekly hours or the
+            minimum weeks is less than 0.
+        """
+        for record in self:
+            if record.block_weekly_hours < 0 or record.min_weeks < 0:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Line
+Context: Save curriculum line
+Database ID: %s
+Problem: Block weekly hours and minimum weeks cannot be negative.
+Solution: Enter a value of 0 or more
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("intracurricular_yearly_hours", "co_curricular_yearly_hours")
     def _check_yearly_hours(self):
@@ -433,6 +599,43 @@ Context: Save curriculum line
 Database ID: %s
 Problem: The subject is not applicable to the grade.
 Solution: Choose a grade the subject is applicable to
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
+
+    @api.constrains("curriculum_id", "grade_id", "category_id", "subject_id")
+    def _check_religion_category_rule(self):
+        """Check the subjects of a religion rule when lines change.
+
+        :raises ValidationError: see
+            ``school_curriculum_category_rule``.
+        """
+        for record in self:
+            record._get_category_rule()._check_religion_basis()
+
+    @api.constrains("curriculum_id", "grade_id")
+    def _check_header_grade(self):
+        """Check that the grade is the grade of the curriculum.
+
+        A curriculum without a grade, made before the grade became part
+        of the header, keeps lines of several grades.
+
+        :raises ValidationError: when the grade of the line differs from
+            the grade of the curriculum.
+        """
+        for record in self:
+            header_grade = record.curriculum_id.grade_id
+            if header_grade and record.grade_id != header_grade:
+                error_message = (
+                    _(
+                        """
+Document: School Curriculum Line
+Context: Save curriculum line
+Database ID: %s
+Problem: The grade differs from the grade of the curriculum.
+Solution: Use the grade of the curriculum
 """
                     )
                     % (record.id,)

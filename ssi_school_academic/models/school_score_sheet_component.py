@@ -258,7 +258,7 @@ Solution: Remove the duplicate component
             for objective in record.objective_ids:
                 if (
                     objective.subject_id != sheet.subject_id
-                    or objective.grade_id != sheet.grade_class_id.grade_id
+                    or objective.grade_id != sheet.grade_id
                     or objective.academic_term_id != sheet.academic_term_id
                 ):
                     error_message = (

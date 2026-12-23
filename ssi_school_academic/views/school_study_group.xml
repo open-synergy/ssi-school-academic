@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_study_group_view_search" model="ir.ui.view">
+    <field name="name">school_study_group - search</field>
+    <field name="model">school_study_group</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="school_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="subject_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_study_group_view_tree" model="ir.ui.view">
+    <field name="name">school_study_group - tree</field>
+    <field name="model">school_study_group</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="school_id" />
+                <field name="academic_term_id" />
+                <field name="grade_id" />
+                <field name="subject_id" />
+                <field name="member_count" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_study_group_view_form" model="ir.ui.view">
+    <field name="name">school_study_group - form</field>
+    <field name="model">school_study_group</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='header_left']" position="inside">
+                <field name="school_id" options="{'no_create': True}" />
+                <field name="academic_term_id" options="{'no_create': True}" />
+                <field name="grade_id" options="{'no_create': True}" />
+                <field name="subject_id" options="{'no_create': True}" />
+                <field name="allowed_subject_ids" invisible="1" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="date" />
+                <field name="academic_year_id" />
+                <field name="curriculum_line_id" />
+                <field name="category_rule_id" />
+                <field name="selection_basis" />
+                <field name="weekly_hours" />
+                <field name="capacity" />
+                <field name="seat_available" />
+                <field name="main_teacher_id" />
+                <field name="previous_group_id" />
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_add_members"
+                        type="object"
+                        string="Add Members"
+                        groups="ssi_school_academic.school_study_group_user_group"
+                        attrs="{'invisible': [('state', 'not in', ['draft', 'open'])]}"
+                    />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="member" string="Members">
+                    <field name="member_count" />
+                    <field name="member_ids" nolabel="1">
+                        <tree>
+                            <field name="student_id" />
+                            <field name="enrollment_id" />
+                            <field name="source" />
+                            <field name="excluded" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="student_id" />
+                                <field name="enrollment_id" />
+                                <field name="source" />
+                                <field name="excluded" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="teaching" string="Teaching">
+                    <field name="homeroom_ids" widget="many2many_tags" />
+                    <field name="teaching_assignment_line_ids" nolabel="1">
+                        <tree>
+                            <field name="teacher_id" />
+                            <field name="role" />
+                            <field name="weekly_hours" />
+                            <field name="ended" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="teacher_id" />
+                                <field name="role" />
+                                <field name="weekly_hours" />
+                                <field name="ended" />
+                            </group>
+                        </form>
+                    </field>
+                    <field name="score_sheet_ids" nolabel="1">
+                        <tree>
+                            <field name="name" />
+                            <field name="teacher_id" />
+                            <field name="state" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="name" />
+                                <field name="teacher_id" />
+                                <field name="state" />
+                            </group>
+                        </form>
+                    </field>
+                    <field name="note" />
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_study_group_action" model="ir.actions.act_window">
+    <field name="name">Subject Class Groups</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_study_group</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_study_group_menu"
+        name="Subject Class Groups"
+        parent="ssi_school.menu_subject_configuration"
+        action="school_study_group_action"
+        groups="school_study_group_viewer_group"
+        sequence="30"
+    />
+</odoo>

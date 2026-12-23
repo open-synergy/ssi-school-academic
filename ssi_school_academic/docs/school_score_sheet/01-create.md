@@ -8,8 +8,8 @@
 
 ## Pre-Condition
 
-- **Data:** An **Academic Term**, a **Grade Class**, a **Subject** applicable to the
-  Grade of that class, and a **Teacher** already exist.
+- **Data:** An **Academic Term**, a **Grade Class** or a **Subject Class Group**, a
+  **Subject** applicable to its Grade, and a **Teacher** already exist.
 - **Config:** No other score sheet that is not cancelled exists for the same Subject,
   Grade Class, and Academic Term.
 - **Data:** _(Optional)_ The **Teacher** has a **Teaching Assignment** with a **Main**
@@ -24,10 +24,11 @@
    - **Teaching Assignment Line**: Select the main line of the teaching assignment this
      sheet is made for. It fills the term, class, subject and teacher. Leave it empty
      for a score sheet that is not made from an assignment.
-   - **Grade Class** _(required)_: Select the class the scores are given to. **Grade**
-     is filled from the class. A teacher who has main lines is offered the classes of
-     those lines only, and the line and the subject are filled when the class has one
-     main line.
+   - **Grade Class** or **Subject Class Group** _(required, exactly one)_: For a group
+     choose the **Subject Class Group**; its subject is filled in. Otherwise select the
+     class the scores are given to. **Grade** is filled from the class. A teacher who
+     has main lines is offered the classes of those lines only, and the line and the
+     subject are filled when the class has one main line.
    - **Academic Term** _(required)_: Select the term of the scores. It defaults to the
      first term that is on progress.
    - **Teacher** _(required)_: Select the teacher who gives the scores. It defaults to
@@ -44,4 +45,4 @@
 - **Academic Year** is filled from the Academic Term.
 - The score sheet is linked to the chosen Teaching Assignment Line, if any.
 - Saving is rejected with an error when another score sheet that is not cancelled exists
-  for the same Subject, Grade Class, and Academic Term.
+  for the same Subject, Grade Class or Subject Class Group, and Academic Term.

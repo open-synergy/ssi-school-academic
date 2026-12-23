@@ -23,3 +23,7 @@ class TestSchoolCurriculumStandard(
     def test_school_curriculum_standard(self):
         """Run the school curriculum standard scenarios."""
         self.run_yaml_scenario("test_school_curriculum_standard.yaml")
+
+    def test_school_curriculum_rules(self):
+        """Run the limit type, block, weekly minutes and rule scenarios."""
+        self.run_yaml_scenario("test_school_curriculum_rules.yaml")

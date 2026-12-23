@@ -49,12 +49,20 @@ class SchoolTeachingAssignmentLine(models.Model):
     homeroom_id = fields.Many2one(
         string="Class Group",
         comodel_name="school_homeroom",
-        required=True,
         ondelete="restrict",
         domain="[('state', '!=', 'cancel')]",
         help="Homeroom the teacher teaches. Only homerooms that are "
         "not cancelled can be chosen; the form narrows them further to "
         "the academic term of the assignment.",
+    )
+    study_group_id = fields.Many2one(
+        string="Subject Class Group",
+        comodel_name="school_study_group",
+        ondelete="restrict",
+        domain="[('state', '!=', 'cancel'), ('academic_term_id', '=', "
+        "academic_term_id)]",
+        help="Subject class group the teacher teaches. A line has either a "
+        "Class Group or a Subject Class Group.",
     )
     grade_class_id = fields.Many2one(
         string="Grade Class",
@@ -68,10 +76,9 @@ class SchoolTeachingAssignmentLine(models.Model):
     grade_id = fields.Many2one(
         string="Grade",
         comodel_name="school_grade",
-        related="homeroom_id.grade_id",
+        compute="_compute_grade_id",
         store=True,
         compute_sudo=True,
-        readonly=True,
         help="Grade of the selected Homeroom. It decides which "
         "subjects can be chosen.",
     )
@@ -118,6 +125,83 @@ class SchoolTeachingAssignmentLine(models.Model):
         help="Score sheets that were created from this line.",
     )
 
+    @api.depends("homeroom_id.grade_id", "study_group_id.grade_id")
+    def _compute_grade_id(self):
+        """Take the grade of the homeroom or of the study group."""
+        for record in self:
+            record.grade_id = (
+                record.homeroom_id.grade_id or record.study_group_id.grade_id
+            )
+
+    @api.onchange("study_group_id")
+    def onchange_subject_id(self):
+        """Take the subject of the study group."""
+        if self.study_group_id:
+            self.subject_id = self.study_group_id.subject_id
+
+    @api.onchange("study_group_id")
+    def onchange_homeroom_id(self):
+        """Clear the homeroom when a study group is chosen."""
+        if self.study_group_id:
+            self.homeroom_id = False
+
+    @api.onchange("homeroom_id", "subject_id")
+    def onchange_partial_group_warning(self):
+        """Warn when part of the homeroom is in a study group of the subject.
+
+        :return: a warning dict, or None
+        """
+        grouped, participants = self._get_homeroom_participants()
+        if grouped and len(grouped) < len(participants):
+            return {
+                "warning": {
+                    "title": _("Some students are in a study group"),
+                    "message": _(
+                        "Part of this homeroom takes the subject in a subject "
+                        "class group."
+                    ),
+                }
+            }
+        return None
+
+    def _get_homeroom_participants(self):
+        """Return who of the homeroom takes the subject, and who is grouped.
+
+        :return: the grouped choices and all choices of the subject of the
+            open enrollments of the homeroom
+        :rtype: tuple
+        """
+        self.ensure_one()
+        model = self.env["school_enrollment_subject"].sudo()
+        if not (self.homeroom_id and self.subject_id):
+            return model, model
+        choices = model.search(
+            [
+                ("enrollment_id.homeroom_id", "=", self.homeroom_id.id),
+                ("enrollment_id.state", "=", "open"),
+                ("subject_id", "=", self.subject_id.id),
+                ("excluded", "=", False),
+            ]
+        )
+        grouped = choices.filtered(
+            lambda r: r.study_group_id and r.study_group_id.state != "cancel"
+        )
+        return grouped, choices
+
+    def _get_sheet_key_domain(self):
+        """Return the domain of the sheets of the class or group of the line.
+
+        :return: domain on the class group or subject class group
+        :rtype: list
+        """
+        self.ensure_one()
+        if self.study_group_id:
+            return [("study_group_id", "=", self.study_group_id.id)]
+        return [
+            ("grade_class_id", "=", self.grade_class_id.id),
+            ("study_group_id", "=", False),
+        ]
+
     def name_get(self):
         """Return the display name of the lines as the superuser.
 
@@ -132,7 +216,7 @@ class SchoolTeachingAssignmentLine(models.Model):
         for record in self.sudo():
             name = "%s / %s / %s" % (
                 record.teacher_id.name or "",
-                record.grade_class_id.name or "",
+                record.grade_class_id.name or record.study_group_id.name or "",
                 record.subject_id.name or "",
             )
             result.append((record.id, name))
@@ -170,9 +254,9 @@ class SchoolTeachingAssignmentLine(models.Model):
                 [
                     ("state", "in", ["draft", "reject"]),
                     ("academic_term_id", "=", record.academic_term_id.id),
-                    ("grade_class_id", "=", record.grade_class_id.id),
                     ("subject_id", "=", record.subject_id.id),
                 ]
+                + record._get_sheet_key_domain()
             )
             sheets = sheets.filtered(lambda s, r=record: r._can_take_sheet(s))
             sheets = sheets.filtered(
@@ -290,9 +374,8 @@ Solution: Restart the document before changing the lines
         domain = [
             ("state", "!=", "cancel"),
             ("academic_term_id", "=", self.academic_term_id.id),
-            ("grade_class_id", "=", self.grade_class_id.id),
             ("subject_id", "=", self.subject_id.id),
-        ]
+        ] + self._get_sheet_key_domain()
         return bool(self.env["school_score_sheet"].sudo().search_count(domain))
 
     def _check_no_active_score_sheet(self, record_label):
@@ -343,7 +426,65 @@ Solution: Cancel or delete the score sheet first
         sheets.write({"teaching_assignment_line_id": False})
         return super().unlink()
 
-    @api.constrains("role", "homeroom_id", "subject_id", "academic_term_id", "ended")
+    @api.constrains("homeroom_id", "study_group_id", "subject_id")
+    def _check_class_or_group(self):
+        """Check that a line has a homeroom or a study group, not both.
+
+        :raises ValidationError: when both or neither are set, the subject
+            differs from the subject of the group, or the whole homeroom
+            takes the subject in study groups.
+        """
+        for record in self:
+            if bool(record.homeroom_id) == bool(record.study_group_id):
+                record._raise_line_error(
+                    _("A line needs a Class Group or a Subject Class Group."),
+                    _("Choose exactly one of the two"),
+                )
+            group = record.study_group_id
+            if group and record.subject_id != group.subject_id:
+                record._raise_line_error(
+                    _("The subject differs from the subject of the group."),
+                    _("Use the subject of the group"),
+                )
+            grouped, participants = record._get_homeroom_participants()
+            if participants and grouped == participants:
+                record._raise_line_error(
+                    _(
+                        "Every student of the homeroom takes this subject in a "
+                        "subject class group."
+                    ),
+                    _("Add the line for the group instead"),
+                )
+
+    def _raise_line_error(self, problem, solution):
+        """Raise the error of an invalid line.
+
+        :param str problem: translated sentence saying what is wrong.
+        :param str solution: translated sentence saying how to fix it.
+        :raises ValidationError: always.
+        """
+        self.ensure_one()
+        error_message = (
+            _(
+                """
+Context: Save teaching assignment line
+Database ID: %s
+Problem: %s
+Solution: %s
+"""
+            )
+            % (self.id, problem, solution)
+        )
+        raise ValidationError(error_message)
+
+    @api.constrains(
+        "role",
+        "homeroom_id",
+        "study_group_id",
+        "subject_id",
+        "academic_term_id",
+        "ended",
+    )
     def _check_unique_main_teacher(self):
         """Check that a subject of a homeroom has one main teacher.
 
@@ -364,6 +505,7 @@ Solution: Cancel or delete the score sheet first
                 ("id", "!=", record.id),
                 ("role", "=", "main"),
                 ("homeroom_id", "=", record.homeroom_id.id),
+                ("study_group_id", "=", record.study_group_id.id),
                 ("subject_id", "=", record.subject_id.id),
                 ("academic_term_id", "=", record.academic_term_id.id),
                 ("assignment_id.state", "!=", "terminate"),
@@ -383,7 +525,9 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("teacher_id", "homeroom_id", "subject_id", "ended")
+    @api.constrains(
+        "teacher_id", "homeroom_id", "study_group_id", "subject_id", "ended"
+    )
     def _check_unique_teacher_subject(self):
         """Check that a teacher teaches a subject of a homeroom once.
 
@@ -400,6 +544,7 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 ("id", "!=", record.id),
                 ("teacher_id", "=", record.teacher_id.id),
                 ("homeroom_id", "=", record.homeroom_id.id),
+                ("study_group_id", "=", record.study_group_id.id),
                 ("subject_id", "=", record.subject_id.id),
                 ("assignment_id.state", "!=", "terminate"),
                 ("ended", "=", False),
@@ -425,7 +570,7 @@ Solution: Edit the existing line instead of adding a new one
         :raises ValidationError: when the grades of the subject do not
             include the grade of the homeroom.
         """
-        for record in self:
+        for record in self.filtered("homeroom_id"):
             if record.grade_id not in record.subject_id.grade_ids:
                 error_message = (
                     _(

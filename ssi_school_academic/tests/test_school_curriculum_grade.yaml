@@ -1,0 +1,198 @@
+# T-01: `setup:` replays per scenario, so every unique code is counted.
+options:
+  auto_refresh: true
+setup:
+  steps:
+    - step: Create the grade type
+      action: create
+      model: school_grade_type
+      save_as: grade_type
+      values:
+        name: SSCG Grade Type
+        code: "EVAL: 'SSCGGT%d' % env['school_grade_type'].search_count([])"
+    - step: Create the school
+      action: create
+      model: school
+      save_as: school
+      values:
+        name: SSCG School
+        code: "EVAL: 'SSCGSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: Create the academic year
+      action: create
+      model: school_academic_year
+      save_as: year
+      values:
+        name: SSCG Year
+        code: "EVAL: 'SSCGAY%d' % env['school_academic_year'].search_count([])"
+        date_start: "2026-07-01"
+        date_end: "2027-06-30"
+    - step: Create grade 1
+      action: create
+      model: school_grade
+      save_as: grade_1
+      values:
+        name: SSCG Grade 1
+        code: "EVAL: 'SSCGG1%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: Create grade 2
+      action: create
+      model: school_grade
+      save_as: grade_2
+      values:
+        name: SSCG Grade 2
+        code: "EVAL: 'SSCGG2%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: Create the subject
+      action: create
+      model: school_subject
+      save_as: subject
+      values:
+        name: SSCG Subject
+        code: "EVAL: 'SSCGSU%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade_1.id"
+              - "REC: grade_2.id"
+    - step: Create the standard
+      action: create
+      model: school_curriculum_standard
+      save_as: std
+      values:
+        name: SSCG Standard
+        code: "EVAL: 'SSCGST%d' % env['school_curriculum_standard'].search_count([])"
+        effective_weeks: 36
+    - step: Create the standard line of grade 1
+      action: create
+      model: school_curriculum_standard_line
+      save_as: std_line_1
+      values:
+        standard_id: "REC: std.id"
+        subject_id: "REC: subject.id"
+        grade_id: "REC: grade_1.id"
+        intracurricular_yearly_hours: 72
+    - step: Create the standard line of grade 2
+      action: create
+      model: school_curriculum_standard_line
+      save_as: std_line_2
+      values:
+        standard_id: "REC: std.id"
+        subject_id: "REC: subject.id"
+        grade_id: "REC: grade_2.id"
+        intracurricular_yearly_hours: 72
+scenarios:
+  - name: Curriculum Grade - A draft curriculum needs a grade (K11)
+    steps:
+      - step: A draft without a grade is rejected
+        action: create
+        model: school_curriculum
+        values:
+          title: SSCG No Grade
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: ValidationError
+          message_contains: needs a grade
+  - name: Curriculum Grade - One curriculum per grade (K12 K13 K14)
+    steps:
+      - step: Create the curriculum of grade 1
+        action: create
+        model: school_curriculum
+        save_as: curriculum_1
+        values:
+          title: SSCG G1
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+          grade_id: "REC: grade_1.id"
+      - step: Create the curriculum of grade 2
+        action: create
+        model: school_curriculum
+        save_as: curriculum_2
+        values:
+          title: SSCG G2
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+          grade_id: "REC: grade_2.id"
+      - step: A second curriculum of grade 1 is rejected
+        action: create
+        model: school_curriculum
+        values:
+          title: SSCG G1 bis
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          standard_id: "REC: std.id"
+          effective_start: "2026-07-01"
+          effective_end: "2027-06-30"
+          user_id: "REF: base.user_admin"
+          grade_id: "REC: grade_1.id"
+        expect_error:
+          type: ValidationError
+          message_contains: for this academic year and grade
+      - step: Fill grade 1 from the standard
+        action: call
+        target: curriculum_1
+        method: action_fill_from_standard
+      - step: Only the line of grade 1 is copied
+        action: search
+        model: school_curriculum_line
+        save_as: lines
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+        expect_count: 1
+      - step: The line is of grade 1
+        action: search
+        model: school_curriculum_line
+        save_as: grade_1_lines
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+          - - grade_id
+            - "="
+            - "REC: grade_1.id"
+        expect_count: 1
+      - step: The summary holds grade 1 only
+        action: search
+        model: school_curriculum_grade_summary
+        save_as: rows
+        domain:
+          - - curriculum_id
+            - "="
+            - "REC: curriculum_1.id"
+        expect_count: 1
+      - step: A line of another grade is rejected
+        action: create
+        model: school_curriculum_line
+        values:
+          curriculum_id: "REC: curriculum_1.id"
+          subject_id: "REC: subject.id"
+          grade_id: "REC: grade_2.id"
+          intracurricular_yearly_hours: 72
+        expect_error:
+          type: ValidationError
+          message_contains: differs from the grade
+      - step: Effective weeks of another grade are rejected
+        action: create
+        model: school_curriculum_effective_week
+        values:
+          curriculum_id: "REC: curriculum_1.id"
+          grade_id: "REC: grade_2.id"
+          effective_weeks: 30
+        expect_error:
+          type: ValidationError
+          message_contains: differs from the grade

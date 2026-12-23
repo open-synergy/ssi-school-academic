@@ -57,6 +57,16 @@
                             <field name="category_id" options="{'no_create': True}" />
                             <field name="intracurricular_yearly_hours" />
                             <field name="co_curricular_yearly_hours" />
+                            <field name="hours_limit_type" />
+                            <field name="block_weekly_hours" optional="show" />
+                            <field name="min_weeks" optional="show" />
+                            <field name="execution_weeks" optional="show" />
+                            <field
+                                    name="weeks_status"
+                                    optional="show"
+                                    decoration-success="weeks_status == 'ok'"
+                                    decoration-warning="weeks_status == 'below_min'"
+                                />
                             <field
                                     name="intracurricular_weekly_hours"
                                     optional="show"
@@ -73,8 +83,60 @@
                                     />
                                 <field name="intracurricular_yearly_hours" />
                                 <field name="co_curricular_yearly_hours" />
+                                <field name="hours_limit_type" />
+                                <field name="block_weekly_hours" />
+                                <field name="min_weeks" />
+                                <field name="execution_weeks" />
+                                <field name="weeks_status" />
                                 <field name="intracurricular_weekly_hours" />
                                 <field name="co_curricular_weekly_hours" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page name="category_rule" string="Category Rules">
+                    <field name="category_rule_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="grade_id" options="{'no_create': True}" />
+                            <field name="category_id" options="{'no_create': True}" />
+                            <field name="rule_type" />
+                            <field name="selection_basis" />
+                            <field name="min_offered" />
+                            <field name="min_select" />
+                            <field name="max_select" />
+                            <field name="intracurricular_yearly_hours_min" />
+                            <field name="intracurricular_yearly_hours_max" />
+                            <field name="co_curricular_yearly_hours_min" />
+                            <field name="co_curricular_yearly_hours_max" />
+                            <field name="counts_in_total" />
+                            <field
+                                    name="change_until_grade_id"
+                                    options="{'no_create': True}"
+                                />
+                            <field name="group_capacity" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="grade_id" options="{'no_create': True}" />
+                                <field
+                                        name="category_id"
+                                        options="{'no_create': True}"
+                                    />
+                                <field name="rule_type" />
+                                <field name="selection_basis" />
+                                <field name="min_offered" />
+                                <field name="min_select" />
+                                <field name="max_select" />
+                                <field name="intracurricular_yearly_hours_min" />
+                                <field name="intracurricular_yearly_hours_max" />
+                                <field name="co_curricular_yearly_hours_min" />
+                                <field name="co_curricular_yearly_hours_max" />
+                                <field name="counts_in_total" />
+                                <field
+                                        name="change_until_grade_id"
+                                        options="{'no_create': True}"
+                                    />
+                                <field name="group_capacity" />
                             </group>
                         </form>
                     </field>
@@ -84,11 +146,17 @@
                         <tree editable="bottom">
                             <field name="grade_id" options="{'no_create': True}" />
                             <field name="effective_weeks" />
+                            <field name="intracurricular_effective_weeks" />
+                            <field name="weekly_minutes_limit" />
+                            <field name="weekly_minutes_limit_type" />
                         </tree>
                         <form>
                             <group name="effective_week_group_1">
                                 <field name="grade_id" />
                                 <field name="effective_weeks" />
+                                <field name="intracurricular_effective_weeks" />
+                                <field name="weekly_minutes_limit" />
+                                <field name="weekly_minutes_limit_type" />
                             </group>
                         </form>
                     </field>

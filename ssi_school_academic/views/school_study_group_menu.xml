@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<menuitem
+        id="form_study_group_menu"
+        name="Form Subject Class Groups"
+        parent="ssi_school.menu_subject_configuration"
+        action="form_study_group_action"
+        groups="ssi_school_academic.school_study_group_user_group"
+        sequence="31"
+    />
+
+<menuitem
+        id="copy_study_group_from_previous_term_menu"
+        name="Copy Subject Class Groups"
+        parent="ssi_school.menu_subject_configuration"
+        action="copy_study_group_from_previous_term_action"
+        groups="ssi_school_academic.school_study_group_user_group"
+        sequence="32"
+    />
+</odoo>
