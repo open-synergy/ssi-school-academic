@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-21 13:25+0000\n"
+"PO-Revision-Date: 2026-12-23 11:30+0000\n"
 "Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
 "academic-14/ssi_school_academic/id/>\n"
@@ -394,14 +394,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Save score sheet\n"
-#| "Database ID: %s\n"
-#| "Problem: A score sheet already exists for this subject, class, and term.\n"
-#| "Solution: Open the existing score sheet, or cancel it before creating a "
-#| "new one\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save score sheet\n"
@@ -413,10 +406,9 @@ msgstr ""
 "\n"
 "Konteks: Simpan lembar nilai\n"
 "ID Basis Data: %s\n"
-"Masalah: Lembar nilai sudah ada untuk mata pelajaran, kelas, dan periode "
-"ini.\n"
-"Solusi: Buka lembar nilai yang sudah ada, atau batalkan sebelum membuat yang "
-"baru\n"
+"Masalah: Lembar nilai memerlukan Kelas Tingkat, atau Kelompok Belajar Mata "
+"Pelajaran beserta mata pelajarannya.\n"
+"Solusi: Pilih tepat satu dari keduanya\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
@@ -504,13 +496,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Confirm/Done teaching assignment amendment\n"
-#| "Database ID: %s\n"
-#| "Problem: %s\n"
-#| "Solution: %s\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save teaching assignment line\n"
@@ -519,7 +505,7 @@ msgid ""
 "Solution: %s\n"
 msgstr ""
 "\n"
-"Konteks: Konfirmasi/Selesaikan perubahan pembelajaran guru\n"
+"Konteks: Simpan baris pembelajaran guru\n"
 "ID Basis Data: %s\n"
 "Masalah: %s\n"
 "Solusi: %s\n"
@@ -1058,13 +1044,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_category_rule.py:0
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Complete class mutation\n"
-#| "Database ID: %s\n"
-#| "Problem: %s\n"
-#| "Solution: %s\n"
+#, python-format
 msgid ""
 "\n"
 "Document: %s\n"
@@ -1074,7 +1054,8 @@ msgid ""
 "Solution: %s\n"
 msgstr ""
 "\n"
-"Konteks: Selesaikan mutasi kelas\n"
+"Dokumen: %s\n"
+"Konteks: %s\n"
 "ID Basis Data: %s\n"
 "Masalah: %s\n"
 "Solusi: %s\n"
@@ -1332,14 +1313,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Open curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: The school already has a curriculum that is on progress.\n"
-#| "Solution: Finish or cancel the open curriculum first\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum\n"
@@ -1352,20 +1326,14 @@ msgstr ""
 "Dokumen: Kurikulum Sekolah\n"
 "Konteks: Mulai kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: Sekolah sudah memiliki kurikulum yang sedang dalam proses.\n"
-"Solusi: Selesaikan atau batalkan kurikulum yang sedang berjalan terlebih "
+"Masalah: Sekolah sudah memiliki kurikulum yang sedang dalam proses untuk "
+"tahun pelajaran dan tingkat ini.\n"
+"Solusi: Selesaikan atau batalkan kurikulum yang sedang dalam proses terlebih "
 "dahulu\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Open curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: The school already has a curriculum that is on progress.\n"
-#| "Solution: Finish or cancel the open curriculum first\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum\n"
@@ -1376,11 +1344,10 @@ msgid ""
 msgstr ""
 "\n"
 "Dokumen: Kurikulum Sekolah\n"
-"Konteks: Mulai kurikulum\n"
+"Konteks: Simpan kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: Sekolah sudah memiliki kurikulum yang sedang dalam proses.\n"
-"Solusi: Selesaikan atau batalkan kurikulum yang sedang berjalan terlebih "
-"dahulu\n"
+"Masalah: Kurikulum draf memerlukan tingkat.\n"
+"Solusi: Pilih tingkat kurikulum\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
@@ -1420,14 +1387,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Save curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: The school already has a curriculum for this academic year.\n"
-#| "Solution: Cancel the other curriculum or choose another academic year\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum\n"
@@ -1442,8 +1402,10 @@ msgstr ""
 "Dokumen: Kurikulum Sekolah\n"
 "Konteks: Simpan kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: Sekolah sudah memiliki kurikulum untuk tahun pelajaran ini.\n"
-"Solusi: Batalkan kurikulum yang lain atau pilih tahun pelajaran lain\n"
+"Masalah: Sekolah sudah memiliki kurikulum untuk tahun pelajaran dan tingkat "
+"ini.\n"
+"Solusi: Batalkan kurikulum yang lain atau pilih tahun pelajaran atau tingkat "
+"lain\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
@@ -1465,14 +1427,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Effective Week\n"
-#| "Context: Save effective weeks of a grade\n"
-#| "Database ID: %s\n"
-#| "Problem: Effective weeks must be at least 1.\n"
-#| "Solution: Enter a value of 1 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Effective Week\n"
@@ -1486,19 +1441,12 @@ msgstr ""
 "Dokumen: Minggu Efektif Kurikulum Sekolah\n"
 "Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Minggu efektif minimal 1.\n"
-"Solusi: Masukkan nilai 1 atau lebih\n"
+"Masalah: Minggu efektif intrakurikuler harus antara 0 dan minggu efektif.\n"
+"Solusi: Masukkan nilai dalam rentang tersebut\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Effective Week\n"
-#| "Context: Save effective weeks of a grade\n"
-#| "Database ID: %s\n"
-#| "Problem: The grade is already listed in the curriculum.\n"
-#| "Solution: Remove the duplicate row\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Effective Week\n"
@@ -1511,8 +1459,8 @@ msgstr ""
 "Dokumen: Minggu Efektif Kurikulum Sekolah\n"
 "Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Tingkat sudah tercantum di kurikulum.\n"
-"Solusi: Hapus baris yang ganda\n"
+"Masalah: Tingkat berbeda dengan tingkat kurikulum.\n"
+"Solusi: Gunakan tingkat kurikulum\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_effective_week.py:0
@@ -1534,14 +1482,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Line\n"
-#| "Context: Save curriculum line\n"
-#| "Database ID: %s\n"
-#| "Problem: Yearly hours cannot be negative.\n"
-#| "Solution: Enter a value of 0 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Line\n"
@@ -1554,19 +1495,12 @@ msgstr ""
 "Dokumen: Baris Kurikulum Sekolah\n"
 "Konteks: Simpan baris kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: JP per tahun tidak boleh negatif.\n"
+"Masalah: JP per minggu blok dan minggu minimum tidak boleh negatif.\n"
 "Solusi: Masukkan nilai 0 atau lebih\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Line\n"
-#| "Context: Save curriculum line\n"
-#| "Database ID: %s\n"
-#| "Problem: The subject is not applicable to the grade.\n"
-#| "Solution: Choose a grade the subject is applicable to\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Line\n"
@@ -1579,8 +1513,8 @@ msgstr ""
 "Dokumen: Baris Kurikulum Sekolah\n"
 "Konteks: Simpan baris kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: Mata pelajaran tidak berlaku untuk tingkat ini.\n"
-"Solusi: Pilih tingkat yang berlaku untuk mata pelajaran\n"
+"Masalah: Tingkat berbeda dengan tingkat kurikulum.\n"
+"Solusi: Gunakan tingkat kurikulum\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
@@ -1692,14 +1626,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Standard Effective Week\n"
-#| "Context: Save effective weeks of a grade\n"
-#| "Database ID: %s\n"
-#| "Problem: Effective weeks must be at least 1.\n"
-#| "Solution: Enter a value of 1 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Standard Effective Week\n"
@@ -1713,8 +1640,8 @@ msgstr ""
 "Dokumen: Minggu Efektif Standar Kurikulum Sekolah\n"
 "Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Minggu efektif minimal 1.\n"
-"Solusi: Masukkan nilai 1 atau lebih\n"
+"Masalah: Minggu efektif intrakurikuler harus antara 0 dan minggu efektif.\n"
+"Solusi: Masukkan nilai dalam rentang tersebut\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
@@ -1736,14 +1663,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_effective_week.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Standard Effective Week\n"
-#| "Context: Save effective weeks of a grade\n"
-#| "Database ID: %s\n"
-#| "Problem: Effective weeks must be at least 1.\n"
-#| "Solution: Enter a value of 1 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Standard Effective Week\n"
@@ -1756,19 +1676,12 @@ msgstr ""
 "Dokumen: Minggu Efektif Standar Kurikulum Sekolah\n"
 "Konteks: Simpan minggu efektif suatu tingkat\n"
 "ID Basis Data: %s\n"
-"Masalah: Minggu efektif minimal 1.\n"
-"Solusi: Masukkan nilai 1 atau lebih\n"
+"Masalah: Batas menit per minggu tidak boleh negatif.\n"
+"Solusi: Masukkan nilai 0 atau lebih\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_line.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Standard Line\n"
-#| "Context: Save curriculum standard line\n"
-#| "Database ID: %s\n"
-#| "Problem: Yearly hours cannot be negative.\n"
-#| "Solution: Enter a value of 0 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Curriculum Standard Line\n"
@@ -1781,7 +1694,7 @@ msgstr ""
 "Dokumen: Baris Standar Kurikulum Sekolah\n"
 "Konteks: Simpan baris standar kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: JP per tahun tidak boleh negatif.\n"
+"Masalah: JP per minggu blok dan minggu minimum tidak boleh negatif.\n"
 "Solusi: Masukkan nilai 0 atau lebih\n"
 
 #. module: ssi_school_academic
@@ -1840,14 +1753,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Co-Curricular Assessment\n"
-#| "Context: Change assessment\n"
-#| "Database ID: %s\n"
-#| "Problem: The assessment can only be changed in draft state.\n"
-#| "Solution: Restart the document before changing it\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Enrollment\n"
@@ -1857,22 +1763,15 @@ msgid ""
 "Solution: Restart the enrollment before changing the phase\n"
 msgstr ""
 "\n"
-"Dokumen: Penilaian Kokurikuler Sekolah\n"
-"Konteks: Ubah penilaian\n"
+"Dokumen: Pendaftaran Sekolah\n"
+"Konteks: Ubah fase\n"
 "ID Basis Data: %s\n"
-"Masalah: Penilaian hanya dapat diubah pada status draf.\n"
-"Solusi: Mulai ulang dokumen sebelum mengubahnya\n"
+"Masalah: Fase hanya dapat diubah pada status draf atau dalam proses.\n"
+"Solusi: Mulai ulang pendaftaran sebelum mengubah fase\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Assessment Journal\n"
-#| "Context: Save journal\n"
-#| "Database ID: %s\n"
-#| "Problem: The end date is before the start date.\n"
-#| "Solution: Change the start date or the end date\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Enrollment\n"
@@ -1882,22 +1781,15 @@ msgid ""
 "Solution: Correct the subject choices while the enrollment is draft\n"
 msgstr ""
 "\n"
-"Dokumen: Jurnal Asesmen Sekolah\n"
-"Konteks: Simpan jurnal\n"
+"Dokumen: Pendaftaran Sekolah\n"
+"Konteks: Mulai pendaftaran\n"
 "ID Basis Data: %s\n"
-"Masalah: Tanggal akhir lebih awal dari tanggal mulai.\n"
-"Solusi: Ubah tanggal mulai atau tanggal akhir\n"
+"Masalah: %s memerlukan %s sampai %s mata pelajaran, %s dipilih.\n"
+"Solusi: Perbaiki pilihan mata pelajaran selama pendaftaran berstatus draf\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Change curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: The curriculum can only be changed in draft state.\n"
-#| "Solution: Restart the document before changing it\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Enrollment Subject\n"
@@ -1907,22 +1799,15 @@ msgid ""
 "Solution: Keep the choice made in the earlier grade\n"
 msgstr ""
 "\n"
-"Dokumen: Kurikulum Sekolah\n"
-"Konteks: Ubah kurikulum\n"
+"Dokumen: Mata Pelajaran Pendaftaran Sekolah\n"
+"Konteks: Ubah pilihan mata pelajaran\n"
 "ID Basis Data: %s\n"
-"Masalah: Kurikulum hanya dapat diubah pada status draf.\n"
-"Solusi: Mulai ulang dokumen sebelum mengubahnya\n"
+"Masalah: Pilihan tidak dapat diubah setelah tingkat %s.\n"
+"Solusi: Pertahankan pilihan yang dibuat pada tingkat sebelumnya\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum Line\n"
-#| "Context: Save curriculum line\n"
-#| "Database ID: %s\n"
-#| "Problem: Yearly hours cannot be negative.\n"
-#| "Solution: Enter a value of 0 or more\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Enrollment Subject\n"
@@ -1932,21 +1817,15 @@ msgid ""
 "Solution: Exclude it with a note instead\n"
 msgstr ""
 "\n"
-"Dokumen: Baris Kurikulum Sekolah\n"
-"Konteks: Simpan baris kurikulum\n"
+"Dokumen: Mata Pelajaran Pendaftaran Sekolah\n"
+"Konteks: Hapus pilihan mata pelajaran\n"
 "ID Basis Data: %s\n"
-"Masalah: JP per tahun tidak boleh negatif.\n"
-"Solusi: Masukkan nilai 0 atau lebih\n"
+"Masalah: Pilihan berbasis sekolah tidak dapat dihapus.\n"
+"Solusi: Kecualikan dengan memberi catatan\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Complete class mutation\n"
-#| "Database ID: %s\n"
-#| "Problem: %s\n"
-#| "Solution: %s\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Enrollment Subject\n"
@@ -1956,21 +1835,15 @@ msgid ""
 "Solution: %s\n"
 msgstr ""
 "\n"
-"Konteks: Selesaikan mutasi kelas\n"
+"Dokumen: Mata Pelajaran Pendaftaran Sekolah\n"
+"Konteks: Simpan pilihan mata pelajaran\n"
 "ID Basis Data: %s\n"
 "Masalah: %s\n"
 "Solusi: %s\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_category.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Assessment Journal\n"
-#| "Context: Save journal\n"
-#| "Database ID: %s\n"
-#| "Problem: The end date is before the start date.\n"
-#| "Solution: Change the start date or the end date\n"
+#, python-format
 msgid ""
 "\n"
 "Document: School Subject Category\n"
@@ -1980,11 +1853,11 @@ msgid ""
 "Solution: Choose another parent category\n"
 msgstr ""
 "\n"
-"Dokumen: Jurnal Asesmen Sekolah\n"
-"Konteks: Simpan jurnal\n"
+"Dokumen: Kategori Mata Pelajaran Sekolah\n"
+"Konteks: Simpan kategori mata pelajaran\n"
 "ID Basis Data: %s\n"
-"Masalah: Tanggal akhir lebih awal dari tanggal mulai.\n"
-"Solusi: Ubah tanggal mulai atau tanggal akhir\n"
+"Masalah: Kategori tidak boleh menjadi induk dirinya sendiri.\n"
+"Solusi: Pilih kategori induk lain\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
@@ -2007,13 +1880,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Complete class mutation\n"
-#| "Database ID: %s\n"
-#| "Problem: %s\n"
-#| "Solution: %s\n"
+#, python-format
 msgid ""
 "\n"
 "Document: Subject Class Group\n"
@@ -2023,20 +1890,15 @@ msgid ""
 "Solution: %s\n"
 msgstr ""
 "\n"
-"Konteks: Selesaikan mutasi kelas\n"
+"Dokumen: Kelompok Belajar Mata Pelajaran\n"
+"Konteks: %s\n"
 "ID Basis Data: %s\n"
 "Masalah: %s\n"
 "Solusi: %s\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_study_group_from_previous_term.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Copy teaching assignment\n"
-#| "Database ID: %s\n"
-#| "Problem: The target term is the same as the source term.\n"
-#| "Solution: Choose a target term that differs from the source term\n"
+#, python-format
 msgid ""
 "\n"
 "Document: Subject Class Group\n"
@@ -2046,10 +1908,12 @@ msgid ""
 "Solution: Choose groups of the source term and another target term\n"
 msgstr ""
 "\n"
-"Konteks: Salin pembelajaran guru\n"
+"Dokumen: Kelompok Belajar Mata Pelajaran\n"
+"Konteks: Salin kelompok belajar\n"
 "ID Basis Data: %s\n"
-"Masalah: Periode tujuan sama dengan periode asal.\n"
-"Solusi: Pilih periode tujuan yang berbeda dari periode asal\n"
+"Masalah: Periode harus berbeda dan kelompok belajar harus berasal dari "
+"periode asal.\n"
+"Solusi: Pilih kelompok belajar periode asal dan periode tujuan yang lain\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -2176,7 +2040,7 @@ msgstr "<strong>Rata-rata</strong>"
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "A line needs a Class Group or a Subject Class Group."
-msgstr ""
+msgstr "Sebuah baris memerlukan Rombel atau Kelompok Belajar Mata Pelajaran."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
@@ -2191,13 +2055,14 @@ msgid ""
 "A member needs an open enrollment of the school, term and grade of the "
 "group, and the subject of the group."
 msgstr ""
+"Anggota memerlukan pendaftaran yang sedang dalam proses pada sekolah, "
+"periode, dan tingkat kelompok belajar, serta mata pelajaran kelompok belajar."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
-#, fuzzy, python-format
-#| msgid "The score sheet %s is not in draft state."
+#, python-format
 msgid "A score sheet of the group is not draft."
-msgstr "Lembar nilai %s tidak berstatus draf."
+msgstr "Sebuah lembar nilai kelompok belajar tidak berstatus draf."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -2256,14 +2121,12 @@ msgstr "Tahun Pelajaran"
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger__academic_term_id
 msgid "Academic term of the enrollments listed on the ledger."
-msgstr "Tahun ajaran dari pendaftaran yang tercantum pada leger."
+msgstr "Periode akademik dari pendaftaran yang tercantum pada leger."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__academic_term_id
-#, fuzzy
-#| msgid "Academic term of the selected Homeroom."
 msgid "Academic term of the groups."
-msgstr "Periode akademik dari Rombel yang dipilih."
+msgstr "Periode akademik kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__academic_term_id
@@ -2301,17 +2164,13 @@ msgstr "Periode akademik dari Pembelajaran Guru yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__academic_term_id
-#, fuzzy
-#| msgid "Academic term the module is run in."
 msgid "Academic term the group runs in."
-msgstr "Periode akademik tempat modul dijalankan."
+msgstr "Periode akademik tempat kelompok belajar berjalan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_study_group_from_previous_term__target_term_id
-#, fuzzy
-#| msgid "Academic term the module is run in."
 msgid "Academic term the groups are copied to."
-msgstr "Periode akademik tempat modul dijalankan."
+msgstr "Periode akademik tujuan salinan kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__academic_term_id
@@ -2356,10 +2215,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_study_group_from_previous_term__source_term_id
-#, fuzzy
-#| msgid "Academic term whose teaching assignments are copied."
 msgid "Academic term whose groups are copied."
-msgstr "Periode akademik yang pembelajaran gurunya disalin."
+msgstr "Periode akademik yang kelompok belajarnya disalin."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_teaching_assignment_from_previous_term__source_term_id
@@ -2368,10 +2225,8 @@ msgstr "Periode akademik yang pembelajaran gurunya disalin."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__academic_year_id
-#, fuzzy
-#| msgid "Academic year of the selected Academic Term."
 msgid "Academic year of the Academic Term."
-msgstr "Tahun pelajaran dari periode akademik yang dipilih."
+msgstr "Tahun pelajaran dari Periode Akademik."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__academic_year_id
@@ -2391,16 +2246,13 @@ msgstr "Tahun pelajaran dari Rombel yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__academic_year_id
-#, fuzzy
-#| msgid ""
-#| "Academic year the curriculum is made for. A school can have only one "
-#| "curriculum that is not cancelled per academic year."
 msgid ""
 "Academic year the curriculum is made for. A school can have only one "
 "curriculum that is not cancelled per academic year and grade."
 msgstr ""
 "Tahun pelajaran yang menjadi dasar kurikulum. Satu sekolah hanya dapat "
-"memiliki satu kurikulum yang tidak dibatalkan per tahun pelajaran."
+"memiliki satu kurikulum yang tidak dibatalkan per tahun pelajaran dan "
+"tingkat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__predicate_line_id
@@ -2701,10 +2553,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_study_group_add_members_view_form
-#, fuzzy
-#| msgid "Address"
 msgid "Add"
-msgstr "Alamat"
+msgstr "Tambah"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__add
@@ -2713,21 +2563,22 @@ msgstr "Tambah Baris"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
-#, fuzzy, python-format
-#| msgid "Add Line needs the homeroom, subject and role."
+#, python-format
 msgid "Add Line needs the homeroom or subject class group, subject and role."
-msgstr "Tambah Baris memerlukan rombel, mata pelajaran, dan peran."
+msgstr ""
+"Tambah Baris memerlukan rombel atau kelompok belajar mata pelajaran, mata "
+"pelajaran, dan peran."
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_study_group_add_members_action
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_study_group_view_form
 msgid "Add Members"
-msgstr ""
+msgstr "Tambah Anggota"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_study_group_add_members
 msgid "Add Members to Subject Class Group"
-msgstr ""
+msgstr "Tambah Anggota ke Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__type
@@ -2748,7 +2599,7 @@ msgstr "Tambahkan setidaknya satu baris sebelum melanjutkan"
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "Add the line for the group instead"
-msgstr ""
+msgstr "Tambahkan baris untuk kelompok belajar sebagai gantinya"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -2775,10 +2626,8 @@ msgstr "Tingkat Capaian yang Diizinkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__allowed_choice_ids
-#, fuzzy
-#| msgid "Allowed Predicates"
 msgid "Allowed Choices"
-msgstr "Predikat yang Diizinkan"
+msgstr "Pilihan yang Diizinkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__allowed_description_predicate_line_ids
@@ -2788,10 +2637,8 @@ msgstr "Predikat Deskripsi yang Diizinkan"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_enrollment_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__allowed_enrollment_ids
-#, fuzzy
-#| msgid "Enrollment"
 msgid "Allowed Enrollments"
-msgstr "Pendaftaran"
+msgstr "Pendaftaran yang Diizinkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__allowed_grade_class_ids
@@ -2867,7 +2714,7 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "An excluded choice needs a note."
-msgstr ""
+msgstr "Pilihan yang dikecualikan memerlukan catatan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__note
@@ -2939,8 +2786,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Approve' button"
 msgstr ""
-"Kebijakan persetujuan\\n\\n* Jika pengguna aktif dapat melihat dan "
-"mengeksekusi tombol 'Setujui'"
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Setujui'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__approved
@@ -2962,7 +2810,7 @@ msgstr "Seni"
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Ask a member of the special needs assessment data group"
-msgstr ""
+msgstr "Minta anggota grup data asesmen kebutuhan khusus"
 
 #. module: ssi_school_academic
 #: model:res.groups,name:ssi_school_academic.school_assessment_journal_coordinator_group
@@ -3126,15 +2974,15 @@ msgstr "Di Bawah Minimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_category_rule__offered_status__below_min_offered
-#, fuzzy
-#| msgid "Below Minimum"
 msgid "Below Minimum Offered"
-msgstr "Di Bawah Minimum"
+msgstr "Di Bawah Minimum Ditawarkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__offered_status
 msgid "Below Minimum Offered when fewer subjects are offered than the minimum."
 msgstr ""
+"Di Bawah Minimum Ditawarkan bila mata pelajaran yang ditawarkan lebih "
+"sedikit daripada minimum."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__weeks_status
@@ -3143,14 +2991,14 @@ msgid ""
 "Below Minimum when the execution weeks are fewer than the minimum weeks. "
 "Empty when the line has no block."
 msgstr ""
+"Di Bawah Minimum bila minggu pelaksanaan lebih sedikit daripada minggu "
+"minimum. Kosong bila baris tidak memiliki blok."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__block_weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__block_weekly_hours
-#, fuzzy
-#| msgid "Weekly Hours"
 msgid "Block Weekly Hours"
-msgstr "JP per Minggu"
+msgstr "JP per Minggu Blok"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_form
@@ -3199,7 +3047,7 @@ msgstr "Dapat Mengonfirmasi"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__fill_from_standard_ok
 msgid "Can Fill From Standard"
-msgstr "Dapat Isi dari Standar"
+msgstr "Dapat Mengisi dari Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__done_ok
@@ -3286,7 +3134,7 @@ msgstr "Dapat Memulai Ulang Persetujuan"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__open_ok
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__open_ok
 msgid "Can Start"
-msgstr "Dapat Dimulai"
+msgstr "Dapat Memulai"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__terminate_ok
@@ -3319,14 +3167,13 @@ msgstr "Alasan Pembatalan"
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Cancel and restart the group first"
-msgstr ""
+msgstr "Batalkan dan mulai ulang kelompok belajar terlebih dahulu"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
-#, fuzzy, python-format
-#| msgid "Cancel"
+#, python-format
 msgid "Cancel group"
-msgstr "Batal"
+msgstr "Batalkan kelompok belajar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__cancel_ok
@@ -3342,15 +3189,15 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Cancel' button"
 msgstr ""
-"Kebijakan batal\\n\\n* Jika aktif, pengguna dapat melihat dan menekan tombol "
-"'Batal'"
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Batal'"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
-#, fuzzy, python-format
-#| msgid "Restart the destination score sheet first"
+#, python-format
 msgid "Cancel the score sheets first"
-msgstr "Mulai ulang lembar nilai tujuan terlebih dahulu"
+msgstr "Batalkan lembar nilai terlebih dahulu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_journal__state__cancel
@@ -3366,12 +3213,12 @@ msgstr "Dibatalkan"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__capacity
 msgid "Capacity"
-msgstr ""
+msgstr "Kapasitas"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__seat_available
 msgid "Capacity minus member count. Zero without a limit."
-msgstr ""
+msgstr "Kapasitas dikurangi jumlah anggota. Nol bila tanpa batas."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
@@ -3402,73 +3249,58 @@ msgstr "Kategori"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment_subject__category_rule_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__category_rule_id
-#, fuzzy
-#| msgid "Category"
 msgid "Category Rule"
-msgstr "Kategori"
+msgstr "Aturan Kategori"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__category_rule_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__category_rule_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_standard_view_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
-#, fuzzy
-#| msgid "Category"
 msgid "Category Rules"
-msgstr "Kategori"
+msgstr "Aturan Kategori"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__category_sequence
-#, fuzzy
-#| msgid "Category"
 msgid "Category Sequence"
-msgstr "Kategori"
+msgstr "Urutan Kategori"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__grade_category_summary_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
-#, fuzzy
-#| msgid "Grade Summary"
 msgid "Category Summary"
-msgstr "Ringkasan per Tingkat"
+msgstr "Ringkasan per Kategori"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__parent_id
 msgid ""
 "Category above this one. The report card groups subjects by the top category."
 msgstr ""
+"Kategori di atas kategori ini. Raport mengelompokkan mata pelajaran "
+"berdasarkan kategori teratas."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__category_id
-#, fuzzy
-#| msgid ""
-#| "Curriculum category of the subject in the standard. It is copied to the "
-#| "curriculum line when the line is filled from the standard."
 msgid "Category of the subject in the curriculum when the line was generated."
-msgstr ""
-"Kategori kurikulum mata pelajaran dalam standar. Disalin ke baris kurikulum "
-"saat baris diisi dari standar."
+msgstr "Kategori mata pelajaran dalam kurikulum saat baris dibuat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__category_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__category_id
-#, fuzzy
-#| msgid "Grade the main subjects apply to."
 msgid "Category of the subjects the rule applies to."
-msgstr "Tingkat yang berlaku untuk mata pelajaran utama."
+msgstr "Kategori mata pelajaran yang dikenai aturan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__category_rule_id
-#, fuzzy
-#| msgid "School the curriculum is run in."
 msgid "Category rule of the curriculum line."
-msgstr "Sekolah tempat kurikulum dijalankan."
+msgstr "Aturan kategori dari baris kurikulum."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__category_id
 msgid ""
 "Category the hours are summed for. Empty for the lines without a category."
 msgstr ""
+"Kategori yang jumlah jamnya dihitung. Kosong untuk baris tanpa kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__cell_ids
@@ -3479,7 +3311,7 @@ msgstr "Sel"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__change_until_grade_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__change_until_grade_id
 msgid "Change Allowed Until Grade"
-msgstr ""
+msgstr "Perubahan Diizinkan Sampai Tingkat"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment_line__type__change
@@ -3540,31 +3372,29 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_category_rule__rule_type__choice
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_subject_category__default_rule_type__choice
 msgid "Choice"
-msgstr ""
+msgstr "Pilihan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__allowed_choice_ids
-#, fuzzy
-#| msgid "Final score of the subject on the done report card."
 msgid "Choices of the subject without a group."
-msgstr "Nilai akhir mata pelajaran pada raport yang sudah selesai."
+msgstr "Pilihan mata pelajaran yang belum memiliki kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__choice_ids
 msgid "Choices that join the group."
-msgstr ""
+msgstr "Pilihan yang bergabung ke kelompok belajar."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Choose a matching student"
-msgstr ""
+msgstr "Pilih siswa yang sesuai"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "Choose exactly one of the two"
-msgstr ""
+msgstr "Pilih tepat satu dari keduanya"
 
 #. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_citizenship
@@ -3642,18 +3472,14 @@ msgstr "Dimensi Kokurikuler"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__co_curricular_yearly_hours_max
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__co_curricular_yearly_hours_max
-#, fuzzy
-#| msgid "Co-Curricular Weekly Hours"
 msgid "Co-Curricular Hours Max"
-msgstr "JP Kokurikuler per Minggu"
+msgstr "JP Kokurikuler Maksimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__co_curricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Co-Curricular Weekly Hours"
 msgid "Co-Curricular Hours Min"
-msgstr "JP Kokurikuler per Minggu"
+msgstr "JP Kokurikuler Minimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_hours_status
@@ -3678,10 +3504,8 @@ msgstr "JP Kokurikuler per Tahun"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__co_curricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Co-Curricular Yearly Hours"
 msgid "Co-Curricular Yearly Hours Min"
-msgstr "JP Kokurikuler per Tahun"
+msgstr "JP Kokurikuler per Tahun Minimum"
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_co_curricular_action
@@ -3737,20 +3561,15 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__co_curricular_hours_status
-#, fuzzy
-#| msgid ""
-#| "Co-curricular yearly hours of the line compared with the standard: Equal, "
-#| "Lower or Higher. Not in Standard when the standard has no line for the "
-#| "subject and grade. Empty when the curriculum has no standard."
 msgid ""
 "Co-curricular yearly hours of the line compared with the standard: Equal, "
 "Lower, Higher or Within Limit. Not in Standard when the standard has no line "
 "for the subject and grade. Empty when the curriculum has no standard."
 msgstr ""
 "JP kokurikuler per tahun pada baris dibandingkan dengan standar: Sama, Lebih "
-"Rendah, atau Lebih Tinggi. Tidak Ada di Standar bila standar tidak memiliki "
-"baris untuk mata pelajaran dan tingkat tersebut. Kosong bila kurikulum tidak "
-"memiliki standar."
+"Rendah, Lebih Tinggi, atau Dalam Batas. Tidak Ada di Standar bila standar "
+"tidak memiliki baris untuk mata pelajaran dan tingkat tersebut. Kosong bila "
+"kurikulum tidak memiliki standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_co_curricular_yearly_hours
@@ -3797,26 +3616,22 @@ msgstr "Kolom"
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_category_rule__rule_type__combined
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_subject_category__default_rule_type__combined
 msgid "Combined"
-msgstr ""
+msgstr "Gabungan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__combined_co_curricular_yearly_hours
-#, fuzzy
-#| msgid "Co-Curricular Weekly Hours"
 msgid "Combined Co-Curricular Hours"
-msgstr "JP Kokurikuler per Minggu"
+msgstr "JP Kokurikuler Gabungan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__combined_intracurricular_yearly_hours
-#, fuzzy
-#| msgid "Intracurricular Weekly Hours"
 msgid "Combined Intracurricular Hours"
-msgstr "JP Intrakurikuler per Minggu"
+msgstr "JP Intrakurikuler Gabungan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__combined_status
 msgid "Combined Status"
-msgstr ""
+msgstr "Status Gabungan"
 
 #. module: ssi_school_academic
 #: model:school_co_curricular_dimension,name:ssi_school_academic.school_co_curricular_dimension_communication
@@ -3881,8 +3696,10 @@ msgid ""
 "* Automatically filled with user's company.\n"
 "  Default company can be changed"
 msgstr ""
-"Perusahaan pemilik dokumen\\n\\n* Otomatis diisi dengan perusahaan pengguna."
-"\\n  Perusahaan default dapat diubah"
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan bawaan dapat diubah"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__company_id
@@ -3928,10 +3745,8 @@ msgstr "Hitung Nilai"
 
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_conditional_mandatory
-#, fuzzy
-#| msgid "Mandatory"
 msgid "Conditional Mandatory"
-msgstr "Wajib"
+msgstr "Wajib Bersyarat"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__confirm_ok
@@ -3946,8 +3761,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Confirm' button"
 msgstr ""
-"Kebijakan konfirmasi\\n\\n* Jika pengguna aktif dapat melihat dan "
-"mengeksekusi tombol 'Konfirmasi'"
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__context
@@ -3962,18 +3778,14 @@ msgstr "Salin"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_copy_study_group_from_previous_term
-#, fuzzy
-#| msgid "Copy Teaching Assignment From Previous Term"
 msgid "Copy Subject Class Group From Previous Term"
-msgstr "Salin Pembelajaran Guru dari Periode Sebelumnya"
+msgstr "Salin Kelompok Belajar Mata Pelajaran dari Periode Sebelumnya"
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.copy_study_group_from_previous_term_action
 #: model:ir.ui.menu,name:ssi_school_academic.copy_study_group_from_previous_term_menu
-#, fuzzy
-#| msgid "Subject Group"
 msgid "Copy Subject Class Groups"
-msgstr "Kelompok Mata Pelajaran"
+msgstr "Salin Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_copy_teaching_assignment_from_previous_term
@@ -4001,20 +3813,20 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Correct the hour ranges"
-msgstr ""
+msgstr "Perbaiki rentang jam"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_category_rule.py:0
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Correct the number of subjects"
-msgstr ""
+msgstr "Perbaiki jumlah mata pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__counts_in_total
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__counts_in_total
 msgid "Counts in Total"
-msgstr ""
+msgstr "Dihitung dalam Total"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_student_mutation.py:0
@@ -4176,10 +3988,8 @@ msgstr "Kurikulum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__curriculum_line_id
-#, fuzzy
-#| msgid "School Curriculum Line"
 msgid "Curriculum Line"
-msgstr "Baris Kurikulum Sekolah"
+msgstr "Baris Kurikulum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__standard_id
@@ -4227,18 +4037,19 @@ msgid ""
 "grade and can be changed while the enrollment is draft or open. It is "
 "printed on the report card."
 msgstr ""
+"Fase kurikulum siswa pada pendaftaran ini. Diambil dari tingkat dan dapat "
+"diubah selama pendaftaran berstatus draf atau dalam proses. Dicetak pada "
+"raport."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__category_rule_id
 msgid "Curriculum rule the subject is taken under."
-msgstr ""
+msgstr "Aturan kurikulum yang menjadi dasar pengambilan mata pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__standard_id
-#, fuzzy
-#| msgid "Curriculum standard this line belongs to."
 msgid "Curriculum standard the rule belongs to."
-msgstr "Standar kurikulum tempat baris ini berada."
+msgstr "Standar kurikulum tempat aturan ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__standard_id
@@ -4252,10 +4063,8 @@ msgstr "Standar kurikulum tempat baris ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__curriculum_id
-#, fuzzy
-#| msgid "Curriculum this line belongs to."
 msgid "Curriculum the rule belongs to."
-msgstr "Kurikulum tempat baris ini berada."
+msgstr "Kurikulum tempat aturan ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__curriculum_id
@@ -4347,10 +4156,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__date
-#, fuzzy
-#| msgid "Date this amendment document was created."
 msgid "Date the group was created."
-msgstr "Tanggal dokumen perubahan ini dibuat."
+msgstr "Tanggal kelompok belajar dibuat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__date
@@ -4375,12 +4182,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__default_rule_type
 msgid "Default Rule Type"
-msgstr ""
+msgstr "Jenis Aturan Bawaan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__default_selection_basis
 msgid "Default Selection Basis"
-msgstr ""
+msgstr "Dasar Pemilihan Bawaan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_grade__minutes_per_hour
@@ -4397,12 +4204,14 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__group_capacity
 msgid "Default number of students of a subject class group. 0 means no limit."
 msgstr ""
+"Jumlah siswa bawaan dalam satu kelompok belajar mata pelajaran. 0 berarti "
+"tanpa batas."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Delete group"
-msgstr ""
+msgstr "Hapus kelompok belajar"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -4624,8 +4433,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Done' button"
 msgstr ""
-"Kebijakan selesai\\n\\n* Jika pengguna aktif dapat melihat dan menjalankan "
-"tombol 'Selesai'"
+"Kebijakan selesai\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Selesai'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_journal__state__draft
@@ -4735,7 +4545,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_line__enrollment_id
 msgid "Enrollment of the student on the class and term."
-msgstr "Pendaftaran siswa pada kelas dan tahun ajaran."
+msgstr "Pendaftaran siswa pada kelas dan periode akademik."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__enrollment_id
@@ -4749,20 +4559,18 @@ msgstr "Pendaftaran siswa yang diberi nilai. Harus berstatus terbuka."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__enrollment_id
-#, fuzzy
-#| msgid "Enrollment of the student that is graded."
 msgid "Enrollment of the student."
-msgstr "Pendaftaran siswa yang dinilai."
+msgstr "Pendaftaran siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__allowed_enrollment_ids
 msgid "Enrollments that can get a line on the sheet."
-msgstr ""
+msgstr "Pendaftaran yang dapat memperoleh baris pada lembar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__enrollment_ids
 msgid "Enrollments without Choice"
-msgstr ""
+msgstr "Pendaftaran tanpa Pilihan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_category_rule__combined_status__equal
@@ -4780,6 +4588,8 @@ msgstr "Sama"
 msgid ""
 "Every student of the homeroom takes this subject in a subject class group."
 msgstr ""
+"Setiap siswa di rombel mengambil mata pelajaran ini dalam kelompok belajar "
+"mata pelajaran."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_category_rule.py:0
@@ -4789,6 +4599,8 @@ msgid ""
 "Every subject of a religion based category needs a religion, and each "
 "religion only once."
 msgstr ""
+"Setiap mata pelajaran pada kategori berbasis agama memerlukan agama, dan "
+"setiap agama hanya boleh sekali."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__standard_weekly_minutes_limit_type__exact
@@ -4796,7 +4608,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_effective_week__weekly_minutes_limit_type__exact
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_line__hours_limit_type__exact
 msgid "Exact"
-msgstr ""
+msgstr "Tepat"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet.py:0
@@ -4805,21 +4617,19 @@ msgid ""
 "Exactly one active report card type of the term type is needed for this "
 "column, but %s found."
 msgstr ""
-"Kolom ini membutuhkan tepat satu tipe raport aktif dari jenis semester, "
-"tetapi ditemukan %s."
+"Kolom ini membutuhkan tepat satu jenis raport aktif dari jenis periode "
+"tersebut, tetapi ditemukan %s."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment_subject__excluded
 msgid "Excluded"
-msgstr ""
+msgstr "Dikecualikan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__execution_weeks
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__execution_weeks
-#, fuzzy
-#| msgid "Effective Weeks"
 msgid "Execution Weeks"
-msgstr "Minggu Efektif"
+msgstr "Minggu Pelaksanaan"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -4875,70 +4685,60 @@ msgstr "Keimanan dan Ketakwaan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Fewest co-curricular yearly hours a student takes in the grade."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr ""
+"JP kokurikuler per tahun paling sedikit yang diambil siswa pada tingkat "
+"tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Co-curricular yearly hours the standard prescribes."
 msgid "Fewest co-curricular yearly hours a student takes."
-msgstr "JP kokurikuler per tahun yang ditetapkan standar."
+msgstr "JP kokurikuler per tahun paling sedikit yang diambil siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__co_curricular_yearly_hours_min
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Fewest co-curricular yearly hours of the category."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP kokurikuler per tahun paling sedikit dari kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Fewest intracurricular yearly hours a student takes in the grade."
 msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+"JP intrakurikuler per tahun paling sedikit yang diambil siswa pada tingkat "
+"tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid "Intracurricular yearly hours the standard prescribes."
 msgid "Fewest intracurricular yearly hours a student takes."
-msgstr "JP intrakurikuler per tahun yang ditetapkan standar."
+msgstr "JP intrakurikuler per tahun paling sedikit yang diambil siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__intracurricular_yearly_hours_min
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Fewest intracurricular yearly hours of the category."
-msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP intrakurikuler per tahun paling sedikit dari kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__min_select
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__min_select
 msgid "Fewest subjects of the category a student takes."
 msgstr ""
+"Jumlah mata pelajaran dari kategori yang paling sedikit diambil seorang "
+"siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__min_offered
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__min_offered
 msgid "Fewest subjects of the category the school has to offer."
 msgstr ""
+"Jumlah mata pelajaran dari kategori yang paling sedikit harus ditawarkan "
+"sekolah."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_enrollment_view_form_subject_choice
-#, fuzzy
-#| msgid "Subject Categories"
 msgid "Fill Subject Choices"
-msgstr "Kategori Mata Pelajaran"
+msgstr "Isi Pilihan Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_form
@@ -5098,21 +4898,19 @@ msgstr "Ikon Font Awesome mis. fa-tasks"
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.form_study_group_view_form
 msgid "Form Groups"
-msgstr ""
+msgstr "Bentuk Kelompok Belajar"
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.form_study_group_action
 #: model:ir.model,name:ssi_school_academic.model_form_study_group
 #: model:ir.ui.menu,name:ssi_school_academic.form_study_group_menu
-#, fuzzy
-#| msgid "Subject Group"
 msgid "Form Subject Class Groups"
-msgstr "Kelompok Mata Pelajaran"
+msgstr "Bentuk Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__note
 msgid "Free note about the group."
-msgstr ""
+msgstr "Catatan bebas tentang kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__note
@@ -5167,7 +4965,7 @@ msgstr "Buat Lembar Nilai"
 #: code:addons/ssi_school_academic/wizards/copy_study_group_from_previous_term.py:0
 #, python-format
 msgid "Gone: %s of %s"
-msgstr ""
+msgstr "Hilang: %s dari %s"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_score__predicate__good
@@ -5257,10 +5055,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__grade_id
-#, fuzzy
-#| msgid "Grade of the selected Homeroom."
 msgid "Grade of the groups."
-msgstr "Tingkat dari Rombel yang dipilih."
+msgstr "Tingkat kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__grade_id
@@ -5308,10 +5104,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__grade_id
-#, fuzzy
-#| msgid "Average of the scored cells of the row."
 msgid "Grade of the students of the group."
-msgstr "Rata-rata dari sel bernilai pada baris ini."
+msgstr "Tingkat siswa dalam kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__predicate_id
@@ -5330,6 +5124,8 @@ msgid ""
 "Grade the curriculum is made for. Required while the curriculum is draft. "
 "Its lines and effective weeks are of this grade."
 msgstr ""
+"Tingkat yang menjadi sasaran kurikulum. Wajib diisi selama kurikulum "
+"berstatus draf. Baris dan minggu efektifnya mengikuti tingkat ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__grade_id
@@ -5342,13 +5138,13 @@ msgid ""
 "Grade the effective weeks apply to. It is the grade of the curriculum when "
 "the curriculum has one."
 msgstr ""
+"Tingkat tempat minggu efektif berlaku. Sama dengan tingkat kurikulum bila "
+"kurikulum memiliki tingkat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__grade_id
-#, fuzzy
-#| msgid "Grade the totals are summed for."
 msgid "Grade the hours are summed for."
-msgstr "Tingkat yang totalnya dijumlahkan."
+msgstr "Tingkat yang jumlah jamnya dihitung."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__grade_id
@@ -5368,10 +5164,8 @@ msgstr "Tingkat yang dituju oleh modul."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__grade_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__grade_id
-#, fuzzy
-#| msgid "Grade this minimum score applies to."
 msgid "Grade the rule applies to."
-msgstr "Tingkat yang berlaku untuk KKM ini."
+msgstr "Tingkat yang dikenai aturan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__grade_id
@@ -5384,16 +5178,13 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__grade_id
-#, fuzzy
-#| msgid ""
-#| "Grade the subject is taught in. It must be one of the applicable grades "
-#| "of the subject."
 msgid ""
 "Grade the subject is taught in. It must be one of the applicable grades of "
 "the subject, and the grade of the curriculum when the curriculum has one."
 msgstr ""
 "Tingkat tempat mata pelajaran diajarkan. Harus salah satu tingkat yang "
-"berlaku untuk mata pelajaran."
+"berlaku untuk mata pelajaran, dan sama dengan tingkat kurikulum bila "
+"kurikulum memiliki tingkat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__grade_id
@@ -5469,22 +5260,20 @@ msgstr "Kelompokkan Berdasarkan"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__group_capacity
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__group_capacity
-#, fuzzy
-#| msgid "Group By"
 msgid "Group Capacity"
-msgstr "Kelompokkan Berdasarkan"
+msgstr "Kapasitas Kelompok Belajar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__study_group_id
-#, fuzzy
-#| msgid "Final score of the student, one line per subject."
 msgid "Group in which the student takes the subject."
-msgstr "Nilai akhir siswa, satu baris per mata pelajaran."
+msgstr "Kelompok belajar tempat siswa mengambil mata pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__previous_group_id
 msgid "Group of the previous term this group was copied from."
 msgstr ""
+"Kelompok belajar periode sebelumnya yang menjadi sumber salinan kelompok "
+"belajar ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__subject_group
@@ -5494,7 +5283,7 @@ msgstr "Kelompok mata pelajaran yang dipilih pada raport."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__study_group_id
 msgid "Group that receives the members."
-msgstr ""
+msgstr "Kelompok belajar yang menerima anggota."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__subject_group
@@ -5508,30 +5297,31 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_study_group_from_previous_term__result_note
 msgid "Groups and members copied and everything that was skipped."
-msgstr ""
+msgstr "Kelompok belajar dan anggota yang disalin serta semua yang dilewati."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_study_group_from_previous_term.py:0
 #, python-format
 msgid "Groups copied: %s, members: %s"
-msgstr ""
+msgstr "Kelompok belajar disalin: %s, anggota: %s"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__result_note
 msgid "Groups created, students without a group and subjects without interest."
 msgstr ""
+"Kelompok belajar yang dibuat, siswa tanpa kelompok belajar, dan mata "
+"pelajaran tanpa peminat."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/form_study_group.py:0
-#, fuzzy, python-format
-#| msgid "Score sheets created: %s"
+#, python-format
 msgid "Groups created: %s"
-msgstr "Lembar nilai dibuat: %s"
+msgstr "Kelompok belajar dibuat: %s"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_copy_study_group_from_previous_term__study_group_ids
 msgid "Groups of the source term to copy."
-msgstr ""
+msgstr "Kelompok belajar periode asal yang akan disalin."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__has_average
@@ -5618,8 +5408,6 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__homeroom_ids
-#, fuzzy
-#| msgid "Homeroom"
 msgid "Homerooms"
 msgstr "Rombel"
 
@@ -5631,30 +5419,29 @@ msgid ""
 "assignment is in draft."
 msgstr ""
 "Rombel dan mata pelajaran yang diajar guru pada periode, masing-masing "
-"dengan peran guru dan jam per minggu. Hanya dapat diubah saat pembelajaran "
+"dengan peran guru dan JP per minggu. Hanya dapat diubah saat pembelajaran "
 "guru berstatus draf."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__homeroom_ids
-#, fuzzy
-#| msgid "Homeroom of the selected Enrollment."
 msgid "Homerooms the members come from."
-msgstr "Rombel dari pendaftaran yang dipilih."
+msgstr "Rombel asal anggota."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__hours_limit_type
 msgid "Hours Limit Type"
-msgstr ""
+msgstr "Jenis Batas Jam"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__category_rule_ids
 msgid "How students take the subjects of a category in the grade."
 msgstr ""
+"Cara siswa mengambil mata pelajaran suatu kategori pada tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__category_rule_ids
 msgid "How students take the subjects of a category per grade."
-msgstr ""
+msgstr "Cara siswa mengambil mata pelajaran suatu kategori per tingkat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__usage
@@ -5681,17 +5468,17 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_hours_limit_type
 msgid "How the standard reads its yearly hours of this subject."
-msgstr ""
+msgstr "Cara standar membaca jam per tahun mata pelajaran ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__weekly_minutes_limit_type
 msgid "How the weekly minutes limit is read."
-msgstr ""
+msgstr "Cara batas menit per minggu dibaca."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_weekly_minutes_limit_type
 msgid "How the weekly minutes limit of the standard is read."
-msgstr ""
+msgstr "Cara batas menit per minggu pada standar dibaca."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__hours_limit_type
@@ -5700,6 +5487,9 @@ msgid ""
 "Maximum is an upper limit and Minimum is a lower limit. It applies to the "
 "intracurricular and the co-curricular hours."
 msgstr ""
+"Cara jam per tahun pada baris ini dibaca: Tepat berarti angka itu sendiri, "
+"Maksimal berarti batas atas, dan Minimal berarti batas bawah. Berlaku untuk "
+"jam intrakurikuler dan kokurikuler."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_study_group_from_previous_term__id
@@ -5771,7 +5561,7 @@ msgstr "ID"
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_ipas_project
 msgid "IPAS Project"
-msgstr ""
+msgstr "Projek IPAS"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__activity_exception_icon
@@ -5912,31 +5702,25 @@ msgstr "Indikator"
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_enrollment_subject__source__individual
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_subject_category__default_selection_basis__individual
 msgid "Individual"
-msgstr ""
+msgstr "Perorangan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__intracurricular_effective_weeks
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__intracurricular_effective_weeks
-#, fuzzy
-#| msgid "School Curriculum Effective Week"
 msgid "Intracurricular Effective Weeks"
-msgstr "Minggu Efektif Kurikulum Sekolah"
+msgstr "Minggu Efektif Intrakurikuler"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__intracurricular_yearly_hours_max
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__intracurricular_yearly_hours_max
-#, fuzzy
-#| msgid "Intracurricular Weekly Hours"
 msgid "Intracurricular Hours Max"
-msgstr "JP Intrakurikuler per Minggu"
+msgstr "JP Intrakurikuler Maksimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__intracurricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid "Intracurricular Weekly Hours"
 msgid "Intracurricular Hours Min"
-msgstr "JP Intrakurikuler per Minggu"
+msgstr "JP Intrakurikuler Minimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_hours_status
@@ -5961,10 +5745,8 @@ msgstr "JP Intrakurikuler per Tahun"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__intracurricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid "Intracurricular Yearly Hours"
 msgid "Intracurricular Yearly Hours Min"
-msgstr "JP Intrakurikuler per Tahun"
+msgstr "JP Intrakurikuler per Tahun Minimum"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_yearly_hours
@@ -5985,28 +5767,22 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__weekly_minutes
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the curriculum lines of the grade."
 msgid ""
 "Intracurricular weekly hours times minutes per hour, added up over the "
 "curriculum lines of the grade."
 msgstr ""
-"Total JP intrakurikuler per tahun pada baris kurikulum untuk tingkat ini."
+"JP intrakurikuler per minggu dikali menit per JP, dijumlahkan dari baris "
+"kurikulum pada tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__execution_weeks
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__execution_weeks
-#, fuzzy
-#| msgid ""
-#| "Intracurricular yearly hours divided by the effective weeks of the grade, "
-#| "rounded half-up to a whole number."
 msgid ""
 "Intracurricular yearly hours divided by the block weekly hours. 0 when the "
 "line has no block."
 msgstr ""
-"JP intrakurikuler per tahun dibagi minggu efektif tingkatnya, dibulatkan ke "
-"bilangan bulat terdekat (setengah dibulatkan ke atas)."
+"JP intrakurikuler per tahun dibagi JP per minggu blok. 0 bila baris tidak "
+"memiliki blok."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_weekly_hours
@@ -6020,20 +5796,15 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__intracurricular_hours_status
-#, fuzzy
-#| msgid ""
-#| "Intracurricular yearly hours of the line compared with the standard: "
-#| "Equal, Lower or Higher. Not in Standard when the standard has no line for "
-#| "the subject and grade. Empty when the curriculum has no standard."
 msgid ""
 "Intracurricular yearly hours of the line compared with the standard: Equal, "
 "Lower, Higher or Within Limit. Not in Standard when the standard has no line "
 "for the subject and grade. Empty when the curriculum has no standard."
 msgstr ""
 "JP intrakurikuler per tahun pada baris dibandingkan dengan standar: Sama, "
-"Lebih Rendah, atau Lebih Tinggi. Tidak Ada di Standar bila standar tidak "
-"memiliki baris untuk mata pelajaran dan tingkat tersebut. Kosong bila "
-"kurikulum tidak memiliki standar."
+"Lebih Rendah, Lebih Tinggi, atau Dalam Batas. Tidak Ada di Standar bila "
+"standar tidak memiliki baris untuk mata pelajaran dan tingkat tersebut. "
+"Kosong bila kurikulum tidak memiliki standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__standard_intracurricular_yearly_hours
@@ -6127,8 +5898,8 @@ msgid ""
 "Kind of report card the assessment is read by: Mid-Term = mid-term report "
 "card, Final = end-of-term report card."
 msgstr ""
-"Jenis Raport yang membaca penilaian: Tengah Semester = Raport tengah "
-"semester, Akhir = Raport akhir semester."
+"Jenis raport yang membaca penilaian: Tengah Semester = raport tengah "
+"semester, Akhir = raport akhir semester."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__type_id
@@ -6145,8 +5916,8 @@ msgid ""
 "Kind of report the module is assessed for: Mid-Term = mid-term report card, "
 "Final = end-of-term report card."
 msgstr ""
-"Jenis Raport tempat modul dinilai: Tengah Semester = Raport tengah semester, "
-"Akhir = Raport akhir semester."
+"Jenis raport tempat modul dinilai: Tengah Semester = raport tengah semester, "
+"Akhir = raport akhir semester."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__term_type
@@ -6366,6 +6137,8 @@ msgid ""
 "Last grade in which the choice of a student can still be changed. Empty "
 "means no limit."
 msgstr ""
+"Tingkat terakhir saat pilihan siswa masih dapat diubah. Kosong berarti tanpa "
+"batas."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__objective_id
@@ -6457,7 +6230,7 @@ msgstr "Capaian pembelajaran pemilik tujuan ini."
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Leave the choice included"
-msgstr ""
+msgstr "Biarkan pilihan tetap disertakan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_subject__wizard_id
@@ -6483,7 +6256,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__weekly_hours
 msgid "Lesson hours per week, taken from the curriculum line."
-msgstr ""
+msgstr "Jam pelajaran per minggu, diambil dari baris kurikulum."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
@@ -6514,6 +6287,8 @@ msgid ""
 "Line of the open curriculum of the subject. It does not change once the "
 "group is open."
 msgstr ""
+"Baris kurikulum yang sedang dalam proses untuk mata pelajaran tersebut. "
+"Tidak berubah setelah kelompok belajar dimulai."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__line_ids
@@ -6571,32 +6346,29 @@ msgstr "Lebih Rendah"
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_co_curricular_yearly_hours_min
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Lower bound of the co-curricular yearly hours of the standard."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "Batas bawah JP kokurikuler per tahun pada standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_intracurricular_yearly_hours_min
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Lower bound of the intracurricular yearly hours of the standard."
-msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "Batas bawah JP intrakurikuler per tahun pada standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__min_weeks
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__min_weeks
 msgid "Lowest number of weeks a block has to run. It cannot be negative."
 msgstr ""
+"Jumlah minggu paling sedikit suatu blok harus berjalan. Tidak boleh negatif."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__weekly_minutes_limit
 msgid ""
 "Lowest or highest number of minutes per week of the grade. 0 means no limit."
 msgstr ""
+"Jumlah menit per minggu paling sedikit atau paling banyak untuk tingkat "
+"tersebut. 0 berarti tanpa batas."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate_line__min_score
@@ -6641,10 +6413,8 @@ msgstr "Mata Pelajaran Utama"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__main_teacher_id
-#, fuzzy
-#| msgid "Teacher"
 msgid "Main Teacher"
-msgstr "Guru"
+msgstr "Guru Utama"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__main_weekly_hours
@@ -6702,8 +6472,9 @@ msgid ""
 "\n"
 "* If active user can edit document number"
 msgstr ""
-"Kebijakan penetapan nomor manual\\n\\n* Jika pengguna aktif dapat mengubah "
-"nomor dokumen"
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika pengguna aktif dapat mengubah nomor dokumen"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__active
@@ -6725,10 +6496,12 @@ msgid ""
 "* Set master data as inactive if master data no longger needed,\n"
 "but master data already used on transaction"
 msgstr ""
-"Status data master\\n\\n* Data nonaktif tidak dapat dipilih saat membuat "
-"transaksi baru\\n* Transaksi dengan data master nonaktif tetap dapat "
-"dilihat\\n* Atur data master sebagai nonaktif jika data master tidak lagi "
-"diperlukan,\\ntetapi data master sudah digunakan pada transaksi"
+"Status data master\n"
+"\n"
+"* Data nonaktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master nonaktif tetap dapat dilihat\n"
+"* Atur data master sebagai nonaktif jika data master tidak lagi diperlukan,\n"
+"tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__code
@@ -6750,10 +6523,12 @@ msgid ""
 "  Sequence template mush be set to perform this action\n"
 "  Only master data with '/' code will be assign automatic code"
 msgstr ""
-"Pengenal unik data master.\\n\\n* Isi dengan '/' jika Anda tidak memerlukan "
-"pengenal unik\\n* Klik tombol 'Buat Kode' untuk menetapkan kode secara "
-"otomatis.\\n  Templat urutan harus diatur untuk menjalankan tindakan ini\\n  "
-"Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk menjalankan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__standard_weekly_minutes_limit_type__max
@@ -6761,20 +6536,18 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_effective_week__weekly_minutes_limit_type__max
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_line__hours_limit_type__max
 msgid "Maximum"
-msgstr ""
+msgstr "Maksimal"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__max_select
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__max_select
-#, fuzzy
-#| msgid "Minimum Score"
 msgid "Maximum Selected"
-msgstr "KKM"
+msgstr "Maksimum Dipilih"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__capacity
 msgid "Maximum number of members. Zero means no limit."
-msgstr ""
+msgstr "Jumlah anggota paling banyak. Nol berarti tanpa batas."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate_line__description
@@ -6783,16 +6556,14 @@ msgstr "Makna predikat, misalnya Sangat Baik."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__member_count
-#, fuzzy
-#| msgid "Amendment Count"
 msgid "Member Count"
-msgstr "Jumlah Perubahan"
+msgstr "Jumlah Anggota"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__member_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_study_group_view_form
 msgid "Members"
-msgstr ""
+msgstr "Anggota"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__message_has_error
@@ -6869,18 +6640,14 @@ msgstr "Tengah Semester"
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__standard_hours_limit_type__min
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_effective_week__weekly_minutes_limit_type__min
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_line__hours_limit_type__min
-#, fuzzy
-#| msgid "Below Minimum"
 msgid "Minimum"
-msgstr "Di Bawah Minimum"
+msgstr "Minimal"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__min_offered
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__min_offered
-#, fuzzy
-#| msgid "Minimum Score"
 msgid "Minimum Offered"
-msgstr "KKM"
+msgstr "Minimum Ditawarkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__minimum_score
@@ -6899,25 +6666,21 @@ msgstr "KKM"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__min_select
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__min_select
-#, fuzzy
-#| msgid "Minimum Score"
 msgid "Minimum Selected"
-msgstr "KKM"
+msgstr "Minimum Dipilih"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__min_weeks
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__min_weeks
-#, fuzzy
-#| msgid "Minimum Scores"
 msgid "Minimum Weeks"
-msgstr "KKM"
+msgstr "Minggu Minimum"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_category_rule.py:0
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Minimum hours cannot be above maximum hours."
-msgstr ""
+msgstr "Jam minimum tidak boleh melebihi jam maksimum."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_minimum_score__minimum_score
@@ -6959,7 +6722,7 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Minimum selected must be between 0 and maximum selected."
-msgstr ""
+msgstr "Minimum yang dipilih harus antara 0 dan maksimum yang dipilih."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__minutes_per_hour
@@ -6969,70 +6732,58 @@ msgstr "Menit per JP"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__co_curricular_yearly_hours
-#, fuzzy
-#| msgid ""
-#| "Total co-curricular yearly hours of the curriculum lines of the grade."
 msgid ""
 "Most co-curricular yearly hours a student takes in the grade. It is the "
 "total of the curriculum lines when no choice rule limits them."
-msgstr "Total JP kokurikuler per tahun pada baris kurikulum untuk tingkat ini."
+msgstr ""
+"JP kokurikuler per tahun paling banyak yang diambil siswa pada tingkat "
+"tersebut. Sama dengan total baris kurikulum bila tidak ada aturan pilihan "
+"yang membatasinya."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__co_curricular_yearly_hours
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Most co-curricular yearly hours a student takes."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP kokurikuler per tahun paling banyak yang diambil siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__co_curricular_yearly_hours_max
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__co_curricular_yearly_hours_max
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Most co-curricular yearly hours of the category."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP kokurikuler per tahun paling banyak dari kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_yearly_hours
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the curriculum lines of the grade."
 msgid ""
 "Most intracurricular yearly hours a student takes in the grade. It is the "
 "total of the curriculum lines when no choice rule limits them."
 msgstr ""
-"Total JP intrakurikuler per tahun pada baris kurikulum untuk tingkat ini."
+"JP intrakurikuler per tahun paling banyak yang diambil siswa pada tingkat "
+"tersebut. Sama dengan total baris kurikulum bila tidak ada aturan pilihan "
+"yang membatasinya."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__intracurricular_yearly_hours
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Most intracurricular yearly hours a student takes."
-msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP intrakurikuler per tahun paling banyak yang diambil siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__intracurricular_yearly_hours_max
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__intracurricular_yearly_hours_max
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Most intracurricular yearly hours of the category."
-msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "JP intrakurikuler per tahun paling banyak dari kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__max_select
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__max_select
 msgid "Most subjects of the category a student takes."
 msgstr ""
+"Jumlah mata pelajaran dari kategori yang paling banyak diambil seorang siswa."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Move members to another group or raise the capacity"
-msgstr ""
+msgstr "Pindahkan anggota ke kelompok belajar lain atau tambah kapasitas"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__my_activity_date_deadline
@@ -7122,7 +6873,7 @@ msgstr "Nomor Induk Siswa Nasional (NISN)"
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_natural_sciences
 msgid "Natural Sciences"
-msgstr ""
+msgstr "Ilmu Pengetahuan Alam"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__need_validation
@@ -7149,7 +6900,7 @@ msgstr "Nilai Baru"
 #: code:addons/ssi_school_academic/wizards/copy_study_group_from_previous_term.py:0
 #, python-format
 msgid "New: %s of %s"
-msgstr ""
+msgstr "Baru: %s dari %s"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__activity_date_deadline
@@ -7256,13 +7007,13 @@ msgstr "No"
 #: code:addons/ssi_school_academic/wizards/form_study_group.py:0
 #, python-format
 msgid "No interest: %s"
-msgstr ""
+msgstr "Tanpa peminat: %s"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/form_study_group.py:0
 #, python-format
 msgid "No religion: %s"
-msgstr ""
+msgstr "Tanpa agama: %s"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
@@ -7275,10 +7026,9 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment.py:0
-#, fuzzy, python-format
-#| msgid "Subject of the line that is added."
+#, python-format
 msgid "No subject of the religion of the student in %s."
-msgstr "Mata pelajaran dari baris yang ditambahkan."
+msgstr "Tidak ada mata pelajaran agama siswa di %s."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -7291,7 +7041,7 @@ msgstr "No."
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_category_rule__rule_type__none
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_subject_category__default_rule_type__none
 msgid "None"
-msgstr ""
+msgstr "Tidak Ada"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__rule_type
@@ -7300,6 +7050,8 @@ msgid ""
 "None: every line is taken. Choice: a student takes some of the lines. "
 "Combined: every line is taken and the hours are one combined allocation."
 msgstr ""
+"Tidak Ada: semua baris diambil. Pilihan: siswa mengambil sebagian baris. "
+"Gabungan: semua baris diambil dan jamnya merupakan satu alokasi gabungan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_grade_summary__co_curricular_hours_status__not_in_standard
@@ -7348,12 +7100,12 @@ msgstr "Catatan wali kelas yang dicetak pada raport."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__note
 msgid "Note or reference of the assessment behind the choice."
-msgstr ""
+msgstr "Catatan atau referensi asesmen yang mendasari pilihan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment__phase_note
 msgid "Note or reference of the assessment that sets the phase."
-msgstr ""
+msgstr "Catatan atau referensi asesmen yang menetapkan fase."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
@@ -7400,8 +7152,8 @@ msgid ""
 "grade of the assessment. 0 means no photos."
 msgstr ""
 "Jumlah foto kegiatan yang boleh dimiliki satu baris siswa. Nilainya adalah "
-"jumlah slot tertinggi dari jenis raport aktif pada tipe periode yang berlaku "
-"untuk tingkat penilaian. 0 berarti tidak ada foto."
+"jumlah slot tertinggi dari jenis raport aktif pada jenis periode yang "
+"berlaku untuk tingkat penilaian. 0 berarti tidak ada foto."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__photo_slot_count
@@ -7444,7 +7196,7 @@ msgstr "Jumlah kelas pada tingkat yang mengambil mata pelajaran. Minimal 1."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__offered_count
 msgid "Number of curriculum lines of the category in the grade."
-msgstr ""
+msgstr "Jumlah baris kurikulum dari kategori pada tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__sick_days
@@ -7468,7 +7220,7 @@ msgid ""
 "lines are divided by it to get the weekly hours of every grade that is not "
 "listed in the effective weeks per grade. It must be at least 1."
 msgstr ""
-"Jumlah minggu efektif dalam tahun ajaran. JP per tahun pada baris dibagi "
+"Jumlah minggu efektif dalam tahun pelajaran. JP per tahun pada baris dibagi "
 "dengan angka ini untuk mendapatkan JP per minggu setiap tingkat yang tidak "
 "tercantum di minggu efektif per tingkat. Minimal 1."
 
@@ -7479,20 +7231,23 @@ msgid ""
 "Number of effective weeks of the grade for intracurricular hours, when they "
 "run fewer weeks than the grade. 0 means the same as the effective weeks."
 msgstr ""
+"Jumlah minggu efektif tingkat untuk JP intrakurikuler, bila berjalan lebih "
+"sedikit minggu daripada tingkatnya. 0 berarti sama dengan minggu efektif."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_effective_week__effective_weeks
 msgid ""
 "Number of effective weeks of the grade in one academic year. It must be at "
 "least 1."
-msgstr "Jumlah minggu efektif tingkat ini dalam satu tahun ajaran. Minimal 1."
+msgstr ""
+"Jumlah minggu efektif tingkat ini dalam satu tahun pelajaran. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_effective_week__effective_weeks
 msgid ""
 "Number of effective weeks of the grade in the academic year. It must be at "
 "least 1."
-msgstr "Jumlah minggu efektif tingkat ini dalam tahun ajaran. Minimal 1."
+msgstr "Jumlah minggu efektif tingkat ini dalam tahun pelajaran. Minimal 1."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__effective_weeks
@@ -7501,7 +7256,7 @@ msgid ""
 "turns the yearly hours of the lines into weekly hours for every grade that "
 "is not listed in the effective weeks per grade. It must be at least 1."
 msgstr ""
-"Jumlah minggu efektif yang diasumsikan standar dalam satu tahun ajaran. "
+"Jumlah minggu efektif yang diasumsikan standar dalam satu tahun pelajaran. "
 "Angka ini mengubah JP per tahun pada baris menjadi JP per minggu untuk "
 "setiap tingkat yang tidak tercantum di minggu efektif per tingkat. Minimal 1."
 
@@ -7539,10 +7294,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__member_count
-#, fuzzy
-#| msgid "Number of the row on the ledger."
 msgid "Number of members that are not excluded."
-msgstr "Nomor baris pada leger."
+msgstr "Jumlah anggota yang tidak dikecualikan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__message_needaction_counter
@@ -7628,7 +7381,7 @@ msgstr "Numerik"
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__weeks_status__ok
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_standard_line__weeks_status__ok
 msgid "OK"
-msgstr ""
+msgstr "Sesuai"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__objective_suggestion
@@ -7638,14 +7391,12 @@ msgstr "Saran Tujuan"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__offered_count
 msgid "Offered"
-msgstr ""
+msgstr "Ditawarkan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__offered_status
-#, fuzzy
-#| msgid "Report Card Status"
 msgid "Offered Status"
-msgstr "Status Raport"
+msgstr "Status Penawaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum__state__open
@@ -7685,27 +7436,29 @@ msgstr ""
 #, python-format
 msgid "Only a choice of a school based rule without a minimum can be excluded."
 msgstr ""
+"Hanya pilihan dari aturan berbasis sekolah tanpa minimum yang dapat "
+"dikecualikan."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Only draft groups can be deleted."
-msgstr ""
+msgstr "Hanya kelompok belajar draf yang dapat dihapus."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__enrollment_ids
 msgid "Only for individual rules: students who get a new choice."
-msgstr ""
+msgstr "Hanya untuk aturan perorangan: siswa yang mendapat pilihan baru."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__category_id
 msgid "Only form groups of this category."
-msgstr ""
+msgstr "Hanya bentuk kelompok belajar dari kategori ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__subject_id
 msgid "Only form groups of this subject."
-msgstr ""
+msgstr "Hanya bentuk kelompok belajar dari mata pelajaran ini."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
@@ -7730,12 +7483,13 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__allowed_enrollment_ids
 msgid "Open enrollments without a choice of the subject."
 msgstr ""
+"Pendaftaran yang sedang dalam proses tanpa pilihan mata pelajaran tersebut."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Open group"
-msgstr ""
+msgstr "Mulai kelompok belajar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__homeroom_id
@@ -7818,7 +7572,7 @@ msgstr "Urutan dari Dimensi yang dipilih."
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "Over capacity"
-msgstr ""
+msgstr "Melebihi kapasitas"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -7828,10 +7582,8 @@ msgstr "Orang Tua/Wali Murid"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__parent_id
-#, fuzzy
-#| msgid "Subject Category"
 msgid "Parent Category"
-msgstr "Kategori Mata Pelajaran"
+msgstr "Kategori Induk"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -7845,6 +7597,8 @@ msgstr "Tanggapan Orang Tua/Wali Murid"
 #, python-format
 msgid "Part of this homeroom takes the subject in a subject class group."
 msgstr ""
+"Sebagian siswa rombel ini mengambil mata pelajaran tersebut dalam kelompok "
+"belajar mata pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__company_partner_id
@@ -7895,10 +7649,8 @@ msgstr "Fase"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment__phase_note
-#, fuzzy
-#| msgid "Phase"
 msgid "Phase Note"
-msgstr "Fase"
+msgstr "Catatan Fase"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__photo_caption
@@ -8146,7 +7898,7 @@ msgid ""
 msgstr ""
 "Predikat yang dapat dipakai templat deskripsi mata pelajaran ini. Predikat "
 "tersebut adalah baris tabel predikat mata pelajaran; bila tidak ada, baris "
-"tabel Nilai aktif yang memuat nilai mata pelajaran ini."
+"tabel Tingkat aktif yang memuat salah satu tingkat mata pelajaran ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__allowed_predicate_line_ids
@@ -8169,7 +7921,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__previous_group_id
 msgid "Previous Group"
-msgstr ""
+msgstr "Kelompok Belajar Sebelumnya"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.print_report_card_ledger_view_form
@@ -8266,8 +8018,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Reject' button"
 msgstr ""
-"Kebijakan penolakan\\n\\n* Jika pengguna aktif dapat melihat dan "
-"mengeksekusi tombol 'Tolak'"
+"Kebijakan penolakan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Tolak'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__rejected
@@ -8294,33 +8047,33 @@ msgstr "Ditolak"
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_enrollment_subject__source__religion
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_subject_category__default_selection_basis__religion
 msgid "Religion"
-msgstr ""
+msgstr "Agama"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__religion_id
 msgid ""
 "Religion the subject is taught for. Used by religion based category rules."
 msgstr ""
+"Agama yang diajarkan mata pelajaran ini. Dipakai oleh aturan kategori "
+"berbasis agama."
 
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_religious_education
-#, fuzzy
-#| msgid "Regulation"
 msgid "Religious Education"
-msgstr "Regulasi"
+msgstr "Pendidikan Agama"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Remove the duplicate row"
-msgstr ""
+msgstr "Hapus baris yang ganda"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum_category_rule.py:0
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Remove the duplicate rule"
-msgstr ""
+msgstr "Hapus aturan yang ganda"
 
 #. module: ssi_school_academic
 #: model:ir.actions.report,name:ssi_school_academic.report_school_report_card
@@ -8375,10 +8128,8 @@ msgstr "Raport"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__report_category_id
-#, fuzzy
-#| msgid "Report Card"
 msgid "Report Category"
-msgstr "Raport"
+msgstr "Kategori Raport"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line_score__line_id
@@ -8463,8 +8214,10 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart Approval' button"
 msgstr ""
-"Kebijakan mulai ulang persetujuan\\n\\n* Jika pengguna aktif dapat melihat "
-"dan menjalankan tombol 'Mulai Ulang Persetujuan'"
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__restart_ok
@@ -8480,8 +8233,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Restart' button"
 msgstr ""
-"Kebijakan mulai ulang\\n\\n* Jika aktif, pengguna dapat melihat dan menekan "
-"tombol 'Mulai Ulang'"
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Mulai Ulang'"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_student_mutation.py:0
@@ -8568,10 +8322,8 @@ msgstr "Baris"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__rule_type
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__rule_type
-#, fuzzy
-#| msgid "Note Type"
 msgid "Rule Type"
-msgstr "Jenis Catatan"
+msgstr "Jenis Aturan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__standard_rule_id
@@ -8579,11 +8331,13 @@ msgid ""
 "Rule of the curriculum standard the rule is copied from. Empty for a rule "
 "added by the school."
 msgstr ""
+"Aturan pada standar kurikulum yang menjadi sumber salinan aturan ini. Kosong "
+"untuk aturan yang ditambahkan sekolah."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__default_rule_type
 msgid "Rule type a category rule starts with."
-msgstr ""
+msgstr "Jenis aturan awal yang dipakai suatu aturan kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__score_table_ids
@@ -8660,10 +8414,8 @@ msgstr "Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_category_rule
-#, fuzzy
-#| msgid "School Curriculum Line"
 msgid "School Curriculum Category Rule"
-msgstr "Baris Kurikulum Sekolah"
+msgstr "Aturan Kategori Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_effective_week
@@ -8672,10 +8424,8 @@ msgstr "Minggu Efektif Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_grade_category_summary
-#, fuzzy
-#| msgid "School Curriculum Grade Summary"
 msgid "School Curriculum Grade Category Summary"
-msgstr "Ringkasan Tingkat Kurikulum Sekolah"
+msgstr "Ringkasan Kategori per Tingkat Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_grade_summary
@@ -8694,10 +8444,8 @@ msgstr "Standar Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_category_rule
-#, fuzzy
-#| msgid "School Curriculum Standard Line"
 msgid "School Curriculum Standard Category Rule"
-msgstr "Baris Standar Kurikulum Sekolah"
+msgstr "Aturan Kategori Standar Kurikulum Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_standard_effective_week
@@ -8716,10 +8464,8 @@ msgstr "Pendaftaran Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_enrollment_subject
-#, fuzzy
-#| msgid "School Enrollment"
 msgid "School Enrollment Subject"
-msgstr "Pendaftaran Sekolah"
+msgstr "Mata Pelajaran Pendaftaran Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_grade
@@ -8892,10 +8638,8 @@ msgstr "Baris Pembelajaran Guru Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__school_id
-#, fuzzy
-#| msgid "School Homeroom"
 msgid "School of the group."
-msgstr "Rombel Sekolah"
+msgstr "Sekolah kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__school_id
@@ -8904,10 +8648,8 @@ msgstr "Sekolah tempat kurikulum dijalankan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__school_id
-#, fuzzy
-#| msgid "Class whose students are listed on the ledger."
 msgid "School whose students are grouped."
-msgstr "Kelas yang siswanya tercantum pada leger."
+msgstr "Sekolah yang siswanya dikelompokkan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__school_ids
@@ -9016,8 +8758,7 @@ msgid ""
 "in the order of their sequence. Leave empty to print only the final score."
 msgstr ""
 "Kolom komponen nilai yang dicetak pada raport tengah semester, paling banyak "
-"empat, berurutan menurut sequence-nya. Biarkan kosong untuk mencetak nilai "
-"akhir saja."
+"empat, sesuai urutannya. Biarkan kosong untuk mencetak nilai akhir saja."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_component__component_id
@@ -9098,10 +8839,8 @@ msgstr "Lembar nilai dibuat: %s"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__score_sheet_ids
-#, fuzzy
-#| msgid "Score sheet this row belongs to."
 msgid "Score sheets of the group."
-msgstr "Lembar nilai tempat baris ini berada."
+msgstr "Lembar nilai kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__score_sheet_ids
@@ -9124,7 +8863,7 @@ msgstr "Nilai"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__seat_available
 msgid "Seat Available"
-msgstr ""
+msgstr "Kursi Tersedia"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment.py:0
@@ -9150,12 +8889,12 @@ msgstr "Pilih pembelajaran guru yang berstatus Dalam Proses"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__selection_basis
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__selection_basis
 msgid "Selection Basis"
-msgstr ""
+msgstr "Dasar Pemilihan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__default_selection_basis
 msgid "Selection basis a choice rule starts with."
-msgstr ""
+msgstr "Dasar pemilihan awal yang dipakai suatu aturan pilihan."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -9200,10 +8939,8 @@ msgstr "Urutan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__category_sequence
-#, fuzzy
-#| msgid "Sum of the scored cells of the row."
 msgid "Sequence of the category, used to order the rows."
-msgstr "Jumlah dari sel bernilai pada baris ini."
+msgstr "Urutan kategori, dipakai untuk mengurutkan baris."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__is_scored
@@ -9221,7 +8958,7 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "Set the religion of the subjects"
-msgstr ""
+msgstr "Atur agama pada mata pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_line__is_scored
@@ -9312,7 +9049,7 @@ msgstr "Hari Sakit"
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_skills
 msgid "Skills"
-msgstr ""
+msgstr "Keterampilan"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/generate_score_sheet_from_teaching_assignment.py:0
@@ -9340,10 +9077,9 @@ msgstr "Dilewati %s: mata pelajaran sudah memiliki guru utama."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
-#, fuzzy, python-format
-#| msgid "Skipped %s: the target term has %s matching homerooms."
+#, python-format
 msgid "Skipped %s: the target term has %s matching groups."
-msgstr "Dilewati %s: periode tujuan memiliki %s rombel yang cocok."
+msgstr "Dilewati %s: periode tujuan memiliki %s kelompok belajar yang cocok."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/wizards/copy_teaching_assignment_from_previous_term.py:0
@@ -9366,20 +9102,18 @@ msgstr "Dilewati %s: guru tidak memiliki pengguna."
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_social_sciences
 msgid "Social Sciences"
-msgstr ""
+msgstr "Ilmu Pengetahuan Sosial"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "Some students are in a study group"
-msgstr ""
+msgstr "Sebagian siswa berada dalam kelompok belajar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment_subject__source
-#, fuzzy
-#| msgid "Source Term"
 msgid "Source"
-msgstr "Periode Asal"
+msgstr "Sumber"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_study_group_from_previous_term__source_term_id
@@ -9395,14 +9129,12 @@ msgstr "Khusus"
 #. module: ssi_school_academic
 #: model:res.groups,name:ssi_school_academic.school_special_needs_assessment_group
 msgid "Special Needs Assessment Data"
-msgstr ""
+msgstr "Data Asesmen Kebutuhan Khusus"
 
 #. module: ssi_school_academic
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_special_needs_program
-#, fuzzy
-#| msgid "Expertise Program"
 msgid "Special Needs Program"
-msgstr "Program Keahlian"
+msgstr "Program Kebutuhan Khusus"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_journal_line__note_type__special
@@ -9436,10 +9168,8 @@ msgstr "JP Kokurikuler per Tahun Standar"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_co_curricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_co_curricular_yearly_hours_min
-#, fuzzy
-#| msgid "Standard Co-Curricular Yearly Hours"
 msgid "Standard Co-Curricular Yearly Hours Min"
-msgstr "JP Kokurikuler per Tahun Standar"
+msgstr "JP Kokurikuler per Tahun Minimum Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_intracurricular_yearly_hours
@@ -9451,17 +9181,13 @@ msgstr "JP Intrakurikuler per Tahun Standar"
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_intracurricular_yearly_hours_min
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_intracurricular_yearly_hours_min
-#, fuzzy
-#| msgid "Standard Intracurricular Yearly Hours"
 msgid "Standard Intracurricular Yearly Hours Min"
-msgstr "JP Intrakurikuler per Tahun Standar"
+msgstr "JP Intrakurikuler per Tahun Minimum Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__standard_hours_limit_type
-#, fuzzy
-#| msgid "Standard Line"
 msgid "Standard Limit Type"
-msgstr "Baris Standar"
+msgstr "Jenis Batas Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__standard_line_id
@@ -9470,20 +9196,18 @@ msgstr "Baris Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__standard_rule_id
-#, fuzzy
-#| msgid "Standard Line"
 msgid "Standard Rule"
-msgstr "Baris Standar"
+msgstr "Aturan Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_weekly_minutes_limit
 msgid "Standard Weekly Minutes Limit"
-msgstr ""
+msgstr "Batas Menit per Minggu Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__standard_weekly_minutes_limit_type
 msgid "Standard Weekly Minutes Limit Type"
-msgstr ""
+msgstr "Jenis Batas Menit per Minggu Standar"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__date_start
@@ -9541,9 +9265,10 @@ msgid ""
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
-"Status berdasarkan aktivitas\\nTerlambat: Tanggal jatuh tempo sudah "
-"lewat\\nHari ini: Tanggal aktivitas adalah hari ini\\nDirencanakan: "
-"Aktivitas mendatang."
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line__report_card_state
@@ -9731,10 +9456,8 @@ msgstr "Kategori Mata Pelajaran"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_enrollment__subject_choice_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__choice_ids
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_enrollment_view_form_subject_choice
-#, fuzzy
-#| msgid "Subject Categories"
 msgid "Subject Choices"
-msgstr "Kategori Mata Pelajaran"
+msgstr "Pilihan Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_study_group
@@ -9745,19 +9468,15 @@ msgstr "Kategori Mata Pelajaran"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__study_group_id
 #: model:ir.module.category,name:ssi_school_academic.school_study_group_data_ownership_module_category
 #: model:ir.module.category,name:ssi_school_academic.school_study_group_workflow_module_category
-#, fuzzy
-#| msgid "Subject Group"
 msgid "Subject Class Group"
-msgstr "Kelompok Mata Pelajaran"
+msgstr "Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_study_group_action
 #: model:ir.model.fields,field_description:ssi_school_academic.field_copy_study_group_from_previous_term__study_group_ids
 #: model:ir.ui.menu,name:ssi_school_academic.school_study_group_menu
-#, fuzzy
-#| msgid "Subject Group"
 msgid "Subject Class Groups"
-msgstr "Kelompok Mata Pelajaran"
+msgstr "Kelompok Belajar Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__subject_group
@@ -9789,31 +9508,25 @@ msgstr "Guru Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__member_ids
-#, fuzzy
-#| msgid "Subject columns of the ledger."
 msgid "Subject choices of the students of the group."
-msgstr "Kolom mata pelajaran pada leger."
+msgstr "Pilihan mata pelajaran siswa dalam kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__study_group_id
-#, fuzzy
-#| msgid "Subject of the line that is added."
 msgid ""
 "Subject class group of the line that is added, instead of a Class Group."
-msgstr "Mata pelajaran dari baris yang ditambahkan."
+msgstr ""
+"Kelompok belajar mata pelajaran untuk baris yang ditambahkan, sebagai "
+"pengganti Rombel."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__study_group_id
-#, fuzzy
-#| msgid ""
-#| "Subject the scores are given for. Only subjects taught in the Grade of "
-#| "the Grade Class can be chosen."
 msgid ""
 "Subject class group the scores are given to. A sheet has either a Grade "
 "Class or a Subject Class Group."
 msgstr ""
-"Mata pelajaran yang diberi nilai. Hanya mata pelajaran yang diajarkan pada "
-"tingkat dari kelas tingkat yang dapat dipilih."
+"Kelompok belajar mata pelajaran yang diberi nilai. Sebuah lembar memiliki "
+"Kelas Tingkat atau Kelompok Belajar Mata Pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__study_group_id
@@ -9821,6 +9534,8 @@ msgid ""
 "Subject class group the teacher teaches. A line has either a Class Group or "
 "a Subject Class Group."
 msgstr ""
+"Kelompok belajar mata pelajaran yang diajar guru. Sebuah baris memiliki "
+"Rombel atau Kelompok Belajar Mata Pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger__subject_ids
@@ -9864,10 +9579,8 @@ msgstr "Mata pelajaran yang diberi nilai akhir."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__subject_id
-#, fuzzy
-#| msgid "Subject the final score is given for."
 msgid "Subject the group is formed for."
-msgstr "Mata pelajaran yang diberi nilai akhir."
+msgstr "Mata pelajaran yang menjadi dasar pembentukan kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__subject_id
@@ -9885,10 +9598,8 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__subject_id
-#, fuzzy
-#| msgid "Subject the sub-element belongs to."
 msgid "Subject the student takes."
-msgstr "Mata pelajaran tempat sub elemen berada."
+msgstr "Mata pelajaran yang diambil siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__subject_id
@@ -9923,18 +9634,14 @@ msgstr "Mata Pelajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__allowed_subject_ids
-#, fuzzy
-#| msgid ""
-#| "Total co-curricular yearly hours of the curriculum lines of the grade."
 msgid "Subjects of the curriculum lines of the category rule."
-msgstr "Total JP kokurikuler per tahun pada baris kurikulum untuk tingkat ini."
+msgstr "Mata pelajaran pada baris kurikulum dari aturan kategori."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__allowed_subject_ids
-#, fuzzy
-#| msgid "Subject of the column this cell belongs to."
 msgid "Subjects of the open curriculum that students choose."
-msgstr "Mata pelajaran dari kolom tempat sel ini berada."
+msgstr ""
+"Mata pelajaran pada kurikulum yang sedang dalam proses yang dipilih siswa."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_main_subject__subject_ids
@@ -9958,7 +9665,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment__subject_choice_ids
 msgid "Subjects the student takes in the choice categories."
-msgstr ""
+msgstr "Mata pelajaran yang diambil siswa pada kategori pilihan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_line__total
@@ -10000,10 +9707,8 @@ msgstr "JP Wajib Guru per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__main_teacher_id
-#, fuzzy
-#| msgid "The teacher of the amended teaching assignment."
 msgid "Teacher of the active main teaching assignment line."
-msgstr "Guru dari pembelajaran guru yang diubah."
+msgstr "Guru pada baris utama pembelajaran guru yang aktif."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__teacher_id
@@ -10031,10 +9736,8 @@ msgstr "Guru yang pembelajarannya dicatat."
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_study_group_view_form
-#, fuzzy
-#| msgid "My Teaching"
 msgid "Teaching"
-msgstr "Pengajaran Saya"
+msgstr "Pengajaran"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__assignment_id
@@ -10085,10 +9788,8 @@ msgstr "Perubahan pembelajaran guru %s menerapkan hal berikut:<ul>%s</ul>"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__teaching_assignment_line_ids
-#, fuzzy
-#| msgid "Teaching assignment this line belongs to."
 msgid "Teaching assignment lines of the group."
-msgstr "Pembelajaran guru pemilik baris ini."
+msgstr "Baris pembelajaran guru kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__assignment_id
@@ -10149,9 +9850,9 @@ msgid ""
 "\n"
 "* If active user can see and execute 'Terminate' button"
 msgstr ""
-"Kebijakan hentikan\n"
+"Kebijakan penghentian\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Hentikan'"
+"* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Hentikan'"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__terminate
@@ -10173,7 +9874,7 @@ msgstr "Dokumen perubahan pemilik baris ini."
 #: code:addons/ssi_school_academic/models/school_curriculum_standard_category_rule.py:0
 #, python-format
 msgid "The category already has a rule for this grade."
-msgstr ""
+msgstr "Kategori sudah memiliki aturan untuk tingkat ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__line_ids
@@ -10212,7 +9913,7 @@ msgstr "Lembar nilai tujuan %s tidak berstatus draf."
 #: code:addons/ssi_school_academic/models/school_study_group.py:0
 #, python-format
 msgid "The group has more members than its capacity."
-msgstr ""
+msgstr "Anggota kelompok belajar melebihi kapasitasnya."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__created_line_id
@@ -10240,6 +9941,9 @@ msgid ""
 "The student does not take the subject. It is not counted and gets no report "
 "card or score sheet line. Only for school based rules that select no minimum."
 msgstr ""
+"Siswa tidak mengambil mata pelajaran tersebut. Tidak dihitung dan tidak "
+"mendapat baris raport atau lembar nilai. Hanya untuk aturan berbasis sekolah "
+"yang tidak menetapkan minimum."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
@@ -10257,13 +9961,13 @@ msgstr "Murid masih perlu peningkatan dalam %(objectives)s."
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "The subject differs from the subject of the group."
-msgstr ""
+msgstr "Mata pelajaran berbeda dengan mata pelajaran kelompok belajar."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "The subject is already chosen for this enrollment."
-msgstr ""
+msgstr "Mata pelajaran tersebut sudah dipilih untuk pendaftaran ini."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment__teacher_id
@@ -10452,6 +10156,8 @@ msgid ""
 "Top category under which the line is printed. Empty when the subject had no "
 "curriculum category."
 msgstr ""
+"Kategori teratas tempat baris dicetak. Kosong bila mata pelajaran tidak "
+"memiliki kategori kurikulum."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__topic
@@ -10497,11 +10203,10 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__combined_co_curricular_yearly_hours
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid ""
 "Total co-curricular yearly hours of the lines of the category in the grade."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr ""
+"Total JP kokurikuler per tahun dari baris kategori pada tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__combined_status
@@ -10509,6 +10214,8 @@ msgid ""
 "Total hours of a combined rule compared with its ranges. Empty for other "
 "rule types."
 msgstr ""
+"Total jam aturan gabungan dibandingkan dengan rentangnya. Kosong untuk jenis "
+"aturan lain."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__intracurricular_hours_status
@@ -10521,13 +10228,10 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__combined_intracurricular_yearly_hours
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid ""
 "Total intracurricular yearly hours of the lines of the category in the grade."
 msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+"Total JP intrakurikuler per tahun dari baris kategori pada tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__total_time
@@ -10537,21 +10241,20 @@ msgstr "Total JP per minggu seluruh kelas: JP per minggu dikali total kelas."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__total_weekly_hours
 msgid "Total weekly hours of all the lines, whatever the role of the teacher."
-msgstr "Total jam per minggu dari seluruh baris, apa pun peran gurunya."
+msgstr "Total JP per minggu dari seluruh baris, apa pun peran gurunya."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__assistant_weekly_hours
 msgid ""
 "Total weekly hours of the lines where the teacher is an assistant teacher."
 msgstr ""
-"Total jam per minggu dari baris yang gurunya berperan sebagai guru "
-"pendamping."
+"Total JP per minggu dari baris yang gurunya berperan sebagai guru pendamping."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__main_weekly_hours
 msgid "Total weekly hours of the lines where the teacher is the main teacher."
 msgstr ""
-"Total jam per minggu dari baris yang gurunya berperan sebagai guru utama."
+"Total JP per minggu dari baris yang gurunya berperan sebagai guru utama."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__grade_summary_ids
@@ -10578,12 +10281,16 @@ msgid ""
 "number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
-"Nomor transaksi/dokumen\\n\\n* Pengenal unik transaksi\\n* Biarkan '/' untuk "
-"menghasilkan nomor secara otomatis\\n* Ubah '/' menjadi nomor/pengenal apa "
-"pun untuk menetapkan nomor secara manual.\\n  Penetapan nomor manual dapat "
-"dilakukan dalam status 'Draf'\\n  Hanya pengguna dengan kebijakan 'Dapat "
-"Memasukkan Nomor Dokumen Manual' yang dapat menetapkan nomor secara manual."
-"\\n* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan dalam status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Manual' "
+"yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__activity_exception_decoration
@@ -10673,20 +10380,14 @@ msgstr "Penghitung Pesan yang Belum Dibaca"
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_co_curricular_yearly_hours
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_co_curricular_yearly_hours
-#, fuzzy
-#| msgid "Total co-curricular yearly hours of the standard lines of the grade."
 msgid "Upper bound of the co-curricular yearly hours of the standard."
-msgstr "Total JP kokurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "Batas atas JP kokurikuler per tahun pada standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_category_summary__standard_intracurricular_yearly_hours
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_intracurricular_yearly_hours
-#, fuzzy
-#| msgid ""
-#| "Total intracurricular yearly hours of the standard lines of the grade."
 msgid "Upper bound of the intracurricular yearly hours of the standard."
-msgstr ""
-"Total JP intrakurikuler per tahun pada baris standar untuk tingkat ini."
+msgstr "Batas atas JP intrakurikuler per tahun pada standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__usage
@@ -10697,7 +10398,7 @@ msgstr "Penggunaan"
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "Use the subject of the group"
-msgstr ""
+msgstr "Gunakan mata pelajaran kelompok belajar"
 
 #. module: ssi_school_academic
 #: model:res.groups,name:ssi_school_academic.school_assessment_journal_user_group
@@ -10727,9 +10428,11 @@ msgid ""
 "* Automatically filled with user that initiate document creation.\n"
 "  Default responsible can be changed."
 msgstr ""
-"Pengguna yang bertanggung jawab atas dokumen\\n\\n* Pengguna pembuat dapat "
-"berbeda dengan pengguna penanggung jawab\\n* Otomatis diisi dengan pengguna "
-"yang memulai pembuatan dokumen.\\n  Penanggung jawab bawaan dapat diubah."
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab bawaan dapat diubah."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__reviewer_id
@@ -10745,8 +10448,10 @@ msgid ""
 "\n"
 "* Unless it configured to approve reviewer does not equal to approver"
 msgstr ""
-"Pengguna yang bertanggung jawab memeriksa dokumen\\n\\n* Kecuali "
-"dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi lain untuk penyetujuan, pemeriksa tidak boleh sama "
+"dengan penyetuju"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__assistant_user_ids
@@ -10876,25 +10581,23 @@ msgstr "JP per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__weekly_minutes
-#, fuzzy
-#| msgid "Weekly Hours"
 msgid "Weekly Minutes"
-msgstr "JP per Minggu"
+msgstr "Menit per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__weekly_minutes_limit
 msgid "Weekly Minutes Limit"
-msgstr ""
+msgstr "Batas Menit per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__weekly_minutes_limit_type
 msgid "Weekly Minutes Limit Type"
-msgstr ""
+msgstr "Jenis Batas Menit per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__weekly_minutes_status
 msgid "Weekly Minutes Status"
-msgstr ""
+msgstr "Status Menit per Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.actions.report,name:ssi_school_academic.report_school_assessment_journal_weekly
@@ -10905,16 +10608,12 @@ msgstr "Laporan Mingguan"
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__block_weekly_hours
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_line__block_weekly_hours
-#, fuzzy
-#| msgid ""
-#| "Weekly hours (JP) of the subject for one class: the sum of the rounded "
-#| "intracurricular and co-curricular weekly hours."
 msgid ""
 "Weekly hours (JP) of a subject run in a block. When it is above 0 it is the "
 "intracurricular weekly hours. 0 means no block."
 msgstr ""
-"JP per minggu mata pelajaran untuk satu kelas: jumlah JP intrakurikuler dan "
-"kokurikuler per minggu yang sudah dibulatkan."
+"JP per minggu mata pelajaran yang berjalan dalam sistem blok. Bila di atas "
+"0, nilainya menjadi JP intrakurikuler per minggu. 0 berarti tanpa blok."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__weekly_hours
@@ -10945,17 +10644,20 @@ msgid ""
 "Weekly minutes compared with the limit of the standard. Empty when the "
 "standard sets no limit for the grade."
 msgstr ""
+"Menit per minggu dibandingkan dengan batas standar. Kosong bila standar "
+"tidak menetapkan batas untuk tingkat tersebut."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_grade_summary__standard_weekly_minutes_limit
 msgid "Weekly minutes limit of the standard for the grade. 0 means no limit."
 msgstr ""
+"Batas menit per minggu standar untuk tingkat tersebut. 0 berarti tanpa batas."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__weeks_status
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__weeks_status
 msgid "Weeks Status"
-msgstr ""
+msgstr "Status Minggu"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type_weight__weight
@@ -11039,25 +10741,26 @@ msgid ""
 "When unchecked, the hours of the category are left out of the grade totals "
 "of the curriculum and of the standard."
 msgstr ""
+"Bila tidak dicentang, jam kategori ini tidak dimasukkan ke total tingkat "
+"pada kurikulum dan standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_enrollment_subject__source
 msgid "Who decided the subject."
-msgstr ""
+msgstr "Pihak yang menentukan mata pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__selection_basis
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group_add_members__selection_basis
-#, fuzzy
-#| msgid "Teacher who gives the scores of this sheet."
 msgid "Who decides the choice of the subject."
-msgstr "Guru yang memberikan nilai pada lembar ini."
+msgstr "Pihak yang menentukan pilihan mata pelajaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_category_rule__selection_basis
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard_category_rule__selection_basis
 msgid "Who decides which subject a student takes in a choice rule."
 msgstr ""
+"Pihak yang menentukan mata pelajaran yang diambil siswa pada aturan pilihan."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_category_rule__combined_status__within
@@ -11067,14 +10770,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__co_curricular_hours_status__within
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_line__intracurricular_hours_status__within
 msgid "Within Limit"
-msgstr ""
+msgstr "Dalam Batas"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_search
-#, fuzzy
-#| msgid "Without Reason"
 msgid "Without Grade"
-msgstr "Tanpa Keterangan"
+msgstr "Tanpa Tingkat"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -11109,7 +10810,7 @@ msgstr ""
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Write the reason in the note"
-msgstr ""
+msgstr "Tulis alasan pada catatan"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__line_ids
@@ -11118,11 +10819,10 @@ msgstr "JP per tahun dan jumlah kelas per mata pelajaran dan tingkat."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__grade_category_summary_ids
-#, fuzzy
-#| msgid "Total yearly hours per grade compared with the curriculum standard."
 msgid ""
 "Yearly hours per grade and category compared with the curriculum standard."
-msgstr "Total JP per tahun per tingkat dibandingkan dengan standar kurikulum."
+msgstr ""
+"JP per tahun per tingkat dan kategori dibandingkan dengan standar kurikulum."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_standard__line_ids
@@ -11133,7 +10833,7 @@ msgstr "JP per tahun per mata pelajaran dan tingkat yang ditetapkan standar."
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "You are not allowed to exclude a subject."
-msgstr ""
+msgstr "Anda tidak diizinkan mengecualikan mata pelajaran."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
