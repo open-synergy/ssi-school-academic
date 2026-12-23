@@ -261,6 +261,7 @@ odoo.define("ssi_school_academic.school_study_group_tour", function (require) {
                 trigger:
                     ".o_field_many2manytags[name='choice_ids'] input.ui-autocomplete-input",
                 extra_trigger: ".modal",
+                run: "text TOUR SG Member Subject",
             },
             {
                 content: "Pick the subject choice",
