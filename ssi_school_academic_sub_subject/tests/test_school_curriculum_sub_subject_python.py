@@ -35,6 +35,14 @@ class TestSchoolCurriculumSubSubjectPython(
                 "date_end": "2027-06-30",
             }
         )
+        self.next_year = env["school_academic_year"].create(
+            {
+                "name": "SSSP Next Year",
+                "code": "SSSPNY",
+                "date_start": "2027-07-01",
+                "date_end": "2028-06-30",
+            }
+        )
         grade = env["school_grade"].create(
             {"name": "SSSP Grade", "code": "SSSPGR", "type_id": grade_type.id}
         )
@@ -83,9 +91,11 @@ class TestSchoolCurriculumSubSubjectPython(
     def test_copy_keeps_rows(self):
         """Copy the curriculum and find the rows on the copy (K3).
 
-        P1 (L-01): the copy is the value returned by ``copy``.
+        P1 (L-01): the copy is the value returned by ``copy``. It goes to
+        another academic year, because a school has only one curriculum
+        per academic year and grade.
         """
-        duplicate = self.curriculum.copy()
+        duplicate = self.curriculum.copy({"academic_year_id": self.next_year.id})
         rows = duplicate.line_ids.sub_subject_ids
         self.assertEqual(rows.sub_subject_id, self.sub)
         self.assertEqual(rows.mapped("weekly_hours"), [5])
