@@ -1,0 +1,55 @@
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the subject"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject"
+      values:
+        name: "SSSM Subject"
+        code: "EVAL: 'SSSMSU%d' % env['school_subject'].search_count([])"
+
+scenarios:
+  - name: "Create, update, archive and delete a sub subject"
+    steps:
+      - step: "Create the sub subject"
+        action: "create"
+        model: "school_sub_subject"
+        save_as: "sub"
+        values:
+          name: "SSSM Conversation"
+          code: "EVAL: 'SSSMCO%d' % env['school_sub_subject'].search_count([])"
+          subject_id: "REC: subject.id"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSSM Conversation"
+          active:
+            type: "value"
+            expected: true
+          subject_id:
+            type: "m2o"
+            expected: "REC: subject"
+      - step: "Rename it"
+        action: "write"
+        target: "sub"
+        values:
+          name: "SSSM Speaking"
+        asserts:
+          name:
+            type: "value"
+            expected: "SSSM Speaking"
+      - step: "Archive it"
+        action: "write"
+        target: "sub"
+        values:
+          active: false
+        asserts:
+          active:
+            type: "value"
+            expected: false
+      - step: "Delete it"
+        action: "unlink"
+        target: "sub"

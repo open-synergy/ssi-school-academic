@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_curriculum_line_view_sub_subject_form" model="ir.ui.view">
+    <field name="name">school_curriculum_line - sub subject form</field>
+    <field name="model">school_curriculum_line</field>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+        <form>
+            <group name="line_group_1" col="2">
+                <field name="subject_id" readonly="1" />
+                <field name="grade_id" readonly="1" />
+                <field name="weekly_hours" readonly="1" />
+            </group>
+            <field name="sub_subject_ids" nolabel="1">
+                <tree editable="bottom">
+                    <field
+                            name="sub_subject_id"
+                            domain="[('subject_id', '=', parent.subject_id)]"
+                            options="{'no_create': True}"
+                        />
+                    <field name="weekly_hours" sum="Total" />
+                </tree>
+                <form>
+                    <group name="sub_subject_group_1" col="2">
+                        <field
+                                name="sub_subject_id"
+                                domain="[('subject_id', '=', parent.subject_id)]"
+                                options="{'no_create': True}"
+                            />
+                        <field name="weekly_hours" />
+                    </group>
+                </form>
+            </field>
+            <footer>
+                <button string="Save" special="save" class="btn-primary" />
+                <button string="Discard" special="cancel" />
+            </footer>
+        </form>
+    </field>
+</record>
+</odoo>
