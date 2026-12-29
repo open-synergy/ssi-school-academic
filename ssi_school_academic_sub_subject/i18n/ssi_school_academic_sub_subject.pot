@@ -63,19 +63,7 @@ msgstr ""
 #. module: ssi_school_academic_sub_subject
 #: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
 #, python-format
-msgid "A line with sub subjects cannot have block hours."
-msgstr ""
-
-#. module: ssi_school_academic_sub_subject
-#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
-#, python-format
 msgid "A line with sub subjects cannot have co-curricular hours."
-msgstr ""
-
-#. module: ssi_school_academic_sub_subject
-#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
-#, python-format
-msgid "A subject chosen in groups cannot have sub subjects."
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
