@@ -25,7 +25,7 @@ addon | version | maintainers | summary
 [ssi_school_academic_extracurricular](ssi_school_academic_extracurricular/) | 14.0.1.3.1 |  | School Academic - Extracurricular
 [ssi_school_academic_health](ssi_school_academic_health/) | 14.0.1.0.2 |  | School Academic - Health
 [ssi_school_academic_operating_unit](ssi_school_academic_operating_unit/) | 14.0.1.7.1 |  | School Academic - Operating Unit
-[ssi_school_academic_sub_subject](ssi_school_academic_sub_subject/) | 14.0.1.2.1 |  | School Academic - Sub Subject
+[ssi_school_academic_sub_subject](ssi_school_academic_sub_subject/) | 14.0.1.3.0 |  | School Academic - Sub Subject
 
 [//]: # (end addons)
 
