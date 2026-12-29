@@ -590,6 +590,42 @@ scenarios:
           role: "main"
           weekly_hours: 2
           sub_subject_id: "REC: grammar.id"
+      - step: "Confirm assignment_1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm assignment_2"
+        action: "call"
+        target: "assignment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_2, which opens it"
+        action: "call"
+        target: "assignment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
       - step: "Create the copy wizard"
         action: "create"
         model: "copy_teaching_assignment_from_previous_term"
@@ -600,6 +636,7 @@ scenarios:
               - 0
               - - "REC: assignment_1.id"
                 - "REC: assignment_2.id"
+          source_term_id: "REC: term.id"
           target_term_id: "REC: term_2.id"
       - step: "Copy"
         action: "call"
