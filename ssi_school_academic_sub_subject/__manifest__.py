@@ -4,7 +4,7 @@
 
 {
     "name": "School Academic - Sub Subject",
-    "version": "14.0.1.1.1",
+    "version": "14.0.1.2.0",
     "website": "https://simetri-sinergi.id",
     # pylint: disable=line-too-long
     "author": "PT. Simetri Sinergi Indonesia, OpenSynergy Indonesia, Odoo Community Association (OCA)",  # noqa: B950
