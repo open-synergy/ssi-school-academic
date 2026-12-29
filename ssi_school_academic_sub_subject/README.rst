@@ -17,6 +17,11 @@ amendment line and the copy from the previous term carry the sub subject,
 so two teachers can teach two sub subjects of one subject in one class.
 Without a sub subject everything behaves as before.
 
+Each sub subject has its own main teacher and its own score sheet. The
+report card averages, per score component, the scores of all sheets of
+the sub subjects, and it can only be computed once every sub subject has
+a sheet for the student with all columns locked.
+
 A line with sub subjects cannot have co-curricular hours. Block hours
 and a subject chosen in groups (religion, student or individual) are
 allowed.
@@ -36,6 +41,16 @@ Curriculum
 ----------
 
 * `Fill Sub Subjects of a Curriculum Line <docs/school_curriculum/16-fill-sub-subjects.html>`_
+
+Teaching Assignment
+-------------------
+
+* `Generate Score Sheets of Sub Subject Teachers <docs/school_teaching_assignment/14-generate-sub-subject-score-sheets.html>`_
+
+Report Card
+-----------
+
+* `Compute Scores of a Subject with Sub Subjects <docs/school_report_card/10-compute-sub-subject-scores.html>`_
 
 
 Bug Tracker
