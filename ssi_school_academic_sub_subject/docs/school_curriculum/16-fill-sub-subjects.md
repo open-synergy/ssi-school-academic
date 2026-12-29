@@ -29,5 +29,4 @@
 - The sub subjects are saved on the line. The total of their weekly hours is shown in
   the dialog.
 - The curriculum can only be confirmed when that total equals the weekly hours of the
-  line. A line with co-curricular or block hours, or of a subject chosen in groups,
-  cannot have sub subjects.
+  line. A line with co-curricular hours cannot have sub subjects.

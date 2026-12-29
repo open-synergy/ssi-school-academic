@@ -17,9 +17,9 @@ amendment line and the copy from the previous term carry the sub subject,
 so two teachers can teach two sub subjects of one subject in one class.
 Without a sub subject everything behaves as before.
 
-For now a line with sub subjects cannot have co-curricular or block
-hours, and its subject cannot be chosen in groups (religion, student or
-individual).
+A line with sub subjects cannot have co-curricular hours. Block hours
+and a subject chosen in groups (religion, student or individual) are
+allowed.
 
 
 Work Instruction

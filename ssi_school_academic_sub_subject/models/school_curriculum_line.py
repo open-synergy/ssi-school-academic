@@ -46,9 +46,8 @@ class SchoolCurriculumLine(models.Model):
     def _get_sub_subject_policy_problem(self):
         """Return why the line may not have sub subjects.
 
-        The policy is the strictest one: a line with sub subjects has no
-        co-curricular hours and no block hours, and its category is not
-        chosen per group (religion, student or individual).
+        A line with sub subjects has no co-curricular hours. Block hours
+        and a category chosen per group are allowed.
 
         :return: translated sentence saying what is wrong, False when
             the line may have sub subjects
@@ -57,11 +56,6 @@ class SchoolCurriculumLine(models.Model):
         self.ensure_one()
         if self.co_curricular_yearly_hours:
             return _("A line with sub subjects cannot have co-curricular hours.")
-        if self.block_weekly_hours:
-            return _("A line with sub subjects cannot have block hours.")
-        basis = self._get_category_rule().selection_basis
-        if basis in ("religion", "student", "individual"):
-            return _("A subject chosen in groups cannot have sub subjects.")
         return False
 
     def _raise_sub_subject_line_error(self, problem):

@@ -373,7 +373,7 @@ scenarios:
         expect_error:
           type: ValidationError
           message_contains: "must be more than 0"
-  - name: "A line with block hours cannot have sub subjects (K2)"
+  - name: "A line with block hours can have sub subjects (#229 K1)"
     steps:
       - step: "Create a draft curriculum"
         action: "create"
@@ -388,7 +388,7 @@ scenarios:
           effective_end: 2027-06-30
           effective_weeks: 36
           user_id: "REF: base.user_admin"
-      - step: "Create the English line"
+      - step: "Create the English line with a block of 4 JP"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line"
@@ -399,16 +399,84 @@ scenarios:
           intracurricular_yearly_hours: 180
           total_class: 3
           block_weekly_hours: 4
-      - step: "Add 2 JP of conversation"
+      - step: "The line has the block as its weekly hours"
+        action: "assert"
+        target: "line"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 4
+      - step: "Add 1 JP of conversation"
         action: "create"
         model: "school_curriculum_line_sub_subject"
         values:
           line_id: "REC: line.id"
           sub_subject_id: "REC: conversation.id"
+          weekly_hours: 1
+      - step: "Add 3 JP of grammar"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: grammar.id"
+          weekly_hours: 3
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+  - name: "Sub subjects short of the block hours cannot be confirmed (#229 K1)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line with a block of 4 JP"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+          block_weekly_hours: 4
+      - step: "Add 1 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 1
+      - step: "Add 2 JP of grammar"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: grammar.id"
           weekly_hours: 2
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
         expect_error:
-          type: ValidationError
-          message_contains: "cannot have block hours"
+          type: UserError
+          message_contains: "weekly hours of the sub subjects are 3"
   - name: "A line with co-curricular hours cannot have sub subjects (K2)"
     steps:
       - step: "Create a draft curriculum"
@@ -485,7 +553,7 @@ scenarios:
         expect_error:
           type: ValidationError
           message_contains: "cannot have co-curricular hours"
-  - name: "A subject chosen in groups cannot have sub subjects (K2)"
+  - name: "A subject chosen in groups can have sub subjects (#229 K2)"
     steps:
       - step: "Create a category"
         action: "create"
@@ -519,24 +587,64 @@ scenarios:
           selection_basis: "student"
           min_select: 1
           max_select: 1
-      - step: "Create the English line"
+      - step: "Create the subject Economics"
+        action: "create"
+        model: "school_subject"
+        save_as: "economics"
+        values:
+          name: "SSSC Economics"
+          code: "EVAL: 'SSSCEC%d' % env['school_subject'].search_count([])"
+          grade_ids:
+            - - 6
+              - 0
+              - - "REC: grade.id"
+      - step: "Create the sub subject General Economics"
+        action: "create"
+        model: "school_sub_subject"
+        save_as: "general_economics"
+        values:
+          name: "SSSC General Economics"
+          code: "EVAL: 'SSSCGEC%d' % env['school_sub_subject'].search_count([])"
+          subject_id: "REC: economics.id"
+      - step: "Create the sub subject Accounting"
+        action: "create"
+        model: "school_sub_subject"
+        save_as: "accounting"
+        values:
+          name: "SSSC Accounting"
+          code: "EVAL: 'SSSCACC%d' % env['school_sub_subject'].search_count([])"
+          subject_id: "REC: economics.id"
+      - step: "Create the Economics line"
         action: "create"
         model: "school_curriculum_line"
         save_as: "line"
         values:
           curriculum_id: "REC: curriculum.id"
-          subject_id: "REC: english.id"
+          subject_id: "REC: economics.id"
           grade_id: "REC: grade.id"
           intracurricular_yearly_hours: 180
           total_class: 3
           category_id: "REC: category.id"
-      - step: "Add 2 JP of conversation"
+      - step: "Add 2 JP of general economics"
         action: "create"
         model: "school_curriculum_line_sub_subject"
         values:
           line_id: "REC: line.id"
-          sub_subject_id: "REC: conversation.id"
+          sub_subject_id: "REC: general_economics.id"
           weekly_hours: 2
-        expect_error:
-          type: ValidationError
-          message_contains: "chosen in groups"
+      - step: "Add 3 JP of accounting"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: accounting.id"
+          weekly_hours: 3
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
