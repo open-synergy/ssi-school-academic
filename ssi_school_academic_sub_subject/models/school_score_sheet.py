@@ -3,7 +3,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import _, api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
+
+from odoo.addons.ssi_decorator import ssi_decorator
 
 
 class SchoolScoreSheet(models.Model):
@@ -64,6 +66,50 @@ Solution: Choose the sub subject of the line, or one of the subject of the sheet
                     % (record.id,)
                 )
                 raise ValidationError(error_message)
+
+    @api.constrains("sub_subject_id")
+    def _check_component_sub_subject(self):
+        """Check the column objectives again after a sub subject change.
+
+        :raises ValidationError: when an objective of a column is outside
+            the scope of the sheet.
+        """
+        for record in self:
+            record.component_ids._check_objective_scope()
+
+    @ssi_decorator.pre_confirm_check()
+    def _03_check_sub_subject_objective(self):
+        """Check that a sub subject sheet has a learning objective.
+
+        A sheet of a sub subject needs at least one objective of its
+        subject, sub subject, grade and academic term. A sheet without a
+        sub subject is not checked.
+
+        :raises UserError: when no objective of the sub subject exists.
+        """
+        self.ensure_one()
+        if not self.sub_subject_id:
+            return
+        domain = [
+            ("subject_id", "=", self.subject_id.id),
+            ("sub_subject_id", "=", self.sub_subject_id.id),
+            ("grade_id", "=", self.grade_id.id),
+            ("academic_term_id", "=", self.academic_term_id.id),
+        ]
+        if not self.env["school_subject_outcome_objective"].sudo().search_count(domain):
+            error_message = (
+                _(
+                    """
+Document Type: %s
+Context: Confirm document
+Database ID: %s
+Problem: The sub subject %s has no learning objective for this grade and term.
+Solution: Create a learning objective of the sub subject before confirming the sheet
+"""
+                )
+                % (self._description, self.id, self.sub_subject_id.display_name)
+            )
+            raise UserError(error_message)
 
     # Overrides the parent without super(): the parent raises before the
     # sub subject could be taken into account. Without a sub subject the

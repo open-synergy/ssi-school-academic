@@ -41,6 +41,22 @@
                 >
                 <field name="sub_subject_id" options="{'no_create': True}" />
             </xpath>
+            <xpath
+                    expr="//field[@name='component_ids']/tree/field[@name='objective_ids']"
+                    position="attributes"
+                >
+                <attribute
+                        name="domain"
+                    >[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id), ('sub_subject_id', '=?', parent.sub_subject_id)]</attribute>
+            </xpath>
+            <xpath
+                    expr="//field[@name='component_ids']/form//field[@name='objective_ids']"
+                    position="attributes"
+                >
+                <attribute
+                        name="domain"
+                    >[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id), ('sub_subject_id', '=?', parent.sub_subject_id)]</attribute>
+            </xpath>
         </data>
     </field>
 </record>

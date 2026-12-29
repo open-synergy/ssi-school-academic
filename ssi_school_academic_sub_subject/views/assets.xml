@@ -25,6 +25,10 @@
                 type="text/javascript"
                 src="/ssi_school_academic_sub_subject/static/tests/tours/school_teaching_assignment_tour.js"
             />
+        <script
+                type="text/javascript"
+                src="/ssi_school_academic_sub_subject/static/tests/tours/school_subject_outcome_objective_tour.js"
+            />
     </xpath>
 </template>
 </odoo>

@@ -26,6 +26,13 @@ A line with sub subjects cannot have co-curricular hours. Block hours
 and a subject chosen in groups (religion, student or individual) are
 allowed.
 
+A learning objective (TP) can be linked to a sub subject. The teacher of a
+sub subject manages the objectives of that sub subject and the objectives
+without one. The columns of a sub subject score sheet measure its
+objectives only, the sheet needs at least one of them to be confirmed, and
+its narrative is composed from the assessment journal lines of those
+objectives only.
+
 
 Work Instruction
 ================
@@ -41,6 +48,11 @@ Curriculum
 ----------
 
 * `Fill Sub Subjects of a Curriculum Line <docs/school_curriculum/16-fill-sub-subjects.html>`_
+
+Learning Objective
+------------------
+
+* `Create Learning Objective of a Sub Subject <docs/school_subject_outcome_objective/04-create-sub-subject-objective.html>`_
 
 Teaching Assignment
 -------------------
