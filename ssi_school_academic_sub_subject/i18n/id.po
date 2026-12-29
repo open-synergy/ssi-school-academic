@@ -1,0 +1,552 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_academic_sub_subject
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment amendment line\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not belong to the subject of the line.\n"
+"Solution: Choose a sub subject of the subject of the line\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum\n"
+"Context: Confirm curriculum\n"
+"Database ID: %s\n"
+"Problem: %s: %s\n"
+"Solution: Correct the sub subjects of the line\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line\n"
+"Context: Save curriculum line\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Remove the sub subjects of the line or change the line\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line Sub Subject\n"
+"Context: Save sub subject of a curriculum line\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: %s\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
+#, python-format
+msgid "A line with sub subjects cannot have co-curricular hours."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__active
+msgid "Active"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "Choose a sub subject of the subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Choose a sub subject of the subject of the line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__code
+msgid "Code"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_copy_teaching_assignment_from_previous_term
+msgid "Copy Teaching Assignment From Previous Term"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__line_id
+msgid "Curriculum Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__line_id
+msgid "Curriculum line whose weekly hours are split."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_curriculum_line_view_sub_subject_form
+msgid "Discard"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "Edit the existing line instead of adding a new one"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Enter a value of 1 or more"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_sub_subject_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__name
+msgid "Name"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__sub_subject_id
+msgid ""
+"Part of the subject of the line that is added, or the new sub subject of the"
+" line that is changed."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__sub_subject_id
+msgid "Part of the subject of the line. It must belong to that subject."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__sub_subject_id
+msgid ""
+"Part of the subject the teacher teaches. Leave empty when the teacher "
+"teaches the whole subject."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Remove the duplicate row"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_curriculum_line_view_sub_subject_form
+msgid "Save"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_curriculum
+msgid "School Curriculum"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_curriculum_line
+msgid "School Curriculum Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_curriculum_line_sub_subject
+msgid "School Curriculum Line Sub Subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_sub_subject
+msgid "School Sub Subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_teaching_assignment_amendment_line
+msgid "School Teaching Assignment Amendment Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_teaching_assignment_line
+msgid "School Teaching Assignment Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_curriculum_line__sub_subject_ids
+msgid ""
+"Split of the weekly hours over sub subjects. Leave empty when the subject is"
+" not split."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__sub_subject_id
+#: model:res.groups,name:ssi_school_academic_sub_subject.school_sub_subject_group
+msgid "Sub Subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line.py:0
+#: model:ir.actions.act_window,name:ssi_school_academic_sub_subject.school_sub_subject_action
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line__sub_subject_ids
+#: model:ir.ui.menu,name:ssi_school_academic_sub_subject.school_sub_subject_menu
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_curriculum_view_form
+#, python-format
+msgid "Sub Subjects"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__subject_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_sub_subject_view_search
+msgid "Subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__line_subject_id
+msgid "Subject of the Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__line_subject_id
+msgid ""
+"Subject the sub subject must belong to: the subject of an added line, or the"
+" subject of the targeted line."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__subject_id
+msgid "Subject this sub subject is a part of."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "The sub subject does not belong to the subject of the line."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "The sub subject does not belong to the subject."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "The sub subject is already listed on this line."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum.py:0
+#, python-format
+msgid "The weekly hours of the sub subjects are %s while the line has %s."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "This teacher already teaches this subject in this homeroom."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_curriculum_line_view_sub_subject_form
+msgid "Total"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_sub_subject__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__weekly_hours
+msgid "Weekly Hours"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Weekly hours of a sub subject must be more than 0."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__weekly_hours
+msgid ""
+"Weekly lesson hours (JP) of the sub subject for one class. It must be more "
+"than 0."
+msgstr ""
