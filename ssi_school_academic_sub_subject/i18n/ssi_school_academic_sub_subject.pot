@@ -14,6 +14,28 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet\n"
+"Database ID: %s\n"
+"Problem: A score sheet already exists for this subject, class, and term.\n"
+"Solution: Open the existing score sheet, or cancel it before creating a new one\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not match the subject or the teaching assignment line.\n"
+"Solution: Choose the sub subject of the line, or one of the subject of the sheet\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_amendment_line.py:0
 #, python-format
 msgid ""
@@ -22,6 +44,41 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The sub subject does not belong to the subject of the line.\n"
 "Solution: Choose a sub subject of the subject of the line\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment line\n"
+"Database ID: %s\n"
+"Problem: This subject of the homeroom already has a main teacher in this term.\n"
+"Solution: Set the role to assistant, or change the line of the other teacher\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_report_card.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compute scores\n"
+"Database ID: %s\n"
+"Problem: Subject %s has no score sheet yet for these sub subjects: %s\n"
+"Solution: Generate the score sheets of the sub subjects and lock their columns\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_report_card.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compute scores\n"
+"Database ID: %s\n"
+"Problem: Subject %s has score sheets that are not locked: %s\n"
+"Solution: Lock every column of these score sheets\n"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
@@ -97,6 +154,12 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid "Assignments copied: %s, lines copied: %s"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
@@ -152,9 +215,13 @@ msgstr ""
 
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_generate_score_sheet_from_teaching_assignment__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__display_name
@@ -194,15 +261,24 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_generate_score_sheet_from_teaching_assignment
+msgid "Generate Score Sheet From Teaching Assignment"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic_sub_subject.school_sub_subject_view_search
 msgid "Group By"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_generate_score_sheet_from_teaching_assignment__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__id
@@ -237,9 +313,13 @@ msgstr ""
 
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_copy_teaching_assignment_from_previous_term____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_generate_score_sheet_from_teaching_assignment____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line____last_update
@@ -363,6 +443,13 @@ msgid "Part of the subject of the line. It must belong to that subject."
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_score_sheet__sub_subject_id
+msgid ""
+"Part of the subject the scores are given for. Leave empty when the sheet "
+"covers the whole subject."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__sub_subject_id
 msgid ""
 "Part of the subject the teacher teaches. Leave empty when the teacher "
@@ -401,6 +488,21 @@ msgid "School Curriculum Line Sub Subject"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_report_card
+msgid "School Report Card"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_report_card_line
+msgid "School Report Card Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_score_sheet
+msgid "School Score Sheet"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: model:ir.model,name:ssi_school_academic_sub_subject.model_school_sub_subject
 msgid "School Sub Subject"
 msgstr ""
@@ -413,6 +515,31 @@ msgstr ""
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model,name:ssi_school_academic_sub_subject.model_school_teaching_assignment_line
 msgid "School Teaching Assignment Line"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid "Skipped %s: the subject already has a main teacher."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid "Skipped %s: the target term has %s matching groups."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid "Skipped %s: the target term has %s matching homerooms."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/wizards/copy_teaching_assignment_from_previous_term.py:0
+#, python-format
+msgid "Skipped %s: the teacher already has an assignment."
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
@@ -433,6 +560,7 @@ msgstr ""
 
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__sub_subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__sub_subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__sub_subject_id
 #: model:res.groups,name:ssi_school_academic_sub_subject.school_sub_subject_group
