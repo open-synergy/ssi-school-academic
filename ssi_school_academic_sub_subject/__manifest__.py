@@ -26,6 +26,7 @@
         "views/school_curriculum.xml",
         "views/school_teaching_assignment.xml",
         "views/school_teaching_assignment_amendment.xml",
+        "views/school_score_sheet.xml",
         "views/assets.xml",
     ],
 }

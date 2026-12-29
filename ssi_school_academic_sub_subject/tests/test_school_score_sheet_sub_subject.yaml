@@ -1,0 +1,716 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated per
+# replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSSM Grade Type"
+        code: "EVAL: 'SSSMGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSSM School"
+        code: "EVAL: 'SSSMSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "SSSM Year"
+        code: "EVAL: 'SSSMAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSSM Grade"
+        code: "EVAL: 'SSSMGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the academic term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term"
+      values:
+        name: "SSSM Term 1"
+        code: "EVAL: 'SSSMTM%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: year.id"
+        enrollment_state: "open"
+    - step: "Create class X"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_x"
+      values:
+        name: "SSSM Class X"
+        code: "EVAL: 'SSSMCX%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        capacity: 30
+    - step: "Create the subject English"
+      action: "create"
+      model: "school_subject"
+      save_as: "english"
+      values:
+        name: "SSSM English"
+        code: "EVAL: 'SSSMEN%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the subject Math"
+      action: "create"
+      model: "school_subject"
+      save_as: "math"
+      values:
+        name: "SSSM Math"
+        code: "EVAL: 'SSSMMA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the sub subject Conversation"
+      action: "create"
+      model: "school_sub_subject"
+      save_as: "conversation"
+      values:
+        name: "SSSM Conversation"
+        code: "EVAL: 'SSSMCON%d' % env['school_sub_subject'].search_count([])"
+        subject_id: "REC: english.id"
+    - step: "Create the sub subject Grammar"
+      action: "create"
+      model: "school_sub_subject"
+      save_as: "grammar"
+      values:
+        name: "SSSM Grammar"
+        code: "EVAL: 'SSSMGRA%d' % env['school_sub_subject'].search_count([])"
+        subject_id: "REC: english.id"
+    - step: "Create the user of teacher 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "SSSM User 1"
+        login: "EVAL: 'sssm_user1_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
+    - step: "Create the home address of teacher 1"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_1"
+      values:
+        name: "SSSM Home 1"
+    - step: "Create the employee of teacher 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "SSSM Employee 1"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: partner_1.id"
+        user_id: "REC: user_1.id"
+    - step: "Create teacher 1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "SSSM Teacher 1"
+        code: "EVAL: 'SSSMTC1-%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create the user of teacher 2"
+      action: "create"
+      model: "res.users"
+      save_as: "user_2"
+      values:
+        name: "SSSM User 2"
+        login: "EVAL: 'sssm_user2_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
+    - step: "Create the home address of teacher 2"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_2"
+      values:
+        name: "SSSM Home 2"
+    - step: "Create the employee of teacher 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "SSSM Employee 2"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: partner_2.id"
+        user_id: "REC: user_2.id"
+    - step: "Create teacher 2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "SSSM Teacher 2"
+        code: "EVAL: 'SSSMTC2-%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create the user of teacher 3"
+      action: "create"
+      model: "res.users"
+      save_as: "user_3"
+      values:
+        name: "SSSM User 3"
+        login: "EVAL: 'sssm_user3_%d' % env['res.users'].search_count([])"
+        groups_id:
+          - - 6
+            - 0
+            - - "REF: base.group_user"
+              - "REF: ssi_school_academic.school_score_sheet_user_group"
+    - step: "Create the home address of teacher 3"
+      action: "create"
+      model: "res.partner"
+      save_as: "partner_3"
+      values:
+        name: "SSSM Home 3"
+    - step: "Create the employee of teacher 3"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_3"
+      values:
+        name: "SSSM Employee 3"
+        company_id: "REF: base.main_company"
+        address_home_id: "REC: partner_3.id"
+        user_id: "REC: user_3.id"
+    - step: "Create teacher 3"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_3"
+      values:
+        name: "SSSM Teacher 3"
+        code: "EVAL: 'SSSMTC3-%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_3.id"
+    - step: "Create the homeroom of class X"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_x"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+    - step: "Create the second term"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "SSSM Term 2"
+        code: "EVAL: 'SSSMTM2-%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: year.id"
+    - step: "Create the homeroom of class X in the second term"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_x2"
+      values:
+        academic_year_id: "REC: year.id"
+        academic_term_id: "REC: term_2.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_x.id"
+    - step: "Create the assignment of teacher 1"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_1"
+      values:
+        teacher_id: "REC: teacher_1.id"
+        academic_term_id: "REC: term.id"
+        user_id: "REF: base.user_admin"
+    - step: "Create the assignment of teacher 2"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_2"
+      values:
+        teacher_id: "REC: teacher_2.id"
+        academic_term_id: "REC: term.id"
+        user_id: "REF: base.user_admin"
+    - step: "Create the assignment of teacher 3"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_3"
+      values:
+        teacher_id: "REC: teacher_3.id"
+        academic_term_id: "REC: term.id"
+        user_id: "REF: base.user_admin"
+
+scenarios:
+  - name: "Each sub subject has its own main teacher (K1)"
+    steps:
+      - step: "Teacher 1 is main of Conversation"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: conversation.id"
+      - step: "Teacher 2 is main of Grammar"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_2.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: grammar.id"
+      - step: "A second main of Conversation is refused"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_3.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: conversation.id"
+        expect_error:
+          type: ValidationError
+          message_contains: "already has a main teacher"
+      - step: "A main without a sub subject beside them is refused"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_3.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+        expect_error:
+          type: ValidationError
+          message_contains: "already has a main teacher"
+  - name: "A sub subject cannot join a main line of the whole subject (K1)"
+    steps:
+      - step: "Teacher 1 is main of English as a whole"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+      - step: "A main of Grammar beside it is refused"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_2.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: grammar.id"
+        expect_error:
+          type: ValidationError
+          message_contains: "already has a main teacher"
+  - name: "The wizard makes one sheet per sub subject (K2)"
+    steps:
+      - step: "Teacher 1 is main of Conversation"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_c"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: conversation.id"
+      - step: "Teacher 2 is main of Grammar"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        save_as: "line_g"
+        values:
+          assignment_id: "REC: assignment_2.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: grammar.id"
+      - step: "Confirm assignment_1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm assignment_2"
+        action: "call"
+        target: "assignment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_2, which opens it"
+        action: "call"
+        target: "assignment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Open the wizard"
+        action: "create"
+        model: "generate_score_sheet_from_teaching_assignment"
+        save_as: "wizard_1"
+        values:
+          assignment_ids:
+            - - 6
+              - 0
+              - - "REC: assignment_1.id"
+                - "REC: assignment_2.id"
+      - step: "Generate from wizard_1"
+        action: "call"
+        target: "wizard_1"
+        method: "action_generate"
+        as_user: "base.user_admin"
+      - step: "One Conversation sheet"
+        action: "search"
+        model: "school_score_sheet"
+        save_as: "sheet_c"
+        domain:
+          - ["academic_term_id", "=", "REC: term.id"]
+          - ["sub_subject_id", "=", "REC: conversation.id"]
+          - ["state", "!=", "cancel"]
+        expect_count: 1
+      - step: "Check the sheet sheet_c"
+        action: "assert"
+        target: "sheet_c"
+        asserts:
+          sub_subject_id:
+            type: "m2o"
+            expected: "REC: conversation"
+          user_id:
+            type: "m2o"
+            expected: "REC: user_1"
+      - step: "One Grammar sheet"
+        action: "search"
+        model: "school_score_sheet"
+        save_as: "sheet_g"
+        domain:
+          - ["academic_term_id", "=", "REC: term.id"]
+          - ["sub_subject_id", "=", "REC: grammar.id"]
+          - ["state", "!=", "cancel"]
+        expect_count: 1
+      - step: "Check the sheet sheet_g"
+        action: "assert"
+        target: "sheet_g"
+        asserts:
+          sub_subject_id:
+            type: "m2o"
+            expected: "REC: grammar"
+          user_id:
+            type: "m2o"
+            expected: "REC: user_2"
+      - step: "Open the wizard again"
+        action: "create"
+        model: "generate_score_sheet_from_teaching_assignment"
+        save_as: "wizard_2"
+        values:
+          assignment_ids:
+            - - 6
+              - 0
+              - - "REC: assignment_1.id"
+                - "REC: assignment_2.id"
+      - step: "Generate from wizard_2"
+        action: "call"
+        target: "wizard_2"
+        method: "action_generate"
+        as_user: "base.user_admin"
+      - step: "Still one Conversation sheet"
+        action: "search"
+        model: "school_score_sheet"
+        save_as: "sheet_c2"
+        domain:
+          - ["academic_term_id", "=", "REC: term.id"]
+          - ["sub_subject_id", "=", "REC: conversation.id"]
+          - ["state", "!=", "cancel"]
+        expect_count: 1
+      - step: "Still one Grammar sheet"
+        action: "search"
+        model: "school_score_sheet"
+        save_as: "sheet_g2"
+        domain:
+          - ["academic_term_id", "=", "REC: term.id"]
+          - ["sub_subject_id", "=", "REC: grammar.id"]
+          - ["state", "!=", "cancel"]
+        expect_count: 1
+  - name: "One live sheet per sub subject"
+    steps:
+      - step: "The Conversation sheet"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: conversation.id"
+      - step: "The Grammar sheet"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: grammar.id"
+      - step: "A second Conversation sheet is refused"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: conversation.id"
+        expect_error:
+          type: ValidationError
+          message_contains: "score sheet already exists"
+      - step: "A sheet without sub beside them is refused"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+        expect_error:
+          type: ValidationError
+          message_contains: "score sheet already exists"
+  - name: "A sub sheet cannot join a sheet of the whole subject"
+    steps:
+      - step: "The sheet of the whole subject"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+      - step: "A Conversation sheet beside it is refused"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: conversation.id"
+        expect_error:
+          type: ValidationError
+          message_contains: "score sheet already exists"
+  - name: "The sheet sub subject must belong to the subject"
+    steps:
+      - step: "A Math sheet with an English sub subject"
+        action: "create"
+        model: "school_score_sheet"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: math.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: conversation.id"
+        expect_error:
+          type: ValidationError
+          message_contains: "does not match the subject"
+  - name: "Copying the previous term keeps both sub subject main lines (K3)"
+    steps:
+      - step: "Teacher 1 is main of Conversation"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_1.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: conversation.id"
+      - step: "Teacher 2 is main of Grammar"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_2.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "main"
+          weekly_hours: 2
+          sub_subject_id: "REC: grammar.id"
+      - step: "Confirm assignment_1"
+        action: "call"
+        target: "assignment_1"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_1, which opens it"
+        action: "call"
+        target: "assignment_1"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Confirm assignment_2"
+        action: "call"
+        target: "assignment_2"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Approve assignment_2, which opens it"
+        action: "call"
+        target: "assignment_2"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Create the copy wizard"
+        action: "create"
+        model: "copy_teaching_assignment_from_previous_term"
+        save_as: "wizard"
+        values:
+          assignment_ids:
+            - - 6
+              - 0
+              - - "REC: assignment_1.id"
+                - "REC: assignment_2.id"
+          source_term_id: "REC: term.id"
+          target_term_id: "REC: term_2.id"
+      - step: "Copy"
+        action: "call"
+        target: "wizard"
+        method: "action_copy"
+        as_user: "base.user_admin"
+      - step: "The conversation main line is copied"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        save_as: "new_c"
+        domain:
+          - ["academic_term_id", "=", "REC: term_2.id"]
+          - ["sub_subject_id", "=", "REC: conversation.id"]
+          - ["role", "=", "main"]
+        expect_count: 1
+      - step: "The grammar main line is copied"
+        action: "search"
+        model: "school_teaching_assignment_line"
+        save_as: "new_g"
+        domain:
+          - ["academic_term_id", "=", "REC: term_2.id"]
+          - ["sub_subject_id", "=", "REC: grammar.id"]
+          - ["role", "=", "main"]
+        expect_count: 1
+  - name: "An assistant reaches the sheet of its sub subject only"
+    steps:
+      - step: "Teacher 3 assists Grammar"
+        action: "create"
+        model: "school_teaching_assignment_line"
+        values:
+          assignment_id: "REC: assignment_3.id"
+          homeroom_id: "REC: homeroom_x.id"
+          subject_id: "REC: english.id"
+          role: "assistant"
+          weekly_hours: 2
+          sub_subject_id: "REC: grammar.id"
+      - step: "The Conversation sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet_c"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_1.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: conversation.id"
+      - step: "The Grammar sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet_g"
+        values:
+          academic_term_id: "REC: term.id"
+          grade_class_id: "REC: class_x.id"
+          subject_id: "REC: english.id"
+          teacher_id: "REC: teacher_2.id"
+          date: "2026-08-10"
+          user_id: "REF: base.user_admin"
+          sub_subject_id: "REC: grammar.id"
+      - step: "The Grammar sheet lists the assistant"
+        action: "assert"
+        target: "sheet_g"
+        asserts:
+          assistant_user_ids:
+            type: "m2m"
+            check: "contains"
+            expected_records:
+              - "REC: user_3"
+      - step: "The Conversation sheet does not"
+        action: "search"
+        model: "school_score_sheet"
+        save_as: "conversation_of_assistant"
+        domain:
+          - ["id", "=", "REC: sheet_c.id"]
+          - ["assistant_user_ids", "in", ["REC: user_3.id"]]
+        expect_count: 0
