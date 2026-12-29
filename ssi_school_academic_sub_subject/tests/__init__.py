@@ -10,9 +10,11 @@ from . import (  # noqa: F401
     test_school_report_card_sub_subject_python,
     test_school_score_sheet_sub_subject,
     test_school_sub_subject,
+    test_school_subject_outcome_objective_sub_subject,
     test_school_teaching_assignment_sub_subject,
     test_ui_school_curriculum_sub_subject,
     test_ui_school_report_card,
     test_ui_school_sub_subject,
+    test_ui_school_subject_outcome_objective,
     test_ui_school_teaching_assignment,
 )

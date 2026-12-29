@@ -9,7 +9,10 @@ from . import (  # noqa: F401
     school_report_card,
     school_report_card_line,
     school_score_sheet,
+    school_score_sheet_component,
+    school_score_sheet_student,
     school_sub_subject,
+    school_subject_outcome_objective,
     school_teaching_assignment_amendment_line,
     school_teaching_assignment_line,
 )
