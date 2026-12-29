@@ -1,0 +1,542 @@
+# T-01: the `setup:` block replays before every scenario inside one
+# transaction that is not rolled back, so every unique code is generated per
+# replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SSSC Grade Type"
+        code: "EVAL: 'SSSCGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SSSC School"
+        code: "EVAL: 'SSSCSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+    - step: "Create the academic year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "year"
+      values:
+        name: "SSSC Year"
+        code: "EVAL: 'SSSCAY%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create the grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "SSSC Grade"
+        code: "EVAL: 'SSSCGR%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create the subject English"
+      action: "create"
+      model: "school_subject"
+      save_as: "english"
+      values:
+        name: "SSSC English"
+        code: "EVAL: 'SSSCEN%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the subject Math"
+      action: "create"
+      model: "school_subject"
+      save_as: "math"
+      values:
+        name: "SSSC Math"
+        code: "EVAL: 'SSSCMA%d' % env['school_subject'].search_count([])"
+        grade_ids:
+          - - 6
+            - 0
+            - - "REC: grade.id"
+    - step: "Create the sub subject Conversation"
+      action: "create"
+      model: "school_sub_subject"
+      save_as: "conversation"
+      values:
+        name: "SSSC Conversation"
+        code: "EVAL: 'SSSCCON%d' % env['school_sub_subject'].search_count([])"
+        subject_id: "REC: english.id"
+    - step: "Create the sub subject Grammar"
+      action: "create"
+      model: "school_sub_subject"
+      save_as: "grammar"
+      values:
+        name: "SSSC Grammar"
+        code: "EVAL: 'SSSCGRA%d' % env['school_sub_subject'].search_count([])"
+        subject_id: "REC: english.id"
+    - step: "Create the sub subject Algebra"
+      action: "create"
+      model: "school_sub_subject"
+      save_as: "algebra"
+      values:
+        name: "SSSC Algebra"
+        code: "EVAL: 'SSSCALG%d' % env['school_sub_subject'].search_count([])"
+        subject_id: "REC: math.id"
+
+scenarios:
+  - name: "Sub subjects adding up to the weekly hours can be confirmed (K1)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "The line has 5 weekly hours"
+        action: "assert"
+        target: "line"
+        asserts:
+          weekly_hours:
+            type: "value"
+            expected: 5
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+      - step: "Add 3 JP of grammar"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: grammar.id"
+          weekly_hours: 3
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "A row cannot be added once confirmed"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 1
+        expect_error:
+          type: ValidationError
+          message_contains: "can only be changed in draft state"
+  - name: "A row cannot be changed once the curriculum is confirmed (K3)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        save_as: "row_a"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+      - step: "Add 3 JP of grammar"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: grammar.id"
+          weekly_hours: 3
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "The hours of a row cannot be changed"
+        action: "write"
+        target: "row_a"
+        values:
+          weekly_hours: 5
+        expect_error:
+          type: ValidationError
+          message_contains: "can only be changed in draft state"
+      - step: "A row cannot be deleted"
+        action: "unlink"
+        target: "row_a"
+        expect_error:
+          type: ValidationError
+          message_contains: "can only be changed in draft state"
+  - name: "Sub subjects short of the weekly hours cannot be confirmed (K1)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+      - step: "Add 2 JP of grammar"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: grammar.id"
+          weekly_hours: 2
+      - step: "Confirm the curriculum"
+        action: "call"
+        target: "curriculum"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        expect_error:
+          type: UserError
+          message_contains: "weekly hours of the sub subjects are 4"
+  - name: "A sub subject of another subject is rejected"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 2 JP of algebra"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: algebra.id"
+          weekly_hours: 2
+        expect_error:
+          type: ValidationError
+          message_contains: "does not belong to the subject"
+  - name: "A sub subject is listed once per line"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+      - step: "Add 3 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 3
+        expect_error:
+          type: ValidationError
+          message_contains: "already listed"
+  - name: "The weekly hours of a sub subject are more than 0"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 0 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 0
+        expect_error:
+          type: ValidationError
+          message_contains: "must be more than 0"
+  - name: "A line with block hours cannot have sub subjects (K2)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+          block_weekly_hours: 4
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+        expect_error:
+          type: ValidationError
+          message_contains: "cannot have block hours"
+  - name: "A line with co-curricular hours cannot have sub subjects (K2)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+          co_curricular_yearly_hours: 36
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+        expect_error:
+          type: ValidationError
+          message_contains: "cannot have co-curricular hours"
+  - name: "A line with sub subjects cannot get co-curricular hours (K2)"
+    steps:
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+      - step: "Give the line co-curricular hours"
+        action: "write"
+        target: "line"
+        values:
+          co_curricular_yearly_hours: 36
+        expect_error:
+          type: ValidationError
+          message_contains: "cannot have co-curricular hours"
+  - name: "A subject chosen in groups cannot have sub subjects (K2)"
+    steps:
+      - step: "Create a category"
+        action: "create"
+        model: "school_subject_category"
+        save_as: "category"
+        values:
+          name: "SSSC Category"
+          code: "EVAL: 'SSSCCA%d' % env['school_subject_category'].search_count([])"
+          default_rule_type: "none"
+      - step: "Create a draft curriculum"
+        action: "create"
+        model: "school_curriculum"
+        save_as: "curriculum"
+        values:
+          title: "SSSC Curriculum"
+          grade_id: "REC: grade.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: year.id"
+          effective_start: 2026-07-01
+          effective_end: 2027-06-30
+          effective_weeks: 36
+          user_id: "REF: base.user_admin"
+      - step: "Make the category chosen by students"
+        action: "create"
+        model: "school_curriculum_category_rule"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          grade_id: "REC: grade.id"
+          category_id: "REC: category.id"
+          rule_type: "choice"
+          selection_basis: "student"
+          min_select: 1
+          max_select: 1
+      - step: "Create the English line"
+        action: "create"
+        model: "school_curriculum_line"
+        save_as: "line"
+        values:
+          curriculum_id: "REC: curriculum.id"
+          subject_id: "REC: english.id"
+          grade_id: "REC: grade.id"
+          intracurricular_yearly_hours: 180
+          total_class: 3
+          category_id: "REC: category.id"
+      - step: "Add 2 JP of conversation"
+        action: "create"
+        model: "school_curriculum_line_sub_subject"
+        values:
+          line_id: "REC: line.id"
+          sub_subject_id: "REC: conversation.id"
+          weekly_hours: 2
+        expect_error:
+          type: ValidationError
+          message_contains: "chosen in groups"

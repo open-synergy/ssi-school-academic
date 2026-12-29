@@ -1,0 +1,65 @@
+.. image:: https://img.shields.io/badge/licence-AGPL--3-blue.svg
+   :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+   :alt: License: AGPL-3
+
+===============================
+School Academic - Sub Subject
+===============================
+
+Optional split of a subject into sub subjects, for example English into
+Conversation and Grammar, taught by different teachers.
+
+A **Sub Subject** belongs to one Subject. A curriculum line can split its
+weekly lesson hours over sub subjects of its subject; the curriculum can
+only be confirmed when the hours of the sub subjects add up to the weekly
+hours of the line. A teaching assignment line, a teaching assignment
+amendment line and the copy from the previous term carry the sub subject,
+so two teachers can teach two sub subjects of one subject in one class.
+Without a sub subject everything behaves as before.
+
+For now a line with sub subjects cannot have co-curricular or block
+hours, and its subject cannot be chosen in groups (religion, student or
+individual).
+
+
+Work Instruction
+================
+
+Sub Subject
+-----------
+
+* `Create Sub Subject <docs/school_sub_subject/01-create.html>`_
+* `Edit Sub Subject <docs/school_sub_subject/02-edit.html>`_
+* `Archive Sub Subject <docs/school_sub_subject/03-archive.html>`_
+
+Curriculum
+----------
+
+* `Fill Sub Subjects of a Curriculum Line <docs/school_curriculum/16-fill-sub-subjects.html>`_
+
+
+Bug Tracker
+===========
+
+Bugs are tracked on `GitHub Issues
+<https://github.com/open-synergy/ssi-school-academic/issues>`_. In case of trouble, please
+check there if your issue has already been reported. If you spotted it first,
+help us smash it by providing detailed and welcomed feedback.
+
+
+Credits
+=======
+
+Contributors
+------------
+
+* Andhitia Rama <andhitia.r@gmail.com>
+
+Maintainer
+----------
+
+.. image:: https://simetri-sinergi.id/logo.png
+   :alt: PT. Simetri Sinergi Indonesia
+   :target: https://simetri-sinergi.id
+
+This module is maintained by the PT. Simetri Sinergi Indonesia.
