@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_subject_outcome_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save learning objective\n"
+"Database ID: %s\n"
+"Problem: The sub subject %s does not belong to the subject of the learning "
+"outcome.\n"
+"Solution: Choose a sub subject of the subject of the learning outcome\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: code:addons/ssi_school_academic_sub_subject/models/school_score_sheet.py:0
 #, python-format
 msgid ""
@@ -38,6 +50,17 @@ msgid ""
 "assignment line.\n"
 "Solution: Choose the sub subject of the line, or one of the subject of the "
 "sheet\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_score_sheet_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet component\n"
+"Database ID: %s\n"
+"Problem: Objective %s is not of the sub subject of the score sheet.\n"
+"Solution: Choose only objectives of the sub subject of the sheet\n"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
@@ -65,6 +88,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_subject_outcome_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Search objective by my teaching\n"
+"Database ID: -\n"
+"Problem: The operator %s with the value %s is not supported on My Teaching.\n"
+"Solution: Search with = or != and the value True or False\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: code:addons/ssi_school_academic_sub_subject/models/school_report_card.py:0
 #, python-format
 msgid ""
@@ -87,6 +121,20 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Subject %s has score sheets that are not locked: %s\n"
 "Solution: Lock every column of these score sheets\n"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: code:addons/ssi_school_academic_sub_subject/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Confirm document\n"
+"Database ID: %s\n"
+"Problem: The sub subject %s has no learning objective for this grade and "
+"term.\n"
+"Solution: Create a learning objective of the sub subject before confirming "
+"the sheet\n"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
@@ -230,7 +278,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_component__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_student__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_subject_outcome_objective__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__display_name
 msgid "Display Name"
@@ -287,7 +338,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_component__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_student__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject__id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_subject_outcome_objective__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__id
 msgid "ID"
@@ -328,7 +382,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_report_card_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_component____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet_student____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_sub_subject____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_subject_outcome_objective____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line____last_update
 msgid "Last Modified on"
@@ -465,6 +522,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: model:ir.model.fields,help:ssi_school_academic_sub_subject.field_school_subject_outcome_objective__sub_subject_id
+msgid ""
+"Part of the subject this learning objective belongs to. Leave empty when it "
+"is not tied to one part of the subject."
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: code:addons/ssi_school_academic_sub_subject/models/school_curriculum_line_sub_subject.py:0
 #, python-format
 msgid "Remove the duplicate row"
@@ -511,8 +575,23 @@ msgid "School Score Sheet"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_score_sheet_component
+msgid "School Score Sheet Component"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_score_sheet_student
+msgid "School Score Sheet Student"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
 #: model:ir.model,name:ssi_school_academic_sub_subject.model_school_sub_subject
 msgid "School Sub Subject"
+msgstr ""
+
+#. module: ssi_school_academic_sub_subject
+#: model:ir.model,name:ssi_school_academic_sub_subject.model_school_subject_outcome_objective
+msgid "School Subject Outcome Objective"
 msgstr ""
 
 #. module: ssi_school_academic_sub_subject
@@ -568,6 +647,7 @@ msgstr ""
 #. module: ssi_school_academic_sub_subject
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_curriculum_line_sub_subject__sub_subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_score_sheet__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_subject_outcome_objective__sub_subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_amendment_line__sub_subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic_sub_subject.field_school_teaching_assignment_line__sub_subject_id
 #: model:res.groups,name:ssi_school_academic_sub_subject.school_sub_subject_group
