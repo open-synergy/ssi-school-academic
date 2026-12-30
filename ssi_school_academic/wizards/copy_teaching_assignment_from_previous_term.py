@@ -133,6 +133,8 @@ Solution: Choose only open or done teaching assignments of the source term
     def _copy_assignments(self):
         """Create the assignments and lines of the target term.
 
+        Only a main line of the same sub subject blocks a main line.
+
         Side effect: writes the outcome on ``result_note``.
 
         :return: an ``ir.actions.act_window`` dict reopening the wizard
@@ -180,6 +182,7 @@ Solution: Choose only open or done teaching assignments of the source term
                         ("role", "=", "main"),
                         ("homeroom_id", "=", homerooms.id),
                         ("subject_id", "=", line.subject_id.id),
+                        ("sub_subject_id", "=", line.sub_subject_id.id),
                         ("academic_term_id", "=", self.target_term_id.id),
                     ]
                 ):
@@ -209,6 +212,8 @@ Solution: Choose only open or done teaching assignments of the source term
     def _copy_group_line(self, line, target):
         """Copy a line of a study group to the copied group of the target.
 
+        Only a main line of the same sub subject blocks a main line.
+
         :param line: the source line with a study group
         :param target: the new ``school_teaching_assignment``
         :return: number of lines created and the skip notes
@@ -229,7 +234,11 @@ Solution: Choose only open or done teaching assignments of the source term
             ]
         line_model = self.env["school_teaching_assignment_line"]
         if line.role == "main" and line_model.search_count(
-            [("role", "=", "main"), ("study_group_id", "=", groups.id)]
+            [
+                ("role", "=", "main"),
+                ("study_group_id", "=", groups.id),
+                ("sub_subject_id", "=", line.sub_subject_id.id),
+            ]
         ):
             return 0, [
                 _("Skipped %s: the subject already has a main teacher.")
@@ -291,8 +300,8 @@ Solution: Choose only open or done teaching assignments of the source term
     def _prepare_assignment_line_values(self, line, target, homeroom):
         """Build the values of a line created in the target assignment.
 
-        Extension point. The role, the subject and the weekly hours are
-        copied from the source line.
+        Extension point. The role, the subject, the sub subject and the
+        weekly hours are copied from the source line.
 
         :param line: the source ``school_teaching_assignment_line``
         :param target: the new ``school_teaching_assignment``
@@ -304,6 +313,7 @@ Solution: Choose only open or done teaching assignments of the source term
             "assignment_id": target.id,
             "homeroom_id": homeroom.id if homeroom else False,
             "subject_id": line.subject_id.id,
+            "sub_subject_id": line.sub_subject_id.id,
             "role": line.role,
             "weekly_hours": line.weekly_hours,
         }

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_sub_subject_view_search" model="ir.ui.view">
+    <field name="name">school_sub_subject - search</field>
+    <field name="model">school_sub_subject</field>
+    <field
+            name="inherit_id"
+            ref="ssi_master_data_mixin.mixin_master_data_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//search" position="inside">
+                <field name="subject_id" />
+                <group expand="0" string="Group By">
+                    <filter
+                            name="group_by_subject"
+                            string="Subject"
+                            context="{'group_by': 'subject_id'}"
+                        />
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_sub_subject_view_tree" model="ir.ui.view">
+    <field name="name">school_sub_subject - tree</field>
+    <field name="model">school_sub_subject</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="subject_id" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_sub_subject_view_form" model="ir.ui.view">
+    <field name="name">school_sub_subject - form</field>
+    <field name="model">school_sub_subject</field>
+    <field name="inherit_id" ref="ssi_master_data_mixin.mixin_master_data_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//group[@name='group_1']/field[@name='code']" position="after">
+                <field name="subject_id" options="{'no_create': True}" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_sub_subject_action" model="ir.actions.act_window">
+    <field name="name">Sub Subjects</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_sub_subject</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_sub_subject_menu"
+        name="Sub Subjects"
+        parent="ssi_school.menu_subject_configuration"
+        action="school_sub_subject_action"
+        groups="school_sub_subject_group"
+        sequence="11"
+    />
+</odoo>

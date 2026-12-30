@@ -127,6 +127,33 @@ kept on the enrollment, and the students who take the same chosen subject are
 taught in a subject class group, which teaching assignments and score sheets
 use in place of a homeroom.
 
+A subject can optionally be split into sub subjects, for example English
+into Conversation and Grammar, taught by different teachers.
+
+A **Sub Subject** belongs to one Subject. A curriculum line can split its
+weekly lesson hours over sub subjects of its subject; the curriculum can
+only be confirmed when the hours of the sub subjects add up to the weekly
+hours of the line. A teaching assignment line, a teaching assignment
+amendment line and the copy from the previous term carry the sub subject,
+so two teachers can teach two sub subjects of one subject in one class.
+Without a sub subject everything behaves as before.
+
+Each sub subject has its own main teacher and its own score sheet. The
+report card averages, per score component, the scores of all sheets of
+the sub subjects, and it can only be computed once every sub subject has
+a sheet for the student with all columns locked.
+
+A line with sub subjects cannot have co-curricular hours. Block hours
+and a subject chosen in groups (religion, student or individual) are
+allowed.
+
+A learning objective (TP) can be linked to a sub subject. The teacher of a
+sub subject manages the objectives of that sub subject and the objectives
+without one. The columns of a sub subject score sheet measure its
+objectives only, the sheet needs at least one of them to be confirmed, and
+its narrative is composed from the assessment journal lines of those
+objectives only.
+
 
 Work Instruction
 ================
@@ -134,6 +161,9 @@ Work Instruction
 * `Create Subject <docs/school_subject/01-create.html>`_
 * `Edit Subject <docs/school_subject/02-edit.html>`_
 * `Archive Subject <docs/school_subject/03-archive.html>`_
+* `Create Sub Subject <docs/school_sub_subject/01-create.html>`_
+* `Edit Sub Subject <docs/school_sub_subject/02-edit.html>`_
+* `Archive Sub Subject <docs/school_sub_subject/03-archive.html>`_
 * `Set Subject Report Card Entry <docs/school_subject/04-set-direct-input.html>`_
 * `Create Subject Category <docs/school_subject_category/01-create.html>`_
 * `Edit Subject Category <docs/school_subject_category/02-edit.html>`_
@@ -144,6 +174,7 @@ Work Instruction
 * `Fill School Curriculum from Standard <docs/school_curriculum/15-fill-from-standard.html>`_
 * `Create School Curriculum <docs/school_curriculum/01-create.html>`_
 * `Edit School Curriculum <docs/school_curriculum/02-edit.html>`_
+* `Fill Sub Subjects of a Curriculum Line <docs/school_curriculum/16-fill-sub-subjects.html>`_
 * `Fill Subject Choices of an Enrollment <docs/school_enrollment/01-fill-subject-choice.html>`_
 * `Create Subject Class Group <docs/school_study_group/01-create.html>`_
 * `Start Subject Class Group <docs/school_study_group/02-open.html>`_
@@ -163,6 +194,7 @@ Work Instruction
 * `Create Learning Objective <docs/school_subject_outcome_objective/01-create.html>`_
 * `Edit Learning Objective <docs/school_subject_outcome_objective/02-edit.html>`_
 * `Delete Learning Objective <docs/school_subject_outcome_objective/03-delete.html>`_
+* `Create Learning Objective of a Sub Subject <docs/school_subject_outcome_objective/04-create-sub-subject-objective.html>`_
 * `Create Teaching Assignment <docs/school_teaching_assignment/01-create.html>`_
 * `Edit Teaching Assignment <docs/school_teaching_assignment/02-edit.html>`_
 * `Generate Score Sheets from Teaching Assignment <docs/school_teaching_assignment/03-generate-score-sheets.html>`_
@@ -176,6 +208,7 @@ Work Instruction
 * `Cancel Teaching Assignment <docs/school_teaching_assignment/11-cancel.html>`_
 * `Restart Teaching Assignment <docs/school_teaching_assignment/12-restart.html>`_
 * `Restart Approval of Teaching Assignment <docs/school_teaching_assignment/13-restart-approval.html>`_
+* `Generate Score Sheets of Sub Subject Teachers <docs/school_teaching_assignment/14-generate-sub-subject-score-sheets.html>`_
 * `Create Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/01-create.html>`_
 * `Edit Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/02-edit.html>`_
 * `Delete Teaching Assignment Amendment <docs/school_teaching_assignment_amendment/03-delete.html>`_
@@ -219,6 +252,7 @@ Work Instruction
 * `Cancel School Report Card <docs/school_report_card/07-cancel.html>`_
 * `Print School Report Card <docs/school_report_card/08-print.html>`_
 * `Refill Learning Objective of School Report Card <docs/school_report_card/09-refill-learning-objective.html>`_
+* `Compute Scores of a Subject with Sub Subjects <docs/school_report_card/10-compute-sub-subject-scores.html>`_
 * `Create Co-Curricular Dimension <docs/school_co_curricular_dimension/01-create.html>`_
 * `Edit Co-Curricular Dimension <docs/school_co_curricular_dimension/02-edit.html>`_
 * `Archive Co-Curricular Dimension <docs/school_co_curricular_dimension/03-archive.html>`_

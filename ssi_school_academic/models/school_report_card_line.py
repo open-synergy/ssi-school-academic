@@ -384,13 +384,13 @@ Solution: Remove the duplicate line
         ]
 
     def _get_component_scores(self):
-        """Collect the scores of the student for the subject.
+        """Average the scores of the student per component.
 
-        Reads the lines of the locked columns of the score sheets for
-        the same enrollment, subject and academic term as this line.
-        Only lines that were scored count, so a score of 0 is included
-        and a line that was never filled is skipped. The compute scores
-        action of the report card copies the result to ``score_ids``.
+        Reads the scored lines of the locked columns of every score
+        sheet of the subject and takes the plain mean per component,
+        without weighting the sub subjects and without rounding.
+        Only lines that were scored count. With one sheet the result is
+        the score of that sheet.
 
         :return: score per component, ``{component_id: score}``.
         :rtype: dict
@@ -403,7 +403,40 @@ Solution: Remove the duplicate line
             .sudo()
             .search(self._get_scored_line_domain())
         )
-        return {line.component_id.id: line.score for line in lines}
+        scores = {}
+        for line in lines:
+            scores.setdefault(line.component_id.id, []).append(line.score)
+        return {key: sum(values) / len(values) for key, values in scores.items()}
+
+    def _get_sub_subject_curriculum_line(self):
+        """Return the curriculum line of the subject of this line.
+
+        It is the line of the open curriculum of the school of the
+        enrollment, the academic year of the term of the report card
+        and the grade of the report card.
+
+        :return: the ``school_curriculum_line``, empty when there is
+            none
+        :rtype: recordset of ``school_curriculum_line``
+        """
+        self.ensure_one()
+        card = self.report_card_id
+        curriculum = (
+            self.env["school_curriculum"]
+            .sudo()
+            .search(
+                [
+                    ("state", "=", "open"),
+                    ("school_id", "=", card.enrollment_id.school_id.id),
+                    ("academic_year_id", "=", card.academic_term_id.year_id.id),
+                    ("grade_id", "=", card.grade_id.id),
+                ],
+                limit=1,
+            )
+        )
+        return curriculum.line_ids.filtered(lambda r: r.subject_id == self.subject_id)[
+            :1
+        ]
 
     def _get_student_line(self):
         """Find the student row of the score sheet for this line.

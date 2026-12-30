@@ -247,11 +247,14 @@ Solution: Remove the duplicate component
         """Raise when an objective is outside the scope of the sheet.
 
         Shared by the constraint of this model and by the constraint of
-        the score sheet, which runs it when the subject, the grade class
-        or the academic term of the sheet changes.
+        the score sheet, which runs it when the subject, the sub subject,
+        the grade class or the academic term of the sheet changes. On a
+        sheet of a sub subject, every objective must also belong to that
+        sub subject. A sheet without a sub subject accepts any objective
+        of its subject.
 
         :raises ValidationError: when an objective belongs to another
-            subject, grade or academic term than the sheet.
+            subject, grade, academic term or sub subject than the sheet.
         """
         for record in self:
             sheet = record.sheet_id
@@ -271,5 +274,23 @@ Solution: Choose only objectives of the same subject, grade, and term as the she
 """
                         )
                         % (record.id, objective.display_name, record.display_name)
+                    )
+                    raise ValidationError(error_message)
+        for record in self:
+            sub_subject = record.sheet_id.sub_subject_id
+            if not sub_subject:
+                continue
+            for objective in record.objective_ids:
+                if objective.sub_subject_id != sub_subject:
+                    error_message = (
+                        _(
+                            """
+Context: Save score sheet component
+Database ID: %s
+Problem: Objective %s is not of the sub subject of the score sheet.
+Solution: Choose only objectives of the sub subject of the sheet
+"""
+                        )
+                        % (record.id, objective.display_name)
                     )
                     raise ValidationError(error_message)

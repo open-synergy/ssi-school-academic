@@ -96,6 +96,13 @@
                                     domain="[('grade_ids', '=', grade_id)]"
                                     attrs="{'readonly': [('type', '!=', 'add')]}"
                                 />
+                            <field name="line_subject_id" invisible="1" />
+                            <field
+                                    name="sub_subject_id"
+                                    domain="[('subject_id', '=', line_subject_id)]"
+                                    attrs="{'readonly': [('type', '=', 'end')]}"
+                                    options="{'no_create': True}"
+                                />
                             <field
                                     name="role"
                                     attrs="{'readonly': [('type', '=', 'end')]}"
@@ -135,6 +142,13 @@
                                         name="subject_id"
                                         domain="[('grade_ids', '=', grade_id)]"
                                         attrs="{'readonly': [('type', '!=', 'add')]}"
+                                    />
+                                <field name="line_subject_id" invisible="1" />
+                                <field
+                                        name="sub_subject_id"
+                                        domain="[('subject_id', '=', line_subject_id)]"
+                                        attrs="{'readonly': [('type', '=', 'end')]}"
+                                        options="{'no_create': True}"
                                     />
                                 <field
                                         name="role"
