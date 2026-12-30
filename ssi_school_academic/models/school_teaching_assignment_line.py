@@ -12,9 +12,10 @@ class SchoolTeachingAssignmentLine(models.Model):
     A line of a teaching assignment names the homeroom, the subject,
     the role of the teacher (main or assistant) and the weekly hours.
     The score sheets generated from a main line are linked back to it.
-    Only one main teacher may exist for the same homeroom, subject and
-    academic term, and a teacher may teach a subject of a homeroom only
-    once.
+    A line may name a sub subject of its subject; without one it stands
+    for the whole subject. Only one main teacher may exist for the same
+    homeroom, subject, sub subject and academic term, and a teacher may
+    teach a sub subject of a homeroom only once.
     """
 
     _name = "school_teaching_assignment_line"
@@ -91,6 +92,13 @@ class SchoolTeachingAssignmentLine(models.Model):
         help="Subject the teacher teaches. Only subjects taught in the "
         "Grade of the Homeroom can be chosen.",
     )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        ondelete="restrict",
+        help="Part of the subject the teacher teaches. Leave empty when "
+        "the teacher teaches the whole subject.",
+    )
     role = fields.Selection(
         string="Role",
         selection=[
@@ -145,6 +153,12 @@ class SchoolTeachingAssignmentLine(models.Model):
         if self.study_group_id:
             self.homeroom_id = False
 
+    @api.onchange("subject_id")
+    def onchange_sub_subject_id(self):
+        """Clear the sub subject of another subject."""
+        if self.sub_subject_id.subject_id != self.subject_id:
+            self.sub_subject_id = False
+
     @api.onchange("homeroom_id", "subject_id")
     def onchange_partial_group_warning(self):
         """Warn when part of the homeroom is in a study group of the subject.
@@ -191,16 +205,21 @@ class SchoolTeachingAssignmentLine(models.Model):
     def _get_sheet_key_domain(self):
         """Return the domain of the sheets of the class or group of the line.
 
-        :return: domain on the class group or subject class group
+        A line without a sub subject only matches sheets without one.
+
+        :return: domain on the class group or subject class group and on
+            the sub subject
         :rtype: list
         """
         self.ensure_one()
         if self.study_group_id:
-            return [("study_group_id", "=", self.study_group_id.id)]
-        return [
-            ("grade_class_id", "=", self.grade_class_id.id),
-            ("study_group_id", "=", False),
-        ]
+            domain = [("study_group_id", "=", self.study_group_id.id)]
+        else:
+            domain = [
+                ("grade_class_id", "=", self.grade_class_id.id),
+                ("study_group_id", "=", False),
+            ]
+        return domain + [("sub_subject_id", "=", self.sub_subject_id.id)]
 
     def name_get(self):
         """Return the display name of the lines as the superuser.
@@ -426,6 +445,19 @@ Solution: Cancel or delete the score sheet first
         sheets.write({"teaching_assignment_line_id": False})
         return super().unlink()
 
+    @api.constrains("sub_subject_id", "subject_id")
+    def _check_sub_subject(self):
+        """Check that the sub subject belongs to the subject.
+
+        :raises ValidationError: when the subjects differ.
+        """
+        for record in self.filtered("sub_subject_id"):
+            if record.sub_subject_id.subject_id != record.subject_id:
+                record._raise_line_error(
+                    _("The sub subject does not belong to the subject."),
+                    _("Choose a sub subject of the subject"),
+                )
+
     @api.constrains("homeroom_id", "study_group_id", "subject_id")
     def _check_class_or_group(self):
         """Check that a line has a homeroom or a study group, not both.
@@ -482,19 +514,21 @@ Solution: %s
         "homeroom_id",
         "study_group_id",
         "subject_id",
+        "sub_subject_id",
         "academic_term_id",
         "ended",
     )
     def _check_unique_main_teacher(self):
-        """Check that a subject of a homeroom has one main teacher.
+        """Check that a sub subject of a homeroom has one main teacher.
 
-        The lines of every assignment are compared, so two different
-        teachers cannot both be the main teacher of the same homeroom,
-        subject and academic term. Lines of a terminated assignment
-        and ended lines are ignored, on both sides of the comparison.
+        A main line without a sub subject stands for the whole subject,
+        so it clashes with every other main line of the homeroom or
+        group, subject and term. A main line with a sub subject clashes
+        with a main line of the same sub subject or without one. Lines
+        of a terminated assignment and ended lines are ignored, on both
+        sides of the comparison.
 
-        :raises ValidationError: when another main line exists for the
-            same homeroom, subject and academic term.
+        :raises ValidationError: when another main line clashes.
         """
         for record in self:
             if record.role != "main" or record.ended:
@@ -511,6 +545,12 @@ Solution: %s
                 ("assignment_id.state", "!=", "terminate"),
                 ("ended", "=", False),
             ]
+            if record.sub_subject_id:
+                domain += [
+                    "|",
+                    ("sub_subject_id", "=", record.sub_subject_id.id),
+                    ("sub_subject_id", "=", False),
+                ]
             if self.sudo().search_count(domain):
                 error_message = (
                     _(
@@ -526,16 +566,22 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 raise ValidationError(error_message)
 
     @api.constrains(
-        "teacher_id", "homeroom_id", "study_group_id", "subject_id", "ended"
+        "teacher_id",
+        "homeroom_id",
+        "study_group_id",
+        "subject_id",
+        "sub_subject_id",
+        "ended",
     )
     def _check_unique_teacher_subject(self):
-        """Check that a teacher teaches a subject of a homeroom once.
+        """Check that a teacher teaches a sub subject of a homeroom once.
 
         Lines of a terminated assignment and ended lines are ignored,
-        on both sides of the comparison.
+        on both sides of the comparison. A line without a sub subject
+        stands for the whole subject.
 
         :raises ValidationError: when the same teacher has another line
-            for the same homeroom and subject.
+            for the same homeroom, subject and sub subject.
         """
         for record in self:
             if record.ended or record.assignment_id.state == "terminate":
@@ -546,22 +592,15 @@ Solution: Set the role to assistant, or change the line of the other teacher
                 ("homeroom_id", "=", record.homeroom_id.id),
                 ("study_group_id", "=", record.study_group_id.id),
                 ("subject_id", "=", record.subject_id.id),
+                ("sub_subject_id", "=", record.sub_subject_id.id),
                 ("assignment_id.state", "!=", "terminate"),
                 ("ended", "=", False),
             ]
             if self.sudo().search_count(domain):
-                error_message = (
-                    _(
-                        """
-Context: Save teaching assignment line
-Database ID: %s
-Problem: This teacher already teaches this subject in this homeroom.
-Solution: Edit the existing line instead of adding a new one
-"""
-                    )
-                    % (record.id,)
+                record._raise_line_error(
+                    _("This teacher already teaches this subject in this homeroom."),
+                    _("Edit the existing line instead of adding a new one"),
                 )
-                raise ValidationError(error_message)
 
     @api.constrains("subject_id", "grade_id")
     def _check_subject_grade(self):

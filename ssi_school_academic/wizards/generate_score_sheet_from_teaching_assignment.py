@@ -177,6 +177,7 @@ class GenerateScoreSheetFromTeachingAssignment(models.TransientModel):
             "grade_class_id": line.grade_class_id.id,
             "study_group_id": line.study_group_id.id,
             "subject_id": line.subject_id.id,
+            "sub_subject_id": line.sub_subject_id.id,
             "teacher_id": line.teacher_id.id,
             "teaching_assignment_line_id": line.id,
             "user_id": line.teacher_id.employee_id.user_id.id,

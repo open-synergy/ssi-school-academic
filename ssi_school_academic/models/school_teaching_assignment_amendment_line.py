@@ -12,9 +12,12 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
     ``type`` selects the operation:
 
     * ``add`` -- a new line is created in the assignment, with the
-      homeroom, subject, role and weekly hours of this line.
+      homeroom, subject, sub subject, role and weekly hours of this
+      line.
     * ``change`` -- the role and the weekly hours of
-      ``assignment_line_id`` become the role and hours of this line.
+      ``assignment_line_id`` become the role and hours of this line,
+      and its sub subject becomes the one of this line when it names
+      one.
     * ``end`` -- ``assignment_line_id`` is ended: it stays for the
       record but no longer counts.
 
@@ -103,6 +106,21 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
         domain="[('grade_ids', '=', grade_id)]",
         help="Subject of the line that is added.",
     )
+    sub_subject_id = fields.Many2one(
+        string="Sub Subject",
+        comodel_name="school_sub_subject",
+        ondelete="restrict",
+        help="Part of the subject of the line that is added, or the new "
+        "sub subject of the line that is changed.",
+    )
+    line_subject_id = fields.Many2one(
+        string="Subject of the Line",
+        comodel_name="school_subject",
+        compute="_compute_line_subject_id",
+        compute_sudo=True,
+        help="Subject the sub subject must belong to: the subject of an "
+        "added line, or the subject of the targeted line.",
+    )
     role = fields.Selection(
         string="Role",
         selection=[
@@ -134,11 +152,27 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
                 record.homeroom_id.grade_id or record.study_group_id.grade_id
             )
 
+    @api.depends("type", "subject_id", "assignment_line_id.subject_id")
+    def _compute_line_subject_id(self):
+        """Take the subject of the added or targeted line."""
+        for record in self:
+            if record.type == "add":
+                result = record.subject_id
+            else:
+                result = record.assignment_line_id.subject_id
+            record.line_subject_id = result
+
     @api.onchange("study_group_id")
     def onchange_subject_id(self):
         """Take the subject of the study group."""
         if self.study_group_id:
             self.subject_id = self.study_group_id.subject_id
+
+    @api.onchange("subject_id", "assignment_line_id", "type")
+    def onchange_sub_subject_id(self):
+        """Clear the sub subject of another subject."""
+        if self.sub_subject_id.subject_id != self.line_subject_id:
+            self.sub_subject_id = False
 
     def _prepare_added_line_values(self):
         """Build the values of the line that an ``add`` line creates.
@@ -151,6 +185,7 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
             "homeroom_id": self.homeroom_id.id,
             "study_group_id": self.study_group_id.id,
             "subject_id": self.subject_id.id,
+            "sub_subject_id": self.sub_subject_id.id,
             "role": self.role,
             "weekly_hours": self.weekly_hours,
         }
@@ -158,13 +193,40 @@ class SchoolTeachingAssignmentAmendmentLine(models.Model):
     def _prepare_change_values(self):
         """Build the values a ``change`` line writes on its target.
 
-        :return: dict with the role and the weekly hours
+        The sub subject of the target is kept when the amendment line
+        names none.
+
+        :return: dict with the role, weekly hours and sub subject
         """
         self.ensure_one()
-        return {
+        values = {
             "role": self.role,
             "weekly_hours": self.weekly_hours,
         }
+        if self.sub_subject_id:
+            values["sub_subject_id"] = self.sub_subject_id.id
+        return values
+
+    @api.constrains("type", "sub_subject_id", "subject_id", "assignment_line_id")
+    def _check_sub_subject(self):
+        """Check that the sub subject belongs to the subject of the line.
+
+        :raises ValidationError: when the subjects differ.
+        """
+        for record in self.filtered(lambda r: r.type != "end" and r.sub_subject_id):
+            if record.sub_subject_id.subject_id != record.line_subject_id:
+                error_message = (
+                    _(
+                        """
+Context: Save teaching assignment amendment line
+Database ID: %s
+Problem: The sub subject does not belong to the subject of the line.
+Solution: Choose a sub subject of the subject of the line
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains(
         "type",

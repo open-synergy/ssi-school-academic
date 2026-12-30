@@ -251,20 +251,25 @@ Solution: Remove photos, or raise the activity photo slots of the type
 
         Takes the lines of the student of the row whose learning
         objective belongs to the subject and to the academic term of the
-        sheet, on a journal that is not cancelled. Extension point for
-        the lines that are used as a source.
+        sheet, on a journal that is not cancelled. On a sheet of a sub
+        subject, only the lines whose learning objective belongs to that
+        sub subject are kept. Extension point for the lines that are used
+        as a source.
 
         :return: a search domain for ``school_assessment_journal_line``
         :rtype: list
         """
         self.ensure_one()
         sheet = self.sheet_id
-        return [
+        domain = [
             ("student_id", "=", self.student_id.id),
             ("objective_id.subject_id", "=", sheet.subject_id.id),
             ("objective_id.academic_term_id", "=", sheet.academic_term_id.id),
             ("journal_id.state", "!=", "cancel"),
         ]
+        if sheet.sub_subject_id:
+            domain.append(("objective_id.sub_subject_id", "=", sheet.sub_subject_id.id))
+        return domain
 
     def _get_journal_line_domain(self):
         """Return the domain of the journal lines that make the narrative.

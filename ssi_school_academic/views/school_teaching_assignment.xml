@@ -101,6 +101,11 @@
                                     name="subject_id"
                                     domain="[('grade_ids', '=', grade_id)]"
                                 />
+                            <field
+                                    name="sub_subject_id"
+                                    domain="[('subject_id', '=', subject_id)]"
+                                    options="{'no_create': True}"
+                                />
                             <field name="role" />
                             <field name="weekly_hours" />
                             <field name="ended" />
@@ -123,6 +128,11 @@
                                 <field
                                         name="subject_id"
                                         domain="[('grade_ids', '=', grade_id)]"
+                                    />
+                                <field
+                                        name="sub_subject_id"
+                                        domain="[('subject_id', '=', subject_id)]"
+                                        options="{'no_create': True}"
                                     />
                                 <field name="role" />
                                 <field name="weekly_hours" />

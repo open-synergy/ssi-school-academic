@@ -17,6 +17,7 @@
                 <field name="academic_term_id" />
                 <field name="grade_class_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="teacher_id" />
                 <group expand="0" string="Group By">
                     <filter
@@ -58,6 +59,7 @@
                 <field name="academic_term_id" />
                 <field name="grade_class_id" />
                 <field name="subject_id" />
+                <field name="sub_subject_id" />
                 <field name="teacher_id" />
             </xpath>
         </data>
@@ -119,6 +121,7 @@
                         name="subject_id"
                         domain="[('grade_ids', '=', grade_id), ('id', 'in', allowed_subject_ids)]"
                     />
+                <field name="sub_subject_id" options="{'no_create': True}" />
                 <field name="teacher_id" />
             </xpath>
             <xpath expr="//page[1]" position="before">
@@ -210,7 +213,7 @@
                             <field
                                     name="objective_ids"
                                     widget="many2many_tags"
-                                    domain="[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                    domain="[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id), ('sub_subject_id', '=?', parent.sub_subject_id)]"
                                 />
                         </tree>
                         <form>
@@ -219,7 +222,7 @@
                                 <field
                                         name="objective_ids"
                                         widget="many2many_tags"
-                                        domain="[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id)]"
+                                        domain="[('subject_id', '=', parent.subject_id), ('grade_id', '=', parent.grade_id), ('academic_term_id', '=', parent.academic_term_id), ('sub_subject_id', '=?', parent.sub_subject_id)]"
                                     />
                             </group>
                         </form>
