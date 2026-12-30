@@ -176,6 +176,17 @@ msgid ""
 "\n"
 "Context: Save learning objective\n"
 "Database ID: %s\n"
+"Problem: The sub subject %s does not belong to the subject of the learning outcome.\n"
+"Solution: Choose a sub subject of the subject of the learning outcome\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save learning objective\n"
+"Database ID: %s\n"
 "Problem: The sub-element %s does not fit the subject or the grade of the learning outcome.\n"
 "Solution: Select a sub-element of the same subject, valid for the grade of the learning outcome\n"
 msgstr ""
@@ -269,6 +280,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not match the subject or the teaching assignment line.\n"
+"Solution: Choose the sub subject of the line, or one of the subject of the sheet\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
 #, python-format
 msgid ""
@@ -277,6 +299,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Component %s may only appear once per score sheet.\n"
 "Solution: Remove the duplicate component\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save score sheet component\n"
+"Database ID: %s\n"
+"Problem: Objective %s is not of the sub subject of the score sheet.\n"
+"Solution: Choose only objectives of the sub subject of the sheet\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -324,6 +357,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_amendment_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teaching assignment amendment line\n"
+"Database ID: %s\n"
+"Problem: The sub subject does not belong to the subject of the line.\n"
+"Solution: Choose a sub subject of the subject of the line\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid ""
@@ -354,17 +398,6 @@ msgid ""
 "Database ID: %s\n"
 "Problem: This subject of the homeroom already has a main teacher in this term.\n"
 "Solution: Set the role to assistant, or change the line of the other teacher\n"
-msgstr ""
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
-#, python-format
-msgid ""
-"\n"
-"Context: Save teaching assignment line\n"
-"Database ID: %s\n"
-"Problem: This teacher already teaches this subject in this homeroom.\n"
-"Solution: Edit the existing line instead of adding a new one\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -609,6 +642,42 @@ msgid ""
 "Database ID: %s\n"
 "Problem: The narrative can only be composed on a draft score sheet of a direct input subject\n"
 "Solution: Restart the document, or use a score sheet of a direct input subject\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compute scores\n"
+"Database ID: %s\n"
+"Problem: Subject %s has no score sheet yet for these sub subjects: %s\n"
+"Solution: Generate the score sheets of the sub subjects and lock their columns\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Compute scores\n"
+"Database ID: %s\n"
+"Problem: Subject %s has score sheets that are not locked: %s\n"
+"Solution: Lock every column of these score sheets\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet.py:0
+#, python-format
+msgid ""
+"\n"
+"Document Type: %s\n"
+"Context: Confirm document\n"
+"Database ID: %s\n"
+"Problem: The sub subject %s has no learning objective for this grade and term.\n"
+"Solution: Create a learning objective of the sub subject before confirming the sheet\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -860,6 +929,18 @@ msgstr ""
 msgid ""
 "\n"
 "Document: School Curriculum\n"
+"Context: Confirm curriculum\n"
+"Database ID: %s\n"
+"Problem: %s: %s\n"
+"Solution: Correct the sub subjects of the line\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum\n"
 "Context: Open curriculum\n"
 "Database ID: %s\n"
 "Problem: The school already has an open curriculum for this year and grade.\n"
@@ -970,6 +1051,18 @@ msgid ""
 "Document: School Curriculum Line\n"
 "Context: Save curriculum line\n"
 "Database ID: %s\n"
+"Problem: %s\n"
+"Solution: Remove the sub subjects of the line or change the line\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line\n"
+"Context: Save curriculum line\n"
+"Database ID: %s\n"
 "Problem: Block weekly hours and minimum weeks cannot be negative.\n"
 "Solution: Enter a value of 0 or more\n"
 msgstr ""
@@ -1032,6 +1125,18 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Yearly hours cannot be negative.\n"
 "Solution: Enter a value of 0 or more\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid ""
+"\n"
+"Document: School Curriculum Line Sub Subject\n"
+"Context: Save sub subject of a curriculum line\n"
+"Database ID: %s\n"
+"Problem: %s\n"
+"Solution: %s\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -1384,6 +1489,12 @@ msgid "A line of the assignment is targeted only once."
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
+#, python-format
+msgid "A line with sub subjects cannot have co-curricular hours."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid ""
@@ -1622,6 +1733,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_needaction
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_needaction
@@ -1639,6 +1751,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__active
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__active
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__active
@@ -1693,6 +1806,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_ids
@@ -1723,6 +1837,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_exception_decoration
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_exception_decoration
@@ -1763,6 +1878,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_state
@@ -1786,6 +1902,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_type_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_type_icon
@@ -2187,6 +2304,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_attachment_count
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_attachment_count
@@ -2658,6 +2776,18 @@ msgstr ""
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
+msgid "Choose a sub subject of the subject"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Choose a sub subject of the subject of the line"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
+#, python-format
 msgid "Choose exactly one of the two"
 msgstr ""
 
@@ -2839,6 +2969,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__code
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__code
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__code
@@ -3106,6 +3237,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__create_uid
@@ -3130,6 +3262,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__create_uid
@@ -3165,6 +3298,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__create_date
@@ -3189,6 +3323,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__create_date
@@ -3233,6 +3368,7 @@ msgid "Curriculum"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__line_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__curriculum_line_id
 msgid "Curriculum Line"
 msgstr ""
@@ -3261,6 +3397,11 @@ msgstr ""
 msgid ""
 "Curriculum category of the subject in this curriculum. It is independent of "
 "the subject group of the subject."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line_sub_subject__line_id
+msgid "Curriculum line whose weekly hours are split."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3534,6 +3675,11 @@ msgid "Direct Input"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_line_view_sub_subject_form
+msgid "Discard"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_type_view_form
 msgid "Display"
 msgstr ""
@@ -3562,6 +3708,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__display_name
@@ -3590,6 +3737,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__display_name
@@ -3651,6 +3799,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment__state__draft
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_teaching_assignment_amendment__state__draft
 msgid "Draft"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "Edit the existing line instead of adding a new one"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3767,6 +3921,12 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__enrollment_ids
 msgid "Enrollments without Choice"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Enter a value of 1 or more"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -3992,6 +4152,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_follower_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_follower_ids
@@ -4015,6 +4176,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_channel_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_channel_ids
@@ -4038,6 +4200,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_partner_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_partner_ids
@@ -4061,6 +4224,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__activity_type_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_type_icon
@@ -4389,6 +4553,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_component_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_sub_subject_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_group_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_view_search
@@ -4634,6 +4799,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__id
@@ -4662,6 +4828,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__id
@@ -4696,6 +4863,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_exception_icon
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_exception_icon
@@ -4719,6 +4887,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__activity_exception_icon
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_exception_icon
@@ -4755,6 +4924,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_needaction
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_unread
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_needaction
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_unread
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__message_needaction
@@ -4784,6 +4955,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_has_error
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__message_has_error
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_has_error
@@ -4931,6 +5103,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_is_follower
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_is_follower
@@ -5039,6 +5212,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_category_summary____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_grade_summary____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week____last_update
@@ -5067,6 +5241,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_student_mutation____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score____last_update
@@ -5103,6 +5278,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__write_uid
@@ -5127,6 +5303,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__write_uid
@@ -5162,6 +5339,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_effective_week__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__write_date
@@ -5186,6 +5364,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet_student__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group_add_members__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_minimum_score__write_date
@@ -5453,6 +5632,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_main_attachment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_main_attachment_id
@@ -5533,6 +5713,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_component__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__active
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__active
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__active
@@ -5554,6 +5735,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_component__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__code
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__code
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__code
@@ -5616,6 +5798,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_has_error
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_has_error
@@ -5639,6 +5822,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_ids
@@ -5821,6 +6005,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__my_activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__my_activity_date_deadline
@@ -5851,6 +6036,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_component__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__name
@@ -5936,6 +6122,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_date_deadline
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_date_deadline
@@ -5959,6 +6146,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_summary
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_summary
@@ -5982,6 +6170,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_type_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_type_id
@@ -6092,6 +6281,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__note
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__note
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__note
@@ -6142,6 +6332,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_needaction_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_needaction_counter
@@ -6271,6 +6462,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_has_error_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_has_error_counter
@@ -6306,6 +6498,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__message_needaction_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_needaction_counter
@@ -6329,6 +6522,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__message_has_error_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_has_error_counter
@@ -6357,6 +6551,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__message_unread_counter
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__message_unread_counter
@@ -6565,6 +6760,39 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__parent_response
 #, python-format
 msgid "Parent Response"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__sub_subject_id
+msgid ""
+"Part of the subject of the line that is added, or the new sub subject of the"
+" line that is changed."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line_sub_subject__sub_subject_id
+msgid "Part of the subject of the line. It must belong to that subject."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__sub_subject_id
+msgid ""
+"Part of the subject the scores are given for. Leave empty when the sheet "
+"covers the whole subject."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__sub_subject_id
+msgid ""
+"Part of the subject the teacher teaches. Leave empty when the teacher "
+"teaches the whole subject."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective__sub_subject_id
+msgid ""
+"Part of the subject this learning objective belongs to. Leave empty when it "
+"is not tied to one part of the subject."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6991,6 +7219,7 @@ msgid "Religious Education"
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
 #: code:addons/ssi_school_academic/models/school_enrollment_subject.py:0
 #, python-format
 msgid "Remove the duplicate row"
@@ -7120,6 +7349,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__activity_user_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__activity_user_id
@@ -7262,6 +7492,11 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_line_view_sub_subject_form
+msgid "Save"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school
 #: model:ir.model.fields,field_description:ssi_school_academic.field_form_study_group__school_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__school_id
@@ -7348,6 +7583,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_curriculum_line
 msgid "School Curriculum Line"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_curriculum_line_sub_subject
+msgid "School Curriculum Line Sub Subject"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -7488,6 +7728,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.actions.act_window,name:ssi_school_academic.school_score_sheet_action
 msgid "School Score Sheets"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_sub_subject
+msgid "School Sub Subject"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -8024,6 +8269,13 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line__sub_subject_ids
+msgid ""
+"Split of the weekly hours over sub subjects. Leave empty when the subject is"
+" not split."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__standard_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_effective_week__standard_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_line__standard_id
@@ -8122,6 +8374,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__activity_state
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__activity_state
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_state
@@ -8245,6 +8498,26 @@ msgid "Students"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__sub_subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__sub_subject_id
+#: model:res.groups,name:ssi_school_academic.school_sub_subject_group
+msgid "Sub Subject"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line.py:0
+#: model:ir.actions.act_window,name:ssi_school_academic.school_sub_subject_action
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__sub_subject_ids
+#: model:ir.ui.menu,name:ssi_school_academic.school_sub_subject_menu
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
+#, python-format
+msgid "Sub Subjects"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__sub_topic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_school_assessment_journal_weekly_document
 msgid "Sub Topic"
@@ -8286,6 +8559,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__subject_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__subject_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_group__subject_id
@@ -8293,6 +8567,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__subject_id
 #: model:res.groups,name:ssi_school_academic.school_subject_group
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_score_sheet_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_sub_subject_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_group_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_objective_view_search
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_subject_outcome_view_search
@@ -8396,6 +8671,11 @@ msgid "Subject columns of the ledger."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__line_subject_id
+msgid "Subject of the Line"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger_cell__subject_id
 msgid "Subject of the column this cell belongs to."
 msgstr ""
@@ -8453,6 +8733,13 @@ msgid "Subject the student takes."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__line_subject_id
+msgid ""
+"Subject the sub subject must belong to: the subject of an added line, or the"
+" subject of the targeted line."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome_objective_group__subject_id
 msgid "Subject the sub-element belongs to."
 msgstr ""
@@ -8472,6 +8759,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_minimum_score__subject_id
 msgid "Subject this minimum score belongs to."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__subject_id
+msgid "Subject this sub subject is a part of."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -8785,6 +9077,24 @@ msgid "The student still needs improvement in %(objectives)s."
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "The sub subject does not belong to the subject of the line."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "The sub subject does not belong to the subject."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "The sub subject is already listed on this line."
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
 #, python-format
 msgid "The subject differs from the subject of the group."
@@ -8811,6 +9121,12 @@ msgstr ""
 msgid ""
 "The teaching assignment that is on progress and whose lines are amended. One"
 " document amends exactly one teaching assignment."
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum.py:0
+#, python-format
+msgid "The weekly hours of the sub subjects are %s while the line has %s."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -8878,6 +9194,12 @@ msgstr ""
 msgid ""
 "This replaces the description and the predicate of every student row that "
 "has assessment journal lines. Continue?"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_teaching_assignment_line.py:0
+#, python-format
+msgid "This teacher already teaches this subject in this homeroom."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -8958,6 +9280,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__total
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_line_view_sub_subject_form
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_curriculum_view_form
 msgid "Total"
 msgstr ""
@@ -9076,6 +9399,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__activity_exception_decoration
@@ -9116,6 +9440,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_unread
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_unread
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_unread
@@ -9139,6 +9464,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__message_unread_counter
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__message_unread_counter
@@ -9299,6 +9625,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_predicate__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_sub_subject__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_category__website_message_ids
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome__website_message_ids
@@ -9322,6 +9649,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_predicate__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_study_group__website_message_ids
+#: model:ir.model.fields,help:ssi_school_academic.field_school_sub_subject__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_category__website_message_ids
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_outcome__website_message_ids
@@ -9333,6 +9661,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__weekly_hours
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__weekly_hours
@@ -9381,6 +9710,12 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum_line_sub_subject.py:0
+#, python-format
+msgid "Weekly hours of a sub subject must be more than 0."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__weekly_hours
 msgid ""
 "Weekly hours of the line that is added, or the new weekly hours of the line "
@@ -9390,6 +9725,13 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_amendment_line__current_weekly_hours
 msgid "Weekly hours the targeted line has now."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum_line_sub_subject__weekly_hours
+msgid ""
+"Weekly lesson hours (JP) of the sub subject for one class. It must be more "
+"than 0."
 msgstr ""
 
 #. module: ssi_school_academic
