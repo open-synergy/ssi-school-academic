@@ -17,21 +17,23 @@
   their places on the print stay empty.
 - **Config:** The **Report Card Type** lists the score components to show as columns, up
   to four. A fifth component and the ones after it are not printed.
+- **Config:** The **Print Action** of the **Report Card Type** is used by the **Print
+  Report Card** button. When it is empty the standard report card is printed.
 - **Access:** User is in group `Viewer` of the report card.
 
 ## Flow
 
 1. Open the **School > Classroom > Report Cards** menu.
 2. Open the record to print.
-3. Click the **Print** button in the toolbar.
-4. Select **Report Card**.
-5. Open the downloaded PDF file.
+3. Click the **Print Report Card** button.
+4. Open the downloaded file.
 
 ## Post-Condition
 
-- A PDF file of the report card is downloaded. Its header on every page shows the
-  student, the school, the class, the phase and the semester; its footer shows the
-  class, the student name, the student ID and the page number.
+- A file of the report card is downloaded, a PDF with the standard report card. Its
+  header on every page shows the student, the school, the class, the phase and the
+  semester; its footer shows the class, the student name, the student ID and the page
+  number.
 - A **Mid-Term** report card shows the score component columns of the report card type;
   a **Final** report card shows only the final score and the competency achievement.
 - The Co-Curricular, Extracurricular, Homeroom Teacher Note and Parent Response blocks

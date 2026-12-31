@@ -456,6 +456,23 @@ Usage
   grade. The **Grade Summary** tab compares the total yearly hours per grade the same
   way. The statuses always follow the current content of the standard; they are empty
   when the curriculum has no standard.
+* A record without a name of its own, such as a curriculum line or a report card
+  line, is shown in a selection field by the texts of its parts (for example
+  ``<subject> - <grade>``) and can be searched by any of them.
+* A **Special** predicate table cannot be archived while an active **Subject** or
+  co-curricular module uses it; remove the table from them first. A **Grade** table
+  can still be archived.
+* Changing the subject, grade or academic term of a learning outcome, or moving a
+  learning objective to another outcome, checks the objectives again: the change is
+  refused when a **Sub-Element** or a score sheet column no longer fits.
+* A learning objective chosen on a score sheet column cannot be deleted, neither on
+  its own nor with its learning outcome; remove it from the columns first.
+* A **Report Card Type** can select a **Print Action**, a report action of the report
+  card. The **Print Report Card** button of a report card prints with that action, or
+  with the standard report card when the type has none.
+* Restarting a rejected or cancelled curriculum that has no grade takes the grade
+  from its lines and effective weeks; each other grade becomes its own draft
+  curriculum. A curriculum without grade and without lines cannot be restarted.
 
 Known issues / Roadmap
 ======================

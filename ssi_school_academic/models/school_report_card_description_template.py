@@ -4,6 +4,9 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
+
+from ..tools.display_name import join_name_parts, name_search_on_fields
 
 
 class SchoolReportCardDescriptionTemplate(models.Model):
@@ -117,3 +120,60 @@ Solution: Remove the description templates of the previous predicate table first
         self.ensure_one()
         allowed = self.subject_id.allowed_description_predicate_line_ids
         return self.predicate_line_id in allowed
+
+    def name_get(self):
+        """Return the display name of each record.
+
+        The name reads ``subject - predicate line``; an empty part is
+        left out. The names are read with ``sudo()`` because the record
+        may be shown to a user who cannot read the related records; only
+        text leaves this method.
+
+        :return: list of ``(id, name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self.sudo():
+            name = join_name_parts(
+                record.subject_id.name,
+                record.predicate_line_id.name,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search the records by the text of the fields that name them.
+
+        A negative operator or an empty text falls back to the standard
+        search.
+
+        :param str name: text typed by the user
+        :param list args: extra domain
+        :param str operator: comparison operator
+        :param int limit: maximum number of results
+        :param int name_get_uid: user used to check the access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        return name_search_on_fields(
+            self,
+            [
+                "subject_id.name",
+                "predicate_line_id.name",
+            ],
+            name,
+            args,
+            operator,
+            limit,
+            name_get_uid,
+        )

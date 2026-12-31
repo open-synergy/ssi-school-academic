@@ -95,6 +95,12 @@
                         confirm="This overwrites the learning objective of every line, including the text typed by hand. Continue?"
                         attrs="{'invisible':[('refill_learning_objective_ok','=',False)]}"
                     />
+                <button
+                        name="action_print_report_card"
+                        type="object"
+                        string="Print Report Card"
+                        groups="ssi_school_academic.school_report_card_viewer_group"
+                    />
             </xpath>
             <xpath expr="//group[@name='header_right']" position="inside">
                 <field name="academic_year_id" />

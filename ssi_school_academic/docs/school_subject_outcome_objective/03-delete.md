@@ -12,6 +12,7 @@
 - **Data:** The teacher has a teaching assignment line with the role **Main**, in an
   active **Teaching Assignment**, for the Subject, the Grade and the Academic Term of
   the objective, and the Academic Term is **On progress**.
+- **Data:** The objective is not chosen on any score sheet column.
 - **Access:** User is in group `User` of the Score Sheet, or in group
   `Learning Objective`. A user in group `Learning Objective` is not limited to a
   teaching assignment.
@@ -29,3 +30,5 @@
   listed.
 - If the objective is out of the teaching of the teacher, the deletion is refused with
   an access error and nothing is deleted.
+- If the objective is chosen on a score sheet column, the deletion is refused with an
+  error and nothing is deleted.

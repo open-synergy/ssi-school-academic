@@ -26,3 +26,7 @@
 - Status returns to **Draft**.
 - Restarting is rejected with an error when the school already has another curriculum
   that is not cancelled for the same academic year.
+- A curriculum without a grade takes it from its lines and effective weeks. It keeps the
+  first grade; every other grade becomes its own **Draft** curriculum with its lines and
+  weeks.
+- Restarting a curriculum without a grade and without lines is rejected with an error.

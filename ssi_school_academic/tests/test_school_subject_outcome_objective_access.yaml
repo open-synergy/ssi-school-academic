@@ -1069,3 +1069,58 @@ scenarios:
         expect_error:
           type: "AccessError"
           message_contains: "not allowed to access"
+
+  - name: "Teacher - Cannot delete an objective used on another score sheet"
+    steps:
+      - step: "Create the employee of another teacher"
+        action: "create"
+        model: "hr.employee"
+        save_as: "other_employee"
+        values:
+          name: "SSOA Other Employee"
+          company_id: "REF: base.main_company"
+      - step: "Create another teacher"
+        action: "create"
+        model: "school_teacher"
+        save_as: "other_teacher"
+        values:
+          name: "SSOA Other Teacher"
+          code: "EVAL: 'SSOAOT%d' % env['school_teacher'].search_count([])"
+          employee_id: "REC: other_employee.id"
+      - step: "Create the score component"
+        action: "create"
+        model: "school_score_component"
+        save_as: "component"
+        values:
+          name: "SSOA Component"
+          code: "EVAL: 'SSOACM%d' % env['school_score_component'].search_count([])"
+          category: "daily_test"
+      - step: "Create the score sheet of the other teacher"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: term_1.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject_a.id"
+          teacher_id: "REC: other_teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Choose the objective on a column of that sheet"
+        action: "create"
+        model: "school_score_sheet_component"
+        save_as: "column"
+        values:
+          sheet_id: "REC: sheet.id"
+          component_id: "REC: component.id"
+          objective_ids:
+            - - 6
+              - 0
+              - ["REC: tp_ok.id"]
+      - step: "The teacher cannot delete the objective"
+        action: "unlink"
+        target: "tp_ok"
+        as_user: "teacher_user"
+        expect_error:
+          type: "UserError"
+          message_contains: "score sheet columns"

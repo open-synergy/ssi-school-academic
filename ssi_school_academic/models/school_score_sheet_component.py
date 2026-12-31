@@ -4,6 +4,9 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.osv import expression
+
+from ..tools.display_name import name_search_on_fields
 
 
 class SchoolScoreSheetComponent(models.Model):
@@ -294,3 +297,40 @@ Solution: Choose only objectives of the sub subject of the sheet
                         % (record.id, objective.display_name)
                     )
                     raise ValidationError(error_message)
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search the records by the text of the fields that name them.
+
+        A negative operator or an empty text falls back to the standard
+        search.
+
+        :param str name: text typed by the user
+        :param list args: extra domain
+        :param str operator: comparison operator
+        :param int limit: maximum number of results
+        :param int name_get_uid: user used to check the access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        return name_search_on_fields(
+            self,
+            [
+                "component_id.name",
+                "sheet_id.name",
+            ],
+            name,
+            args,
+            operator,
+            limit,
+            name_get_uid,
+        )
