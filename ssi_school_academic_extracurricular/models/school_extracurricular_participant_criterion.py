@@ -4,6 +4,7 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 
 
 class SchoolExtracurricularParticipantCriterion(models.Model):
@@ -42,6 +43,61 @@ class SchoolExtracurricularParticipantCriterion(models.Model):
         "Only the lines of the letter grade table of the activity "
         "are accepted.",
     )
+
+    def name_get(self):
+        """Return the participant and the sub-criterion as display name.
+
+        The model has no ``name`` field, so the name is made of the
+        number of the participation and the name of the sub-criterion,
+        for example ``XCP/2026/000001 - Speaking``. An empty part is
+        left out together with its separator.
+
+        The names are read with ``sudo()`` because the user may not
+        read the participation itself. Only the name string leaves this
+        method; no elevated recordset is returned.
+
+        :return: list of ``(id, display name)`` pairs
+        :rtype: list
+        """
+        result = []
+        for record in self.sudo():
+            parts = (record.participant_id.name, record.criterion_id.name)
+            result.append((record.id, " - ".join(part for part in parts if part)))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by participation number or sub-criterion name.
+
+        An empty text or a negative operator is left to the parent.
+
+        :param str name: text typed by the user
+        :param list args: extra domain
+        :param str operator: comparison operator
+        :param int limit: maximum number of results
+        :param int name_get_uid: user used to check the access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("participant_id.name", operator, name),
+            ("criterion_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.constrains("participant_id", "criterion_id")
     def _check_criterion_of_activity(self):
