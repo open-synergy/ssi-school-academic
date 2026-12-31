@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     test_extracurricular_offering_letter_grade_view,
+    test_participant_criterion_display_name,
     test_school_report_card_extracurricular,
     test_school_report_card_extracurricular_auto,
     test_school_report_card_extracurricular_letter_grade,
