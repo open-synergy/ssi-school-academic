@@ -23,7 +23,7 @@ addon | version | maintainers | summary
 --- | --- | --- | ---
 [ssi_school_academic](ssi_school_academic/) | 14.0.1.48.1 |  | School Academic
 [ssi_school_academic_extracurricular](ssi_school_academic_extracurricular/) | 14.0.1.3.2 |  | School Academic - Extracurricular
-[ssi_school_academic_health](ssi_school_academic_health/) | 14.0.1.0.2 |  | School Academic - Health
+[ssi_school_academic_health](ssi_school_academic_health/) | 14.0.1.0.3 |  | School Academic - Health
 [ssi_school_academic_operating_unit](ssi_school_academic_operating_unit/) | 14.0.1.7.1 |  | School Academic - Operating Unit
 
 [//]: # (end addons)
