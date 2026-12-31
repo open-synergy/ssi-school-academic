@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-12-31 10:41+0000\n"
+"PO-Revision-Date: 2026-12-31 18:44+0000\n"
 "Last-Translator: \"Claude (MCP Weblate)\" <claude-tutur@tutur.undagi.io>\n"
 "Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-school-"
 "academic-14/ssi_school_academic/id/>\n"
@@ -36,13 +36,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_predicate.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Validate score predicate\n"
-#| "Database ID: %s\n"
-#| "Problem: A predicate table with usage Grade needs at least one grade.\n"
-#| "Solution: Add the applicable grades or change the usage to Special\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Archive score predicate\n"
@@ -52,11 +46,11 @@ msgid ""
 "first\n"
 msgstr ""
 "\n"
-"Konteks: Validasi predikat nilai\n"
+"Konteks: Arsipkan predikat nilai\n"
 "ID Basis Data: %s\n"
-"Masalah: Tabel predikat dengan penggunaan Tingkat memerlukan setidaknya satu "
-"tingkat.\n"
-"Solusi: Tambahkan tingkat yang berlaku atau ubah penggunaan menjadi Khusus\n"
+"Masalah: Tabel predikat masih dipakai oleh %s.\n"
+"Solusi: Hapus tabel dari mata pelajaran dan modul kokurikuler terlebih "
+"dahulu\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
@@ -195,14 +189,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Save learning objective\n"
-#| "Database ID: %s\n"
-#| "Problem: The sub subject %s does not belong to the subject of the "
-#| "learning outcome.\n"
-#| "Solution: Choose a sub subject of the subject of the learning outcome\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Delete learning objective\n"
@@ -211,11 +198,10 @@ msgid ""
 "Solution: Remove the objective from the score sheet columns first\n"
 msgstr ""
 "\n"
-"Konteks: Simpan tujuan pembelajaran\n"
+"Konteks: Hapus tujuan pembelajaran\n"
 "ID Basis Data: %s\n"
-"Masalah: Sub mata pelajaran %s bukan bagian dari mata pelajaran capaian "
-"pembelajaran.\n"
-"Solusi: Pilih sub mata pelajaran dari mata pelajaran capaian pembelajaran\n"
+"Masalah: Tujuan pembelajaran dipakai oleh kolom lembar nilai %s.\n"
+"Solusi: Hapus tujuan pembelajaran dari kolom lembar nilai terlebih dahulu\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
@@ -235,14 +221,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Document: School Curriculum\n"
-#| "Context: Change curriculum\n"
-#| "Database ID: %s\n"
-#| "Problem: The curriculum can only be changed in draft state.\n"
-#| "Solution: Restart the document before changing it\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Restart curriculum\n"
@@ -251,11 +230,11 @@ msgid ""
 "Solution: Create a new curriculum for the grade\n"
 msgstr ""
 "\n"
-"Dokumen: Kurikulum Sekolah\n"
-"Konteks: Ubah kurikulum\n"
+"Konteks: Mulai ulang kurikulum\n"
 "ID Basis Data: %s\n"
-"Masalah: Kurikulum hanya dapat diubah pada status draf.\n"
-"Solusi: Mulai ulang dokumen sebelum mengubahnya\n"
+"Masalah: Kurikulum tidak memiliki tingkat dan tidak memiliki baris untuk "
+"mengambilnya\n"
+"Solusi: Buat kurikulum baru untuk tingkat tersebut\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_co_curricular.py:0
@@ -383,14 +362,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Save score sheet\n"
-#| "Database ID: %s\n"
-#| "Problem: A sheet needs a Grade Class or a Subject Class Group with its "
-#| "subject.\n"
-#| "Solution: Choose exactly one of the two\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save main subject\n"
@@ -399,22 +371,14 @@ msgid ""
 "Solution: Add at least one main subject\n"
 msgstr ""
 "\n"
-"Konteks: Simpan lembar nilai\n"
+"Konteks: Simpan mata pelajaran utama\n"
 "ID Basis Data: %s\n"
-"Masalah: Lembar nilai memerlukan Kelas Tingkat, atau Kelompok Belajar Mata "
-"Pelajaran beserta mata pelajarannya.\n"
-"Solusi: Pilih tepat satu dari keduanya\n"
+"Masalah: Diperlukan setidaknya satu mata pelajaran utama.\n"
+"Solusi: Tambahkan setidaknya satu mata pelajaran utama\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Save learning outcome\n"
-#| "Database ID: %s\n"
-#| "Problem: An active learning outcome already exists for this subject, "
-#| "grade, and term.\n"
-#| "Solution: Archive the existing learning outcome, or edit it instead\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save main subject\n"
@@ -424,11 +388,12 @@ msgid ""
 "Solution: Archive the other main subject record of the grade and program\n"
 msgstr ""
 "\n"
-"Konteks: Simpan capaian pembelajaran\n"
+"Konteks: Simpan mata pelajaran utama\n"
 "ID Basis Data: %s\n"
-"Masalah: Capaian pembelajaran aktif sudah ada untuk mata pelajaran, tingkat, "
-"dan periode ini.\n"
-"Solusi: Arsipkan capaian pembelajaran yang ada, atau ubah yang itu\n"
+"Masalah: Hanya satu data mata pelajaran utama aktif yang diizinkan untuk "
+"tingkat dan program keahlian yang sama.\n"
+"Solusi: Arsipkan data mata pelajaran utama lain untuk tingkat dan program "
+"tersebut\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
@@ -482,13 +447,7 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_type.py:0
-#, fuzzy, python-format
-#| msgid ""
-#| "\n"
-#| "Context: Validate report card type\n"
-#| "Database ID: %s\n"
-#| "Problem: The component %s is printed more than once.\n"
-#| "Solution: Keep only one printed column for each component\n"
+#, python-format
 msgid ""
 "\n"
 "Context: Save report card type\n"
@@ -497,10 +456,10 @@ msgid ""
 "Solution: Choose a report action of the report card\n"
 msgstr ""
 "\n"
-"Konteks: Validasi jenis raport\n"
+"Konteks: Simpan jenis raport\n"
 "ID Basis Data: %s\n"
-"Masalah: Komponen %s dicetak lebih dari satu kali.\n"
-"Solusi: Pertahankan satu kolom cetak untuk setiap komponen\n"
+"Masalah: Aksi cetak %s tidak mencetak raport.\n"
+"Solusi: Pilih aksi laporan milik raport\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
@@ -8358,10 +8317,8 @@ msgstr "Cetak"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__print_action_id
-#, fuzzy
-#| msgid "Print City"
 msgid "Print Action"
-msgstr "Kota Cetak"
+msgstr "Aksi Cetak"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__print_city
@@ -8375,10 +8332,8 @@ msgstr "Tanggal Cetak"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
-#, fuzzy
-#| msgid "Print Report Card Ledger"
 msgid "Print Report Card"
-msgstr "Cetak Leger Raport"
+msgstr "Cetak Raport"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_print_report_card_ledger
@@ -8580,6 +8535,8 @@ msgid ""
 "Report action used by the Print Report Card button for this type. Leave "
 "empty to print with the standard report card."
 msgstr ""
+"Aksi laporan yang dipakai tombol Cetak Raport untuk jenis ini. Biarkan "
+"kosong untuk mencetak dengan raport standar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_line_score__line_id
