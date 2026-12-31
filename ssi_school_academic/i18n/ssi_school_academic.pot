@@ -25,6 +25,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_predicate.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Archive score predicate\n"
+"Database ID: %s\n"
+"Problem: The predicate table is still used by %s.\n"
+"Solution: Remove the table from the subjects and co-curricular modules first\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_line.py:0
 #, python-format
 msgid ""
@@ -113,6 +124,17 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_subject_outcome_objective.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Delete learning objective\n"
+"Database ID: %s\n"
+"Problem: The objective is used by the score sheet columns %s.\n"
+"Solution: Remove the objective from the score sheet columns first\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_component.py:0
 #, python-format
 msgid ""
@@ -121,6 +143,17 @@ msgid ""
 "Database ID: -\n"
 "Problem: The lock of a column can only be changed with the buttons.\n"
 "Solution: Use the Lock Column or Unlock Column button of the score sheet\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_curriculum.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Restart curriculum\n"
+"Database ID: %s\n"
+"Problem: The curriculum has no grade and no lines to take it from\n"
+"Solution: Create a new curriculum for the grade\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -203,6 +236,28 @@ msgid ""
 msgstr ""
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save main subject\n"
+"Database ID: %s\n"
+"Problem: At least one main subject is required.\n"
+"Solution: Add at least one main subject\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save main subject\n"
+"Database ID: %s\n"
+"Problem: Only one active main subject record is allowed for the same grade and expertise program.\n"
+"Solution: Archive the other main subject record of the grade and program\n"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid ""
@@ -233,6 +288,17 @@ msgid ""
 "Database ID: %s\n"
 "Problem: Each subject may only appear once per report card.\n"
 "Solution: Remove the duplicate line\n"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_report_card_type.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save report card type\n"
+"Database ID: %s\n"
+"Problem: The print action %s does not print report cards.\n"
+"Solution: Choose a report action of the report card\n"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -2282,12 +2348,6 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__assistant_weekly_hours
 msgid "Assistant Weekly Hours"
-msgstr ""
-
-#. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
-#, python-format
-msgid "At least one main subject is required."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -6645,14 +6705,6 @@ msgid "Only form groups of this subject."
 msgstr ""
 
 #. module: ssi_school_academic
-#: code:addons/ssi_school_academic/models/school_report_card_main_subject.py:0
-#, python-format
-msgid ""
-"Only one active main subject record is allowed for the same grade and "
-"expertise program."
-msgstr ""
-
-#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__enrollment_id
 msgid ""
 "Open enrollment of the student the report card is for. The report card of an"
@@ -7092,6 +7144,11 @@ msgid "Print"
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__print_action_id
+msgid "Print Action"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__print_city
 msgid "Print City"
 msgstr ""
@@ -7099,6 +7156,11 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__print_date
 msgid "Print Date"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_report_card_view_form
+msgid "Print Report Card"
 msgstr ""
 
 #. module: ssi_school_academic
@@ -7286,6 +7348,13 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__report_category_id
 msgid "Report Category"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_report_card_type__print_action_id
+msgid ""
+"Report action used by the Print Report Card button for this type. Leave "
+"empty to print with the standard report card."
 msgstr ""
 
 #. module: ssi_school_academic
