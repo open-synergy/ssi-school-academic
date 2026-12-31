@@ -168,3 +168,49 @@ Solution: Remove the grade from the other active predicate table or archive it
             ],
             limit=1,
         )
+
+    @api.constrains("active", "usage")
+    def _check_special_table_not_used(self):
+        """Refuse to archive a Special table that is still chosen.
+
+        Archiving is refused instead of falling back to the grade table,
+        so that stored predicates never change silently. Reactivation is
+        not restricted.
+
+        :raises ValidationError: when an active subject or co-curricular
+            module uses the archived table.
+        """
+        for record in self.sudo():
+            if record.usage != "special" or record.active:
+                continue
+            users = record._get_active_special_table_users()
+            if users:
+                error_message = (
+                    _(
+                        """
+Context: Archive score predicate
+Database ID: %s
+Problem: The predicate table is still used by %s.
+Solution: Remove the table from the subjects and co-curricular modules first
+"""
+                    )
+                    % (record.id, users[0].display_name)
+                )
+                raise ValidationError(error_message)
+
+    def _get_active_special_table_users(self):
+        """Return the active records that choose this table.
+
+        Extension point: override and add records to the ``super()``
+        result for other models that choose a Special table. They are
+        read with ``sudo()``.
+
+        :return: list of single records, ``school_subject`` first
+        :rtype: list
+        """
+        self.ensure_one()
+        domain = [("predicate_id", "=", self.id), ("active", "=", True)]
+        users = []
+        for model_name in ("school_subject", "school_co_curricular"):
+            users += list(self.env[model_name].sudo().search(domain))
+        return users

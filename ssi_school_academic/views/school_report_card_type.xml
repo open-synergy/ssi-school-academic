@@ -64,6 +64,7 @@
                     />
                 <field name="assessment_mode" />
                 <field name="photo_slot_count" />
+                <field name="print_action_id" />
             </xpath>
             <xpath expr="//notebook/page[@name='note']" position="before">
                 <page

@@ -51,6 +51,22 @@ class SchoolSubjectOutcome(models.Model):
         "outcome, in the order they are printed.",
     )
 
+    @api.constrains("subject_id", "grade_id", "academic_term_id")
+    def _check_objective_scope(self):
+        """Check the objectives again after the scope of the outcome.
+
+        The sub-element of each objective and the score sheet columns
+        that measure it must still fit the new subject, grade and term.
+
+        :raises ValidationError: see the constraints of
+            ``school_subject_outcome_objective`` and
+            ``school_score_sheet_component``.
+        """
+        for record in self:
+            objectives = record.sudo().objective_ids
+            objectives._check_group_scope()
+            objectives.score_sheet_component_ids._check_objective_scope()
+
     @api.constrains("subject_id", "grade_id", "academic_term_id", "active")
     def _check_unique_active_outcome(self):
         """Check that only one active outcome exists per scope.
@@ -81,3 +97,16 @@ Solution: Archive the existing learning outcome, or edit it instead
                     % (record.id,)
                 )
                 raise ValidationError(error_message)
+
+    def unlink(self):
+        """Delete the outcomes after checking their objectives.
+
+        The objectives are deleted by the database cascade, which skips
+        their ``unlink``, so the check is run here.
+
+        :return: ``True``
+        :raises UserError: when a score sheet column measures one of
+            the objectives.
+        """
+        self.sudo().objective_ids._check_unlink_score_sheet_component()
+        return super().unlink()

@@ -524,6 +524,88 @@ Solution: Restart the document before changing it
         )
         raise ValidationError(error_message)
 
+    @ssi_decorator.pre_restart_check()
+    def _10_check_restart_grade(self):
+        """Refuse the restart when no grade can be given.
+
+        A restarted curriculum is draft again and a draft one needs a
+        grade, which is taken from its lines and effective weeks.
+
+        :raises UserError: when the curriculum has no grade, no line
+            and no effective week.
+        """
+        self.ensure_one()
+        if self.grade_id or self.line_ids or self.effective_week_ids:
+            return
+        error_message = (
+            _(
+                """
+Context: Restart curriculum
+Database ID: %s
+Problem: The curriculum has no grade and no lines to take it from
+Solution: Create a new curriculum for the grade
+"""
+            )
+            % (self.id,)
+        )
+        raise UserError(error_message)
+
+    @ssi_decorator.pre_restart_action()
+    def _10_give_restart_grade(self):
+        """Give a curriculum without grade its grade before restart."""
+        self.ensure_one()
+        if not self.grade_id:
+            self._assign_grade_from_lines()
+
+    def _assign_grade_from_lines(self):
+        """Split the curriculum into one document per grade.
+
+        The grades are those of the lines and effective weeks, ordered by
+        sequence and id. This curriculum keeps the first one, and a draft
+        copy of the header is made for every other grade; the lines and
+        weeks of that grade are moved to the copy, so their ids do not
+        change. They are written with SQL because ``write`` refuses
+        changes on a curriculum that is not draft.
+        """
+        self.ensure_one()
+        lines = self.line_ids
+        weeks = self.effective_week_ids
+        grades = lines.mapped("grade_id") | weeks.mapped("grade_id")
+        grades = grades.sorted(key=lambda g: (g.sequence, g.id))
+        if not grades:
+            return
+        moves = []
+        for grade in grades[1:]:
+            new_curriculum = self.copy(
+                {"grade_id": grade.id, "line_ids": [], "effective_week_ids": []}
+            )
+            moves.append(
+                (
+                    new_curriculum.id,
+                    lines.filtered(lambda r, g=grade: r.grade_id == g).ids,
+                    weeks.filtered(lambda r, g=grade: r.grade_id == g).ids,
+                )
+            )
+        self.flush()
+        for curriculum_id, line_ids, week_ids in moves:
+            if line_ids:
+                self.env.cr.execute(
+                    "UPDATE school_curriculum_line SET curriculum_id = %s "
+                    "WHERE id IN %s",
+                    (curriculum_id, tuple(line_ids)),
+                )
+            if week_ids:
+                self.env.cr.execute(
+                    "UPDATE school_curriculum_effective_week "
+                    "SET curriculum_id = %s WHERE id IN %s",
+                    (curriculum_id, tuple(week_ids)),
+                )
+        self.env.cr.execute(
+            "UPDATE school_curriculum SET grade_id = %s WHERE id = %s",
+            (grades[0].id, self.id),
+        )
+        self.invalidate_cache()
+
     @api.constrains("effective_start", "effective_end")
     def _check_effective_dates(self):
         """Check that the effective period is not reversed.

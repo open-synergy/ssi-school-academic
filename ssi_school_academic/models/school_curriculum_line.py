@@ -4,7 +4,10 @@
 
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.osv import expression
 from odoo.tools import float_round
+
+from ..tools.display_name import join_name_parts, name_search_on_fields
 
 
 class SchoolCurriculumLine(models.Model):
@@ -765,3 +768,69 @@ Solution: Remove the sub subjects of the line or change the line
         """
         self.mapped("sub_subject_ids")._check_subject()
         self._check_sub_subject_policy()
+
+    def name_get(self):
+        """Return the display name of each record.
+
+        The name reads ``subject - grade``; an empty part is
+        left out. The names are read with ``sudo()`` because the record
+        may be shown to a user who cannot read the related records; only
+        text leaves this method.
+
+        :return: list of ``(id, name)`` tuples
+        :rtype: list
+        """
+        result = []
+        for record in self.sudo():
+            name = join_name_parts(
+                record.subject_id.name,
+                record.grade_id.name,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.depends("subject_id.name", "grade_id.name")
+    def _compute_display_name(self):
+        """Recompute the display name when the subject or grade changes.
+
+        Core only depends on ``_rec_name``, which this model has not, so
+        the cached name would otherwise stay stale.
+        """
+        return super()._compute_display_name()
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search the records by the text of the fields that name them.
+
+        A negative operator or an empty text falls back to the standard
+        search.
+
+        :param str name: text typed by the user
+        :param list args: extra domain
+        :param str operator: comparison operator
+        :param int limit: maximum number of results
+        :param int name_get_uid: user used to check the access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        return name_search_on_fields(
+            self,
+            [
+                "subject_id.name",
+                "grade_id.name",
+            ],
+            name,
+            args,
+            operator,
+            limit,
+            name_get_uid,
+        )

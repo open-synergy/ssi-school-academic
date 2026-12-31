@@ -97,6 +97,14 @@ class SchoolReportCardType(models.Model):
             "hold. 0 turns the activity photos off."
         ),
     )
+    print_action_id = fields.Many2one(
+        string="Print Action",
+        comodel_name="ir.actions.report",
+        domain=[("model", "=", "school_report_card")],
+        ondelete="set null",
+        help="Report action used by the Print Report Card button for this "
+        "type. Leave empty to print with the standard report card.",
+    )
     average_component_ids = fields.Many2many(
         string="Averaged Components",
         comodel_name="school_score_component",
@@ -248,6 +256,29 @@ Solution: Adjust the average weight and the component weights to total 100%%
         types = self.sudo().search(domain)
         types = types.filtered(lambda t: not t.grade_ids or grade in t.grade_ids)
         return max(types.mapped("photo_slot_count") or [0])
+
+    @api.constrains("print_action_id")
+    def _check_print_action_model(self):
+        """Refuse a print action that does not print report cards.
+
+        :raises ValidationError: when the model of the print action is
+            not ``school_report_card``.
+        """
+        for record in self.sudo():
+            action = record.print_action_id
+            if action and action.model != "school_report_card":
+                error_message = (
+                    _(
+                        """
+Context: Save report card type
+Database ID: %s
+Problem: The print action %s does not print report cards.
+Solution: Choose a report action of the report card
+"""
+                    )
+                    % (record.id, action.name)
+                )
+                raise ValidationError(error_message)
 
     @api.constrains("photo_slot_count")
     def _check_photo_slot_count(self):

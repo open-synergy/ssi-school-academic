@@ -50,7 +50,8 @@ odoo.define("ssi_school_academic.school_subject_outcome_objective_tour", functio
         return [
             {
                 content: "Open the record",
-                trigger: ".o_data_row:contains(" + code + ") .o_data_cell:first",
+                // The first cell is the drag handle of the sequence column.
+                trigger: ".o_data_row .o_data_cell:contains(" + code + ")",
             },
             {
                 content: "Form is open",

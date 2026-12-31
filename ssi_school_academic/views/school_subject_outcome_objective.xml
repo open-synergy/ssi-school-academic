@@ -63,6 +63,7 @@
     <field name="model">school_subject_outcome_objective</field>
     <field name="arch" type="xml">
         <tree>
+            <field name="sequence" widget="handle" />
             <field name="outcome_id" />
             <field name="group_id" />
             <field name="code" />

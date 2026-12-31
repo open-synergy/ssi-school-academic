@@ -18,7 +18,8 @@
 3. Change the **Name**.
 4. On the **Calculation** tab, change the **Rounding Threshold** (a value above 0 and
    below 1).
-5. Click **Save**.
+5. _(Optional)_ Select the **Print Action** used by the **Print Report Card** button.
+6. Click **Save**.
 
 ## Post-Condition
 

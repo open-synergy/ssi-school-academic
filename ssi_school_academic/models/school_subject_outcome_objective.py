@@ -209,7 +209,7 @@ Solution: Choose a sub subject of the subject of the learning outcome
                 )
                 raise ValidationError(error_message)
 
-    @api.constrains("group_id", "subject_id", "grade_id")
+    @api.constrains("group_id", "subject_id", "grade_id", "outcome_id")
     def _check_group_scope(self):
         """Check that the sub-element fits the subject and the grade.
 
@@ -238,6 +238,49 @@ Solution: Select a sub-element of the same subject, valid for the grade of the l
                     % (record.id, group.display_name)
                 )
                 raise ValidationError(error_message)
+
+    @api.constrains("outcome_id")
+    def _check_score_sheet_component_scope(self):
+        """Check the score sheet columns after the objective is moved.
+
+        :raises ValidationError: when a column that measures the
+            objective is outside its new subject, grade or term.
+        """
+        self.sudo().score_sheet_component_ids._check_objective_scope()
+
+    def _check_unlink_score_sheet_component(self):
+        """Refuse the deletion of an objective chosen on a score sheet.
+
+        The columns are read with ``sudo()`` and every state of the
+        score sheet counts.
+
+        :raises UserError: when a score sheet column measures one of
+            the objectives.
+        """
+        for record in self.sudo():
+            columns = record.score_sheet_component_ids
+            if columns:
+                error_message = (
+                    _(
+                        """
+Context: Delete learning objective
+Database ID: %s
+Problem: The objective is used by the score sheet columns %s.
+Solution: Remove the objective from the score sheet columns first
+"""
+                    )
+                    % (record.id, columns[0].display_name)
+                )
+                raise UserError(error_message)
+
+    def unlink(self):
+        """Delete the objectives after checking the score sheet columns.
+
+        :return: ``True``
+        :raises UserError: see ``_check_unlink_score_sheet_component``.
+        """
+        self._check_unlink_score_sheet_component()
+        return super().unlink()
 
     @api.model
     def _get_my_teaching_lines(self):

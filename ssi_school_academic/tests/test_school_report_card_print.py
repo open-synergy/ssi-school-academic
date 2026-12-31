@@ -686,3 +686,93 @@ class TestSchoolReportCardPrint(
         sheet.write({"state": "cancel"})
         data = card.get_report_card_print_data()
         self.assertEqual(data["groups"][0]["rows"][0]["scores"][:2], ["90", "-"])
+
+    def test_print_action_of_type(self):
+        """Use the print action of the type, else the standard report.
+
+        Pure Python because of P1 and L-01: ``action: call`` drops the
+        returned action.
+        """
+        card = self._create_card(self.mid_type).with_context(discard_logo_check=True)
+        action = card.action_print_report_card()
+        self.assertEqual(action["report_name"], "report_school_report_card")
+        other = self.env["ir.actions.report"].create(
+            {
+                "name": "PRT Other Report Card",
+                "model": "school_report_card",
+                "report_type": "py3o",
+                "py3o_filetype": "pdf",
+                "report_name": "report_school_report_card_prt_other",
+            }
+        )
+        self.mid_type.write({"print_action_id": other.id})
+        action = card.action_print_report_card()
+        self.assertEqual(action["report_name"], "report_school_report_card_prt_other")
+
+    def test_print_data_photos(self):
+        """Give the printable photos of a line only with photo slots.
+
+        Pure Python because of P1 and L-01: ``action: call`` drops the
+        returned print data.
+        """
+        self.mid_type.write({"photo_slot_count": 2})
+        card = self._create_card(self.mid_type)
+        line = card.line_ids.filtered(lambda r: r.subject_id == self.subject)
+        self.env["ir.attachment"].create(
+            {
+                "name": "photo.png",
+                "description": "PRT caption",
+                "datas": "UFJU",
+                "res_model": "school_report_card_line",
+                "res_id": line.id,
+            }
+        )
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        rows = [row for group in data["groups"] for row in group["rows"]]
+        photos = [row["photos"] for row in rows if row["photos"]]
+        self.assertEqual(photos, [[{"image": "UFJU", "caption": "PRT caption"}]])
+        self.assertEqual(data["assessment_mode"], self.mid_type.assessment_mode)
+        self.mid_type.write({"photo_slot_count": 0})
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        rows = [row for group in data["groups"] for row in group["rows"]]
+        self.assertEqual([row["photos"] for row in rows], [[], []])
+
+    def test_print_data_special_subjects(self):
+        """List the direct input subjects, or False when there is none.
+
+        Pure Python because of P1 and L-01: ``action: call`` drops the
+        returned print data.
+        """
+        card = self._create_card(self.mid_type)
+        self.assertIs(card.get_report_card_print_data()["special_subjects"], False)
+        table = self.env["school_score_predicate"].create(
+            {
+                "name": "PRT Special Table",
+                "code": "/",
+                "usage": "special",
+                "line_ids": [(0, 0, {"name": "PRT VG", "min_score": 0.0})],
+            }
+        )
+        self.subject.write({"direct_input": True, "predicate_id": table.id})
+        line = card.line_ids.filtered(lambda r: r.subject_id == self.subject)
+        line.write(
+            {
+                "predicate_line_id": table.line_ids.id,
+                "learning_objective": "PRT description",
+            }
+        )
+        card.invalidate_cache()
+        data = card.get_report_card_print_data()
+        self.assertEqual(
+            data["special_subjects"],
+            [
+                {
+                    "subject": "PRT Subject A",
+                    "predicate": "PRT VG",
+                    "description": "PRT description",
+                    "teacher": "",
+                }
+            ],
+        )

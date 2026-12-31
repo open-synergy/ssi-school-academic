@@ -976,6 +976,28 @@ Solution: Lock every column of these score sheets
         line = curriculum.line_ids.filtered(lambda r: r.subject_id == subject)[:1]
         return line.category_id
 
+    def action_print_report_card(self):
+        """Print the report card with the action of its type.
+
+        :return: the report action of the type, or of the standard report
+            card when the type has none
+        :rtype: dict
+        """
+        self.ensure_one()
+        return self._print_report_card()
+
+    def _print_report_card(self):
+        """Build the report action that prints this report card.
+
+        :return: ``ir.actions.report`` action dict
+        :rtype: dict
+        """
+        self.ensure_one()
+        report = self.sudo().type_id.print_action_id.sudo(False)
+        if not report:
+            report = self.env.ref("ssi_school_academic.report_school_report_card")
+        return report.report_action(self)
+
     def get_report_card_print_data(self):
         """Return the data the report card print template needs.
 
@@ -988,7 +1010,10 @@ Solution: Lock every column of these score sheets
         score columns (none for a final report card), the subject
         ``groups`` with their rows, and the blocks that are
         ``False`` when empty (``co_curricular``, ``extracurricular``,
-        ``homeroom_note`` and ``parent_response``).
+        ``homeroom_note``, ``parent_response`` and ``special_subjects``,
+        the direct input subjects). ``assessment_mode`` is the mode of
+        the type, and every subject row and co-curricular entry has its
+        ``photos``.
 
         :raises AccessError: when the user is not in the Viewer group
             of the report card.
@@ -1031,6 +1056,7 @@ Solution: Ask the administrator to add you to the report card Viewer group
             "labels": labels,
             "period": period,
             "show_components": show_components,
+            "assessment_mode": str(card_type.assessment_mode or ""),
             "component_count": len(columns),
             "component_headers": [
                 column.print_title or column.component_id.name or ""
@@ -1054,10 +1080,15 @@ Solution: Ask the administrator to add you to the report card Viewer group
             ),
             "groups": record._get_print_groups(components, show_components),
             "co_curricular": [
-                {"theme": item.theme or "", "description": item.description or ""}
+                {
+                    "theme": item.theme or "",
+                    "description": item.description or "",
+                    "photos": record._get_print_photos(item),
+                }
                 for item in record.co_curricular_ids
             ]
             or False,
+            "special_subjects": record._get_print_special_subjects(),
             "extracurricular": [
                 {
                     "no": str(index),
@@ -1151,11 +1182,80 @@ Solution: Ask the administrator to add you to the report card Viewer group
                         "scores": scores,
                         "final": final,
                         "objective": objective,
+                        "photos": self._get_print_photos(line),
                     }
                 )
             if rows:
                 result.append({"title": title, "rows": rows})
         return result
+
+    def _get_print_photos(self, item):
+        """Return the printable photos of a subject or activity line.
+
+        :param item: report card line or co-curricular line
+        :return: list of ``{"image": str, "caption": str}``, the image
+            as base64 text, ordered by attachment id
+        :rtype: list
+        """
+        return [
+            {
+                "image": (photo.datas or b"").decode(),
+                "caption": photo.description or "",
+            }
+            for photo in item.printable_photo_attachment_ids.sorted("id")
+        ]
+
+    def _get_print_special_subjects(self):
+        """Return the direct input subjects of the printed report card.
+
+        :return: list of ``{"subject", "predicate", "description",
+            "teacher"}`` ordered like the printed groups, or False when
+            there is no direct input subject
+        :rtype: list or bool
+        """
+        self.ensure_one()
+        result = []
+        for _title, group_lines in self._get_print_line_groups():
+            lines = group_lines.sorted(lambda line: line.subject_id.name or "")
+            for line in lines.filtered("is_direct_input"):
+                result.append(
+                    {
+                        "subject": line.subject_id.name or "",
+                        "predicate": line.predicate_line_id.name or "",
+                        "description": line.learning_objective or "",
+                        "teacher": self._get_print_subject_teacher(line.subject_id),
+                    }
+                )
+        return result or False
+
+    def _get_print_subject_teacher(self, subject):
+        """Return the name of the main teacher of a subject.
+
+        The teacher is read, with ``sudo()``, from the main line of an
+        open teaching assignment of the class, subject and academic
+        term.
+
+        :param subject: ``school_subject`` record
+        :return: teacher name, empty when there is none
+        :rtype: str
+        """
+        self.ensure_one()
+        line = (
+            self.env["school_teaching_assignment_line"]
+            .sudo()
+            .search(
+                [
+                    ("role", "=", "main"),
+                    ("subject_id", "=", subject.id),
+                    ("grade_class_id", "=", self.grade_class_id.id),
+                    ("academic_term_id", "=", self.academic_term_id.id),
+                    ("assignment_id.state", "=", "open"),
+                    ("ended", "=", False),
+                ],
+                limit=1,
+            )
+        )
+        return line.teacher_id.name or ""
 
     def _get_print_line_groups(self):
         """Return the titles and lines of the printed subject groups.

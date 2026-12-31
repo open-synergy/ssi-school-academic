@@ -217,8 +217,9 @@
                             <field name="standard_weekly_minutes_limit" />
                             <field
                                     name="weekly_minutes_status"
-                                    decoration-success="weekly_minutes_status == 'ok'"
-                                    decoration-danger="weekly_minutes_status in ('below', 'above')"
+                                    decoration-success="weekly_minutes_status in ('equal', 'within')"
+                                    decoration-warning="weekly_minutes_status == 'lower'"
+                                    decoration-danger="weekly_minutes_status == 'higher'"
                                 />
                         </tree>
                         <form>

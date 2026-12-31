@@ -67,12 +67,19 @@ class SchoolReportCardMainSubject(models.Model):
             )
             program = record.expertise_program or ""
             if others.filtered(lambda r: (r.expertise_program or "") == program):
-                raise ValidationError(
+                error_message = (
                     _(
-                        "Only one active main subject record is allowed "
-                        "for the same grade and expertise program."
+                        """
+Context: Save main subject
+Database ID: %s
+Problem: Only one active main subject record is allowed for the same \
+grade and expertise program.
+Solution: Archive the other main subject record of the grade and program
+"""
                     )
+                    % (record.id,)
                 )
+                raise ValidationError(error_message)
 
     @api.constrains("subject_ids", "grade_id")
     def _check_subject_ids(self):
@@ -82,7 +89,18 @@ class SchoolReportCardMainSubject(models.Model):
         """
         for record in self:
             if not record.subject_ids:
-                raise ValidationError(_("At least one main subject is required."))
+                error_message = (
+                    _(
+                        """
+Context: Save main subject
+Database ID: %s
+Problem: At least one main subject is required.
+Solution: Add at least one main subject
+"""
+                    )
+                    % (record.id,)
+                )
+                raise ValidationError(error_message)
 
     @api.model
     def _get_main_subjects(self, grade_class):

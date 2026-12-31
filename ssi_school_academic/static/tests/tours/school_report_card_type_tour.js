@@ -311,7 +311,19 @@ odoo.define("ssi_school_academic.school_report_card_type_tour", function (requir
                     run: "text 0.6",
                 },
 
-                // Flow 5 -- Click Save.
+                // Flow 5 -- (Optional) Select the Print Action.
+                {
+                    content: "Select the Print Action",
+                    trigger: ".o_field_many2one[name='print_action_id'] input",
+                    run: "text Report Card",
+                },
+                {
+                    content: "Pick the Print Action from the dropdown",
+                    trigger: ".ui-autocomplete .ui-menu-item a:contains(Report Card)",
+                    in_modal: false,
+                },
+
+                // Flow 6 -- Click Save.
                 {
                     content: "Save the record",
                     trigger: ".o_form_button_save",
