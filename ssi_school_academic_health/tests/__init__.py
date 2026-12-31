@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     test_school_report_card_health,
+    test_school_report_card_health_display_name,
     test_ui_school_report_card,
     test_ui_school_report_card_type,
 )
