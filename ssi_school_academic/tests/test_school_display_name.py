@@ -142,15 +142,6 @@ class TestSchoolDisplayName(YamlTransactionCase, SubSubjectReportCardFixture):
         :param admin: the user that owns the report card
         :return: nothing
         """
-        self.card_type = env["school_report_card_type"].create(
-            {
-                "name": "%s Type" % label,
-                "code": "/",
-                "term_type": "mid_term",
-                "average_weight": 70.0,
-                "average_component_ids": [(6, 0, [self.component.id])],
-            }
-        )
         self.weight_component = env["school_score_component"].create(
             {
                 "name": "%s Exam" % label,
@@ -159,13 +150,19 @@ class TestSchoolDisplayName(YamlTransactionCase, SubSubjectReportCardFixture):
                 "sequence": 20,
             }
         )
-        self.weight = env["school_report_card_type_weight"].create(
+        self.card_type = env["school_report_card_type"].create(
             {
-                "type_id": self.card_type.id,
-                "component_id": self.weight_component.id,
-                "weight": 30.0,
+                "name": "%s Type" % label,
+                "code": "/",
+                "term_type": "mid_term",
+                "average_weight": 70.0,
+                "average_component_ids": [(6, 0, [self.component.id])],
+                "weight_ids": [
+                    (0, 0, {"component_id": self.weight_component.id, "weight": 30.0})
+                ],
             }
         )
+        self.weight = self.card_type.weight_ids
         self.column = env["school_report_card_type_print_column"].create(
             {
                 "type_id": self.card_type.id,
