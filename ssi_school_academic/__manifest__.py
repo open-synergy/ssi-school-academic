@@ -55,6 +55,7 @@
         "security/res_groups/school_special_needs_assessment.xml",
         "security/res_groups/school_study_group.xml",
         "security/res_groups/school_sub_subject.xml",
+        "security/ir_model_access/school_assessment_trend_threshold.xml",
         "security/ir_model_access/school_subject.xml",
         "security/ir_model_access/school_sub_subject.xml",
         "security/ir_model_access/school_curriculum_line_sub_subject.xml",

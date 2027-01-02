@@ -7,6 +7,7 @@ from . import (  # noqa: F401
     test_hr_job,
     test_print_report_card_ledger,
     test_school,
+    test_school_assessment_trend_threshold,
     test_school_sub_subject,
     test_school_assessment_journal,
     test_school_assessment_journal_report,

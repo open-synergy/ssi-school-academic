@@ -383,6 +383,12 @@ Usage
   **KPIL-Style Assessment** is enabled on the school, the **Achievement Level** is
   hidden from the journal lines, and the **Weekly Report** only holds the header, the
   **Next Week Plan & Follow-up** and, per student, the dated anecdotal notes.
+* The **Assessment Trend Thresholds** tab of a school holds, per trend (**Emerging**,
+  **Developing**, **Consistent**), the minimum number of times a learning objective or
+  indicator must appear in the assessment journal. A new school starts with 1, 2 and 4.
+  With **KPIL-Style Assessment** enabled, **Fill from Assessment Journal** writes one
+  paragraph per learning outcome with these labels, also from journal lines without an
+  achievement level, and leaves the **Predicate** as it is.
 * When a **Co-Curricular Assessment** becomes done, every draft report card of the same
   homeroom and term type gets one line for it in the **Co-Curricular** tab, without
   **Compute Scores**, and the line without an assessment (**-**) is removed. A line

@@ -16,7 +16,8 @@ class TestSchoolScoreSheetJournalNarrative(
     The scenarios exercise composing the description of one student row
     of a score sheet and of every row from the journal lines, the lines
     that are left out, the choice of the journal photos with their slot
-    limit, and the copy of the photos to the report card.
+    limit, and the copy of the photos to the report card. They also
+    cover the paragraphs per learning outcome of the KPIL style.
     """
 
     def test_journal_narrative(self):
