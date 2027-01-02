@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_homeroom_view_form" model="ir.ui.view">
+    <field name="name">school_homeroom - teacher workload</field>
+    <field name="model">school_homeroom</field>
+    <field name="inherit_id" ref="ssi_school.school_homeroom_view_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='teacher_id']" position="after">
+                <field name="homeroom_teacher_weekly_hours" />
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record
+        id="school_teacher_workload_workflow_module_category"
+        model="ir.module.category"
+    >
+    <field name="name">School Teacher Workload</field>
+    <field name="parent_id" ref="ssi_school.school_workflow_module_category" />
+</record>
+
+<record
+        id="school_teacher_workload_data_ownership_module_category"
+        model="ir.module.category"
+    >
+    <field name="name">School Teacher Workload</field>
+    <field name="parent_id" ref="ssi_school.school_data_ownership_module_category" />
+</record>
+</odoo>
