@@ -85,6 +85,7 @@ class SchoolCoCurricularAssessment(models.Model):
         "score_ids",
         "score_table_ids",
         "student_ids",
+        "teacher_ids",
     ]
 
     # Redeclare the state selection so that the translation entries of
@@ -226,6 +227,16 @@ class SchoolCoCurricularAssessment(models.Model):
         help="One row per student of the homeroom: the activity photos "
         "with a caption each. They are copied to the report card of "
         "the student when the assessment is done.",
+    )
+    teacher_ids = fields.One2many(
+        string="Teachers",
+        comodel_name="school_co_curricular_assessment_teacher",
+        inverse_name="assessment_id",
+        readonly=True,
+        states={"draft": [("readonly", False)]},
+        copy=True,
+        help="Facilitators and project coordinator of the project, with "
+        "the teaching hours per week of each of them.",
     )
     photo_slot_count = fields.Integer(
         string="Activity Photo Slots",

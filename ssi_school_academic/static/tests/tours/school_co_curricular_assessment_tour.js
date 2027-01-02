@@ -586,4 +586,126 @@ odoo.define("ssi_school_academic.school_co_curricular_assessment_tour", function
             ]
         )
     );
+
+    // IK: docs/school_co_curricular_assessment/10-assign-teachers.md
+    tour.register(
+        "ssi_school_academic_school_co_curricular_assessment_assign_teachers",
+        {test: true, url: "/web"},
+        [].concat(
+            // Flow 1 -- Open the Co-Curricular Assessments menu.
+            openList(),
+            // Flow 2 -- Open the record to fill.
+            openRecord("TOUR SCA Module TEACHERS"),
+            [
+                // Flow 3 -- Click the Edit button.
+                {
+                    content: "Click Edit",
+                    trigger: ".o_form_button_edit",
+                    extra_trigger: ".o_form_view.o_form_readonly",
+                },
+                // Flow 4 -- Open the Teachers tab.
+                {
+                    content: "Open the Teachers tab",
+                    trigger: ".o_notebook .nav-link:contains(Teachers)",
+                    extra_trigger: ".o_form_view.o_form_editable",
+                },
+                // Flow 5 -- Add the facilitator and the project coordinator.
+                {
+                    content: "Click Add a line for the facilitator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Select the Teacher of the facilitator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row .o_field_many2one[name='teacher_id'] input",
+                    run: "text TOUR SCA Facilitator",
+                },
+                {
+                    content: "Pick the facilitator from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR SCA Facilitator)",
+                },
+                {
+                    content: "Select the Role of the facilitator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row select[name='role']",
+                    run: "text Facilitator",
+                },
+                {
+                    content: "Fill in the Weekly Hours of the facilitator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row input[name='weekly_hours']",
+                    run: "text 2",
+                },
+                {
+                    content: "Click Add a line for the coordinator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_field_x2many_list_row_add a",
+                },
+                {
+                    content: "Select the Teacher of the coordinator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row .o_field_many2one[name='teacher_id'] input",
+                    extra_trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_data_row:not(.o_selected_row):contains(TOUR SCA Facilitator)",
+                    run: "text TOUR SCA Coordinator",
+                },
+                {
+                    content: "Pick the coordinator from the dropdown",
+                    trigger:
+                        ".ui-autocomplete .ui-menu-item a:contains(TOUR SCA Coordinator)",
+                },
+                {
+                    content: "Select the Role of the coordinator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row select[name='role']",
+                    run: "text Project Coordinator",
+                },
+                {
+                    content: "Fill in the Weekly Hours of the coordinator",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_selected_row input[name='weekly_hours']",
+                    run: "text 3",
+                },
+                // Flow 6 -- Click the Save button.
+                {
+                    content: "Click the Save button",
+                    trigger: ".o_form_button_save",
+                },
+                {
+                    content: "The record is saved",
+                    trigger: ".o_form_view.o_form_readonly",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "Status is still Draft",
+                    trigger:
+                        ".o_statusbar_status .o_arrow_button[data-value='draft'].btn-primary",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                // Post-Condition -- both lines are kept on the assessment.
+                {
+                    content: "The facilitator line is kept",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_data_row:contains(TOUR SCA Facilitator)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+                {
+                    content: "The coordinator line is kept",
+                    trigger:
+                        ".o_field_one2many[name='teacher_ids'] .o_data_row:contains(TOUR SCA Coordinator):contains(Project Coordinator)",
+                    run: function () {
+                        // Assertion only; do not trigger the default click.
+                    },
+                },
+            ]
+        )
+    );
 });
