@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<data noupdate="1">
+    <record id="ir_cron_recompute_teacher_workload" model="ir.cron">
+        <field name="name">Teacher Workload: Recompute Realization</field>
+        <field name="model_id" ref="model_school_teacher_workload_batch" />
+        <field name="state">code</field>
+        <field name="code">model._cron_recompute_realization()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False" />
+    </record>
+</data>
+</odoo>
