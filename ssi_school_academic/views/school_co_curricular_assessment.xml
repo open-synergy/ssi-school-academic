@@ -222,6 +222,22 @@
                         </form>
                     </field>
                 </page>
+                <page name="teacher" string="Teachers">
+                    <field name="teacher_ids" colspan="4" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="teacher_id" />
+                            <field name="role" />
+                            <field name="weekly_hours" />
+                        </tree>
+                        <form>
+                            <group col="2">
+                                <field name="teacher_id" />
+                                <field name="role" />
+                                <field name="weekly_hours" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
             </xpath>
             <xpath expr="//group[@name='policy_2']" position="inside">
                 <field name="generate_lines_ok" />

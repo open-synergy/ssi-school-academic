@@ -265,6 +265,9 @@ class TestSchoolDisplayName(YamlTransactionCase, SubSubjectReportCardFixture):
         self.assessment_dimension = env[
             "school_co_curricular_assessment_dimension"
         ].create({"assessment_id": self.assessment.id, "dimension_id": dimension.id})
+        self.assessment_teacher = env["school_co_curricular_assessment_teacher"].create(
+            {"assessment_id": self.assessment.id, "teacher_id": self.teacher.id}
+        )
         self.assessment_student = env["school_co_curricular_assessment_student"].create(
             {
                 "assessment_id": self.assessment.id,
@@ -446,6 +449,12 @@ class TestSchoolDisplayName(YamlTransactionCase, SubSubjectReportCardFixture):
             dimension,
         )
         self._check(self.assessment_student, "%s - %s" % (assessment, student), student)
+        teacher = self.teacher.name
+        self._check(
+            self.assessment_teacher,
+            "%s - %s (Facilitator)" % (assessment, teacher),
+            teacher,
+        )
         self._check(
             self.assessment_score,
             "%s - %s - %s" % (assessment, student, dimension),

@@ -12,6 +12,7 @@ from . import (  # noqa: F401
     school_co_curricular_assessment_dimension,
     school_co_curricular_assessment_score,
     school_co_curricular_assessment_student,
+    school_co_curricular_assessment_teacher,
     school_co_curricular_dimension,
     school_curriculum,
     school_curriculum_category_rule,

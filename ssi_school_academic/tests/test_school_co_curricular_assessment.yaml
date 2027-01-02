@@ -1137,3 +1137,216 @@ scenarios:
           photo_count:
             type: "value"
             expected: 2
+
+  - name: "Co-Curricular Assessment - Facilitators and project coordinator"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+          teacher_ids:
+            - - 0
+              - 0
+              - teacher_id: "REC: teacher_1.id"
+                weekly_hours: 2
+            - - 0
+              - 0
+              - teacher_id: "REC: teacher_2.id"
+                weekly_hours: 3
+            - - 0
+              - 0
+              - teacher_id: "REC: teacher_1.id"
+                role: "coordinator"
+                weekly_hours: 2
+
+      - step: "The three lines are kept"
+        action: "assert"
+        target: "assessment"
+        asserts:
+          teacher_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 3
+
+      - step: "A line without a role is a facilitator"
+        action: "search"
+        model: "school_co_curricular_assessment_teacher"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["role", "=", "facilitator"]
+        save_as: "line_facilitator"
+        expect_count: 1
+
+      - step: "The line takes the term and the state of the assessment"
+        action: "assert"
+        target: "line_facilitator"
+        asserts:
+          academic_term_id:
+            type: "m2o"
+            expected: "REC: academic_term"
+          state:
+            type: "value"
+            expected: "draft"
+          weekly_hours:
+            type: "value"
+            expected: 2
+
+      - step: "The same teacher also coordinates the project"
+        action: "search"
+        model: "school_co_curricular_assessment_teacher"
+        domain:
+          - ["assessment_id", "=", "REC: assessment.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+          - ["role", "=", "coordinator"]
+        save_as: "line_coordinator"
+        expect_count: 1
+
+  - name: "Co-Curricular Assessment - Teacher lines are checked"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "Negative weekly hours are rejected"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_1.id"
+          role: "facilitator"
+          weekly_hours: -1
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must not be negative"
+
+      - step: "Add a facilitator"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        save_as: "line_facilitator"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_1.id"
+          role: "facilitator"
+          weekly_hours: 2
+
+      - step: "The same teacher with the same role is rejected"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_1.id"
+          role: "facilitator"
+          weekly_hours: 2
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already listed with this role"
+
+      - step: "Add the project coordinator"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        save_as: "line_coordinator"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_1.id"
+          role: "coordinator"
+          weekly_hours: 2
+
+      - step: "A second project coordinator is rejected"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_2.id"
+          role: "coordinator"
+          weekly_hours: 2
+        expect_error:
+          type: "ValidationError"
+          message_contains: "only one project coordinator"
+
+  - name: "Co-Curricular Assessment - Teacher lines are locked outside draft"
+    steps:
+      - step: "Create the assessment of homeroom 1"
+        action: "create"
+        model: "school_co_curricular_assessment"
+        save_as: "assessment"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          term_type: "mid_term"
+          co_curricular_id: "REC: module_mid.id"
+          date: 2026-12-10
+          user_id: "REF: base.user_admin"
+
+      - step: "Add a facilitator"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        save_as: "line_facilitator"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_1.id"
+          role: "facilitator"
+          weekly_hours: 2
+
+      - step: "Confirm the assessment"
+        action: "call"
+        target: "assessment"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "The teachers cannot be written on the confirmed assessment"
+        action: "write"
+        target: "assessment"
+        values:
+          teacher_ids:
+            - - 0
+              - 0
+              - teacher_id: "REC: teacher_2.id"
+                weekly_hours: 2
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A teacher line cannot be changed"
+        action: "write"
+        target: "line_facilitator"
+        values:
+          weekly_hours: 5
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A teacher line cannot be deleted"
+        action: "unlink"
+        target: "line_facilitator"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"
+
+      - step: "A teacher line cannot be added"
+        action: "create"
+        model: "school_co_curricular_assessment_teacher"
+        values:
+          assessment_id: "REC: assessment.id"
+          teacher_id: "REC: teacher_2.id"
+          role: "facilitator"
+          weekly_hours: 2
+        expect_error:
+          type: "ValidationError"
+          message_contains: "draft state"

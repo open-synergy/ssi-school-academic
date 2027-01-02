@@ -20,7 +20,7 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         scenario. The unique key of a live assessment is its homeroom,
         term type and co-curricular module, so every scenario owns a
         dedicated module (suffixed CREATE, GENERATE, CONFIRM, APPROVE,
-        REJECT, CANCEL, ENTER, TBLSCORES, PHOTO). No suffix is a prefix of
+        REJECT, CANCEL, ENTER, TBLSCORES, PHOTO, TEACHERS). No suffix is a prefix of
         another, so the list always shows one uniquely named row per
         scenario.
         """
@@ -142,6 +142,26 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
             }
         )
         cls._create_assessment("PHOTO").action_generate_lines()
+
+        # ── Assign Teachers tour: a Draft assessment and two teachers ──
+        cls._create_teacher("TOUR SCA Facilitator")
+        cls._create_teacher("TOUR SCA Coordinator")
+        cls._create_assessment("TEACHERS")
+
+    @classmethod
+    def _create_teacher(cls, name):
+        """Create a teacher with its employee and home address.
+
+        :param str name: name of the teacher
+        :return: the new ``school_teacher`` record
+        """
+        address = cls.env["res.partner"].create({"name": "%s Address" % name})
+        employee = cls.env["hr.employee"].create(
+            {"name": name, "address_home_id": address.id}
+        )
+        return cls.env["school_teacher"].create(
+            {"name": name, "code": "/", "employee_id": employee.id}
+        )
 
     @classmethod
     def _advance(cls, record):
@@ -331,5 +351,16 @@ class TestUiSchoolCoCurricularAssessment(HttpSavepointCase):
         self.start_tour(
             "/web",
             "ssi_school_academic_school_co_curricular_assessment_fill_activity_photos",
+            login="admin",
+        )
+
+    def test_assign_teachers(self):
+        """Run the assign teachers tour for the assessment.
+
+        IK: docs/school_co_curricular_assessment/10-assign-teachers.md
+        """
+        self.start_tour(
+            "/web",
+            "ssi_school_academic_school_co_curricular_assessment_assign_teachers",
             login="admin",
         )
