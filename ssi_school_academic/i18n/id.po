@@ -273,6 +273,28 @@ msgstr ""
 "Solusi: Hapus foto, atau naikkan slot foto kegiatan pada jenis raport\n"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_assessment_trend_threshold.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Validate score predicate line\n"
+#| "Database ID: %s\n"
+#| "Problem: Minimum score must be between 0 and 100.\n"
+#| "Solution: Enter a minimum score from 0 to 100\n"
+msgid ""
+"\n"
+"Context: Save assessment trend threshold\n"
+"Database ID: %s\n"
+"Problem: The minimum occurrences must be at least one.\n"
+"Solution: Enter one or more\n"
+msgstr ""
+"\n"
+"Konteks: Validasi baris predikat nilai\n"
+"ID Basis Data: %s\n"
+"Masalah: KKM harus antara 0 dan 100.\n"
+"Solusi: Masukkan KKM dari 0 sampai 100\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_co_curricular_assessment_student.py:0
 #, python-format
 msgid ""
@@ -748,6 +770,52 @@ msgstr ""
 "ID Basis Data: -\n"
 "Masalah: Operator %s tidak didukung pada pengguna pendamping.\n"
 "Solusi: Cari dengan operator in, =, not in, atau !=\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Validate report card type\n"
+#| "Database ID: %s\n"
+#| "Problem: The component %s is printed more than once.\n"
+#| "Solution: Keep only one printed column for each component\n"
+msgid ""
+"\n"
+"Context: Validate assessment trend thresholds\n"
+"Database ID: %s\n"
+"Problem: A trend or a minimum occurrences value is used more than once.\n"
+"Solution: Keep one threshold per trend, each with its own minimum "
+"occurrences\n"
+msgstr ""
+"\n"
+"Konteks: Validasi jenis raport\n"
+"ID Basis Data: %s\n"
+"Masalah: Komponen %s dicetak lebih dari satu kali.\n"
+"Solusi: Pertahankan satu kolom cetak untuk setiap komponen\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Validate report card type\n"
+#| "Database ID: %s\n"
+#| "Problem: The component %s is printed more than once.\n"
+#| "Solution: Keep only one printed column for each component\n"
+msgid ""
+"\n"
+"Context: Validate assessment trend thresholds\n"
+"Database ID: %s\n"
+"Problem: The minimum occurrences must rise from Emerging to Consistent.\n"
+"Solution: Give Developing more than Emerging, and Consistent more than "
+"Developing\n"
+msgstr ""
+"\n"
+"Konteks: Validasi jenis raport\n"
+"ID Basis Data: %s\n"
+"Masalah: Komponen %s dicetak lebih dari satu kali.\n"
+"Solusi: Pertahankan satu kolom cetak untuk setiap komponen\n"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_description_template.py:0
@@ -2354,15 +2422,24 @@ msgstr "%(code)s %(description)s — Cocok: %(keywords)s"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
 #, python-format
 msgid "%(first)s and %(last)s"
 msgstr "%(first)s dan %(last)s"
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card_line.py:0
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
 #, python-format
 msgid "%(items)s, and %(last)s"
 msgstr "%(items)s, dan %(last)s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, fuzzy, python-format
+#| msgid "%(name)s is already %(predicate)s in %(indicators)s."
+msgid "%(name)s is already %(phrases)s."
+msgstr "%(name)s sudah %(predicate)s dalam %(indicators)s."
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
@@ -3214,6 +3291,14 @@ msgstr "Jurnal Asesmen"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_type__assessment_mode
 msgid "Assessment Mode"
 msgstr "Mode Penilaian"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school__assessment_trend_threshold_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_view_form
+#, fuzzy
+#| msgid "Assessment Journals"
+msgid "Assessment Trend Thresholds"
+msgstr "Jurnal Asesmen"
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_report_card__assessment_mode
@@ -4161,6 +4246,13 @@ msgstr ""
 "* Jika pengguna aktif dapat melihat dan menjalankan tombol 'Konfirmasi'"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_trend_threshold__trend__consistent
+#, fuzzy
+#| msgid "Assistant"
+msgid "Consistent"
+msgstr "Pendamping"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__context
 msgid "Context"
 msgstr "Konteks"
@@ -4245,6 +4337,7 @@ msgstr "Baris yang Dibuat"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_uid
@@ -4307,6 +4400,7 @@ msgstr "Dibuat oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_date
@@ -4694,6 +4788,11 @@ msgstr ""
 "mata pelajaran input langsung."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_trend_threshold__trend__developing
+msgid "Developing"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__dimension_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__dimension_id
 msgid "Dimension"
@@ -4755,6 +4854,7 @@ msgstr "Tampilan"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__display_name
@@ -4910,6 +5010,11 @@ msgstr ""
 #: model:school_subject_category,name:ssi_school_academic.school_subject_category_elective
 msgid "Elective"
 msgstr "Pilihan"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_assessment_trend_threshold__trend__emerging
+msgid "Emerging"
+msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__date_end
@@ -5960,6 +6065,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__id
@@ -6425,6 +6531,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension____last_update
@@ -6494,6 +6601,7 @@ msgstr "Terakhir Diubah pada"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_uid
@@ -6556,6 +6664,7 @@ msgstr "Terakhir Diperbarui oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_subject__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal_line__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_date
@@ -7143,6 +7252,13 @@ msgid "Minimum"
 msgstr "Minimal"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__min_count
+#, fuzzy
+#| msgid "Minimum Scores"
+msgid "Minimum Occurrences"
+msgstr "KKM"
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__min_offered
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_standard_category_rule__min_offered
 msgid "Minimum Offered"
@@ -7180,6 +7296,20 @@ msgstr "Minggu Minimum"
 #, python-format
 msgid "Minimum hours cannot be above maximum hours."
 msgstr "Jam minimum tidak boleh melebihi jam maksimum."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school__assessment_trend_threshold_ids
+msgid ""
+"Minimum number of occurrences in the assessment journal for each trend label "
+"of a learning objective or indicator."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_trend_threshold__min_count
+msgid ""
+"Minimum number of times a learning objective or indicator appears in the "
+"assessment journal to get this trend label."
+msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_subject_minimum_score__minimum_score
@@ -8374,12 +8504,20 @@ msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_score_sheet_student__predicate_line_id
+#, fuzzy
+#| msgid ""
+#| "Predicate of the student, chosen by the teacher. It is only used by a "
+#| "subject that is entered directly, and it is copied to the report card "
+#| "when the scores are computed. Composing the narrative from the assessment "
+#| "journal replaces it with the most frequent achievement level of the "
+#| "latest journal line of each learning objective."
 msgid ""
 "Predicate of the student, chosen by the teacher. It is only used by a "
 "subject that is entered directly, and it is copied to the report card when "
 "the scores are computed. Composing the narrative from the assessment journal "
 "replaces it with the most frequent achievement level of the latest journal "
-"line of each learning objective."
+"line of each learning objective, unless the school uses the KPIL-style "
+"assessment."
 msgstr ""
 "Predikat siswa, dipilih oleh guru. Hanya dipakai oleh mata pelajaran yang "
 "diisi langsung, dan disalin ke raport saat nilai dihitung. Menyusun narasi "
@@ -8938,6 +9076,7 @@ msgstr "Simpan"
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school
 #: model:ir.model.fields,field_description:ssi_school_academic.field_form_study_group__school_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__school_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__school_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__school_id
 #: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_curriculum_category_rule__selection_basis__school
@@ -8959,6 +9098,13 @@ msgstr "Jurnal Asesmen Sekolah"
 #: model:ir.model,name:ssi_school_academic.model_school_assessment_journal_line
 msgid "School Assessment Journal Line"
 msgstr "Baris Jurnal Asesmen Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_assessment_trend_threshold
+#, fuzzy
+#| msgid "School Assessment Journal"
+msgid "School Assessment Trend Threshold"
+msgstr "Jurnal Asesmen Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_co_curricular
@@ -9249,6 +9395,13 @@ msgstr "Sekolah kelompok belajar."
 #: model:ir.model.fields,help:ssi_school_academic.field_school_curriculum__school_id
 msgid "School the curriculum is run in."
 msgstr "Sekolah tempat kurikulum dijalankan."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_trend_threshold__school_id
+#, fuzzy
+#| msgid "Score sheet this row belongs to."
+msgid "School this threshold belongs to."
+msgstr "Lembar nilai tempat baris ini berada."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_form_study_group__school_id
@@ -11045,6 +11198,16 @@ msgstr ""
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_trend_threshold__trend
+msgid "Trend"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_trend_threshold__trend
+msgid "Trend label given from the Minimum Occurrences on."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular__activity_exception_decoration
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__activity_exception_decoration
@@ -11617,6 +11780,18 @@ msgid "You are not allowed to exclude a subject."
 msgstr "Anda tidak diizinkan mengecualikan mata pelajaran."
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "consistent in %s"
+msgstr ""
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "developing in %s"
+msgstr ""
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_report_card.py:0
 #, python-format
 msgid "is %(predicate)s in %(dimensions)s"
@@ -11645,6 +11820,12 @@ msgstr "sudah sangat baik dalam %s"
 #, python-format
 msgid "needs guidance in %s"
 msgstr "perlu bimbingan dalam %s"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_score_sheet_student.py:0
+#, python-format
+msgid "starting to show in %s"
+msgstr ""
 
 #. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_teaching_assignment.py:0
