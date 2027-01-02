@@ -144,6 +144,7 @@
         "views/school_score_sheet_student.xml",
         "views/school_report_card.xml",
         "views/school_report_card_main_subject.xml",
+        "views/hr_job.xml",
         "views/school.xml",
         "views/school_grade.xml",
         "views/school_teaching_assignment_amendment.xml",

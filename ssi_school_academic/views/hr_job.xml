@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 OpenSynergy Indonesia
+     Copyright 2026 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="hr_job_view_form" model="ir.ui.view">
+    <field name="name">school - hr.job - form (academic)</field>
+    <field name="model">hr.job</field>
+    <field name="inherit_id" ref="hr.view_hr_job_form" />
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//notebook" position="before">
+                <group name="teaching_hour" string="Teaching Hour">
+                    <group name="teaching_hour_left">
+                        <field name="teaching_hour_equivalent" />
+                    </group>
+                    <group name="teaching_hour_right">
+                        <field name="teaching_hour_limit_group" />
+                    </group>
+                </group>
+            </xpath>
+        </data>
+    </field>
+</record>
+</odoo>

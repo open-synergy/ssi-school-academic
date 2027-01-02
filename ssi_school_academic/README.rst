@@ -154,6 +154,14 @@ objectives only, the sheet needs at least one of them to be confirmed, and
 its narrative is composed from the assessment journal lines of those
 objectives only.
 
+A job position holds the teaching hours per week that holding it as an
+additional duty is worth, and the limit group of those hours:
+*Structural* or *Other Duty*. The value is meant for duties without a
+transaction of their own, such as vice principal, head of laboratory or
+committee member. Zero, the default, does not reduce the mandatory teaching
+hours. The limits themselves are applied by the teaching workload document
+that reads these values.
+
 
 Work Instruction
 ================
