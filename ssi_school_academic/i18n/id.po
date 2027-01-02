@@ -1532,6 +1532,79 @@ msgstr ""
 "Solusi: Hapus baris yang duplikat\n"
 
 #. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_teacher.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Document: School Co-Curricular Assessment Score\n"
+#| "Context: Save assessment score\n"
+#| "Database ID: %s\n"
+#| "Problem: The student is already graded in this dimension.\n"
+#| "Solution: Remove the duplicate line\n"
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Teacher\n"
+"Context: Save assessment teacher\n"
+"Database ID: %s\n"
+"Problem: An assessment has only one project coordinator.\n"
+"Solution: Remove the other project coordinator line\n"
+msgstr ""
+"\n"
+"Dokumen: Nilai Penilaian Kokurikuler Sekolah\n"
+"Konteks: Simpan nilai penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa sudah dinilai pada dimensi ini.\n"
+"Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_teacher.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Document: School Co-Curricular Assessment Score\n"
+#| "Context: Save assessment score\n"
+#| "Database ID: %s\n"
+#| "Problem: The student is already graded in this dimension.\n"
+#| "Solution: Remove the duplicate line\n"
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Teacher\n"
+"Context: Save assessment teacher\n"
+"Database ID: %s\n"
+"Problem: The teacher is already listed with this role.\n"
+"Solution: Remove the duplicate line\n"
+msgstr ""
+"\n"
+"Dokumen: Nilai Penilaian Kokurikuler Sekolah\n"
+"Konteks: Simpan nilai penilaian\n"
+"ID Basis Data: %s\n"
+"Masalah: Siswa sudah dinilai pada dimensi ini.\n"
+"Solusi: Hapus baris yang duplikat\n"
+
+#. module: ssi_school_academic
+#: code:addons/ssi_school_academic/models/school_co_curricular_assessment_teacher.py:0
+#, fuzzy, python-format
+#| msgid ""
+#| "\n"
+#| "Context: Validate school teaching hour settings\n"
+#| "Database ID: %s\n"
+#| "Problem: Teacher mandatory weekly hours must not be negative.\n"
+#| "Solution: Enter zero or a positive number of hours\n"
+msgid ""
+"\n"
+"Document: School Co-Curricular Assessment Teacher\n"
+"Context: Save assessment teacher\n"
+"Database ID: %s\n"
+"Problem: Weekly hours must not be negative.\n"
+"Solution: Enter zero or a positive number of hours\n"
+msgstr ""
+"\n"
+"Konteks: Validasi pengaturan JP sekolah\n"
+"ID Basis Data: %s\n"
+"Masalah: JP wajib guru per minggu tidak boleh negatif.\n"
+"Solusi: Masukkan nol atau jumlah JP positif\n"
+
+#. module: ssi_school_academic
 #: code:addons/ssi_school_academic/models/school_curriculum.py:0
 #, python-format
 msgid ""
@@ -2217,6 +2290,7 @@ msgstr " dan "
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__assessment_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__assessment_id
 msgid "# Assessment"
 msgstr "# Penilaian"
 
@@ -2380,6 +2454,7 @@ msgstr "Hari Tidak Hadir"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__academic_term_id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card_line__academic_term_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__academic_term_id
@@ -2415,6 +2490,13 @@ msgstr "Periode Akademik"
 #, python-format
 msgid "Academic Year"
 msgstr "Tahun Pelajaran"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__academic_term_id
+#, fuzzy
+#| msgid "Academic term of the groups."
+msgid "Academic term of the assessment."
+msgstr "Periode akademik kelompok belajar."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_print_report_card_ledger__academic_term_id
@@ -3141,6 +3223,7 @@ msgstr "Mode penilaian dari Jenis Raport yang dipilih."
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_dimension__assessment_id
 #: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_score__assessment_id
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__assessment_id
 msgid "Assessment this line belongs to."
 msgstr "Penilaian tempat baris ini berada."
 
@@ -4167,6 +4250,7 @@ msgstr "Baris yang Dibuat"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__create_uid
@@ -4228,6 +4312,7 @@ msgstr "Dibuat oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__create_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__create_date
@@ -4675,6 +4760,7 @@ msgstr "Tampilan"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__display_name
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__display_name
@@ -5022,6 +5108,20 @@ msgid ""
 "additional duty is worth. It is meant for a duty without a transaction of "
 "its own, recorded through an additional duty assignment. Zero means the duty "
 "does not reduce the mandatory teaching hours."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_teacher__role__facilitator
+#, fuzzy
+#| msgid "Validator"
+msgid "Facilitator"
+msgstr "Validator"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment__teacher_ids
+msgid ""
+"Facilitators and project coordinator of the project, with the teaching hours "
+"per week of each of them."
 msgstr ""
 
 #. module: ssi_school_academic
@@ -5865,6 +5965,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__id
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__id
@@ -6316,6 +6417,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum____last_update
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule____last_update
@@ -6384,6 +6486,7 @@ msgstr "Terakhir Diubah pada"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_uid
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__write_uid
@@ -6445,6 +6548,7 @@ msgstr "Terakhir Diperbarui oleh"
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_score__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_student__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_dimension__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__write_date
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_category_rule__write_date
@@ -8417,6 +8521,11 @@ msgid "Printed Columns"
 msgstr "Kolom yang Dicetak"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields.selection,name:ssi_school_academic.selection__school_co_curricular_assessment_teacher__role__coordinator
+msgid "Project Coordinator"
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_print_report_card_ledger_line__rank
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.report_print_report_card_ledger_document
 msgid "Rank"
@@ -8723,6 +8832,7 @@ msgid "Reviewer"
 msgstr "Pemeriksa"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__role
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment_line__role
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_line__role
 msgid "Role"
@@ -8736,6 +8846,13 @@ msgid ""
 msgstr ""
 "Peran guru pada baris yang ditambahkan, atau peran baru dari baris yang "
 "diubah."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__role
+#, fuzzy
+#| msgid "Note of the homeroom teacher printed on the report card."
+msgid "Role of the teacher in the project."
+msgstr "Catatan wali kelas yang dicetak pada raport."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment_line__role
@@ -8856,6 +8973,13 @@ msgstr "Nilai Penilaian Kokurikuler Sekolah"
 #: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_student
 msgid "School Co-Curricular Assessment Student"
 msgstr "Siswa Penilaian Kokurikuler Sekolah"
+
+#. module: ssi_school_academic
+#: model:ir.model,name:ssi_school_academic.model_school_co_curricular_assessment_teacher
+#, fuzzy
+#| msgid "School Co-Curricular Assessment Score"
+msgid "School Co-Curricular Assessment Teacher"
+msgstr "Nilai Penilaian Kokurikuler Sekolah"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_co_curricular_dimension
@@ -9706,6 +9830,7 @@ msgstr ""
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__state
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_report_card__state
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__state
@@ -9714,6 +9839,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__state
 msgid "State"
 msgstr "Status"
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__state
+#, fuzzy
+#| msgid "Student of the enrollment."
+msgid "State of the assessment."
+msgstr "Siswa dari pendaftaran."
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__activity_state
@@ -10221,6 +10353,7 @@ msgstr "Periode Tujuan"
 
 #. module: ssi_school_academic
 #: model:ir.model,name:ssi_school_academic.model_school_teacher
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_score_sheet__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment__teacher_id
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_teaching_assignment_amendment__teacher_id
@@ -10261,9 +10394,24 @@ msgstr ""
 "dipilih dan dapat diubah pada status draf."
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__teacher_id
+#, fuzzy
+#| msgid "Teacher who gives the scores of this sheet."
+msgid "Teacher who works on the project."
+msgstr "Guru yang memberikan nilai pada lembar ini."
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,help:ssi_school_academic.field_school_teaching_assignment__teacher_id
 msgid "Teacher whose teaching assignment is recorded."
 msgstr "Guru yang pembelajarannya dicatat."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment__teacher_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_co_curricular_assessment_view_form
+#, fuzzy
+#| msgid "Teacher"
+msgid "Teachers"
+msgstr "Guru"
 
 #. module: ssi_school_academic
 #: model_terms:ir.ui.view,arch_db:ssi_school_academic.school_study_group_view_form
@@ -10379,6 +10527,13 @@ msgstr ""
 "Jam pelajaran (JP) per minggu yang wajib diampu setiap guru sekolah ini. "
 "Dipakai rekap beban JP pada Manpower Planning. Nol berarti tidak ditetapkan, "
 "sehingga rekap tidak menilai kekurangan atau kelebihan JP."
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_co_curricular_assessment_teacher__weekly_hours
+msgid ""
+"Teaching hours per week the teacher gives to this project, as facilitator or "
+"coordinator, in the term of the assessment."
+msgstr ""
 
 #. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular__term_type
@@ -11161,6 +11316,7 @@ msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_co_curricular_assessment_teacher__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_curriculum_line_sub_subject__weekly_hours
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_study_group__weekly_hours
