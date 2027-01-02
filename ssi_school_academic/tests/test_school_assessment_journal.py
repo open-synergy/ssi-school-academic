@@ -19,7 +19,8 @@ class TestSchoolAssessmentJournal(
     refuse invalid dates and lines, and check that the record rules
     show a journal only to the teacher of its homeroom and to the
     coordinator. They also suggest the learning objectives and
-    indicators whose keywords appear in the note of a line.
+    indicators whose keywords appear in the note of a line. The
+    journal reads the KPIL style option of the school of its homeroom.
     """
 
     def test_journal(self):

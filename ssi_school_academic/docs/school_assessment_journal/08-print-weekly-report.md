@@ -28,4 +28,9 @@
   teacher, then one row per line with the student, the note type, the learning
   objective, the anecdotal note and the photo caption, and the **Next Week Plan &
   Follow-up** text.
+- When **KPIL-Style Assessment** is enabled on the school of the homeroom, the PDF shows
+  the same document header and **Next Week Plan & Follow-up** text, but instead of the
+  table it shows one block per student, sorted by name, with the name of the student and
+  the anecdotal notes with their dates, oldest first. The note type, the learning
+  objective, the indicator, the achievement level and the photo caption are not printed.
 - The status of the journal does not change.

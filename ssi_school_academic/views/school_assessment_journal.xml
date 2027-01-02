@@ -74,6 +74,7 @@
                 <field name="topic" />
                 <field name="sub_topic" />
                 <field name="predicate_id" invisible="1" />
+                <field name="kpil_assessment_ok" invisible="1" />
             </xpath>
             <xpath expr="//header" position="inside">
                 <button
@@ -105,6 +106,7 @@
                         <tree editable="bottom">
                             <field name="enrollment_id" />
                             <field name="student_id" />
+                            <field name="note" />
                             <field name="note_type" />
                             <field
                                     name="objective_id"
@@ -118,10 +120,10 @@
                             <field
                                     name="predicate_line_id"
                                     domain="[('id', 'in', allowed_predicate_line_ids)]"
+                                    attrs="{'column_invisible': [('parent.kpil_assessment_ok', '=', True)]}"
                                 />
                             <field name="date" />
                             <field name="context" />
-                            <field name="note" />
                             <field name="objective_suggestion" />
                             <field
                                     name="photo_attachment_ids"
@@ -133,6 +135,7 @@
                             <group col="2">
                                 <field name="enrollment_id" />
                                 <field name="student_id" />
+                                <field name="note" />
                                 <field name="note_type" />
                                 <field
                                         name="objective_id"
@@ -149,10 +152,10 @@
                                 <field
                                         name="predicate_line_id"
                                         domain="[('id', 'in', allowed_predicate_line_ids)]"
+                                        attrs="{'invisible': [('parent.kpil_assessment_ok', '=', True)]}"
                                     />
                                 <field name="date" />
                                 <field name="context" />
-                                <field name="note" />
                                 <field
                                         name="photo_attachment_ids"
                                         widget="many2many_binary"

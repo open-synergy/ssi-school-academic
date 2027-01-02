@@ -66,46 +66,62 @@
             <p>
                 <span t-field="doc.next_week_plan" />
             </p>
-            <table class="table table-sm table-bordered" style="font-size: 11px;">
-                <thead>
-                    <tr>
-                        <th>Student</th>
-                        <th>Note Type</th>
-                        <th>Learning Objective</th>
-                        <th>Indicator</th>
-                        <th>Achievement Level</th>
-                        <th>Anecdotal Note</th>
-                        <th>Photo Caption</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <t t-foreach="doc.line_ids" t-as="line">
+            <t t-if="doc.kpil_assessment_ok">
+                <t t-foreach="doc._get_anecdote_blocks()" t-as="block">
+                    <t t-set="student" t-value="block[0]" />
+                    <h6>
+                        <span t-field="student.name" />
+                    </h6>
+                    <ul class="list-unstyled" style="font-size: 11px;">
+                        <li t-foreach="block[1]" t-as="line">
+                            <strong t-field="line.date" />
+                            <div t-field="line.note" />
+                        </li>
+                    </ul>
+                </t>
+            </t>
+            <t t-else="">
+                <table class="table table-sm table-bordered" style="font-size: 11px;">
+                    <thead>
                         <tr>
-                            <td>
-                                <span t-field="line.student_id.name" />
-                            </td>
-                            <td>
-                                <span t-field="line.note_type" />
-                            </td>
-                            <td>
-                                <span t-field="line.objective_id.code" />
-                            </td>
-                            <td>
-                                <span t-field="line.indicator_id.code" />
-                            </td>
-                            <td>
-                                <span t-field="line.predicate_line_id.name" />
-                            </td>
-                            <td>
-                                <span t-field="line.note" />
-                            </td>
-                            <td>
-                                <span t-field="line.photo_caption" />
-                            </td>
+                            <th>Student</th>
+                            <th>Note Type</th>
+                            <th>Learning Objective</th>
+                            <th>Indicator</th>
+                            <th>Achievement Level</th>
+                            <th>Anecdotal Note</th>
+                            <th>Photo Caption</th>
                         </tr>
-                    </t>
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc.line_ids" t-as="line">
+                            <tr>
+                                <td>
+                                    <span t-field="line.student_id.name" />
+                                </td>
+                                <td>
+                                    <span t-field="line.note_type" />
+                                </td>
+                                <td>
+                                    <span t-field="line.objective_id.code" />
+                                </td>
+                                <td>
+                                    <span t-field="line.indicator_id.code" />
+                                </td>
+                                <td>
+                                    <span t-field="line.predicate_line_id.name" />
+                                </td>
+                                <td>
+                                    <span t-field="line.note" />
+                                </td>
+                                <td>
+                                    <span t-field="line.photo_caption" />
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </t>
         </div>
     </t>
 </template>

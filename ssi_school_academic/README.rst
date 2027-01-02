@@ -378,7 +378,11 @@ Usage
   can only be changed in draft. A homeroom teacher reads and writes only the journals
   of the homeroom the teacher leads; the **Assessment Journal Coordinator** group reads
   and writes the journals of the company, and a **User** without data ownership sees
-  none. **Weekly Report** is printed from the **Print** menu of the journal.
+  none. **Weekly Report** is printed from the **Print** menu of the journal. The
+  **Anecdotal Note** is the first column after the student on a journal line. When
+  **KPIL-Style Assessment** is enabled on the school, the **Achievement Level** is
+  hidden from the journal lines, and the **Weekly Report** only holds the header, the
+  **Next Week Plan & Follow-up** and, per student, the dated anecdotal notes.
 * When a **Co-Curricular Assessment** becomes done, every draft report card of the same
   homeroom and term type gets one line for it in the **Co-Curricular** tab, without
   **Compute Scores**, and the line without an assessment (**-**) is removed. A line
