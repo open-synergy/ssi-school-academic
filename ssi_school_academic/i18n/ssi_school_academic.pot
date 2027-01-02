@@ -5271,6 +5271,17 @@ msgid "Journal this line belongs to."
 msgstr ""
 
 #. module: ssi_school_academic
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school__kpil_assessment_ok
+#: model:ir.model.fields,field_description:ssi_school_academic.field_school_assessment_journal__kpil_assessment_ok
+msgid "KPIL-Style Assessment"
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school_assessment_journal__kpil_assessment_ok
+msgid "KPIL-Style Assessment option of the school of the homeroom."
+msgstr ""
+
+#. module: ssi_school_academic
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective__keywords
 #: model:ir.model.fields,field_description:ssi_school_academic.field_school_subject_outcome_objective_indicator__keywords
 msgid "Keywords"
@@ -10045,6 +10056,15 @@ msgid ""
 " and matches the Applicable Schools and Applicable Grades (empty = all) when"
 " the enrollment is opened. The draft report card is cancelled with the "
 "enrollment. The scores stay empty until Compute Scores."
+msgstr ""
+
+#. module: ssi_school_academic
+#: model:ir.model.fields,help:ssi_school_academic.field_school__kpil_assessment_ok
+msgid ""
+"When enabled, the assessment journals of this school are kept as KPIL "
+"anecdotal notes: the Achievement Level is hidden from the journal lines, the"
+" Weekly Report only holds the dated anecdotes, and the narrative of the "
+"score sheet is composed per CP."
 msgstr ""
 
 #. module: ssi_school_academic
