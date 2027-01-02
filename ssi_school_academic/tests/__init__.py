@@ -4,6 +4,7 @@
 
 from . import (  # noqa: F401
     common,
+    test_hr_job,
     test_print_report_card_ledger,
     test_school,
     test_school_sub_subject,

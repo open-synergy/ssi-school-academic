@@ -1,0 +1,58 @@
+# T-01 (odoo-development-unit-test/test-traps.md): `setup:` replays before
+# every scenario without rollback, so the unique name is generated per replay.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create a job position without any teaching hour value"
+      action: "create"
+      model: "hr.job"
+      save_as: "job"
+      values:
+        name: "EVAL: 'THJ Job %d' % env['hr.job'].search_count([])"
+
+scenarios:
+  - name: "Job position - Default teaching hour values"
+    steps:
+      - step: "A new job position gets zero hours in the other duty group"
+        action: "assert"
+        target: "job"
+        asserts:
+          teaching_hour_equivalent:
+            type: "value"
+            expected: 0
+          teaching_hour_limit_group:
+            type: "value"
+            expected: "other"
+
+  - name: "Job position - Teaching hour values can be written"
+    steps:
+      - step: "Write both values"
+        action: "write"
+        target: "job"
+        values:
+          teaching_hour_equivalent: 12
+          teaching_hour_limit_group: "structural"
+
+      - step: "Both values are kept"
+        action: "assert"
+        target: "job"
+        asserts:
+          teaching_hour_equivalent:
+            type: "value"
+            expected: 12
+          teaching_hour_limit_group:
+            type: "value"
+            expected: "structural"
+
+  - name: "Job position - Negative teaching hour equivalent"
+    steps:
+      - step: "Reject a negative value"
+        action: "write"
+        target: "job"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must not be negative"
+        values:
+          teaching_hour_equivalent: -1
