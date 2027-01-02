@@ -1,0 +1,882 @@
+# Copyright 2027 OpenSynergy Indonesia
+# Copyright 2027 PT. Simetri Sinergi Indonesia
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+# T-01: setup replays before every scenario, codes are generated.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create grade_type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "TW Grade Type"
+        code: "EVAL: 'TW%d' % env['school_grade_type'].search_count([])"
+    - step: "Create school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "TW School"
+        code: "EVAL: 'TW%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+        teacher_mandatory_weekly_hours: 24
+        co_teaching_hour_factor: 0.5
+    - step: "Create academic_year"
+      action: "create"
+      model: "school_academic_year"
+      save_as: "academic_year"
+      values:
+        name: "TW Year"
+        code: "EVAL: 'TW%d' % env['school_academic_year'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2027-06-30
+    - step: "Create term_1"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_1"
+      values:
+        name: "TW Term 1"
+        code: "EVAL: 'TW%d' % env['school_academic_term'].search_count([])"
+        date_start: 2026-07-01
+        date_end: 2026-12-31
+        year_id: "REC: academic_year.id"
+    - step: "Create term_2"
+      action: "create"
+      model: "school_academic_term"
+      save_as: "term_2"
+      values:
+        name: "TW Term 2"
+        code: "EVAL: 'TW%d' % env['school_academic_term'].search_count([])"
+        date_start: 2027-01-01
+        date_end: 2027-06-30
+        year_id: "REC: academic_year.id"
+    - step: "Create grade"
+      action: "create"
+      model: "school_grade"
+      save_as: "grade"
+      values:
+        name: "TW Grade"
+        code: "EVAL: 'TW%d' % env['school_grade'].search_count([])"
+        type_id: "REC: grade_type.id"
+    - step: "Create class_a"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_a"
+      values:
+        name: "TW class_a"
+        code: "EVAL: 'TW%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create class_b"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_b"
+      values:
+        name: "TW class_b"
+        code: "EVAL: 'TW%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create subject_a"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_a"
+      values:
+        name: "TW subject_a"
+        code: "EVAL: 'TW%d' % env['school_subject'].search_count([])"
+        grade_ids: [[6, 0, ["REC: grade.id"]]]
+    - step: "Create subject_b"
+      action: "create"
+      model: "school_subject"
+      save_as: "subject_b"
+      values:
+        name: "TW subject_b"
+        code: "EVAL: 'TW%d' % env['school_subject'].search_count([])"
+        grade_ids: [[6, 0, ["REC: grade.id"]]]
+    - step: "Create user 1"
+      action: "create"
+      model: "res.users"
+      save_as: "user_1"
+      values:
+        name: "TW User 1"
+        login: "EVAL: 'tw_user_%d_1' % env['res.users'].search_count([])"
+    - step: "Create employee 1"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_1"
+      values:
+        name: "TW Employee 1"
+        user_id: "REC: user_1.id"
+    - step: "Create teacher_1"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_1"
+      values:
+        name: "TW Teacher 1"
+        code: "EVAL: 'TW%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_1.id"
+    - step: "Create homeroom_1"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_1"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_a.id"
+        teacher_id: "REC: teacher_1.id"
+        homeroom_teacher_weekly_hours: 2
+    - step: "Open homeroom_1"
+      action: "call"
+      target: "homeroom_1"
+      method: "action_open"
+      context:
+        bypass_policy_check: true
+      asserts:
+        state:
+          type: "value"
+          expected: "open"
+    - step: "Create assignment_1"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_1"
+      values:
+        teacher_id: "REC: teacher_1.id"
+        academic_term_id: "REC: term_1.id"
+        line_ids:
+          [
+            [
+              0,
+              0,
+              {
+                "homeroom_id": "REC: homeroom_1.id",
+                "subject_id": "REC: subject_a.id",
+                "role": "main",
+                "weekly_hours": 18,
+              },
+            ],
+            [
+              0,
+              0,
+              {
+                "homeroom_id": "REC: homeroom_1.id",
+                "subject_id": "REC: subject_b.id",
+                "role": "assistant",
+                "weekly_hours": 4,
+              },
+            ],
+          ]
+    - step: "Create user 2"
+      action: "create"
+      model: "res.users"
+      save_as: "user_2"
+      values:
+        name: "TW User 2"
+        login: "EVAL: 'tw_user_%d_2' % env['res.users'].search_count([])"
+    - step: "Create employee 2"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_2"
+      values:
+        name: "TW Employee 2"
+        user_id: "REC: user_2.id"
+    - step: "Create teacher_2"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_2"
+      values:
+        name: "TW Teacher 2"
+        code: "EVAL: 'TW%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_2.id"
+    - step: "Create assignment_2"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_2"
+      values:
+        teacher_id: "REC: teacher_2.id"
+        academic_term_id: "REC: term_1.id"
+        line_ids:
+          [
+            [
+              0,
+              0,
+              {
+                "homeroom_id": "REC: homeroom_1.id",
+                "subject_id": "REC: subject_b.id",
+                "role": "main",
+                "weekly_hours": 44,
+              },
+            ],
+          ]
+    - step: "Create other_school"
+      action: "create"
+      model: "school"
+      save_as: "other_school"
+      values:
+        name: "TW Other School"
+        code: "EVAL: 'TW%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+        teacher_mandatory_weekly_hours: 24
+    - step: "Create class_c"
+      action: "create"
+      model: "school_grade_class"
+      save_as: "class_c"
+      values:
+        name: "TW class_c"
+        code: "EVAL: 'TW%d' % env['school_grade_class'].search_count([])"
+        school_id: "REC: other_school.id"
+        grade_id: "REC: grade.id"
+    - step: "Create user 3"
+      action: "create"
+      model: "res.users"
+      save_as: "user_3"
+      values:
+        name: "TW User 3"
+        login: "EVAL: 'tw_user_%d_3' % env['res.users'].search_count([])"
+    - step: "Create employee 3"
+      action: "create"
+      model: "hr.employee"
+      save_as: "employee_3"
+      values:
+        name: "TW Employee 3"
+        user_id: "REC: user_3.id"
+    - step: "Create teacher_3"
+      action: "create"
+      model: "school_teacher"
+      save_as: "teacher_3"
+      values:
+        name: "TW Teacher 3"
+        code: "EVAL: 'TW%d' % env['school_teacher'].search_count([])"
+        employee_id: "REC: employee_3.id"
+    - step: "Create homeroom_3"
+      action: "create"
+      model: "school_homeroom"
+      save_as: "homeroom_3"
+      values:
+        academic_year_id: "REC: academic_year.id"
+        academic_term_id: "REC: term_1.id"
+        school_id: "REC: other_school.id"
+        grade_id: "REC: grade.id"
+        grade_class_id: "REC: class_c.id"
+        teacher_id: "REC: teacher_3.id"
+        homeroom_teacher_weekly_hours: 2
+    - step: "Create assignment_3"
+      action: "create"
+      model: "school_teaching_assignment"
+      save_as: "assignment_3"
+      values:
+        teacher_id: "REC: teacher_3.id"
+        academic_term_id: "REC: term_1.id"
+        line_ids:
+          [
+            [
+              0,
+              0,
+              {
+                "homeroom_id": "REC: homeroom_3.id",
+                "subject_id": "REC: subject_a.id",
+                "role": "main",
+                "weekly_hours": 10,
+              },
+            ],
+          ]
+    - step: "Create the batch"
+      action: "create"
+      model: "school_teacher_workload_batch"
+      save_as: "batch"
+      values:
+        school_id: "REC: school.id"
+        academic_year_id: "REC: academic_year.id"
+
+scenarios:
+  - name: "P1 One document per active teacher of the school, idempotent"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Count the documents of the batch"
+        action: "assert"
+        target: "batch"
+        asserts:
+          workload_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+      - step: "Find the document of teacher_3"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "none"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_3.id"]
+        expect_count: 0
+      - step: "School hours are used"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 24
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Count the documents of the batch"
+        action: "assert"
+        target: "batch"
+        asserts:
+          workload_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 2
+
+  - name: "P1 A teacher with a document made by hand is skipped"
+    steps:
+      - step: "Create manual"
+        action: "create"
+        model: "school_teacher_workload"
+        save_as: "manual"
+        values:
+          teacher_id: "REC: teacher_2.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: academic_year.id"
+          mandatory_weekly_hours: 24
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "none"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 0
+      - step: "Count the documents of the batch"
+        action: "assert"
+        target: "batch"
+        asserts:
+          workload_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+
+  - name: "P2 The hours of the previous year are reused"
+    steps:
+      - step: "Create previous_year"
+        action: "create"
+        model: "school_academic_year"
+        save_as: "previous_year"
+        values:
+          name: "TW Previous Year"
+          code: "EVAL: 'TW%d' % env['school_academic_year'].search_count([])"
+          date_start: 2025-07-01
+          date_end: 2026-06-30
+      - step: "Create previous_doc"
+        action: "create"
+        model: "school_teacher_workload"
+        save_as: "previous_doc"
+        values:
+          teacher_id: "REC: teacher_1.id"
+          school_id: "REC: school.id"
+          academic_year_id: "REC: previous_year.id"
+          mandatory_weekly_hours: 24
+      - step: "Set 18 hours"
+        action: "write"
+        target: "previous_doc"
+        values:
+          mandatory_weekly_hours: 18
+      - step: "Use previous hours"
+        action: "write"
+        target: "batch"
+        values:
+          use_previous_mandatory_hours: true
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Previous hours"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 18
+      - step: "No earlier year, school hours"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          mandatory_weekly_hours:
+            type: "value"
+            expected: 24
+
+  - name: "P3 A second batch for the same school and year is rejected"
+    steps:
+      - step: "Create a twin batch"
+        action: "create"
+        model: "school_teacher_workload_batch"
+        values:
+          school_id: "REC: school.id"
+          academic_year_id: "REC: academic_year.id"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "already exists"
+
+  - name: "P4 and P8 Recompute updates unfinished documents only, with a summary"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Open document 1"
+        action: "call"
+        target: "doc_1"
+        method: "action_open"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Finish document 1"
+        action: "call"
+        target: "doc_1"
+        method: "action_done"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Recompute the batch"
+        action: "call"
+        target: "batch"
+        method: "action_recompute_realization"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Done document kept, draft one updated"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          has_lack:
+            type: "value"
+            expected: true
+          has_excess:
+            type: "value"
+            expected: false
+      - step: "Updated document"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          is_over_limit:
+            type: "value"
+            expected: true
+          has_excess:
+            type: "value"
+            expected: true
+      - step: "Summary of the batch"
+        action: "assert"
+        target: "batch"
+        asserts:
+          teacher_count:
+            type: "value"
+            expected: 2
+          lack_count:
+            type: "value"
+            expected: 2
+          over_limit_count:
+            type: "value"
+            expected: 1
+          enough_count:
+            type: "value"
+            expected: 0
+      - step: "Open the batch"
+        action: "call"
+        target: "batch"
+        method: "action_open"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Run the scheduled job"
+        action: "call"
+        target: "batch"
+        method: "_cron_recompute_realization"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+
+  - name: "P5 Approving the batch opens the documents, finishing it finishes them"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Confirm"
+        action: "call"
+        target: "batch"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Generation is refused outside draft"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        expect_error:
+          type: "UserError"
+          message_contains: "not in draft"
+      - step: "Approve"
+        action: "call"
+        target: "batch"
+        method: "action_approve_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Document 1 is open"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Document 2 is open"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Finish"
+        action: "call"
+        target: "batch"
+        method: "action_done"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Document 1 is done"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Document 2 is done"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "A done batch cannot be recomputed"
+        action: "call"
+        target: "batch"
+        method: "action_recompute_realization"
+        expect_error:
+          type: "UserError"
+          message_contains: "does not allow a recompute"
+
+  - name: "P6 A done document blocks the cancel and any document blocks delete"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Open the batch"
+        action: "call"
+        target: "batch"
+        method: "action_open"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "open"
+      - step: "Finish document 1"
+        action: "call"
+        target: "doc_1"
+        method: "action_done"
+        context:
+          bypass_policy_check: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+      - step: "Cancel is refused"
+        action: "call"
+        target: "batch"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        expect_error:
+          type: "UserError"
+          message_contains: "already done"
+      - step: "Delete is refused"
+        action: "unlink"
+        target: "batch"
+        expect_error:
+          type: "UserError"
+          message_contains: "still holds"
+
+  - name: "P7 Cancelling cancels the documents and restarting brings them back"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Cancel"
+        action: "call"
+        target: "batch"
+        method: "action_cancel"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Document 1 is cancelled"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Document 2 is cancelled"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+      - step: "Cancelled documents are not counted"
+        action: "assert"
+        target: "batch"
+        asserts:
+          teacher_count:
+            type: "value"
+            expected: 0
+      - step: "Restart"
+        action: "call"
+        target: "batch"
+        method: "action_restart"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Document 1 is draft again"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Document 2 is draft again"
+        action: "assert"
+        target: "doc_2"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+
+  - name: "Rejecting a batch leaves its documents"
+    steps:
+      - step: "Create the teacher workloads"
+        action: "call"
+        target: "batch"
+        method: "action_create_teacher_workloads"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"
+      - step: "Find the document of teacher_1"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_1"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_1.id"]
+        expect_count: 1
+      - step: "Find the document of teacher_2"
+        action: "search"
+        model: "school_teacher_workload"
+        save_as: "doc_2"
+        domain:
+          - ["batch_id", "=", "REC: batch.id"]
+          - ["teacher_id", "=", "REC: teacher_2.id"]
+        expect_count: 1
+      - step: "Confirm"
+        action: "call"
+        target: "batch"
+        method: "action_confirm"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+      - step: "Reject"
+        action: "call"
+        target: "batch"
+        method: "action_reject_approval"
+        as_user: "base.user_admin"
+        asserts:
+          state:
+            type: "value"
+            expected: "reject"
+      - step: "Document 1 stays draft"
+        action: "assert"
+        target: "doc_1"
+        asserts:
+          state:
+            type: "value"
+            expected: "draft"

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<template
+        id="assets_tests"
+        name="school_teacher_workload tests"
+        inherit_id="web.assets_tests"
+    >
+    <xpath expr="." position="inside">
+        <script
+                type="text/javascript"
+                src="/ssi_school_academic_teacher_workload/static/tests/tours/school_teacher_workload_tour.js"
+            />
+        <script
+                type="text/javascript"
+                src="/ssi_school_academic_teacher_workload/static/tests/tours/school_teacher_workload_batch_tour.js"
+            />
+    </xpath>
+</template>
+</odoo>

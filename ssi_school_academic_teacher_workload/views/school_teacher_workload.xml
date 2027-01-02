@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 OpenSynergy Indonesia
+     Copyright 2027 PT. Simetri Sinergi Indonesia
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+<record id="school_teacher_workload_view_search" model="ir.ui.view">
+    <field name="name">school_teacher_workload - search</field>
+    <field name="model">school_teacher_workload</field>
+    <field
+            name="inherit_id"
+            ref="ssi_transaction_mixin.mixin_transaction_view_search"
+        />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="teacher_id" />
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="batch_id" />
+            </xpath>
+            <xpath expr="//filter[@name='grp_responsible']" position="before">
+                <filter
+                        name="group_by_teacher_id"
+                        string="Teacher"
+                        context="{'group_by': 'teacher_id'}"
+                    />
+                <filter
+                        name="group_by_school_id"
+                        string="School"
+                        context="{'group_by': 'school_id'}"
+                    />
+                <filter
+                        name="group_by_academic_year_id"
+                        string="Academic Year"
+                        context="{'group_by': 'academic_year_id'}"
+                    />
+                <filter
+                        name="group_by_batch_id"
+                        string="Workload Batch"
+                        context="{'group_by': 'batch_id'}"
+                    />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_teacher_workload_view_tree" model="ir.ui.view">
+    <field name="name">school_teacher_workload - tree</field>
+    <field name="model">school_teacher_workload</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_tree" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="teacher_id" />
+                <field name="school_id" />
+                <field name="academic_year_id" />
+                <field name="mandatory_weekly_hours" />
+                <field name="has_lack" />
+                <field name="has_excess" />
+                <field name="is_over_limit" />
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_teacher_workload_view_form" model="ir.ui.view">
+    <field name="name">school_teacher_workload - form</field>
+    <field name="model">school_teacher_workload</field>
+    <field name="inherit_id" ref="ssi_transaction_mixin.mixin_transaction_view_form" />
+    <field name="mode">primary</field>
+    <field name="arch" type="xml">
+        <data>
+            <xpath expr="//header" position="inside">
+                <button
+                        name="action_recompute_realization"
+                        type="object"
+                        string="Recompute Realization"
+                        groups="ssi_school_academic_teacher_workload.school_teacher_workload_user_group"
+                        attrs="{'invisible': [('state', 'not in', ['draft', 'confirm', 'open'])]}"
+                    />
+            </xpath>
+            <xpath expr="//group[@name='header_left']" position="inside">
+                <field name="teacher_id" options="{'no_create': True}" />
+                <field name="employee_id" />
+                <field name="school_id" options="{'no_create': True}" />
+                <field name="academic_year_id" options="{'no_create': True}" />
+            </xpath>
+            <xpath expr="//group[@name='header_right']" position="inside">
+                <field name="mandatory_weekly_hours" />
+                <field name="has_lack" />
+                <field name="has_excess" />
+                <field name="is_over_limit" />
+                <field name="batch_id" />
+            </xpath>
+            <xpath expr="//page[1]" position="before">
+                <page name="term" string="Terms">
+                    <field name="term_ids" nolabel="1">
+                        <tree>
+                            <field name="academic_term_id" />
+                            <field name="face_to_face_hours" />
+                            <field name="structural_hours" />
+                            <field name="other_duty_hours" />
+                            <field name="other_duty_counted_hours" />
+                            <field name="face_to_face_required_hours" />
+                            <field name="lack_hours" />
+                            <field name="excess_hours" />
+                            <field name="is_over_limit" />
+                        </tree>
+                        <form>
+                            <group name="term_summary">
+                                <field name="academic_term_id" />
+                                <field name="face_to_face_hours" />
+                                <field name="structural_hours" />
+                                <field name="other_duty_hours" />
+                                <field name="other_duty_counted_hours" />
+                                <field name="face_to_face_required_hours" />
+                                <field name="lack_hours" />
+                                <field name="excess_hours" />
+                                <field name="is_over_limit" />
+                            </group>
+                            <field name="line_ids">
+                                <tree>
+                                    <field name="category" />
+                                    <field name="count_type" />
+                                    <field name="hours" sum="Total Hours" />
+                                    <field name="description" />
+                                </tree>
+                                <form>
+                                    <group name="line_detail">
+                                        <field name="category" />
+                                        <field name="count_type" />
+                                        <field name="hours" />
+                                        <field name="description" />
+                                        <field name="source_model" />
+                                        <field name="source_id" />
+                                    </group>
+                                </form>
+                            </field>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </data>
+    </field>
+</record>
+
+<record id="school_teacher_workload_action" model="ir.actions.act_window">
+    <field name="name">Teacher Workloads</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">school_teacher_workload</field>
+    <field name="view_mode">tree,form</field>
+</record>
+
+<menuitem
+        id="school_teacher_workload_menu"
+        name="Teacher Workloads"
+        parent="ssi_school.menu_subject_configuration"
+        action="school_teacher_workload_action"
+        groups="school_teacher_workload_viewer_group"
+        sequence="30"
+    />
+</odoo>
