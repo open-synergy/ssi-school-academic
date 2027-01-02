@@ -1,0 +1,1276 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_school_academic_teacher_workload
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Cancel teacher workload batch\n"
+"Database ID: %s\n"
+"Problem: These teacher workloads are already done: %s\n"
+"Solution: A batch with finished documents cannot be cancelled\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create teacher workloads\n"
+"Database ID: %s\n"
+"Problem: The batch is not in draft.\n"
+"Solution: Only create teacher workloads from a draft batch\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Delete teacher workload batch\n"
+"Database ID: %s\n"
+"Problem: The batch still holds teacher workloads.\n"
+"Solution: Delete the teacher workloads of the batch first\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Process teacher workload batch\n"
+"Database ID: %s\n"
+"Problem: These teacher workloads did not follow the batch: %s\n"
+"Solution: Process them on their own, then try again\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Recompute teacher workload batch\n"
+"Database ID: %s\n"
+"Problem: The batch does not allow a recompute in this state.\n"
+"Solution: Only recompute a draft, waiting or on progress batch\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Recompute teacher workload realization\n"
+"Database ID: %s\n"
+"Problem: The realization is frozen in this state.\n"
+"Solution: Only recompute a draft, waiting or on progress document\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_homeroom.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save homeroom\n"
+"Database ID: %s\n"
+"Problem: Homeroom teacher weekly hours must not be negative.\n"
+"Solution: Enter zero or a positive number of hours\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teacher workload\n"
+"Database ID: %s\n"
+"Problem: This teacher already has a workload in this school and academic year.\n"
+"Solution: Use the existing teacher workload\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: code:addons/ssi_school_academic_teacher_workload/models/school_teacher_workload_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Save teacher workload batch\n"
+"Database ID: %s\n"
+"Problem: A batch for this school and academic year already exists.\n"
+"Solution: Use the existing batch\n"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__name
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__name
+msgid "# Document"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__academic_term_id
+msgid "Academic Term"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__academic_year_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__academic_year_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_search
+msgid "Academic Year"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__academic_term_id
+msgid "Academic term of this line."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__academic_year_id
+msgid "Academic year of the teacher workloads."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__academic_year_id
+msgid ""
+"Academic year the workload is counted for. One term line is made for each of"
+" its academic terms."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_needaction
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__active_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__active_approval_ids
+msgid "Active Approvals"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__active_approver_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__active_approver_partner_ids
+msgid "Active Partners"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__active_approver_user_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__active_approver_user_ids
+msgid "Active Users"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_ids
+msgid "Activities"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_state
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__category__additional_duty
+msgid "Additional Duty"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_all_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_all_group
+msgid "All"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__allowed_policy_template_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__approval_template_id
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approval_template_id
+msgid "Approval Configuration"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__approval_template_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approval_template_id
+msgid "Approval Template"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approval_ids
+msgid "Approvals"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__approve_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__approved
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approved
+msgid "Approved"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__has_lack
+msgid "At least one term carries fewer face to face hours than required."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__has_excess
+msgid "At least one term carries more face to face hours than required."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__is_over_limit
+msgid ""
+"At least one term has more face to face hours than the maximum allowed per "
+"week."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__batch_id
+msgid "Batch that made this document. Empty when it was made by hand."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__approve_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__approve_ok
+msgid "Can Approve"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__cancel_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__cancel_ok
+msgid "Can Cancel"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__confirm_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__confirm_ok
+msgid "Can Confirm"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__done_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__done_ok
+msgid "Can Finished"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__manual_number_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__reject_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__reject_ok
+msgid "Can Reject"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__restart_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__restart_ok
+msgid "Can Restart"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__restart_approval_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__open_ok
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__open_ok
+msgid "Can Start"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__cancel_reason_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__cancel_reason_id
+msgid "Cancel Reason"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__cancel_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__cancel
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__cancel
+msgid "Cancelled"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__category
+msgid "Category"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__category__co_curricular_coordinator
+msgid "Co-Curricular Coordinator"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__category__co_curricular
+msgid "Co-Curricular Facilitator"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__company_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__company_id
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_company_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_company_group
+msgid "Company"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__company_partner_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__company_partner_id
+msgid "Company Partner"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_company_child_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_company_child_group
+msgid "Company and All Child Companies"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__company_id
+msgid "Company the batch belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__company_id
+msgid "Company the teacher workload belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__confirm_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__count_type
+msgid "Count Type"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__other_duty_counted_hours
+msgid "Counted Other Duty Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_form
+msgid "Create Teacher Workloads"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__create_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__create_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__source_id
+msgid "Database ID of the source record."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__description
+msgid "Description"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_homeroom__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__display_name
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__lack_count
+msgid "Documents that lack face to face hours in any term."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__enough_count
+msgid "Documents that neither lack hours nor pass the maximum."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__over_limit_count
+msgid "Documents that pass the face to face maximum in any term."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__done
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__done
+msgid "Done"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__done_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__draft
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__employee_id
+msgid "Employee"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__employee_id
+msgid "Employee record of the teacher."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__excess_hours
+msgid "Excess Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__count_type__face_to_face
+msgid "Face to Face"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__face_to_face_hours
+msgid "Face to Face Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__excess_hours
+msgid "Face to face hours above the required hours."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__lack_hours
+msgid "Face to face hours still missing."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_channel_ids
+msgid "Followers (Channels)"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_type_icon
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__note
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__has_excess
+msgid "Has Excess"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__has_lack
+msgid "Has Lack"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__category__homeroom
+msgid "Homeroom Teacher"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_homeroom__homeroom_teacher_weekly_hours
+msgid "Homeroom Teacher Weekly Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__hours
+msgid "Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__line_ids
+msgid "Hours of the source documents that count in this term."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__count_type
+msgid "How the hours count toward the mandatory hours."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_homeroom__id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__id
+msgid "ID"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_exception_icon
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_unread
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_needaction
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_unread
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_has_error
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__category__intracurricular
+msgid "Intracurricular"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_is_follower
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__category
+msgid "Kind of duty the hours come from."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__lack_hours
+msgid "Lack Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_homeroom____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line____last_update
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term____last_update
+msgid "Last Modified on"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__write_uid
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__write_date
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__hours
+msgid "Lesson hours (JP) per week."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_main_attachment_id
+msgid "Main Attachment"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__mandatory_weekly_hours
+msgid "Mandatory Weekly Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__face_to_face_required_hours
+msgid "Mandatory hours minus the structural and counted other duty hours."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__manual_number_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_has_error
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__need_validation
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__need_validation
+msgid "Need Validation"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_summary
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_type_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__next_approval_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__next_approval_ids
+msgid "Next Approvals"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__note
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__note
+msgid "Note"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__teacher_count
+msgid "Number of documents of the batch that are not cancelled."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_homeroom__homeroom_teacher_weekly_hours
+msgid ""
+"Number of lesson hours (JP) per week credited to the homeroom teacher of "
+"this homeroom. Zero means none."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_needaction_counter
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_has_error_counter
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_unread_counter
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_unread_counter
+msgid "Number of unread messages"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__open
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__open
+msgid "On Progress"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__count_type__other_duty
+msgid "Other Duty"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__other_duty_hours
+msgid "Other Duty Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__other_duty_counted_hours
+msgid ""
+"Other duty hours that reduce the obligation: at most six hours, and none "
+"when there are structural hours."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__is_over_limit
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__is_over_limit
+msgid "Over Limit"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__company_partner_id
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__policy_template_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__policy_template_id
+msgid "Policy Template"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__line_ids
+msgid "Realization Lines"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__term_ids
+msgid "Realization of the workload per academic term."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_form
+msgid "Recompute Realization"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__reject_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__rejected
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__rejected
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__reject
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__reject
+msgid "Rejected"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__face_to_face_required_hours
+msgid "Required Face to Face Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__user_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__user_id
+msgid "Responsible"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_user_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__restart_approval_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__restart_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__reviewer_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__reviewer_id
+msgid "Reviewer"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__school_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__school_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_search
+msgid "School"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model,name:ssi_school_academic_teacher_workload.model_school_homeroom
+msgid "School Homeroom"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model,name:ssi_school_academic_teacher_workload.model_school_teacher_workload
+#: model:ir.module.category,name:ssi_school_academic_teacher_workload.school_teacher_workload_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic_teacher_workload.school_teacher_workload_workflow_module_category
+msgid "School Teacher Workload"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model,name:ssi_school_academic_teacher_workload.model_school_teacher_workload_batch
+#: model:ir.module.category,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_data_ownership_module_category
+#: model:ir.module.category,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_workflow_module_category
+msgid "School Teacher Workload Batch"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model,name:ssi_school_academic_teacher_workload.model_school_teacher_workload_line
+msgid "School Teacher Workload Line"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model,name:ssi_school_academic_teacher_workload.model_school_teacher_workload_term
+msgid "School Teacher Workload Term"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__school_id
+msgid "School the workload is counted for."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__school_id
+msgid "School whose teacher workloads the batch manages."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__source_id
+msgid "Source ID"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__source_model
+msgid "Source Model"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__open_ok
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__state
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__state
+msgid "State"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_state
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_line__count_type__structural
+msgid "Structural"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__structural_hours
+msgid "Structural Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__face_to_face_hours
+msgid "Sum of the face to face hours per week of the term."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__other_duty_hours
+msgid "Sum of the hours of other duties, before the limit."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__structural_hours
+msgid "Sum of the hours of structural positions."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_form
+msgid "Summary"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__use_previous_mandatory_hours
+msgid ""
+"Take the mandatory hours of the same teacher in the same school of the "
+"latest earlier academic year, instead of the school default."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__teacher_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_search
+msgid "Teacher"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__workload_id
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__workload_id
+msgid "Teacher Workload"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.actions.act_window,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_action
+#: model:ir.ui.menu,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_menu
+msgid "Teacher Workload Batches"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.actions.server,name:ssi_school_academic_teacher_workload.ir_cron_recompute_teacher_workload_ir_actions_server
+#: model:ir.cron,cron_name:ssi_school_academic_teacher_workload.ir_cron_recompute_teacher_workload
+#: model:ir.cron,name:ssi_school_academic_teacher_workload.ir_cron_recompute_teacher_workload
+msgid "Teacher Workload: Recompute Realization"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.actions.act_window,name:ssi_school_academic_teacher_workload.school_teacher_workload_action
+#: model:ir.actions.act_window,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_workload_action
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__workload_ids
+#: model:ir.ui.menu,name:ssi_school_academic_teacher_workload.school_teacher_workload_menu
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_form
+msgid "Teacher Workloads"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__teacher_id
+msgid "Teacher whose workload is recorded."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__workload_id
+msgid "Teacher workload this line belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__workload_id
+msgid "Teacher workload this term belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__workload_ids
+msgid "Teacher workloads made by this batch."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__teacher_count
+msgid "Teachers"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__over_limit_count
+msgid "Teachers over Limit"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__enough_count
+msgid "Teachers with Enough Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__lack_count
+msgid "Teachers with Lack"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__mandatory_weekly_hours
+msgid ""
+"Teaching hours (JP) per week the teacher must carry. It is filled from the "
+"School and may be changed while draft."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__source_model
+msgid "Technical name of the model of the source record."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__term_id
+msgid "Term"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__term_id
+msgid "Term of the teacher workload this line belongs to."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__term_ids
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_form
+msgid "Terms"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_term__is_over_limit
+msgid "The face to face hours are above the weekly maximum."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_form
+msgid "Total Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__name
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_unread
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_unread
+msgid "Unread Messages"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__use_previous_mandatory_hours
+msgid "Use Previous Mandatory Hours"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_user_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_user_group
+msgid "User"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__user_id
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__reviewer_id
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__active_approver_user_ids
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_validator_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_validator_group
+msgid "Validator"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_batch_viewer_group
+#: model:res.groups,name:ssi_school_academic_teacher_workload.school_teacher_workload_viewer_group
+msgid "Viewer"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload__state__confirm
+#: model:ir.model.fields.selection,name:ssi_school_academic_teacher_workload.selection__school_teacher_workload_batch__state__confirm
+msgid "Waiting for Approval"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__website_message_ids
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__website_message_ids
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_line__description
+msgid "What the hours are for, taken from the source record."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload__state
+#: model:ir.model.fields,help:ssi_school_academic_teacher_workload.field_school_teacher_workload_batch__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model:ir.model.fields,field_description:ssi_school_academic_teacher_workload.field_school_teacher_workload__batch_id
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_view_search
+msgid "Workload Batch"
+msgstr ""
+
+#. module: ssi_school_academic_teacher_workload
+#: model_terms:ir.ui.view,arch_db:ssi_school_academic_teacher_workload.school_teacher_workload_batch_view_form
+msgid "Workloads"
+msgstr ""
