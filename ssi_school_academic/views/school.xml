@@ -14,6 +14,25 @@
                 <field name="co_teaching_hour_factor" />
                 <field name="kpil_assessment_ok" />
             </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                        name="assessment_trend_threshold"
+                        string="Assessment Trend Thresholds"
+                    >
+                    <field name="assessment_trend_threshold_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="min_count" />
+                            <field name="trend" />
+                        </tree>
+                        <form>
+                            <group name="threshold" colspan="4" col="2">
+                                <field name="min_count" />
+                                <field name="trend" />
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
         </data>
     </field>
 </record>

@@ -5,6 +5,7 @@
 from . import (  # noqa: F401
     hr_job,
     school,
+    school_assessment_trend_threshold,
     school_assessment_journal,
     school_assessment_journal_line,
     school_co_curricular,

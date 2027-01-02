@@ -1,0 +1,275 @@
+# T-01: the `setup:` block replays before every scenario, so every
+# unique code is generated per replay and aliases never carry over.
+options:
+  auto_refresh: true
+
+setup:
+  steps:
+    - step: "Create the grade type"
+      action: "create"
+      model: "school_grade_type"
+      save_as: "grade_type"
+      values:
+        name: "SATT Grade Type"
+        code: "EVAL: 'SATTGT%d' % env['school_grade_type'].search_count([])"
+    - step: "Create the school"
+      action: "create"
+      model: "school"
+      save_as: "school"
+      values:
+        name: "SATT School"
+        code: "EVAL: 'SATTSC%d' % env['school'].search_count([])"
+        grade_type_id: "REC: grade_type.id"
+
+scenarios:
+  - name: "Trend Threshold - A new school gets the three default rows once"
+    steps:
+      - step: "The new school has three thresholds"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+        save_as: "rows"
+        expect_count: 3
+      - step: "Get the emerging threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "emerging"]
+          - ["min_count", "=", 1]
+        save_as: "emerging"
+        expect_count: 1
+      - step: "Get the developing threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "developing"]
+          - ["min_count", "=", 2]
+        save_as: "developing"
+        expect_count: 1
+      - step: "Get the consistent threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "consistent"]
+          - ["min_count", "=", 4]
+        save_as: "consistent"
+        expect_count: 1
+      - step: "Create the default thresholds again"
+        action: "call"
+        target: "school"
+        method: "_create_default_assessment_trend_thresholds"
+      - step: "The school still has three thresholds"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+        save_as: "rows"
+        expect_count: 3
+  - name: "Trend Threshold - A school without rows gets the defaults back"
+    steps:
+      - step: "Remove every threshold of the school"
+        action: "write"
+        target: "school"
+        values:
+          assessment_trend_threshold_ids:
+            - - 5
+              - 0
+              - 0
+      - step: "The school has no threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+        save_as: "rows"
+        expect_count: 0
+      - step: "Create the default thresholds"
+        action: "call"
+        target: "school"
+        method: "_create_default_assessment_trend_thresholds"
+      - step: "The three thresholds are back"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+        save_as: "rows"
+        expect_count: 3
+      - step: "Get the emerging threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "emerging"]
+          - ["min_count", "=", 1]
+        save_as: "emerging"
+        expect_count: 1
+      - step: "Get the developing threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "developing"]
+          - ["min_count", "=", 2]
+        save_as: "developing"
+        expect_count: 1
+      - step: "Get the consistent threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "consistent"]
+          - ["min_count", "=", 4]
+        save_as: "consistent"
+        expect_count: 1
+  - name: "Trend Threshold - All rows can be raised at once from the school"
+    steps:
+      - step: "Get the emerging threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "emerging"]
+          - ["min_count", "=", 1]
+        save_as: "emerging"
+        expect_count: 1
+      - step: "Get the developing threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "developing"]
+          - ["min_count", "=", 2]
+        save_as: "developing"
+        expect_count: 1
+      - step: "Get the consistent threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "consistent"]
+          - ["min_count", "=", 4]
+        save_as: "consistent"
+        expect_count: 1
+      - step: "Raise the three thresholds in one save"
+        action: "write"
+        target: "school"
+        values:
+          assessment_trend_threshold_ids:
+            - - 1
+              - "REC: emerging.id"
+              - min_count: 3
+            - - 1
+              - "REC: developing.id"
+              - min_count: 5
+            - - 1
+              - "REC: consistent.id"
+              - min_count: 7
+      - step: "Emerging is raised"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "emerging"]
+          - ["min_count", "=", 3]
+        save_as: "emerging_new"
+        expect_count: 1
+      - step: "Developing is raised"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "developing"]
+          - ["min_count", "=", 5]
+        save_as: "developing_new"
+        expect_count: 1
+      - step: "Consistent is raised"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "consistent"]
+          - ["min_count", "=", 7]
+        save_as: "consistent_new"
+        expect_count: 1
+  - name: "Trend Threshold - Reject invalid thresholds"
+    steps:
+      - step: "Get the emerging threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "emerging"]
+          - ["min_count", "=", 1]
+        save_as: "emerging"
+        expect_count: 1
+      - step: "Get the developing threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "developing"]
+          - ["min_count", "=", 2]
+        save_as: "developing"
+        expect_count: 1
+      - step: "Get the consistent threshold"
+        action: "search"
+        model: "school_assessment_trend_threshold"
+        domain:
+          - ["school_id", "=", "REC: school.id"]
+          - ["trend", "=", "consistent"]
+          - ["min_count", "=", 4]
+        save_as: "consistent"
+        expect_count: 1
+      - step: "Reject a minimum below one"
+        action: "write"
+        target: "emerging"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must be at least one"
+        values:
+          min_count: 0
+      - step: "Reject a trend used twice"
+        action: "create"
+        model: "school_assessment_trend_threshold"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "used more than once"
+        values:
+          school_id: "REC: school.id"
+          min_count: 9
+          trend: "emerging"
+      - step: "Reject a minimum used twice"
+        action: "write"
+        target: "developing"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "used more than once"
+        values:
+          min_count: 1
+      - step: "Raise developing within the order"
+        action: "write"
+        target: "developing"
+        values:
+          min_count: 3
+      - step: "Reject consistent below developing"
+        action: "write"
+        target: "consistent"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must rise from Emerging"
+        values:
+          min_count: 2
+      - step: "Reject an invalid order saved from the school"
+        action: "write"
+        target: "school"
+        expect_error:
+          type: "ValidationError"
+          message_contains: "must rise from Emerging"
+        values:
+          assessment_trend_threshold_ids:
+            - - 1
+              - "REC: developing.id"
+              - min_count: 9

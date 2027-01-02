@@ -1644,3 +1644,305 @@ scenarios:
             expected:
               "[SJN Other Subject] SJN TP 1 \u2013 Menyebutkan nama-nama ciptaan Tuhan
               yang\u2026"
+
+  - name: "KPIL Narrative - Labels follow the occurrences and keep the predicate"
+    steps:
+      - step: "Switch the school to the KPIL style"
+        action: "write"
+        target: "school"
+        values:
+          kpil_assessment_ok: true
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a2.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Prepare the row of student 1"
+        action: "write"
+        target: "row_1"
+        values:
+          predicate_line_id: "REC: level_g.id"
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "One paragraph labels every unit and the predicate stays"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            expected:
+              "Budi is already consistent in A1, developing in B, and starting to show
+              in A2."
+          predicate_line_id:
+            type: "m2o"
+            expected: "REC: level_g"
+  - name: "KPIL Narrative - One paragraph per learning outcome"
+    steps:
+      - step: "Switch the school to the KPIL style"
+        action: "write"
+        target: "school"
+        values:
+          kpil_assessment_ok: true
+      - step: "Create the archived learning outcome of the same subject and term"
+        action: "create"
+        model: "school_subject_outcome"
+        save_as: "outcome_second"
+        values:
+          name: "SJN Second Outcome"
+          code: "/"
+          active: false
+          subject_id: "REC: subject.id"
+          grade_id: "REC: grade.id"
+          academic_term_id: "REC: academic_term.id"
+      - step: "Create the objective of the second outcome"
+        action: "create"
+        model: "school_subject_outcome_objective"
+        save_as: "objective_d"
+        values:
+          outcome_id: "REC: outcome_second.id"
+          code:
+            "EVAL: 'SJNTE%d' % env['school_subject_outcome_objective'].search_count([])"
+          description: "D"
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_a.id"
+                indicator_id: "REC: indicator_a1.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_d.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_d.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "The two outcomes give two paragraphs split by an empty line"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            expected:
+              "Budi is already consistent in A1 and starting to show in B.\n\nBudi is
+              already developing in D."
+  - name: "KPIL Narrative - A school without thresholds keeps the description"
+    steps:
+      - step: "Switch the school to the KPIL style"
+        action: "write"
+        target: "school"
+        values:
+          kpil_assessment_ok: true
+      - step: "Remove every threshold of the school"
+        action: "write"
+        target: "school"
+        values:
+          assessment_trend_threshold_ids:
+            - - 5
+              - 0
+              - 0
+      - step: "Create the journal of the homeroom"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom.id"
+          topic: "SJN Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+          line_ids:
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+            - - 0
+              - 0
+              - enrollment_id: "REC: enrollment_1.id"
+                note_type: "achievement"
+                objective_id: "REC: objective_b.id"
+      - step: "Create the score sheet"
+        action: "create"
+        model: "school_score_sheet"
+        save_as: "sheet"
+        values:
+          academic_term_id: "REC: academic_term.id"
+          grade_class_id: "REC: grade_class.id"
+          subject_id: "REC: subject.id"
+          teacher_id: "REC: teacher.id"
+          date: 2026-08-10
+          user_id: "REF: base.user_admin"
+      - step: "Generate the student rows of the sheet"
+        action: "call"
+        target: "sheet"
+        method: "action_generate_lines"
+        as_user: "base.user_admin"
+      - step: "Get the row of student 1"
+        action: "search"
+        model: "school_score_sheet_student"
+        domain:
+          - ["sheet_id", "=", "REC: sheet.id"]
+          - ["student_id", "=", "REC: student_1.id"]
+        save_as: "row_1"
+        expect_count: 1
+      - step: "Prepare the row of student 1"
+        action: "write"
+        target: "row_1"
+        values:
+          description: "Kept text"
+      - step: "Compose the narrative of the row of student 1"
+        action: "call"
+        target: "row_1"
+        method: "action_compose_journal_narrative"
+        as_user: "base.user_admin"
+      - step: "No unit earns a label, so the description stays"
+        action: "assert"
+        target: "row_1"
+        asserts:
+          description:
+            type: "value"
+            expected: "Kept text"

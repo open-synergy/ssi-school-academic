@@ -79,7 +79,8 @@ class SchoolScoreSheetStudent(models.Model):
         "copied to the report card when the scores are computed. "
         "Composing the narrative from the assessment journal replaces "
         "it with the most frequent achievement level of the latest "
-        "journal line of each learning objective.",
+        "journal line of each learning objective, unless the school "
+        "uses the KPIL-style assessment.",
     )
     description = fields.Text(
         string="Description",
@@ -278,16 +279,29 @@ Solution: Remove photos, or raise the activity photo slots of the type
         """Return the domain of the journal lines that make the narrative.
 
         The lines of ``_get_journal_base_domain`` that are a learning
-        objective achievement and have an achievement level.
+        objective achievement and have an achievement level. With the
+        KPIL style of the school, the achievement level is not needed.
 
         :return: a search domain for ``school_assessment_journal_line``
         :rtype: list
         """
         self.ensure_one()
-        return self._get_journal_base_domain() + [
+        domain = self._get_journal_base_domain() + [
             ("note_type", "=", "achievement"),
-            ("predicate_line_id", "!=", False),
         ]
+        if not self._is_journal_kpil_style():
+            domain.append(("predicate_line_id", "!=", False))
+        return domain
+
+    def _is_journal_kpil_style(self):
+        """Tell whether the school of the row uses the KPIL style.
+
+        :return: True when the school of the enrollment has the
+            KPIL-Style Assessment option on.
+        :rtype: bool
+        """
+        self.ensure_one()
+        return self.sudo().enrollment_id.school_id.kpil_assessment_ok
 
     def _get_journal_photo_line_domain(self):
         """Return the domain of the journal lines whose photos are offered.
@@ -410,13 +424,90 @@ Solution: Remove photos, or raise the activity photo slots of the type
             for line in ordered
         ]
 
+    def _get_journal_trend_text(self):
+        """Build the narrative of the KPIL style from the journal lines.
+
+        A unit is a pair of learning objective and indicator; the number
+        of lines of a unit earns its trend label through the thresholds
+        of the school. A unit without a label is left out. There is one
+        paragraph per learning outcome, ordered by code and id, that
+        names the units from consistent down to starting to show. The
+        student is named by the nickname, or by the name when there is
+        no nickname.
+
+        :return: the paragraphs separated by one empty line, or an empty
+            string when no unit has a label and a description.
+        :rtype: str
+        """
+        self.ensure_one()
+        scoped = self.sudo()
+        units = {}
+        for line in scoped._get_journal_lines().sorted(lambda r: (r.date, r.id)):
+            key = (line.objective_id.id, line.indicator_id.id)
+            units.setdefault(key, []).append(line)
+        school = scoped.enrollment_id.school_id
+        outcomes = {}
+        for lines in units.values():
+            trend = school._get_assessment_trend(len(lines))
+            if trend:
+                outcome = lines[-1].objective_id.outcome_id
+                labels = outcomes.setdefault(outcome, {})
+                labels.setdefault(trend, []).append(lines[-1])
+        student = scoped.student_id
+        name = student.contact_id.nickname or student.name
+        paragraphs = []
+        for outcome in sorted(outcomes, key=lambda r: (r.code or "", r.id)):
+            phrases = scoped._get_journal_trend_phrases(outcomes[outcome])
+            if phrases:
+                paragraphs.append(
+                    _("%(name)s is already %(phrases)s.")
+                    % {"name": name, "phrases": phrases}
+                )
+        return "\n\n".join(paragraphs)
+
+    def _get_journal_trend_phrases(self, labels):
+        """Join the units of one learning outcome by trend label.
+
+        :param dict labels: per ``trend`` key, the journal lines that
+            stand for the units with that label, one line per unit
+        :return: the phrases from consistent down to starting to show,
+            joined by commas and "and"; empty when no unit has a
+            description.
+        :rtype: str
+        """
+        self.ensure_one()
+        join = self.env["school_report_card_line"]._join_objective_descriptions
+        templates = [
+            ("consistent", _("consistent in %s")),
+            ("developing", _("developing in %s")),
+            ("emerging", _("starting to show in %s")),
+        ]
+        phrases = []
+        for trend, template in templates:
+            units = join(self._get_journal_unit_records(labels.get(trend, [])))
+            if units:
+                phrases.append(template % units)
+        if len(phrases) < 2:
+            return "".join(phrases)
+        if len(phrases) == 2:
+            return _("%(first)s and %(last)s") % {
+                "first": phrases[0],
+                "last": phrases[1],
+            }
+        return _("%(items)s, and %(last)s") % {
+            "items": ", ".join(phrases[:-1]),
+            "last": phrases[-1],
+        }
+
     def action_compose_journal_narrative(self):
         """Compose the description of the row from the assessment journal.
 
         The description is replaced by the sentences built from the
         journal lines of the student for the subject and the term of the
         sheet. A row without such a line keeps its description. The
-        text can still be edited by hand.
+        text can still be edited by hand. With the KPIL style of the
+        school, the text is one paragraph per learning outcome and the
+        predicate is left as it is.
 
         :return: nothing
         """
@@ -446,7 +537,13 @@ Solution: Restart the document, or use a score sheet of a direct input subject
                 % (sheet._description, sheet.id)
             )
             raise UserError(error_message)
-        if self._get_journal_lines():
+        if not self._get_journal_lines():
+            return
+        if self._is_journal_kpil_style():
+            text = self._get_journal_trend_text()
+            if text:
+                self.description = text
+        else:
             self.description = self._get_journal_learning_objective_text()
             predicate = self._get_journal_predicate_line()
             if predicate and predicate in self.allowed_predicate_line_ids:
