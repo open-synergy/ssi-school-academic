@@ -2,9 +2,9 @@
    :target: http://www.gnu.org/licenses/agpl-3.0-standalone.html
    :alt: License: AGPL-3
 
-=================================
+==================================
 School Academic - Teacher Workload
-=================================
+==================================
 
 Record the mandatory weekly teaching hours (JP) of every teacher per school and
 academic year and their realization per academic term, taken from the teaching
