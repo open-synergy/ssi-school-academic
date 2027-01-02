@@ -49,6 +49,17 @@
     </field>
 </record>
 
+<record
+        id="school_teacher_workload_batch_workload_action"
+        model="ir.actions.act_window"
+    >
+    <field name="name">Teacher Workloads</field>
+    <field name="res_model">school_teacher_workload</field>
+    <field name="view_mode">tree,form</field>
+    <field name="domain">[('batch_id', '=', active_id)]</field>
+    <field name="context">{'default_batch_id': active_id}</field>
+</record>
+
 <record id="school_teacher_workload_batch_view_form" model="ir.ui.view">
     <field name="name">school_teacher_workload_batch - form</field>
     <field name="model">school_teacher_workload_batch</field>
@@ -126,17 +137,6 @@
             </xpath>
         </data>
     </field>
-</record>
-
-<record
-        id="school_teacher_workload_batch_workload_action"
-        model="ir.actions.act_window"
-    >
-    <field name="name">Teacher Workloads</field>
-    <field name="res_model">school_teacher_workload</field>
-    <field name="view_mode">tree,form</field>
-    <field name="domain">[('batch_id', '=', active_id)]</field>
-    <field name="context">{'default_batch_id': active_id}</field>
 </record>
 
 <record id="school_teacher_workload_batch_action" model="ir.actions.act_window">
