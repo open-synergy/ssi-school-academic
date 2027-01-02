@@ -20,7 +20,9 @@ class SchoolAssessmentJournal(models.Model):
     anecdotal note and photos with a caption. The journal is made in
     draft, confirmed and approved, and thereby done. It is printed as
     the Weekly Report. The header and the lines can only be changed
-    while the journal is in draft.
+    while the journal is in draft. When the school of the homeroom uses
+    the KPIL style, the achievement level is hidden and the Weekly Report
+    only holds the dated anecdotal notes of each student.
     """
 
     _name = "school_assessment_journal"
@@ -161,6 +163,14 @@ class SchoolAssessmentJournal(models.Model):
         compute_sudo=True,
         readonly=True,
         help="Grade class of the selected Homeroom.",
+    )
+    kpil_assessment_ok = fields.Boolean(
+        string="KPIL-Style Assessment",
+        related="homeroom_id.school_id.kpil_assessment_ok",
+        store=False,
+        compute_sudo=True,
+        readonly=True,
+        help="KPIL-Style Assessment option of the school of the homeroom.",
     )
     teacher_id = fields.Many2one(
         string="Homeroom Teacher",
@@ -305,6 +315,29 @@ class SchoolAssessmentJournal(models.Model):
                 homeroom = homeroom_model.browse(vals["homeroom_id"])
                 vals["teacher_id"] = homeroom.teacher_id.id
         return super().create(vals_list)
+
+    def _get_anecdote_blocks(self):
+        """Group the anecdotal notes of the journal per student.
+
+        It is used by the KPIL style of the Weekly Report. Each student
+        of a line has one block, sorted by student name. A block holds
+        the lines of that student that have a note, sorted by date and
+        then by id.
+
+        :return: list of tuples of a student and its lines with a note
+        :rtype: list
+        """
+        self.ensure_one()
+        students = self.line_ids.mapped("student_id").sorted(
+            key=lambda r: (r.name or "", r.id)
+        )
+        result = []
+        for student in students:
+            lines = self.line_ids.filtered(
+                lambda r: r.student_id == student and r.note
+            ).sorted(key=lambda r: (r.date, r.id))
+            result.append((student, lines))
+        return result
 
     def write(self, vals):
         """Write the journal and refuse changes outside draft.

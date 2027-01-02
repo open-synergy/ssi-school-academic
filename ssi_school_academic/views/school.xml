@@ -12,6 +12,7 @@
             <xpath expr="//field[@name='branch_id']" position="after">
                 <field name="teacher_mandatory_weekly_hours" />
                 <field name="co_teaching_hour_factor" />
+                <field name="kpil_assessment_ok" />
             </xpath>
         </data>
     </field>

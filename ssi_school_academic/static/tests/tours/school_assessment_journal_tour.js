@@ -339,7 +339,7 @@ odoo.define("ssi_school_academic.school_assessment_journal_tour", function (requ
             {
                 content: "Click the Anecdotal Note cell of the line",
                 trigger:
-                    ".o_field_one2many[name='line_ids'] .o_data_row:contains(TOUR SAJ Student) .o_data_cell:eq(8)",
+                    ".o_field_one2many[name='line_ids'] .o_data_row:contains(TOUR SAJ Student) .o_data_cell:eq(2)",
             },
             {
                 content: "Type the note with the keyword",
@@ -368,7 +368,7 @@ odoo.define("ssi_school_academic.school_assessment_journal_tour", function (requ
             {
                 content: "Click the Learning Objective cell of the line",
                 trigger:
-                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(3)",
+                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(4)",
                 extra_trigger: ".o_form_view.o_form_editable",
             },
             {
@@ -389,7 +389,7 @@ odoo.define("ssi_school_academic.school_assessment_journal_tour", function (requ
             {
                 content: "The learning objective is chosen",
                 trigger:
-                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(3):contains(TOURSUGTP)",
+                    ".o_field_one2many[name='line_ids'] .o_data_row .o_data_cell:eq(4):contains(TOURSUGTP)",
                 extra_trigger: ".o_form_view.o_form_readonly",
                 run: function () {
                     // Assertion only; do not trigger the default click.

@@ -10,9 +10,12 @@ a method (L-01) and the rendered report cannot be read as a record
 
 CI runs on Python 3.6 -- no walrus operator.
 """
+from datetime import date
+
 from odoo_yaml_test import YamlTransactionCase
 
 from odoo.tests import tagged
+from odoo.tools import format_date
 
 REPORT = "ssi_school_academic.report_school_assessment_journal_weekly_pdf"
 
@@ -115,6 +118,8 @@ class TestSchoolAssessmentJournalReport(YamlTransactionCase):
                 "currency_id": env.company.currency_id.id,
             }
         )
+        self.school = school
+        self.enrollment = enrollment
         self.journal = env["school_assessment_journal"].create(
             {
                 "homeroom_id": homeroom.id,
@@ -151,6 +156,88 @@ class TestSchoolAssessmentJournalReport(YamlTransactionCase):
         self.assertIn("SAJR plan for next week", html)
         self.assertIn("SAJR Student", html)
         self.assertIn("SAJR anecdote", html)
+        self.assertIn("SAJR caption", html)
+
+    def _render_journal_html(self):
+        """Render the Weekly Report of the journal as HTML text.
+
+        :return: the rendered HTML
+        :rtype: str
+        """
+        report = self.env["ir.actions.report"]._get_report_from_name(REPORT)
+        return report._render_qweb_html(self.journal.ids)[0].decode("utf-8")
+
+    def test_weekly_report_kpil_html(self):
+        """Render the KPIL style of the Weekly Report (P8, L-01, L-19).
+
+        With the option of the school enabled, the HTML holds the
+        student name and its dated notes, oldest first, and neither the
+        achievement columns nor the photo captions.
+        """
+        self.school.write({"kpil_assessment_ok": True})
+        self.journal.write(
+            {
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "enrollment_id": self.enrollment.id,
+                            "date": "2026-12-09",
+                            "note": "SAJR second anecdote",
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "enrollment_id": self.enrollment.id,
+                            "date": "2026-12-08",
+                            "note": "SAJR first anecdote",
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "enrollment_id": self.enrollment.id,
+                            "date": "2026-12-10",
+                            "photo_caption": "SAJR caption without note",
+                        },
+                    ),
+                ]
+            }
+        )
+        self.journal.line_ids.filtered(lambda r: r.note == "SAJR anecdote").write(
+            {"date": "2026-12-07"}
+        )
+        html = self._render_journal_html()
+        self.assertIn("SAJR plan for next week", html)
+        self.assertIn("SAJR Topic", html)
+        self.assertIn("SAJR Student", html)
+        first_date = format_date(self.env, date(2026, 12, 8))
+        second_date = format_date(self.env, date(2026, 12, 9))
+        self.assertIn(first_date, html)
+        self.assertIn(second_date, html)
+        self.assertNotIn(format_date(self.env, date(2026, 12, 10)), html)
+        self.assertLess(
+            html.index("SAJR first anecdote"), html.index("SAJR second anecdote")
+        )
+        self.assertLess(html.index(first_date), html.index(second_date))
+        self.assertNotIn("Achievement Level", html)
+        self.assertNotIn("Photo Caption", html)
+        self.assertNotIn("SAJR caption", html)
+
+    def test_weekly_report_table_without_kpil(self):
+        """Keep the table of the Weekly Report (P8, L-01, L-19).
+
+        With the option of the school disabled, the HTML still holds
+        the Achievement Level column and the photo caption.
+        """
+        self.assertFalse(self.school.kpil_assessment_ok)
+        html = self._render_journal_html()
+        self.assertIn("Achievement Level", html)
+        self.assertIn("Photo Caption", html)
         self.assertIn("SAJR caption", html)
 
     def test_weekly_report_pdf_body(self):

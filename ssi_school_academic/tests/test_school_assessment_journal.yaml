@@ -1761,3 +1761,88 @@ scenarios:
         expect_error:
           type: "ValidationError"
           message_contains: "not of the predicate table"
+
+  - name: "Assessment Journal - The KPIL style follows the school of the homeroom"
+    steps:
+      - step: "Create the journal of the fixture school"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal"
+        values:
+          homeroom_id: "REC: homeroom_1.id"
+          topic: "SAJ KPIL Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "Create another school"
+        action: "create"
+        model: "school"
+        save_as: "school_other"
+        values:
+          name: "SAJ Other School"
+          code: "EVAL: 'SAJSO%d' % env['school'].search_count([])"
+          grade_type_id: "REC: grade_type.id"
+
+      - step: "Create a grade class of the other school"
+        action: "create"
+        model: "school_grade_class"
+        save_as: "grade_class_other"
+        values:
+          name: "SAJ Other Class"
+          code: "EVAL: 'SAJCO%d' % env['school_grade_class'].search_count([])"
+          school_id: "REC: school_other.id"
+          grade_id: "REC: grade.id"
+
+      - step: "Create the homeroom of the other school"
+        action: "create"
+        model: "school_homeroom"
+        save_as: "homeroom_other"
+        values:
+          academic_year_id: "REC: academic_year.id"
+          academic_term_id: "REC: academic_term.id"
+          school_id: "REC: school_other.id"
+          grade_id: "REC: grade.id"
+          grade_class_id: "REC: grade_class_other.id"
+          teacher_id: "REC: w2.id"
+
+      - step: "Create the journal of the other school"
+        action: "create"
+        model: "school_assessment_journal"
+        save_as: "journal_other"
+        values:
+          homeroom_id: "REC: homeroom_other.id"
+          topic: "SAJ Other Topic"
+          date_start: 2026-12-07
+          date_end: 2026-12-11
+          user_id: "REF: base.user_admin"
+
+      - step: "The option is disabled by default"
+        action: "assert"
+        target: "journal"
+        asserts:
+          kpil_assessment_ok:
+            type: "value"
+            operator: "is_falsy"
+
+      - step: "Enable the option on the fixture school"
+        action: "write"
+        target: "school"
+        values:
+          kpil_assessment_ok: true
+
+      - step: "The journal of the fixture school follows the option"
+        action: "assert"
+        target: "journal"
+        asserts:
+          kpil_assessment_ok:
+            type: "value"
+            expected: true
+
+      - step: "The journal of the other school keeps the option disabled"
+        action: "assert"
+        target: "journal_other"
+        asserts:
+          kpil_assessment_ok:
+            type: "value"
+            operator: "is_falsy"

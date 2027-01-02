@@ -9,7 +9,9 @@ from odoo.exceptions import ValidationError
 class School(models.Model):
     # Extension of the school: adds the weekly teaching hours a teacher is
     # required to carry and the factor applied to co-teaching hours. Both
-    # values are read by the manpower planning workload recap.
+    # values are read by the manpower planning workload recap. It also adds
+    # the option that switches the assessment journals of the school to the
+    # KPIL style of anecdotal notes.
     _inherit = "school"
 
     teacher_mandatory_weekly_hours = fields.Integer(
@@ -26,6 +28,14 @@ class School(models.Model):
         help="Share of the subject hours counted for a co-teacher, from 0 "
         "to 1. For example 0.5 counts half of the subject hours. It is "
         "used by the teaching hour workload recap of Manpower Planning.",
+    )
+    kpil_assessment_ok = fields.Boolean(
+        string="KPIL-Style Assessment",
+        default=False,
+        help="When enabled, the assessment journals of this school are kept "
+        "as KPIL anecdotal notes: the Achievement Level is hidden from the "
+        "journal lines, the Weekly Report only holds the dated anecdotes, "
+        "and the narrative of the score sheet is composed per CP.",
     )
 
     @api.constrains("teacher_mandatory_weekly_hours", "co_teaching_hour_factor")
